@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+
+<!--<html lang="en" xmlns="http://www.w3.org/1999/xhtml">-->
+<head>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>FACTURA N° {{NUMERO}}</h1>
+
+    <p><strong>Cliente:</strong> {{CLIENTE}}</p>
+    <p><strong>Fecha:</strong> {{FECHA}}</p>
+
+    <table>
+        <tr>
+            <th>Descripción</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {{FILAS}}
+
+    </table>
+
+    <p class="total">TOTAL: $ {{TOTAL}}</p>
+
+</body>
+</html>

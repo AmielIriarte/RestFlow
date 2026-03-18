@@ -1,0 +1,57 @@
+﻿namespace Entity
+{
+    public class BEPedido
+    {
+        public BEPedido() { }
+        public BEPedido(object[] pO)
+        {
+            Id = int.Parse(pO[0].ToString());
+            FechaHora = DateTime.Parse(pO[1].ToString());
+            Estado = pO[2].ToString();
+            Cliente = new BECliente { Id = int.Parse(pO[3].ToString()) };
+            Mozo = new BEMozo { Id = int.Parse(pO[4].ToString()) };
+        }
+
+        public BEPedido(int pId, DateTime pFecha, string pEstado, BECliente pMesa, BEMozo pMozo)
+        {
+            Id = pId;
+            FechaHora = pFecha;
+            Estado = pEstado;
+            Cliente = pMesa;
+            Mozo = pMozo;
+        }
+
+        public int Id { get; set; }
+        public DateTime FechaHora { get; set; }
+        public string Estado { get; set; }
+        public BECliente Cliente { get; set; }
+        public BEMozo Mozo { get; set; }
+        public BECocinero Cocinero { get; set; }
+        public List<BEDetallePedido> Detalles { get; set; } = [];
+    }
+
+    public class BEDetallePedido
+    {
+        public BEDetallePedido() { }
+        public BEDetallePedido(object[] pO)
+        {
+            Id = int.Parse(pO[0].ToString());
+            Cantidad = int.Parse(pO[1].ToString());
+            PrecioTotal = float.Parse(pO[2].ToString());
+            TiempoEstimadoTotal = int.Parse(pO[3].ToString());
+        }
+        public BEDetallePedido(int pId, int pCantidad, BEPedido pPedido, BEItemMenu pItem)
+        {
+            Id = pId;
+            Cantidad = pCantidad;
+            Pedido = pPedido;
+            Item = pItem;
+        }
+        public int Id { get; set; }
+        public int Cantidad { get; set; }
+        public float PrecioTotal { get; set; }
+        public int TiempoEstimadoTotal { get; set; }
+        public BEPedido Pedido { get; set; }
+        public BEItemMenu Item { get; set; }
+    }
+}
