@@ -1,4 +1,5 @@
-﻿namespace Services
+﻿
+namespace Services
 {
     // Creo una clase abstracta de ABMC para los objetos que la deban implementar
     public abstract class Ambc<T> : XmlManager<T> where T : class, new()
@@ -10,8 +11,7 @@
         //    while (tipo != null)
         //    {
         //        if (tipo.IsGenericType &&
-        //            tipo.GetGenericTypeDefinition() == typeof(
-        //            <>))
+        //            tipo.GetGenericTypeDefinition() == typeof(XmlManager<>))
         //        {
         //            // Retorno el tipo del parámetro genérico, por ej, 'Cliente'
         //            return tipo.GetGenericArguments()[0];
@@ -28,6 +28,13 @@
             this.Validar(objeto);
             this.GuardarXml();
         }
+
+        private void GuardarXml()
+        {
+            // Generame un metodo para guardar un solo objeto generico en xml
+
+        }
+
         public virtual void Baja(T objeto)
         {
             this.Validar(objeto);

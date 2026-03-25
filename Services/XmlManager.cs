@@ -4,15 +4,16 @@ namespace Services
 {
     public abstract class XmlManager<T> where T : class, new()
     {
+        private static readonly string rutaNombre = $"{typeof(T).Name}";
         protected readonly string rutaArchivo =
             Path.Combine( // TODO : Quitar hardcodeo
-                "C:\\Users\\amiel\\OneDrive\\Escritorio\\Trabajos UAI\\3er año\\TRABAJO FINAL\\CODIGO",
-                "data", $"{typeof(T).Name}.xml"
+                "C:\\Users\\amiel\\Visual Studio Proyects\\RestFlow",
+                "data", $"{rutaNombre}.xml"
             );
-
         // Objetos para serializar/deserializar los elementos o listas de elementos
-        private XmlSerializer Serializer => new XmlSerializer(typeof(T));
-        private XmlSerializer SerializerList => new XmlSerializer(typeof(List<T>));
+        private XmlSerializer Serializer = new XmlSerializer(typeof(T));
+        private XmlSerializer SerializerList = new XmlSerializer(typeof(List<T>),
+                new XmlRootAttribute($"{rutaNombre}s"));
 
         protected XmlManager()
         {
@@ -32,7 +33,8 @@ namespace Services
 
         public virtual List<T> LeerXmlLista()
         {
-            using var fs = new FileStream(rutaArchivo, FileMode.Open);
+            if (!File.Exists(rutaArchivo)) return new List<T>();
+            using var fs = new StreamReader(rutaArchivo);
             return (List<T>)SerializerList.Deserialize(fs)!;
         }
 

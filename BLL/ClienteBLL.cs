@@ -18,7 +18,7 @@ namespace BLL
         public void Alta(BECliente cliente)
         {
 
-            this.GuardarXml();
+            //this.GuardarXml();
         }
     }
 }
