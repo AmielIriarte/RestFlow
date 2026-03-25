@@ -10,14 +10,15 @@
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        public static void Login()
+        public static int Login()
         {
             FormLogin formLogin = new FormLogin();
-            Application.Run(formLogin);
+            formLogin.ShowDialog();
             if (formLogin.Logueado == false)
             {
-                Application.Exit();
+                return -1;
             }
+            return 0;
         }
     }
 }

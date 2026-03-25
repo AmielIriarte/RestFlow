@@ -1,7 +1,15 @@
 ﻿using Services;
+using System.Xml.Serialization;
 
 namespace Entity
 {
+    [XmlRoot("BEUsuarios")] // Define el nombre del nodo raíz en el XML
+    public class UsuariosCollection
+    {
+        [XmlElement("BEUsuario")] // Define cómo se llama cada elemento de la lista
+        public List<BEUsuario> Usuarios { get; set; } = new List<BEUsuario>();
+    }
+
     public class BEUsuario : BEPersona
     {
         public BEUsuario() { }

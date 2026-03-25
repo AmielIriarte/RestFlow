@@ -16,8 +16,6 @@ namespace UI
         List<string> listaPermisosStr = [];
         public FormPermisos()
         {
-            // Realizo el login principal
-            Utils.Login();
             InitializeComponent();
             // Cargo las listas con los datos que estén en la DB
             // Mostrar los TreeViews

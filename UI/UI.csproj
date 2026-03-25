@@ -12,4 +12,8 @@
     <ProjectReference Include="..\CTRL_UI\CTRL_UI.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="GestionDeReservas\" />
+  </ItemGroup>
+
 </Project>
