@@ -8,14 +8,12 @@ namespace UI
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            // Realizo el login principal
-            FormLogin login = new FormLogin();
-            if (login.ShowDialog() == DialogResult.OK)
+
+            var login = new FormLogin();
+            if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado is not null)
             {
-                Application.Run(new FormPermisos());
+                Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
             }
         }
     }

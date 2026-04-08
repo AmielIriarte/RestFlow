@@ -1,14 +1,14 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEPago
+    public class PagoBE
     {
-        public BEPago() { }
-        public BEPago(object[] pO)
+        public PagoBE() { }
+        public PagoBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Monto = float.Parse(pO[1].ToString());
         }
-        public BEPago(int pId, float pMonto, BEMetodoPago pMetodo, BEComprobantePago pComp)
+        public PagoBE(int pId, float pMonto, MetodoPagoBE pMetodo, BEComprobantePago pComp)
         {
             Id = pId;
             Monto = pMonto;
@@ -17,7 +17,7 @@
         }
         public int Id { get; set; }
         public float Monto { get; set; }
-        public BEMetodoPago MetodoPago { get; set; }
+        public MetodoPagoBE MetodoPago { get; set; }
         public BEComprobantePago Comprobante { get; set; }
 
         public class BEComprobantePago

@@ -1,9 +1,9 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEItemMenu
+    public class ItemMenuBE
     {
-        public BEItemMenu() { }
-        public BEItemMenu(object[] pO)
+        public ItemMenuBE() { }
+        public ItemMenuBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Nombre = pO[1].ToString();
@@ -12,7 +12,7 @@
             Precio = float.Parse(pO[4].ToString());
             TiempoPreparacion = int.Parse(pO[5].ToString());
         }
-        public BEItemMenu(int pId, string pNombre, string pDesc, string pTipo, float pPrecio, int pTiempo)
+        public ItemMenuBE(int pId, string pNombre, string pDesc, string pTipo, float pPrecio, int pTiempo)
         {
             Id = pId;
             Nombre = pNombre;

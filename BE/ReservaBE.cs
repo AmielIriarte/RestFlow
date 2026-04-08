@@ -1,9 +1,9 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEReserva
+    public class ReservaBE
     {
-        public BEReserva() { }
-        public BEReserva(object[] pO)
+        public ReservaBE() { }
+        public ReservaBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             FechaHora = DateTime.Parse(pO[1].ToString());
@@ -11,7 +11,7 @@
             Estado = pO[3].ToString();
             Observaciones = pO[4]?.ToString();
         }
-        public BEReserva(int pId, DateTime pFecha, int pCant, string pEstado, string pObs, BECliente pCli, BEMesa pMesa, BERecepcionista pRec)
+        public ReservaBE(int pId, DateTime pFecha, int pCant, string pEstado, string pObs, ClienteBE pCli, MesaBE pMesa, BERecepcionista pRec)
         {
             Id = pId;
             FechaHora = pFecha;
@@ -29,8 +29,8 @@
         public string Estado { get; set; }
         public string Observaciones { get; set; }
 
-        public BECliente Cliente { get; set; }
-        public BEMesa Mesa { get; set; }
+        public ClienteBE Cliente { get; set; }
+        public MesaBE Mesa { get; set; }
         public BERecepcionista Recepcionista { get; set; }
     }
 }

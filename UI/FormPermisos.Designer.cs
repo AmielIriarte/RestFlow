@@ -408,7 +408,7 @@
             // groupBox5
             // 
             groupBox5.Controls.Add(treeViewRoles);
-            groupBox5.Location = new Point(237, 304);
+            groupBox5.Location = new Point(461, 304);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(218, 523);
             groupBox5.TabIndex = 15;
@@ -425,7 +425,7 @@
             // groupBox6
             // 
             groupBox6.Controls.Add(treeViewPermisos);
-            groupBox6.Location = new Point(461, 304);
+            groupBox6.Location = new Point(237, 304);
             groupBox6.Name = "groupBox6";
             groupBox6.Size = new Size(218, 523);
             groupBox6.TabIndex = 15;
@@ -679,8 +679,9 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1142, 860);
+            ClientSize = new Size(1142, 835);
             Controls.Add(groupBox13);
+            Controls.Add(groupBox5);
             Controls.Add(groupBox12);
             Controls.Add(groupBox11);
             Controls.Add(groupBox10);
@@ -688,7 +689,6 @@
             Controls.Add(groupBox8);
             Controls.Add(groupBox7);
             Controls.Add(groupBox6);
-            Controls.Add(groupBox5);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);

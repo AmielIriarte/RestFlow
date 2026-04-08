@@ -1,0 +1,82 @@
+using CTRL_UI;
+using 
+    ;
+
+namespace UI
+{
+    public class FormMenuPrincipal : Form
+    {
+        private readonly CtrlMenuPrincipal _controlador;
+        private readonly MenuStrip _menuStrip = new MenuStrip();
+        private readonly ToolStripMenuItem menuReservas = new ToolStripMenuItem("Reservas");
+        private readonly ToolStripMenuItem menuFacturacion = new ToolStripMenuItem("Facturación");
+        private readonly ToolStripMenuItem menuCocina = new ToolStripMenuItem("Cocina");
+        private readonly ToolStripMenuItem menuReportes = new ToolStripMenuItem("Reportes");
+        private readonly ToolStripMenuItem menuPermisos = new ToolStripMenuItem("Permisos");
+        private readonly ToolStripMenuItem menuSalir = new ToolStripMenuItem("Salir");
+        private readonly Label lblBienvenida = new Label();
+
+        public FormMenuPrincipal(UsuarioBE usuario)
+        {
+            _controlador = new CtrlMenuPrincipal(usuario);
+
+            InicializarVista();
+            ConfigurarMenuSegunPermisos();
+        }
+
+        private void InicializarVista()
+        {
+            SuspendLayout();
+
+            MainMenuStrip = _menuStrip;
+            _menuStrip.Items.AddRange(new ToolStripItem[]
+            {
+                menuReservas,
+                menuFacturacion,
+                menuCocina,
+                menuReportes,
+                menuPermisos,
+                menuSalir
+            });
+
+            menuReservas.Click += (_, _) => MostrarModulo("Reservas");
+            menuFacturacion.Click += (_, _) => MostrarModulo("Facturación");
+            menuCocina.Click += (_, _) => MostrarModulo("Cocina");
+            menuReportes.Click += (_, _) => MostrarModulo("Reportes");
+            menuPermisos.Click += (_, _) => new FormPermisos().ShowDialog(this);
+            menuSalir.Click += (_, _) => Close();
+
+            lblBienvenida.Dock = DockStyle.Fill;
+            lblBienvenida.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
+            lblBienvenida.TextAlign = ContentAlignment.MiddleCenter;
+            lblBienvenida.Text = _controlador.ObtenerConfiguracion().MensajeBienvenida;
+
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(900, 520);
+            Controls.Add(lblBienvenida);
+            Controls.Add(_menuStrip);
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "RestFlow - Menú Principal";
+
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        private void MostrarModulo(string modulo)
+        {
+            Utils.MsgInfo("Módulo", _controlador.ObtenerMensajeModulo(modulo));
+        }
+
+        private void ConfigurarMenuSegunPermisos()
+        {
+            var config = _controlador.ObtenerConfiguracion();
+
+            menuReservas.Visible = config.MostrarReservas;
+            menuFacturacion.Visible = config.MostrarFacturacion;
+            menuCocina.Visible = config.MostrarCocina;
+            menuReportes.Visible = config.MostrarReportes;
+            menuPermisos.Visible = config.MostrarPermisos;
+        }
+    }
+}

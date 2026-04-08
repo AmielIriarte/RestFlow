@@ -1,24 +1,44 @@
-﻿namespace Services
+﻿// Services/XmlRepository.cs
+using System.Xml.Serialization;
+
+namespace Services
 {
-    public static class PdfManager
+    public class XmlRepository<T> where T : class, new()
     {
-        public static void CrearFacturaPdf()
+        private readonly string _rutaArchivo;
+
+        public XmlRepository()
         {
-            string htmlFile = "factura.html";
-            string outputPdf = "factura.pdf";
+            // Ruta relativa al proyecto // TODO : se copia al bin en Build
+            var basePath = AppDomain.CurrentDomain.BaseDirectory;
+            _rutaArchivo = Path.Combine(basePath, "data", $"{typeof(T).Name}s.xml");
 
-            // Leer HTML
-            string html = File.ReadAllText(htmlFile);
-
-            // Crear PDF
-            //using (FileStream pdfDest = new FileStream(outputPdf, FileMode.Create))
-            //{
-            //    ConverterProperties props = new ConverterProperties();
-            //    HtmlConverter.ConvertToPdf(html, pdfDest, props);
-            //}
-
-            Console.WriteLine("Factura generada con iText7 correctamente.");
+            if (!Directory.Exists(Path.GetDirectoryName(_rutaArchivo)))
+                Directory.CreateDirectory(Path.GetDirectoryName(_rutaArchivo)!);
         }
 
+        public List<T> GetAll()
+        {
+            if (!File.Exists(_rutaArchivo)) return new List<T>();
+
+            var serializer = new XmlSerializer(typeof(List<T>));
+            using var fs = new FileStream(_rutaArchivo, FileMode.Open);
+            return (List<T>)serializer.Deserialize(fs)!;
+        }
+
+        public void SaveAll(List<T> lista)
+        {
+            var serializer = new XmlSerializer(typeof(List<T>));
+            using var fs = new FileStream(_rutaArchivo, FileMode.Create);
+            serializer.Serialize(fs, lista);
+        }
+
+        public void Add(T entidad)
+        {
+            List<T> _entidades = this.GetAll();
+            SaveAll(_entidades.Append(entidad).ToList());
+        }
+        public void Update(T entidad) { /* implementar con Id */ }
+        public void Delete(T entidad) { /* implementar con Id */ }
     }
 }

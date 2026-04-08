@@ -1,15 +1,15 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEOrdenCompra
+    public class OrdenCompraBE
     {
-        public BEOrdenCompra() { }
-        public BEOrdenCompra(object[] pO)
+        public OrdenCompraBE() { }
+        public OrdenCompraBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Fecha = DateTime.Parse(pO[1].ToString());
             Estado = int.Parse(pO[2].ToString());
         }
-        public BEOrdenCompra(int pId, DateTime pFecha, int pEstado, BEAdministrador pAdmin, BEProveedor pProv)
+        public OrdenCompraBE(int pId, DateTime pFecha, int pEstado, BEAdministrador pAdmin, BEProveedor pProv)
         {
             Id = pId;
             Fecha = pFecha;
@@ -31,8 +31,8 @@
         public int Id { get; set; }
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }
-        public BEOrdenCompra OrdenCompra { get; set; }
-        public BEInsumo Insumo { get; set; }
+        public OrdenCompraBE OrdenCompra { get; set; }
+        public InsumoBE Insumo { get; set; }
 
         public BEDetalleOrdenCompra() { }
         public BEDetalleOrdenCompra(object[] o)
@@ -41,7 +41,7 @@
             Cantidad = int.Parse(o[1].ToString());
             PrecioTotal = float.Parse(o[2].ToString());
         }
-        public BEDetalleOrdenCompra(int id, int cant, float precio, BEOrdenCompra pOrden, BEInsumo insumo)
+        public BEDetalleOrdenCompra(int id, int cant, float precio, OrdenCompraBE pOrden, InsumoBE insumo)
         {
             Id = id;
             Cantidad = cant; PrecioTotal = precio; OrdenCompra = pOrden; Insumo = insumo;

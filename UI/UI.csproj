@@ -10,10 +10,19 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CTRL_UI\CTRL_UI.csproj" />
+    <ProjectReference Include="..\BE\BE.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="GestionDeReservas\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\data\**\*">
+      <Link>data\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

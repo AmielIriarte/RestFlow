@@ -1,18 +1,18 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEPedido
+    public class PedidoBE
     {
-        public BEPedido() { }
-        public BEPedido(object[] pO)
+        public PedidoBE() { }
+        public PedidoBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             FechaHora = DateTime.Parse(pO[1].ToString());
             Estado = pO[2].ToString();
-            Cliente = new BECliente { Id = int.Parse(pO[3].ToString()) };
+            Cliente = new ClienteBE { Id = int.Parse(pO[3].ToString()) };
             Mozo = new BEMozo { Id = int.Parse(pO[4].ToString()) };
         }
 
-        public BEPedido(int pId, DateTime pFecha, string pEstado, BECliente pMesa, BEMozo pMozo)
+        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pMesa, BEMozo pMozo)
         {
             Id = pId;
             FechaHora = pFecha;
@@ -24,7 +24,7 @@
         public int Id { get; set; }
         public DateTime FechaHora { get; set; }
         public string Estado { get; set; }
-        public BECliente Cliente { get; set; }
+        public ClienteBE Cliente { get; set; }
         public BEMozo Mozo { get; set; }
         public BECocinero Cocinero { get; set; }
         public List<BEDetallePedido> Detalles { get; set; } = [];
@@ -40,7 +40,7 @@
             PrecioTotal = float.Parse(pO[2].ToString());
             TiempoEstimadoTotal = int.Parse(pO[3].ToString());
         }
-        public BEDetallePedido(int pId, int pCantidad, BEPedido pPedido, BEItemMenu pItem)
+        public BEDetallePedido(int pId, int pCantidad, PedidoBE pPedido, ItemMenuBE pItem)
         {
             Id = pId;
             Cantidad = pCantidad;
@@ -51,7 +51,7 @@
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }
         public int TiempoEstimadoTotal { get; set; }
-        public BEPedido Pedido { get; set; }
-        public BEItemMenu Item { get; set; }
+        public PedidoBE Pedido { get; set; }
+        public ItemMenuBE Item { get; set; }
     }
 }

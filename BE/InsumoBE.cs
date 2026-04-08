@@ -1,6 +1,6 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEInsumo
+    public class InsumoBE
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
@@ -10,8 +10,8 @@
         public int StockMinimo { get; set; }
         public string Estado { get; set; }
 
-        public BEInsumo() { }
-        public BEInsumo(object[] o)
+        public InsumoBE() { }
+        public InsumoBE(object[] o)
         {
             Id = int.Parse(o[0].ToString());
             Nombre = o[1]?.ToString();
@@ -21,7 +21,7 @@
             StockMinimo = int.Parse(o[5].ToString());
             Estado = o[6]?.ToString();
         }
-        public BEInsumo(int id, string nombre, string unidad, float precio, int stock, int minimo, string estado)
+        public InsumoBE(int id, string nombre, string unidad, float precio, int stock, int minimo, string estado)
         {
             Id = id; Nombre = nombre; UnidadMedida = unidad; PrecioUnitario = precio;
             StockActual = stock; StockMinimo = minimo; Estado = estado;

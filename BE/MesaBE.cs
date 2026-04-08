@@ -1,16 +1,16 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BEMesa
+    public class MesaBE
     {
-        public BEMesa() { }
-        public BEMesa(object[] pO)
+        public MesaBE() { }
+        public MesaBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             NroMesa = int.Parse(pO[1].ToString());
             Capacidad = int.Parse(pO[2].ToString());
             Estado = pO[3].ToString();
         }
-        public BEMesa(int pId, int pNro, int pCapacidad, string pEstado, BEMozo pMozo)
+        public MesaBE(int pId, int pNro, int pCapacidad, string pEstado, BEMozo pMozo)
         {
             Id = pId;
             NroMesa = pNro;

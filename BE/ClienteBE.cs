@@ -1,16 +1,16 @@
-﻿namespace Entity
+﻿namespace BE
 {
-    public class BECliente : BEPersona
+    public class ClienteBE : PersonaBE
     {
-        public BECliente() { }
+        public ClienteBE() { }
 
-        public BECliente(object[] pO) : base(pO)
+        public ClienteBE(object[] pO) : base(pO)
         {
             Email = pO[3].ToString();
             FechaNacimiento = DateTime.Parse(pO[4].ToString());
         }
 
-        public BECliente(int pId, string pNombre, string pTelefono, string pEmail, DateTime pFechaNacimiento) : base(pId, pNombre, pTelefono)
+        public ClienteBE(int pId, string pNombre, string pTelefono, string pEmail, DateTime pFechaNacimiento) : base(pId, pNombre, pTelefono)
         {
             Email = pEmail;
             FechaNacimiento = pFechaNacimiento;
@@ -19,9 +19,9 @@
         public string Email { get; set; }
         public DateTime FechaNacimiento { get; set; }
         public BEHistorialCliente Historial { get; set; }
-        public List<BEReserva> Reservas { get; set; } = [];
-        public List<BEPedido> Pedidos { get; set; } = [];
-        public List<BEFactura> Facturas { get; set; } = [];
+        public List<ReservaBE> Reservas { get; set; } = [];
+        public List<PedidoBE> Pedidos { get; set; } = [];
+        public List<FacturaBE> Facturas { get; set; } = [];
 
         public class BEHistorialCliente
         {
