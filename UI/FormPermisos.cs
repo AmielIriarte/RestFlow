@@ -41,8 +41,8 @@ namespace UI
                 _listaPermisos = _ctrlPermisos.ObtenerTodosPermisos();
 
                 CargarTreeViewUsuarios();
-                CargarTreeViewRoles();
                 CargarTreeViewPermisos();
+                CargarTreeViewRoles();
                 CargarTreeViewPermisosPorRol();
                 CargarTreeViewRolesPorUsuario();
             }
