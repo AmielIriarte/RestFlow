@@ -41,7 +41,7 @@ namespace Services
         public override void EliminarPermiso(PermisoComponent p) { /* No implementado */ }
         public override List<PermisoComponent> ObtenerPermisos()
         {
-            return new List<PermisoComponent> { this };
+            return new List<PermisoComponent>(); // Devuelve una lista vacía, ya que no tiene permisos hijos
         }
     }
 

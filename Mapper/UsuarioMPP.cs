@@ -42,23 +42,23 @@ namespace Mapper
         {
             List<UsuarioBE> listaUsuarios = new List<UsuarioBE>
             {
-                new UsuarioBE(1, "admin", "111-111", "admin")
+                new UsuarioBE(1, "Pedro", "111-111", "admin")
                 {
                     Permisos = new List<PermisoComponent> { CrearRolAdministrador() }
                 },
-                new UsuarioBE(2, "recepcion", "222-222", "recepcion")
+                new UsuarioBE(2, "José", "222-222", "recepcion")
                 {
                     Permisos = new List<PermisoComponent> { CrearRolRecepcionista() }
                 },
-                new UsuarioBE(3, "mozo", "333-333", "mozo")
+                new UsuarioBE(3, "Laura", "333-333", "mozo")
                 {
                     Permisos = new List<PermisoComponent> { CrearRolMozo() }
                 },
-                new UsuarioBE(4, "cocina", "444-444", "cocina")
+                new UsuarioBE(4, "Matías", "444-444", "cocina")
                 {
                     Permisos = new List<PermisoComponent> { CrearRolCocinero() }
                 },
-                new UsuarioBE(5, "encargado", "555-555", "encargado")
+                new UsuarioBE(5, "Ana", "555-555", "encargado")
                 {
                     Permisos = new List<PermisoComponent> { CrearRolRecepcionista(), CrearRolMozo() }
                 }
