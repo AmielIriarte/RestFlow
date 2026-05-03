@@ -60,6 +60,7 @@ namespace UI
             btnAgregarPermiso.Click += BtnAgregarPermiso_Click;
             btnEliminarPermiso.Click += BtnEliminarPermiso_Click;
             treeViewUsuarios.AfterSelect += TreeViewUsuarios_AfterSelect;
+            treeViewRoles.AfterSelect += TreeViewRoles_AfterSelect;
         }
 
         private void BtnAgregarRol_Click(object sender, EventArgs e)
@@ -216,7 +217,7 @@ namespace UI
             // Agregar solo los permisos simples del rol
             foreach (var permiso in rol.ObtenerPermisos().OfType<PermisoSimple>())
             {
-                TreeNode nodoPermiso = new TreeNode($"{permiso.Nombre}") { Tag = permiso };
+                TreeNode nodoPermiso = new TreeNode($"{permiso.Nombre} (ID: {permiso.Id})") { Tag = permiso };
                 nodoPermiso.ForeColor = Color.Black;
                 nuevoNodo.Nodes.Add(nodoPermiso);
             }
@@ -237,7 +238,7 @@ namespace UI
 
             foreach (var usuario in usuariosUnicos)
             {
-                TreeNode nodoUsuario = new TreeNode($"{usuario.Nombre}") { Tag = usuario };
+                TreeNode nodoUsuario = new TreeNode($"{usuario.Nombre} (ID: {usuario.Id})") { Tag = usuario };
                 nodoUsuario.ForeColor = Color.Black;
                 treeViewUsuarios.Nodes.Add(nodoUsuario);
             }
@@ -267,7 +268,7 @@ namespace UI
 
             foreach (var permiso in permisosUnicos)
             {
-                TreeNode nodo = new TreeNode($"{permiso.Nombre}") { Tag = permiso };
+                TreeNode nodo = new TreeNode($"{permiso.Nombre} (ID: {permiso.Id})") { Tag = permiso };
                 nodo.ForeColor = Color.Black;
                 treeViewPermisos.Nodes.Add(nodo);
             }
@@ -327,7 +328,7 @@ namespace UI
                 else if (permiso is PermisoSimple permisoSimple)
                 {
                     // Mostrar permiso simple directo
-                    TreeNode nodoPermiso = new TreeNode($"{permisoSimple.Nombre}") { Tag = permisoSimple };
+                    TreeNode nodoPermiso = new TreeNode($"{permisoSimple.Nombre} (ID: {permisoSimple.Id})") { Tag = permisoSimple };
                     nodoPermiso.ForeColor = Color.Black;
                     nodoUsuarioRaiz.Nodes.Add(nodoPermiso);
                 }
@@ -351,7 +352,7 @@ namespace UI
             // Agregar solo los permisos simples del rol
             foreach (var permiso in rol.ObtenerPermisos().OfType<PermisoSimple>())
             {
-                TreeNode nodoPermiso = new TreeNode($"{permiso.Nombre}") { Tag = permiso };
+                TreeNode nodoPermiso = new TreeNode($"{permiso.Nombre} (ID: {permiso.Id})") { Tag = permiso };
                 nodoPermiso.ForeColor = Color.Black;
                 nuevoNodo.Nodes.Add(nodoPermiso);
             }
@@ -360,6 +361,73 @@ namespace UI
             foreach (var rolAnidado in rol.ObtenerPermisos().OfType<Rol>())
             {
                 LlenarNodoRecursivoConPermisos(nuevoNodo.Nodes, rolAnidado, visitados);
+            }
+        }
+
+        private void TreeViewRoles_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            // Se ejecuta cuando el usuario hace click en un rol del treeViewRoles
+            MostrarPermisosDelRol(e.Node);
+        }
+
+        private void MostrarPermisosDelRol(TreeNode nodoRol)
+        {
+            treeViewPermisosPorRol.Nodes.Clear();
+
+            if (nodoRol?.Tag is not Rol rol)
+                return;
+
+            // Crear nodo del rol
+            TreeNode nodoRolRaiz = new TreeNode($"{rol.Nombre} (ID: {rol.Id})") { Tag = rol };
+            nodoRolRaiz.ForeColor = Color.Blue;
+            treeViewPermisosPorRol.Nodes.Add(nodoRolRaiz);
+
+            // Agregar permisos simples del rol
+            var visitados = new HashSet<int>();
+
+            foreach (var permiso in rol.ObtenerPermisos())
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                {
+                    // Mostrar permiso simple
+                    TreeNode nodoPermiso = new TreeNode($"{permisoSimple.Nombre} (ID: {permisoSimple.Id})") { Tag = permisoSimple };
+                    nodoPermiso.ForeColor = Color.Black;
+                    nodoRolRaiz.Nodes.Add(nodoPermiso);
+                }
+                else if (permiso is Rol rolAnidado)
+                {
+                    // Si hay roles anidados, mostrarlos con sus permisos
+                    LlenarNodoRecursivoRol(nodoRolRaiz.Nodes, rolAnidado, visitados);
+                }
+            }
+
+            treeViewPermisosPorRol.ExpandAll();
+        }
+
+        private void LlenarNodoRecursivoRol(TreeNodeCollection nodos, Rol rol, HashSet<int> visitados)
+        {
+            // Evitar ciclos infinitos
+            if (visitados.Contains(rol.Id))
+                return;
+
+            visitados.Add(rol.Id);
+
+            TreeNode nuevoNodo = new TreeNode($"{rol.Nombre} (ID: {rol.Id})") { Tag = rol };
+            nuevoNodo.ForeColor = Color.Blue;
+            nodos.Add(nuevoNodo);
+
+            // Agregar solo los permisos simples del rol anidado
+            foreach (var permiso in rol.ObtenerPermisos().OfType<PermisoSimple>())
+            {
+                TreeNode nodoPermiso = new TreeNode($"{permiso.Nombre} (ID: {permiso.Id})") { Tag = permiso };
+                nodoPermiso.ForeColor = Color.Black;
+                nuevoNodo.Nodes.Add(nodoPermiso);
+            }
+
+            // Agregar roles anidados recursivamente
+            foreach (var rolAnidado in rol.ObtenerPermisos().OfType<Rol>())
+            {
+                LlenarNodoRecursivoRol(nuevoNodo.Nodes, rolAnidado, visitados);
             }
         }
     }

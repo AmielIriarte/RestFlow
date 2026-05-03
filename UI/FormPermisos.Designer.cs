@@ -164,7 +164,7 @@
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(textBoxNombreUsuario);
-            groupBox1.Location = new Point(13, 12);
+            groupBox1.Location = new Point(13, 8);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(385, 150);
             groupBox1.TabIndex = 6;
@@ -219,7 +219,7 @@
             groupBox2.Controls.Add(label5);
             groupBox2.Controls.Add(label6);
             groupBox2.Controls.Add(textBoxNombreRol);
-            groupBox2.Location = new Point(404, 12);
+            groupBox2.Location = new Point(404, 8);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(327, 150);
             groupBox2.TabIndex = 7;
@@ -297,7 +297,7 @@
             groupBox3.Controls.Add(label4);
             groupBox3.Controls.Add(label8);
             groupBox3.Controls.Add(textBoxNombrePermiso);
-            groupBox3.Location = new Point(737, 12);
+            groupBox3.Location = new Point(737, 8);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(390, 150);
             groupBox3.TabIndex = 8;
@@ -392,15 +392,15 @@
             // 
             treeViewUsuarios.Location = new Point(6, 26);
             treeViewUsuarios.Name = "treeViewUsuarios";
-            treeViewUsuarios.Size = new Size(205, 491);
+            treeViewUsuarios.Size = new Size(169, 491);
             treeViewUsuarios.TabIndex = 13;
             // 
             // groupBox4
             // 
             groupBox4.Controls.Add(treeViewUsuarios);
-            groupBox4.Location = new Point(13, 304);
+            groupBox4.Location = new Point(13, 300);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(218, 523);
+            groupBox4.Size = new Size(182, 523);
             groupBox4.TabIndex = 14;
             groupBox4.TabStop = false;
             groupBox4.Text = "Usuarios";
@@ -408,9 +408,9 @@
             // groupBox5
             // 
             groupBox5.Controls.Add(treeViewRoles);
-            groupBox5.Location = new Point(461, 304);
+            groupBox5.Location = new Point(461, 300);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(218, 523);
+            groupBox5.Size = new Size(197, 523);
             groupBox5.TabIndex = 15;
             groupBox5.TabStop = false;
             groupBox5.Text = "Roles";
@@ -419,15 +419,15 @@
             // 
             treeViewRoles.Location = new Point(6, 26);
             treeViewRoles.Name = "treeViewRoles";
-            treeViewRoles.Size = new Size(205, 491);
+            treeViewRoles.Size = new Size(184, 491);
             treeViewRoles.TabIndex = 13;
             // 
             // groupBox6
             // 
             groupBox6.Controls.Add(treeViewPermisos);
-            groupBox6.Location = new Point(237, 304);
+            groupBox6.Location = new Point(202, 300);
             groupBox6.Name = "groupBox6";
-            groupBox6.Size = new Size(218, 523);
+            groupBox6.Size = new Size(251, 523);
             groupBox6.TabIndex = 15;
             groupBox6.TabStop = false;
             groupBox6.Text = "Permisos";
@@ -436,13 +436,13 @@
             // 
             treeViewPermisos.Location = new Point(6, 26);
             treeViewPermisos.Name = "treeViewPermisos";
-            treeViewPermisos.Size = new Size(205, 491);
+            treeViewPermisos.Size = new Size(238, 491);
             treeViewPermisos.TabIndex = 13;
             // 
             // groupBox7
             // 
             groupBox7.Controls.Add(treeViewPermisosPorRol);
-            groupBox7.Location = new Point(685, 304);
+            groupBox7.Location = new Point(664, 300);
             groupBox7.Name = "groupBox7";
             groupBox7.Size = new Size(218, 523);
             groupBox7.TabIndex = 15;
@@ -459,9 +459,9 @@
             // groupBox8
             // 
             groupBox8.Controls.Add(treeViewRolesPermisosUsuario);
-            groupBox8.Location = new Point(909, 304);
+            groupBox8.Location = new Point(888, 300);
             groupBox8.Name = "groupBox8";
-            groupBox8.Size = new Size(218, 523);
+            groupBox8.Size = new Size(239, 523);
             groupBox8.TabIndex = 15;
             groupBox8.TabStop = false;
             groupBox8.Text = "Roles/Permisos de Usuario";
@@ -470,14 +470,14 @@
             // 
             treeViewRolesPermisosUsuario.Location = new Point(6, 26);
             treeViewRolesPermisosUsuario.Name = "treeViewRolesPermisosUsuario";
-            treeViewRolesPermisosUsuario.Size = new Size(205, 491);
+            treeViewRolesPermisosUsuario.Size = new Size(226, 491);
             treeViewRolesPermisosUsuario.TabIndex = 13;
             // 
             // groupBox9
             // 
             groupBox9.Controls.Add(btnQuitarRolAUsuario);
             groupBox9.Controls.Add(btnAgregarRolAUsuario);
-            groupBox9.Location = new Point(13, 168);
+            groupBox9.Location = new Point(13, 162);
             groupBox9.Name = "groupBox9";
             groupBox9.Size = new Size(275, 70);
             groupBox9.TabIndex = 16;
@@ -506,7 +506,7 @@
             // 
             groupBox10.Controls.Add(btnQuitarPermisoAUsuario);
             groupBox10.Controls.Add(btnAgregarPermisoAUsuario);
-            groupBox10.Location = new Point(13, 236);
+            groupBox10.Location = new Point(13, 230);
             groupBox10.Name = "groupBox10";
             groupBox10.Size = new Size(276, 70);
             groupBox10.TabIndex = 17;
@@ -535,7 +535,7 @@
             // 
             groupBox11.Controls.Add(btnQuitarPermisoARol);
             groupBox11.Controls.Add(btnAsociarPermisoARol);
-            groupBox11.Location = new Point(737, 168);
+            groupBox11.Location = new Point(737, 162);
             groupBox11.Name = "groupBox11";
             groupBox11.Size = new Size(186, 138);
             groupBox11.TabIndex = 18;
@@ -570,7 +570,7 @@
             groupBox12.Controls.Add(label11);
             groupBox12.Controls.Add(btnDesasociarRolAUsuario);
             groupBox12.Controls.Add(btnAsociarRolAUsuario);
-            groupBox12.Location = new Point(294, 166);
+            groupBox12.Location = new Point(294, 160);
             groupBox12.Name = "groupBox12";
             groupBox12.Size = new Size(437, 140);
             groupBox12.TabIndex = 19;
@@ -648,7 +648,7 @@
             // 
             groupBox13.Controls.Add(btnSalir);
             groupBox13.Controls.Add(btnLimpiar);
-            groupBox13.Location = new Point(929, 168);
+            groupBox13.Location = new Point(929, 162);
             groupBox13.Name = "groupBox13";
             groupBox13.Size = new Size(198, 138);
             groupBox13.TabIndex = 20;
