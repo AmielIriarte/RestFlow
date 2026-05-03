@@ -1,12 +1,12 @@
 using CTRL_UI;
-using 
-    ;
+using BE;
 
 namespace UI
 {
     public class FormMenuPrincipal : Form
     {
         private readonly CtrlMenuPrincipal _controlador;
+        private readonly UsuarioBE _usuarioLogueado;
         private readonly MenuStrip _menuStrip = new MenuStrip();
         private readonly ToolStripMenuItem menuReservas = new ToolStripMenuItem("Reservas");
         private readonly ToolStripMenuItem menuFacturacion = new ToolStripMenuItem("Facturación");
@@ -18,6 +18,7 @@ namespace UI
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
+            _usuarioLogueado = usuario;
             _controlador = new CtrlMenuPrincipal(usuario);
 
             InicializarVista();
@@ -43,7 +44,7 @@ namespace UI
             menuFacturacion.Click += (_, _) => MostrarModulo("Facturación");
             menuCocina.Click += (_, _) => MostrarModulo("Cocina");
             menuReportes.Click += (_, _) => MostrarModulo("Reportes");
-            menuPermisos.Click += (_, _) => new FormPermisos().ShowDialog(this);
+            menuPermisos.Click += (_, _) => AbrirFormPermisos();
             menuSalir.Click += (_, _) => Close();
 
             lblBienvenida.Dock = DockStyle.Fill;
@@ -66,6 +67,11 @@ namespace UI
         private void MostrarModulo(string modulo)
         {
             Utils.MsgInfo("Módulo", _controlador.ObtenerMensajeModulo(modulo));
+        }
+
+        private void AbrirFormPermisos()
+        {
+            new FormPermisos(_usuarioLogueado).ShowDialog(this);
         }
 
         private void ConfigurarMenuSegunPermisos()

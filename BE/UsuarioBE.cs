@@ -28,6 +28,19 @@ namespace BE
         {
             return Permisos.Any(p => p.TienePermiso(nombrePermiso));
         }
+
+        public void AgregarPermiso(PermisoComponent permiso)
+        {
+            if (!Permisos.Contains(permiso))
+            {
+                Permisos.Add(permiso);
+            }
+        }
+
+        public void EliminarPermiso(PermisoComponent permiso)
+        {
+            Permisos.Remove(permiso);
+        }
     }
 
     public class BEProveedor : PersonaBE
