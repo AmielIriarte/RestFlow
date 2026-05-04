@@ -39,7 +39,7 @@ namespace BE
 
         public void EliminarPermiso(PermisoComponent permiso)
         {
-            Permisos.Remove(permiso);
+            Permisos.RemoveAll(x => x.Id == permiso.Id);
         }
     }
 

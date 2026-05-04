@@ -9,7 +9,7 @@ namespace Services
     {
         private readonly string _rutaNombre = $"{typeof(T).Name}";
         private readonly string _rutaArchivo;
-        private readonly XmlSerializer _serializer = new XmlSerializer(typeof(T));
+        //private readonly XmlSerializer _serializer = new XmlSerializer(typeof(T));
         private readonly XmlSerializer _serializerList = new XmlSerializer(typeof(List<T>),
             new XmlRootAttribute($"{typeof(T).Name}s"));
 
@@ -102,7 +102,7 @@ namespace Services
             if (elemento == null)
                 throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
-            lista.Remove(elemento);
+            lista.RemoveAll(x => x.Id == elemento.Id);
             SaveAll(lista);
         }
 

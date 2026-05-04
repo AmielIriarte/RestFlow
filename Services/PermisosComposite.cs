@@ -68,7 +68,7 @@ namespace Services
 
         public override void EliminarPermiso(PermisoComponent p)
         {
-            Permisos.Remove(p);
+            Permisos.RemoveAll(x => x.Id == p.Id);
         }
 
         public override List<PermisoComponent> ObtenerPermisos()

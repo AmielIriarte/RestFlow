@@ -36,15 +36,17 @@ namespace UI
         {
             try
             {
+                // Obtengo los datos actualizados de usuarios, roles y permisos desde el controlador
                 _listaUsuarios = _ctrlPermisos.ObtenerTodosUsuarios();
                 _listaRoles = _ctrlPermisos.ObtenerTodosRoles();
                 _listaPermisos = _ctrlPermisos.ObtenerTodosPermisos();
-
+                // Inicializo los treeviews de detalles vacíos
+                treeViewPermisosPorRol.Nodes.Clear();
+                treeViewRolesPermisosUsuario.Nodes.Clear();
+                // Cargo los treeviews principales
                 CargarTreeViewUsuarios();
                 CargarTreeViewPermisos();
                 CargarTreeViewRoles();
-                CargarTreeViewPermisosPorRol();
-                CargarTreeViewRolesPorUsuario();
             }
             catch (Exception ex)
             {
@@ -52,7 +54,7 @@ namespace UI
             }
         }
 
-        private void AsociarEventos()
+        private void AsociarEventos() // TODO : Asociarlo directamente en el designer
         {
             btnAgregarRol.Click += BtnAgregarRol_Click;
             btnModificarRol.Click += BtnModificarRol_Click;
@@ -61,6 +63,34 @@ namespace UI
             btnEliminarPermiso.Click += BtnEliminarPermiso_Click;
             treeViewUsuarios.AfterSelect += TreeViewUsuarios_AfterSelect;
             treeViewRoles.AfterSelect += TreeViewRoles_AfterSelect;
+
+            // Event handlers para asociar/desasociar permisos a roles
+            btnAsociarPermisoARol.Click += btnAsociarPermisoARol_Click;
+            btnQuitarPermisoARol.Click += btnQuitarPermisoARol_Click;
+
+            // Event handlers para asociar/desasociar roles a usuarios
+            btnAsociarRolAUsuario.Click += btnAsociarRolAUsuario_Click;
+            btnDesasociarRolAUsuario.Click += btnDesasociarRolAUsuario_Click;
+
+            // Event handlers para asociar/desasociar permisos directos a usuarios
+            btnAgregarPermisoAUsuario.Click += btnAgregarPermisoAUsuario_Click;
+            btnQuitarPermisoAUsuario.Click += btnQuitarPermisoAUsuario_Click;
+
+            // Rellenar combobox de roles
+            LlenarComboBoxRoles();
+
+            // Eventos para seleccionar en treeviews y actualizar campos
+            treeViewRoles.AfterSelect += (sender, e) =>
+            {
+                if (e.Node?.Tag is Rol rol)
+                    ActualizarCamposAlSeleccionarNodo(e.Node, textBoxIdRol, textBoxNombreRol);
+            };
+
+            treeViewPermisos.AfterSelect += (sender, e) =>
+            {
+                if (e.Node?.Tag is PermisoSimple permiso)
+                    ActualizarCamposAlSeleccionarNodo(e.Node, textBoxIdPermiso, textBoxNombrePermiso);
+            };
         }
 
         private void BtnAgregarRol_Click(object sender, EventArgs e)
@@ -179,7 +209,6 @@ namespace UI
                 Utils.MsgError("Error", $"Error al eliminar permiso: {ex.Message}");
             }
         }
-
         private void btnSalir_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -274,33 +303,10 @@ namespace UI
             }
         }
 
-        private void CargarTreeViewPermisosPorRol()
-        {
-            treeViewPermisosPorRol.Nodes.Clear();
-
-            // Todos los permisos simples que tengan los roles del sistema
-            var rolesUnicos = _listaRoles.DistinctBy(r => r.Id).ToList();
-            var visitados = new HashSet<int>();
-
-            foreach (var rol in rolesUnicos)
-            {
-                LlenarNodoRecursivo(treeViewPermisosPorRol.Nodes, rol, visitados);
-            }
-
-            treeViewPermisosPorRol.ExpandAll();
-        }
-
-        private void CargarTreeViewRolesPorUsuario()
-        {
-            // Este método se llamará cuando se seleccione un usuario
-            // Por ahora, inicializamos vacío
-            treeViewRolesPermisosUsuario.Nodes.Clear();
-        }
-
         private void TreeViewUsuarios_AfterSelect(object sender, TreeViewEventArgs e)
         {
             // Se ejecuta cuando el usuario hace click en un usuario del treeViewUsuarios
-            MostrarRolesPermisosDelUsuario(e.Node);
+            MostrarRolesPermisosDelUsuario(e.Node!);
         }
 
         private void MostrarRolesPermisosDelUsuario(TreeNode nodoUsuario)
@@ -367,7 +373,7 @@ namespace UI
         private void TreeViewRoles_AfterSelect(object sender, TreeViewEventArgs e)
         {
             // Se ejecuta cuando el usuario hace click en un rol del treeViewRoles
-            MostrarPermisosDelRol(e.Node);
+            MostrarPermisosDelRol(e.Node!);
         }
 
         private void MostrarPermisosDelRol(TreeNode nodoRol)
@@ -428,6 +434,310 @@ namespace UI
             foreach (var rolAnidado in rol.ObtenerPermisos().OfType<Rol>())
             {
                 LlenarNodoRecursivoRol(nuevoNodo.Nodes, rolAnidado, visitados);
+            }
+        }
+
+        // ==================== ASOCIAR PERMISO A ROL ====================
+        private void btnAsociarPermisoARol_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener rol seleccionado en treeViewRoles
+                if (treeViewRoles.SelectedNode?.Tag is not Rol rol)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un rol del árbol.");
+                    return;
+                }
+
+                // Obtener permiso seleccionado en treeViewPermisos
+                if (treeViewPermisos.SelectedNode?.Tag is not PermisoSimple permiso)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un permiso del árbol.");
+                    return;
+                }
+
+                // Verificar si el rol ya contiene el permiso
+                if (_ctrlPermisos.RolContienePermiso(rol.Id, permiso.Id))
+                {
+                    Utils.MsgError("Validación", "El rol ya contiene este permiso.");
+                    return;
+                }
+
+                _ctrlPermisos.AgregarPermisoARol(rol.Id, permiso);
+                Utils.MsgInfo("Éxito", "Permiso asociado al rol correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el rol en treeViewRoles
+                var nodoRol = EncontrarNodoEnTreeView(treeViewRoles, rol.Id);
+                if (nodoRol != null)
+                {
+                    treeViewRoles.SelectedNode = nodoRol;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al asociar permiso al rol: {ex.Message}");
+            }
+        }
+
+        // ==================== QUITAR PERMISO DE ROL ====================
+        private void btnQuitarPermisoARol_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener rol seleccionado en treeViewRoles
+                if (treeViewRoles.SelectedNode?.Tag is not Rol rol)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un rol del árbol.");
+                    return;
+                }
+
+                // Obtener permiso seleccionado en treeViewPermisosPorRol
+                if (treeViewPermisosPorRol.SelectedNode?.Tag is not PermisoSimple permiso)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un permiso del árbol de permisos por rol.");
+                    return;
+                }
+
+                var confirmResult = MessageBox.Show("¿Está seguro de que desea quitar este permiso del rol?", "Confirmar", MessageBoxButtons.YesNo);
+                if (confirmResult != DialogResult.Yes) return;
+
+                _ctrlPermisos.EliminarPermisoDeRol(rol.Id, permiso);
+                Utils.MsgInfo("Éxito", "Permiso removido del rol correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el rol en treeViewRoles
+                var nodoRol = EncontrarNodoEnTreeView(treeViewRoles, rol.Id);
+                if (nodoRol != null)
+                {
+                    treeViewRoles.SelectedNode = nodoRol;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al quitar permiso del rol: {ex.Message}");
+            }
+        }
+
+        // ==================== ASOCIAR ROL A USUARIO ====================
+        private void btnAsociarRolAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener usuario seleccionado en treeViewUsuarios
+                if (treeViewUsuarios.SelectedNode?.Tag is not UsuarioBE usuario)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un usuario del árbol.");
+                    return;
+                }
+
+                // Obtener rol del combobox
+                if (comboBoxRoles.SelectedItem is not Rol rol)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un rol del combo.");
+                    return;
+                }
+
+                // Verificar si el usuario ya tiene el rol
+                if (_ctrlPermisos.UsuarioTieneRol(usuario.Id, rol.Id))
+                {
+                    Utils.MsgError("Validación", "El usuario ya tiene este rol asignado.");
+                    return;
+                }
+
+                _ctrlPermisos.AsignarRolAUsuario(usuario.Id, rol);
+                Utils.MsgInfo("Éxito", "Rol asignado al usuario correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el usuario en treeViewUsuarios
+                var nodoUsuario = EncontrarNodoEnTreeView(treeViewUsuarios, usuario.Id);
+                if (nodoUsuario != null)
+                {
+                    treeViewUsuarios.SelectedNode = nodoUsuario;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al asignar rol al usuario: {ex.Message}");
+            }
+        }
+
+        // ==================== DESASOCIAR ROL DE USUARIO ====================
+        private void btnDesasociarRolAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener usuario seleccionado en treeViewUsuarios
+                if (treeViewUsuarios.SelectedNode?.Tag is not UsuarioBE usuario)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un usuario del árbol.");
+                    return;
+                }
+
+                // Obtener rol seleccionado en treeViewRolesPermisosUsuario
+                if (treeViewRolesPermisosUsuario.SelectedNode?.Tag is not Rol rol)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un rol del árbol de roles del usuario.");
+                    return;
+                }
+
+                var confirmResult = MessageBox.Show("¿Está seguro de que desea quitar este rol del usuario?", "Confirmar", MessageBoxButtons.YesNo);
+                if (confirmResult != DialogResult.Yes) return;
+
+                _ctrlPermisos.EliminarRolDeUsuario(usuario.Id, rol);
+                Utils.MsgInfo("Éxito", "Rol removido del usuario correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el usuario en treeViewUsuarios
+                var nodoUsuario = EncontrarNodoEnTreeView(treeViewUsuarios, usuario.Id);
+                if (nodoUsuario != null)
+                {
+                    treeViewUsuarios.SelectedNode = nodoUsuario;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al quitar rol del usuario: {ex.Message}");
+            }
+        }
+
+        // ==================== ASOCIAR PERMISO DIRECTO A USUARIO ====================
+        private void btnAgregarPermisoAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener usuario seleccionado en treeViewUsuarios
+                if (treeViewUsuarios.SelectedNode?.Tag is not UsuarioBE usuario)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un usuario del árbol.");
+                    return;
+                }
+
+                // Obtener permiso seleccionado en treeViewPermisos
+                if (treeViewPermisos.SelectedNode?.Tag is not PermisoSimple permiso)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un permiso del árbol.");
+                    return;
+                }
+
+                // Verificar si el usuario ya tiene el permiso
+                if (_ctrlPermisos.UsuarioTienePermisoDirecto(usuario.Id, permiso.Id))
+                {
+                    Utils.MsgError("Validación", "El usuario ya tiene este permiso asignado directamente.");
+                    return;
+                }
+
+                _ctrlPermisos.AsignarPermisoAUsuario(usuario.Id, permiso);
+                Utils.MsgInfo("Éxito", "Permiso asignado al usuario correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el usuario en treeViewUsuarios
+                var nodoUsuario = EncontrarNodoEnTreeView(treeViewUsuarios, usuario.Id);
+                if (nodoUsuario != null)
+                {
+                    treeViewUsuarios.SelectedNode = nodoUsuario;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al asignar permiso al usuario: {ex.Message}");
+            }
+        }
+
+        // ==================== QUITAR PERMISO DIRECTO DE USUARIO ====================
+        private void btnQuitarPermisoAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Obtener usuario seleccionado en treeViewUsuarios
+                if (treeViewUsuarios.SelectedNode?.Tag is not UsuarioBE usuario)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un usuario del árbol.");
+                    return;
+                }
+
+                // Obtener permiso seleccionado en treeViewRolesPermisosUsuario
+                if (treeViewRolesPermisosUsuario.SelectedNode?.Tag is not PermisoSimple permiso)
+                {
+                    Utils.MsgError("Validación", "Debe seleccionar un permiso del árbol de permisos del usuario.");
+                    return;
+                }
+
+                var confirmResult = MessageBox.Show("¿Está seguro de que desea quitar este permiso del usuario?", "Confirmar", MessageBoxButtons.YesNo);
+                if (confirmResult != DialogResult.Yes) return;
+
+                _ctrlPermisos.EliminarPermisoDeUsuario(usuario.Id, permiso);
+                Utils.MsgInfo("Éxito", "Permiso removido del usuario correctamente.");
+                CargarDatos();
+
+                // Re-seleccionar el usuario en treeViewUsuarios
+                var nodoUsuario = EncontrarNodoEnTreeView(treeViewUsuarios, usuario.Id);
+                if (nodoUsuario != null)
+                {
+                    treeViewUsuarios.SelectedNode = nodoUsuario;
+                }
+            }
+            catch (Exception ex)
+            {
+                Utils.MsgError("Error", $"Error al quitar permiso del usuario: {ex.Message}");
+            }
+        }
+
+        // ==================== MÉTODO AUXILIAR: ENCONTRAR NODO ====================
+        private TreeNode EncontrarNodoEnTreeView(TreeView treeView, int id)
+        {
+            foreach (TreeNode nodo in treeView.Nodes)
+            {
+                if (nodo.Tag is IIdentificable item && item.Id == id)
+                    return nodo;
+
+                // Buscar recursivamente en subnodos
+                var nodoEncontrado = BuscarNodoRecursivo(nodo, id);
+                if (nodoEncontrado != null)
+                    return nodoEncontrado;
+            }
+            return null;
+        }
+
+        private TreeNode BuscarNodoRecursivo(TreeNode nodo, int id)
+        {
+            foreach (TreeNode subnodo in nodo.Nodes)
+            {
+                if (subnodo.Tag is IIdentificable item && item.Id == id)
+                    return subnodo;
+
+                var nodoEncontrado = BuscarNodoRecursivo(subnodo, id);
+                if (nodoEncontrado != null)
+                    return nodoEncontrado;
+            }
+            return null;
+        }
+
+        // ==================== RELLENAR COMBOBOX DE ROLES ====================
+        private void LlenarComboBoxRoles()
+        {
+            comboBoxRoles.Items.Clear();
+            comboBoxRoles.DisplayMember = "Nombre";
+            comboBoxRoles.ValueMember = "Id";
+
+            foreach (var rol in _listaRoles)
+            {
+                comboBoxRoles.Items.Add(rol);
+            }
+        }
+
+        // ==================== ACTUALIZAR CAMPOS AL SELECCIONAR NODO ====================
+        private void ActualizarCamposAlSeleccionarNodo(TreeNode nodo, TextBox textBoxId, TextBox textBoxNombre)
+        {
+            if (nodo?.Tag is PermisoSimple permisoSimple)
+            {
+                textBoxId.Text = permisoSimple.Id.ToString();
+                textBoxNombre.Text = permisoSimple.Nombre;
+            }
+            else if (nodo?.Tag is Rol rol)
+            {
+                textBoxId.Text = rol.Id.ToString();
+                textBoxNombre.Text = rol.Nombre;
             }
         }
     }

@@ -49,7 +49,7 @@ namespace CTRL_UI
         /// <summary>
         /// Actualiza un permiso existente
         /// </summary>
-        public void ActualizarPermiso(int id, string nombre)
+        public void ActualizarPermiso(int id, string nombre) //?
         {
             var permiso = _repoPermisos.GetById(id);
             if (permiso == null)
@@ -225,6 +225,100 @@ namespace CTRL_UI
                 return false;
 
             return usuario.TienePermiso(nombrePermiso);
+        }
+
+        /// <summary>
+        /// Obtiene un rol por ID
+        /// </summary>
+        public Rol ObtenerRolPorId(int idRol)
+        {
+            return _repoRoles.GetById(idRol);
+        }
+
+        /// <summary>
+        /// Obtiene un permiso por ID
+        /// </summary>
+        public PermisoSimple ObtenerPermisoPorId(int idPermiso)
+        {
+            return _repoPermisos.GetById(idPermiso);
+        }
+
+        /// <summary>
+        /// Obtiene un usuario por ID
+        /// </summary>
+        public UsuarioBE ObtenerUsuarioPorId(int idUsuario)
+        {
+            return _usuarioMapper.ObtenerPorId(idUsuario);
+        }
+
+        /// <summary>
+        /// Genera un nuevo ID para rol
+        /// </summary>
+        public int GenerarIdRol()
+        {
+            var roles = _repoRoles.GetAll();
+            return roles.Any() ? roles.Max(r => r.Id) + 1 : 1;
+        }
+
+        /// <summary>
+        /// Genera un nuevo ID para permiso
+        /// </summary>
+        public int GenerarIdPermiso()
+        {
+            var permisos = _repoPermisos.GetAll();
+            return permisos.Any() ? permisos.Max(p => p.Id) + 1 : 1;
+        }
+
+        /// <summary>
+        /// Verifica si existe un rol con el nombre especificado
+        /// </summary>
+        public bool ExisteRolConNombre(string nombre)
+        {
+            return _repoRoles.GetAll().Any(r => r.Nombre == nombre);
+        }
+
+        /// <summary>
+        /// Verifica si existe un permiso con el nombre especificado
+        /// </summary>
+        public bool ExistePermisoConNombre(string nombre)
+        {
+            return _repoPermisos.GetAll().Any(p => p.Nombre == nombre);
+        }
+
+        /// <summary>
+        /// Verifica si un rol contiene un permiso específico
+        /// </summary>
+        public bool RolContienePermiso(int idRol, int idPermiso)
+        {
+            var rol = _repoRoles.GetById(idRol);
+            if (rol == null)
+                return false;
+
+            return rol.ObtenerPermisos().Any(p => p.Id == idPermiso);
+        }
+
+        /// <summary>
+        /// Verifica si un usuario tiene un rol específico
+        /// </summary>
+        public bool UsuarioTieneRol(int idUsuario, int idRol)
+        {
+            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
+            if (usuario == null)
+                return false;
+
+            return usuario.Permisos.OfType<Rol>().Any(r => r.Id == idRol);
+        }
+
+        /// <summary>
+        /// Verifica si un usuario tiene un permiso directo (sin rol)
+        /// </summary>
+        public bool UsuarioTienePermisoDirecto(int idUsuario, int idPermiso)
+        {
+            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
+            if (usuario == null)
+                return false;
+
+            return usuario.Permisos.OfType<PermisoSimple>().Any(p => p.Id == idPermiso);
         }
     }
 }

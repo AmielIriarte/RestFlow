@@ -64,8 +64,6 @@ namespace Mapper
                 }
             };
 
-            XmlManager<UsuarioBE>.GuardarLista(listaUsuarios);
-
             return listaUsuarios;
         }
 
