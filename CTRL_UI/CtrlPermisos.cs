@@ -181,7 +181,7 @@ namespace CTRL_UI
         /// <summary>
         /// Limpia todos los permisos de un usuario
         /// </summary>
-        public void LimpiarPermisosDeUsuario(int idUsuario)
+        public void LimpiarPermisosDeUsuario(int idUsuario) //?
         {
             var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
             if (usuario == null)
@@ -194,7 +194,7 @@ namespace CTRL_UI
         /// <summary>
         /// Obtiene los permisos de un usuario
         /// </summary>
-        public List<PermisoComponent> ObtenerPermisosDeUsuario(int idUsuario)
+        public List<PermisoComponent> ObtenerPermisosDeUsuario(int idUsuario) //?
         {
             var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
             if (usuario == null)
@@ -206,7 +206,7 @@ namespace CTRL_UI
         /// <summary>
         /// Obtiene todos los permisos de un rol (recursivos)
         /// </summary>
-        public List<PermisoComponent> ObtenerPermisosDeRol(int idRol)
+        public List<PermisoComponent> ObtenerPermisosDeRol(int idRol) //?
         {
             var rol = _repoRoles.GetById(idRol);
             if (rol == null)
@@ -218,7 +218,7 @@ namespace CTRL_UI
         /// <summary>
         /// Valida si un usuario tiene un permiso específico
         /// </summary>
-        public bool UsuarioTienePermiso(int idUsuario, string nombrePermiso)
+        public bool UsuarioTienePermiso(int idUsuario, string nombrePermiso) //?
         {
             var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
             if (usuario == null)
@@ -238,7 +238,7 @@ namespace CTRL_UI
         /// <summary>
         /// Obtiene un permiso por ID
         /// </summary>
-        public PermisoSimple ObtenerPermisoPorId(int idPermiso)
+        public PermisoSimple ObtenerPermisoPorId(int idPermiso) //?
         {
             return _repoPermisos.GetById(idPermiso);
         }
@@ -246,7 +246,7 @@ namespace CTRL_UI
         /// <summary>
         /// Obtiene un usuario por ID
         /// </summary>
-        public UsuarioBE ObtenerUsuarioPorId(int idUsuario)
+        public UsuarioBE ObtenerUsuarioPorId(int idUsuario) //?
         {
             return _usuarioMapper.ObtenerPorId(idUsuario);
         }
@@ -254,7 +254,7 @@ namespace CTRL_UI
         /// <summary>
         /// Genera un nuevo ID para rol
         /// </summary>
-        public int GenerarIdRol()
+        public int GenerarIdRol() //?
         {
             var roles = _repoRoles.GetAll();
             return roles.Any() ? roles.Max(r => r.Id) + 1 : 1;
@@ -263,7 +263,7 @@ namespace CTRL_UI
         /// <summary>
         /// Genera un nuevo ID para permiso
         /// </summary>
-        public int GenerarIdPermiso()
+        public int GenerarIdPermiso() //?
         {
             var permisos = _repoPermisos.GetAll();
             return permisos.Any() ? permisos.Max(p => p.Id) + 1 : 1;
@@ -272,7 +272,7 @@ namespace CTRL_UI
         /// <summary>
         /// Verifica si existe un rol con el nombre especificado
         /// </summary>
-        public bool ExisteRolConNombre(string nombre)
+        public bool ExisteRolConNombre(string nombre) //?
         {
             return _repoRoles.GetAll().Any(r => r.Nombre == nombre);
         }
@@ -280,7 +280,7 @@ namespace CTRL_UI
         /// <summary>
         /// Verifica si existe un permiso con el nombre especificado
         /// </summary>
-        public bool ExistePermisoConNombre(string nombre)
+        public bool ExistePermisoConNombre(string nombre) //?
         {
             return _repoPermisos.GetAll().Any(p => p.Nombre == nombre);
         }
