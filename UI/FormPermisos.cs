@@ -1,5 +1,4 @@
 ﻿using CTRL_UI;
-using CTRL_UI;
 using BE;
 using Services;
 
@@ -17,10 +16,9 @@ namespace UI
         {
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             InitializeComponent();
-
+            LlenarComboBoxRoles();
             ValidarAccesoAdmin();
             CargarDatos();
-            AsociarEventos();
         }
 
         private void ValidarAccesoAdmin()
@@ -52,45 +50,6 @@ namespace UI
             {
                 Utils.MsgError("Error", $"Error al cargar datos: {ex.Message}");
             }
-        }
-
-        private void AsociarEventos() // TODO : Asociarlo directamente en el designer
-        {
-            btnAgregarRol.Click += BtnAgregarRol_Click;
-            btnModificarRol.Click += BtnModificarRol_Click;
-            btnEliminarRol.Click += BtnEliminarRol_Click;
-            btnAgregarPermiso.Click += BtnAgregarPermiso_Click;
-            btnEliminarPermiso.Click += BtnEliminarPermiso_Click;
-            treeViewUsuarios.AfterSelect += TreeViewUsuarios_AfterSelect;
-            treeViewRoles.AfterSelect += TreeViewRoles_AfterSelect;
-
-            // Event handlers para asociar/desasociar permisos a roles
-            btnAsociarPermisoARol.Click += btnAsociarPermisoARol_Click;
-            btnQuitarPermisoARol.Click += btnQuitarPermisoARol_Click;
-
-            // Event handlers para asociar/desasociar roles a usuarios
-            btnAsociarRolAUsuario.Click += btnAsociarRolAUsuario_Click;
-            btnDesasociarRolAUsuario.Click += btnDesasociarRolAUsuario_Click;
-
-            // Event handlers para asociar/desasociar permisos directos a usuarios
-            btnAgregarPermisoAUsuario.Click += btnAgregarPermisoAUsuario_Click;
-            btnQuitarPermisoAUsuario.Click += btnQuitarPermisoAUsuario_Click;
-
-            // Rellenar combobox de roles
-            LlenarComboBoxRoles();
-
-            // Eventos para seleccionar en treeviews y actualizar campos
-            treeViewRoles.AfterSelect += (sender, e) =>
-            {
-                if (e.Node?.Tag is Rol rol)
-                    ActualizarCamposAlSeleccionarNodo(e.Node, textBoxIdRol, textBoxNombreRol);
-            };
-
-            treeViewPermisos.AfterSelect += (sender, e) =>
-            {
-                if (e.Node?.Tag is PermisoSimple permiso)
-                    ActualizarCamposAlSeleccionarNodo(e.Node, textBoxIdPermiso, textBoxNombrePermiso);
-            };
         }
 
         private void BtnAgregarRol_Click(object sender, EventArgs e)

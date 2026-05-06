@@ -234,6 +234,7 @@
             btnEliminarRol.TabIndex = 10;
             btnEliminarRol.Text = "Eliminar";
             btnEliminarRol.UseVisualStyleBackColor = true;
+            btnEliminarRol.Click += BtnEliminarRol_Click;
             // 
             // btnModificarRol
             // 
@@ -243,6 +244,7 @@
             btnModificarRol.TabIndex = 9;
             btnModificarRol.Text = "Modificar";
             btnModificarRol.UseVisualStyleBackColor = true;
+            btnModificarRol.Click += BtnModificarRol_Click;
             // 
             // btnAgregarRol
             // 
@@ -252,6 +254,7 @@
             btnAgregarRol.TabIndex = 8;
             btnAgregarRol.Text = "Agregar";
             btnAgregarRol.UseVisualStyleBackColor = true;
+            btnAgregarRol.Click += BtnAgregarRol_Click;
             // 
             // textBoxIdRol
             // 
@@ -329,6 +332,7 @@
             btnEliminarPermiso.TabIndex = 10;
             btnEliminarPermiso.Text = "Eliminar";
             btnEliminarPermiso.UseVisualStyleBackColor = true;
+            btnEliminarPermiso.Click += BtnEliminarPermiso_Click;
             // 
             // comboBoxMenu
             // 
@@ -355,6 +359,7 @@
             btnAgregarPermiso.TabIndex = 8;
             btnAgregarPermiso.Text = "Agregar";
             btnAgregarPermiso.UseVisualStyleBackColor = true;
+            btnAgregarPermiso.Click += BtnAgregarPermiso_Click;
             // 
             // textBoxIdPermiso
             // 
@@ -394,6 +399,7 @@
             treeViewUsuarios.Name = "treeViewUsuarios";
             treeViewUsuarios.Size = new Size(169, 491);
             treeViewUsuarios.TabIndex = 13;
+            treeViewUsuarios.AfterSelect += TreeViewUsuarios_AfterSelect;
             // 
             // groupBox4
             // 
@@ -421,6 +427,7 @@
             treeViewRoles.Name = "treeViewRoles";
             treeViewRoles.Size = new Size(184, 491);
             treeViewRoles.TabIndex = 13;
+            treeViewRoles.AfterSelect += TreeViewRoles_AfterSelect;
             // 
             // groupBox6
             // 
@@ -492,6 +499,7 @@
             btnQuitarRolAUsuario.TabIndex = 10;
             btnQuitarRolAUsuario.Text = "Quitar rol";
             btnQuitarRolAUsuario.UseVisualStyleBackColor = true;
+            btnQuitarRolAUsuario.Click += btnDesasociarRolAUsuario_Click;
             // 
             // btnAgregarRolAUsuario
             // 
@@ -501,6 +509,7 @@
             btnAgregarRolAUsuario.TabIndex = 9;
             btnAgregarRolAUsuario.Text = "Agregar rol";
             btnAgregarRolAUsuario.UseVisualStyleBackColor = true;
+            btnAgregarRolAUsuario.Click += btnAsociarRolAUsuario_Click;
             // 
             // groupBox10
             // 
@@ -521,6 +530,7 @@
             btnQuitarPermisoAUsuario.TabIndex = 10;
             btnQuitarPermisoAUsuario.Text = "Quitar permiso";
             btnQuitarPermisoAUsuario.UseVisualStyleBackColor = true;
+            btnQuitarPermisoAUsuario.Click += btnQuitarPermisoAUsuario_Click;
             // 
             // btnAgregarPermisoAUsuario
             // 
@@ -530,6 +540,7 @@
             btnAgregarPermisoAUsuario.TabIndex = 9;
             btnAgregarPermisoAUsuario.Text = "Agregar permiso";
             btnAgregarPermisoAUsuario.UseVisualStyleBackColor = true;
+            btnAgregarPermisoAUsuario.Click += btnAgregarPermisoAUsuario_Click;
             // 
             // groupBox11
             // 
@@ -550,6 +561,7 @@
             btnQuitarPermisoARol.TabIndex = 10;
             btnQuitarPermisoARol.Text = "Quitar permiso a Rol";
             btnQuitarPermisoARol.UseVisualStyleBackColor = true;
+            btnQuitarPermisoARol.Click += btnQuitarPermisoARol_Click;
             // 
             // btnAsociarPermisoARol
             // 
@@ -559,6 +571,7 @@
             btnAsociarPermisoARol.TabIndex = 9;
             btnAsociarPermisoARol.Text = "Asociar Permiso a Rol";
             btnAsociarPermisoARol.UseVisualStyleBackColor = true;
+            btnAsociarPermisoARol.Click += btnAsociarPermisoARol_Click;
             // 
             // groupBox12
             // 
@@ -634,6 +647,7 @@
             btnDesasociarRolAUsuario.TabIndex = 10;
             btnDesasociarRolAUsuario.Text = "Desasociar roles a Usuario";
             btnDesasociarRolAUsuario.UseVisualStyleBackColor = true;
+            btnDesasociarRolAUsuario.Click += btnDesasociarRolAUsuario_Click;
             // 
             // btnAsociarRolAUsuario
             // 
@@ -643,6 +657,7 @@
             btnAsociarRolAUsuario.TabIndex = 9;
             btnAsociarRolAUsuario.Text = "Asociar roles a Usuario";
             btnAsociarRolAUsuario.UseVisualStyleBackColor = true;
+            btnAsociarRolAUsuario.Click += btnAsociarRolAUsuario_Click;
             // 
             // groupBox13
             // 
