@@ -13,6 +13,7 @@ namespace UI
         private readonly ToolStripMenuItem menuCocina = new ToolStripMenuItem("Cocina");
         private readonly ToolStripMenuItem menuReportes = new ToolStripMenuItem("Reportes");
         private readonly ToolStripMenuItem menuPermisos = new ToolStripMenuItem("Permisos");
+        private readonly ToolStripMenuItem menuBackups = new ToolStripMenuItem("Backups");
         private readonly ToolStripMenuItem menuSalir = new ToolStripMenuItem("Salir");
         private readonly Label lblBienvenida = new Label();
 
@@ -37,6 +38,7 @@ namespace UI
                 menuCocina,
                 menuReportes,
                 menuPermisos,
+                menuBackups,
                 menuSalir
             });
 
@@ -45,6 +47,7 @@ namespace UI
             menuCocina.Click += (_, _) => MostrarModulo("Cocina");
             menuReportes.Click += (_, _) => MostrarModulo("Reportes");
             menuPermisos.Click += (_, _) => AbrirFormPermisos();
+            menuBackups.Click += (_, _) => AbrirFormBackups();
             menuSalir.Click += (_, _) => Close();
 
             lblBienvenida.Dock = DockStyle.Fill;
@@ -74,6 +77,18 @@ namespace UI
             new FormPermisos(_usuarioLogueado).ShowDialog(this);
         }
 
+        private void AbrirFormBackups()
+        {
+            // Verificar que solo el administrador puede acceder
+            if (!_usuarioLogueado.TienePermiso("GestionarPermisos"))
+            {
+                Utils.MsgError("Acceso Denegado", "Solo administradores pueden acceder a la gestión de backups.");
+                return;
+            }
+
+            new FormBackup().ShowDialog(this);
+        }
+
         private void ConfigurarMenuSegunPermisos()
         {
             var config = _controlador.ObtenerConfiguracion();
@@ -83,6 +98,9 @@ namespace UI
             menuCocina.Visible = config.MostrarCocina;
             menuReportes.Visible = config.MostrarReportes;
             menuPermisos.Visible = config.MostrarPermisos;
+
+            // Solo mostrar Backups si es administrador
+            menuBackups.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
         }
     }
 }
