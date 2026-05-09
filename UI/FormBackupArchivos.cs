@@ -76,13 +76,13 @@ namespace UI
                 labelBackupNombre.Text = $"Backup: {_backupInfo.Nombre}";
                 labelFechaBackup.Text = $"Fecha: {_backupInfo.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
 
-                long tamanoTotal = 0;
+                long tamanioTotal = 0;
                 foreach (var archivo in _archivos)
                 {
-                    tamanoTotal += archivo.Tamanio;
+                    tamanioTotal += archivo.Tamanio;
                 }
 
-                labelTamanoTotal.Text = $"Tamaño total: {FormatearTamano(tamanoTotal)}";
+                labelTamanioTotal.Text = $"Tamaño total: {FormatearTamano(tamanioTotal)}";
             }
             catch (Exception ex)
             {
@@ -103,6 +103,11 @@ namespace UI
             }
 
             return $"{len:0.##} {sizes[order]}";
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

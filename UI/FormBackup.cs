@@ -16,7 +16,6 @@ namespace UI
             InitializeComponent();
             ConfigurarDataGridView();
             CargarBackups();
-            AsociarEventos();
         }
 
         // ==================== CARGA INICIAL ====================
@@ -75,9 +74,9 @@ namespace UI
 
                 dgvBackups.Columns.Add(new DataGridViewTextBoxColumn
                 {
-                    Name = "TamanoTotalFormatado",
+                    Name = "TamanioTotalFormateado",
                     HeaderText = "Tamaño",
-                    DataPropertyName = "TamanoTotalFormatado",
+                    DataPropertyName = "TamanioTotalFormateado",
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 });
@@ -113,20 +112,20 @@ namespace UI
                 if (_listaBackups.Count == 0)
                 {
                     labelTotalBackups.Text = "Total: 0 backups";
-                    labelTamanoTotal.Text = "Tamaño total: 0 KB";
+                    labelTamanioTotal.Text = "Tamaño total: 0 KB";
                     labelUltimoBackup.Text = "Último backup: No disponible";
                 }
                 else
                 {
                     labelTotalBackups.Text = $"Total: {_listaBackups.Count} backup(s)";
 
-                    long tamanoTotal = 0;
+                    long tamanioTotal = 0;
                     foreach (var backup in _listaBackups)
                     {
-                        tamanoTotal += backup.TamanoTotal;
+                        tamanioTotal += backup.TamanioTotal;
                     }
 
-                    labelTamanoTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamano(tamanoTotal)}";
+                    labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamano(tamanioTotal)}";
 
                     var backupMasReciente = _listaBackups[0];
                     labelUltimoBackup.Text = $"Último backup: {backupMasReciente.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
@@ -138,19 +137,8 @@ namespace UI
             }
         }
 
-        private void AsociarEventos()
-        {
-            btnCrearBackup.Click += BtnCrearBackup_Click;
-            btnRestaurar.Click += BtnRestaurar_Click;
-            btnEliminar.Click += BtnEliminar_Click;
-            btnRecargar.Click += BtnRecargar_Click;
-            btnVerArchivos.Click += BtnVerArchivos_Click;
-            btnLimpiarAntiguos.Click += BtnLimpiarAntiguos_Click;
-            dgvBackups.SelectionChanged += DgvBackups_SelectionChanged;
-        }
-
         // ==================== CREAR BACKUP ====================
-        private void BtnCrearBackup_Click(object sender, EventArgs e)
+        private void btnCrearBackup_Click(object sender, EventArgs e)
         {
             try
             {
@@ -175,7 +163,7 @@ namespace UI
         }
 
         // ==================== RESTAURAR BACKUP ====================
-        private void BtnRestaurar_Click(object sender, EventArgs e)
+        private void btnRestaurar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -209,7 +197,7 @@ namespace UI
         }
 
         // ==================== ELIMINAR BACKUP ====================
-        private void BtnEliminar_Click(object sender, EventArgs e)
+        private void btnEliminar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -242,7 +230,7 @@ namespace UI
         }
 
         // ==================== RECARGAR ====================
-        private void BtnRecargar_Click(object sender, EventArgs e)
+        private void btnRecargar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -256,7 +244,7 @@ namespace UI
         }
 
         // ==================== VER ARCHIVOS DEL BACKUP ====================
-        private void BtnVerArchivos_Click(object sender, EventArgs e)
+        private void btnVerArchivos_Click(object sender, EventArgs e)
         {
             try
             {
@@ -280,7 +268,7 @@ namespace UI
         }
 
         // ==================== LIMPIAR BACKUPS ANTIGUOS ====================
-        private void BtnLimpiarAntiguos_Click(object sender, EventArgs e)
+        private void btnLimpiarAntiguos_Click(object sender, EventArgs e)
         {
             try
             {
@@ -290,7 +278,6 @@ namespace UI
                     return;
 
                 int diasRetencion = formDias.DiasSeleccionados;
-
                 int backupsEliminados = _ctrlBackup.LimpiarBackupsAntiguos(diasRetencion);
 
                 Utils.MsgInfo("Éxito", $"Se eliminaron {backupsEliminados} backup(s) más antiguo(s) de {diasRetencion} días");
@@ -310,23 +297,20 @@ namespace UI
                 if (dgvBackups.SelectedRows.Count > 0)
                 {
                     BackupInfo backup = (BackupInfo)dgvBackups.SelectedRows[0].DataBoundItem;
-                    labelInfoSeleccionado.Text = $"Seleccionado: {backup.Nombre} | " +
-                                               $"Archivos: {backup.CantidadArchivos} | " +
-                                               $"Tamaño: {backup.TamanoTotalFormatado}";
-
-                    btnRestaurar.Enabled = true;
-                    btnEliminar.Enabled = true;
-                    btnVerArchivos.Enabled = true;
+                    labelInfoSeleccionado.Text = $"Seleccionado: {backup.Nombre}";
                 }
                 else
                 {
                     labelInfoSeleccionado.Text = "Seleccione un backup para ver más detalles";
-                    btnRestaurar.Enabled = false;
-                    btnEliminar.Enabled = false;
-                    btnVerArchivos.Enabled = false;
                 }
             }
-            catch { }
+            catch (Exception) { }
+        }
+
+
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

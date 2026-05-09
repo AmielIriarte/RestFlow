@@ -12,9 +12,9 @@ namespace CTRL_UI
     {
         private readonly BackupManager _backupManager;
 
-        public CtrlBackup(string dataDirectory = "data")
+        public CtrlBackup()
         {
-            _backupManager = new BackupManager(dataDirectory);
+            _backupManager = new BackupManager();
         }
 
         /// <summary>
@@ -80,9 +80,9 @@ namespace CTRL_UI
         /// <summary>
         /// Obtiene tamaño total de backups
         /// </summary>
-        public long ObtenerTamanoTotalBackups()
+        public long ObtenerTamanioTotalBackups()
         {
-            return _backupManager.ObtenerTamanoTotalBackups();
+            return _backupManager.ObtenerTamanioTotalBackups();
         }
 
         /// <summary>
@@ -130,22 +130,6 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Verifica si existe un backup con el nombre especificado
-        /// </summary>
-        public bool ExisteBackup(string nombreBackup)
-        {
-            try
-            {
-                var backups = _backupManager.ObtenerBackups();
-                return backups.Any(b => b.Nombre == nombreBackup);
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        /// <summary>
         /// Obtiene el backup más reciente
         /// </summary>
         public BackupInfo ObtenerBackupMasReciente()
@@ -153,32 +137,5 @@ namespace CTRL_UI
             var backups = _backupManager.ObtenerBackups();
             return backups.OrderByDescending(b => b.FechaCreacion).FirstOrDefault();
         }
-
-        /// <summary>
-        /// Obtiene estadísticas de backups
-        /// </summary>
-        public BackupEstadisticas ObtenerEstadisticas()
-        {
-            var backups = _backupManager.ObtenerBackups();
-
-            return new BackupEstadisticas
-            {
-                TotalBackups = backups.Count,
-                TamanoTotalMB = Math.Round(_backupManager.ObtenerTamanoTotalBackups() / (1024.0 * 1024.0), 2),
-                BackupMasReciente = backups.FirstOrDefault()?.FechaCreacion,
-                TotalArchivosRespaldados = backups.Sum(b => b.CantidadArchivos)
-            };
-        }
-    }
-
-    /// <summary>
-    /// Estadísticas de backups
-    /// </summary>
-    public class BackupEstadisticas
-    {
-        public int TotalBackups { get; set; }
-        public double TamanoTotalMB { get; set; }
-        public DateTime? BackupMasReciente { get; set; }
-        public int TotalArchivosRespaldados { get; set; }
     }
 }

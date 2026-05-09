@@ -13,7 +13,7 @@ namespace UI
         private System.Windows.Forms.Button btnLimpiarAntiguos;
         private System.Windows.Forms.Label labelDescripcion;
         private System.Windows.Forms.Label labelTotalBackups;
-        private System.Windows.Forms.Label labelTamanoTotal;
+        private System.Windows.Forms.Label labelTamanioTotal;
         private System.Windows.Forms.Label labelUltimoBackup;
         private System.Windows.Forms.Label labelInfoSeleccionado;
         private System.Windows.Forms.GroupBox groupBoxNuevoBackup;
@@ -31,187 +31,238 @@ namespace UI
 
         private void InitializeComponent()
         {
-            this.dgvBackups = new System.Windows.Forms.DataGridView();
-            this.textBoxDescripcion = new System.Windows.Forms.TextBox();
-            this.btnCrearBackup = new System.Windows.Forms.Button();
-            this.btnRestaurar = new System.Windows.Forms.Button();
-            this.btnEliminar = new System.Windows.Forms.Button();
-            this.btnRecargar = new System.Windows.Forms.Button();
-            this.btnVerArchivos = new System.Windows.Forms.Button();
-            this.btnLimpiarAntiguos = new System.Windows.Forms.Button();
-            this.labelDescripcion = new System.Windows.Forms.Label();
-            this.labelTotalBackups = new System.Windows.Forms.Label();
-            this.labelTamanoTotal = new System.Windows.Forms.Label();
-            this.labelUltimoBackup = new System.Windows.Forms.Label();
-            this.labelInfoSeleccionado = new System.Windows.Forms.Label();
-            this.groupBoxNuevoBackup = new System.Windows.Forms.GroupBox();
-            this.groupBoxOpciones = new System.Windows.Forms.GroupBox();
-            this.groupBoxInformacion = new System.Windows.Forms.GroupBox();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvBackups)).BeginInit();
-            this.groupBoxNuevoBackup.SuspendLayout();
-            this.groupBoxOpciones.SuspendLayout();
-            this.groupBoxInformacion.SuspendLayout();
-            this.SuspendLayout();
-
+            dgvBackups = new DataGridView();
+            textBoxDescripcion = new TextBox();
+            btnCrearBackup = new Button();
+            btnRestaurar = new Button();
+            btnEliminar = new Button();
+            btnRecargar = new Button();
+            btnVerArchivos = new Button();
+            btnLimpiarAntiguos = new Button();
+            labelDescripcion = new Label();
+            labelTotalBackups = new Label();
+            labelTamanioTotal = new Label();
+            labelUltimoBackup = new Label();
+            labelInfoSeleccionado = new Label();
+            groupBoxNuevoBackup = new GroupBox();
+            groupBoxOpciones = new GroupBox();
+            btnSalir = new Button();
+            groupBoxInformacion = new GroupBox();
+            ((System.ComponentModel.ISupportInitialize)dgvBackups).BeginInit();
+            groupBoxNuevoBackup.SuspendLayout();
+            groupBoxOpciones.SuspendLayout();
+            groupBoxInformacion.SuspendLayout();
+            SuspendLayout();
+            // 
             // dgvBackups
-            this.dgvBackups.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvBackups.Location = new System.Drawing.Point(12, 200);
-            this.dgvBackups.Name = "dgvBackups";
-            this.dgvBackups.Size = new System.Drawing.Size(960, 350);
-            this.dgvBackups.TabIndex = 0;
-
-            // groupBoxNuevoBackup
-            this.groupBoxNuevoBackup.Controls.Add(this.labelDescripcion);
-            this.groupBoxNuevoBackup.Controls.Add(this.textBoxDescripcion);
-            this.groupBoxNuevoBackup.Controls.Add(this.btnCrearBackup);
-            this.groupBoxNuevoBackup.Location = new System.Drawing.Point(12, 12);
-            this.groupBoxNuevoBackup.Name = "groupBoxNuevoBackup";
-            this.groupBoxNuevoBackup.Size = new System.Drawing.Size(450, 100);
-            this.groupBoxNuevoBackup.TabIndex = 1;
-            this.groupBoxNuevoBackup.TabStop = false;
-            this.groupBoxNuevoBackup.Text = "Crear Nuevo Backup";
-
-            // labelDescripcion
-            this.labelDescripcion.AutoSize = true;
-            this.labelDescripcion.Location = new System.Drawing.Point(10, 20);
-            this.labelDescripcion.Name = "labelDescripcion";
-            this.labelDescripcion.Size = new System.Drawing.Size(79, 15);
-            this.labelDescripcion.TabIndex = 0;
-            this.labelDescripcion.Text = "Descripción (opcional):";
-
+            // 
+            dgvBackups.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvBackups.Location = new Point(18, 253);
+            dgvBackups.Margin = new Padding(3, 4, 3, 4);
+            dgvBackups.Name = "dgvBackups";
+            dgvBackups.RowHeadersWidth = 51;
+            dgvBackups.Size = new Size(1086, 467);
+            dgvBackups.TabIndex = 0;
+            dgvBackups.SelectionChanged += DgvBackups_SelectionChanged;
+            // 
             // textBoxDescripcion
-            this.textBoxDescripcion.Location = new System.Drawing.Point(10, 40);
-            this.textBoxDescripcion.Name = "textBoxDescripcion";
-            this.textBoxDescripcion.Size = new System.Drawing.Size(300, 23);
-            this.textBoxDescripcion.TabIndex = 1;
-
+            // 
+            textBoxDescripcion.Location = new Point(11, 53);
+            textBoxDescripcion.Margin = new Padding(3, 4, 3, 4);
+            textBoxDescripcion.Name = "textBoxDescripcion";
+            textBoxDescripcion.Size = new Size(329, 27);
+            textBoxDescripcion.TabIndex = 1;
+            // 
             // btnCrearBackup
-            this.btnCrearBackup.Location = new System.Drawing.Point(320, 40);
-            this.btnCrearBackup.Name = "btnCrearBackup";
-            this.btnCrearBackup.Size = new System.Drawing.Size(110, 50);
-            this.btnCrearBackup.TabIndex = 2;
-            this.btnCrearBackup.Text = "Crear Backup";
-            this.btnCrearBackup.UseVisualStyleBackColor = true;
-
-            // groupBoxOpciones
-            this.groupBoxOpciones.Controls.Add(this.btnRestaurar);
-            this.groupBoxOpciones.Controls.Add(this.btnEliminar);
-            this.groupBoxOpciones.Controls.Add(this.btnRecargar);
-            this.groupBoxOpciones.Controls.Add(this.btnVerArchivos);
-            this.groupBoxOpciones.Controls.Add(this.btnLimpiarAntiguos);
-            this.groupBoxOpciones.Location = new System.Drawing.Point(500, 12);
-            this.groupBoxOpciones.Name = "groupBoxOpciones";
-            this.groupBoxOpciones.Size = new System.Drawing.Size(472, 100);
-            this.groupBoxOpciones.TabIndex = 2;
-            this.groupBoxOpciones.TabStop = false;
-            this.groupBoxOpciones.Text = "Opciones";
-
+            // 
+            btnCrearBackup.Location = new Point(355, 41);
+            btnCrearBackup.Margin = new Padding(3, 4, 3, 4);
+            btnCrearBackup.Name = "btnCrearBackup";
+            btnCrearBackup.Size = new Size(90, 53);
+            btnCrearBackup.TabIndex = 2;
+            btnCrearBackup.Text = "Crear Backup";
+            btnCrearBackup.UseVisualStyleBackColor = true;
+            btnCrearBackup.Click += btnCrearBackup_Click;
+            // 
             // btnRestaurar
-            this.btnRestaurar.Location = new System.Drawing.Point(10, 20);
-            this.btnRestaurar.Name = "btnRestaurar";
-            this.btnRestaurar.Size = new System.Drawing.Size(90, 40);
-            this.btnRestaurar.TabIndex = 0;
-            this.btnRestaurar.Text = "Restaurar";
-            this.btnRestaurar.UseVisualStyleBackColor = true;
-            this.btnRestaurar.Enabled = false;
-
+            // 
+            btnRestaurar.Location = new Point(28, 41);
+            btnRestaurar.Margin = new Padding(3, 4, 3, 4);
+            btnRestaurar.Name = "btnRestaurar";
+            btnRestaurar.Size = new Size(90, 53);
+            btnRestaurar.TabIndex = 0;
+            btnRestaurar.Text = "Restaurar";
+            btnRestaurar.UseVisualStyleBackColor = true;
+            btnRestaurar.Click += btnRestaurar_Click;
+            // 
             // btnEliminar
-            this.btnEliminar.Location = new System.Drawing.Point(110, 20);
-            this.btnEliminar.Name = "btnEliminar";
-            this.btnEliminar.Size = new System.Drawing.Size(90, 40);
-            this.btnEliminar.TabIndex = 1;
-            this.btnEliminar.Text = "Eliminar";
-            this.btnEliminar.UseVisualStyleBackColor = true;
-            this.btnEliminar.Enabled = false;
-
-            // btnVerArchivos
-            this.btnVerArchivos.Location = new System.Drawing.Point(210, 20);
-            this.btnVerArchivos.Name = "btnVerArchivos";
-            this.btnVerArchivos.Size = new System.Drawing.Size(90, 40);
-            this.btnVerArchivos.TabIndex = 2;
-            this.btnVerArchivos.Text = "Ver Archivos";
-            this.btnVerArchivos.UseVisualStyleBackColor = true;
-            this.btnVerArchivos.Enabled = false;
-
+            // 
+            btnEliminar.Location = new Point(124, 41);
+            btnEliminar.Margin = new Padding(3, 4, 3, 4);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Size = new Size(90, 53);
+            btnEliminar.TabIndex = 1;
+            btnEliminar.Text = "Eliminar";
+            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click;
+            // 
             // btnRecargar
-            this.btnRecargar.Location = new System.Drawing.Point(310, 20);
-            this.btnRecargar.Name = "btnRecargar";
-            this.btnRecargar.Size = new System.Drawing.Size(90, 40);
-            this.btnRecargar.TabIndex = 3;
-            this.btnRecargar.Text = "Recargar";
-            this.btnRecargar.UseVisualStyleBackColor = true;
-
+            // 
+            btnRecargar.Location = new Point(316, 40);
+            btnRecargar.Margin = new Padding(3, 4, 3, 4);
+            btnRecargar.Name = "btnRecargar";
+            btnRecargar.Size = new Size(90, 53);
+            btnRecargar.TabIndex = 3;
+            btnRecargar.Text = "Recargar";
+            btnRecargar.UseVisualStyleBackColor = true;
+            btnRecargar.Click += btnRecargar_Click;
+            // 
+            // btnVerArchivos
+            // 
+            btnVerArchivos.Location = new Point(220, 40);
+            btnVerArchivos.Margin = new Padding(3, 4, 3, 4);
+            btnVerArchivos.Name = "btnVerArchivos";
+            btnVerArchivos.Size = new Size(90, 53);
+            btnVerArchivos.TabIndex = 2;
+            btnVerArchivos.Text = "Ver Archivos";
+            btnVerArchivos.UseVisualStyleBackColor = true;
+            btnVerArchivos.Click += btnVerArchivos_Click;
+            // 
             // btnLimpiarAntiguos
-            this.btnLimpiarAntiguos.Location = new System.Drawing.Point(310, 65);
-            this.btnLimpiarAntiguos.Name = "btnLimpiarAntiguos";
-            this.btnLimpiarAntiguos.Size = new System.Drawing.Size(150, 25);
-            this.btnLimpiarAntiguos.TabIndex = 4;
-            this.btnLimpiarAntiguos.Text = "Limpiar Backups Antiguos";
-            this.btnLimpiarAntiguos.UseVisualStyleBackColor = true;
-
-            // groupBoxInformacion
-            this.groupBoxInformacion.Controls.Add(this.labelTotalBackups);
-            this.groupBoxInformacion.Controls.Add(this.labelTamanoTotal);
-            this.groupBoxInformacion.Controls.Add(this.labelUltimoBackup);
-            this.groupBoxInformacion.Location = new System.Drawing.Point(12, 125);
-            this.groupBoxInformacion.Name = "groupBoxInformacion";
-            this.groupBoxInformacion.Size = new System.Drawing.Size(960, 60);
-            this.groupBoxInformacion.TabIndex = 3;
-            this.groupBoxInformacion.TabStop = false;
-            this.groupBoxInformacion.Text = "Información";
-
+            // 
+            btnLimpiarAntiguos.Location = new Point(412, 40);
+            btnLimpiarAntiguos.Margin = new Padding(3, 4, 3, 4);
+            btnLimpiarAntiguos.Name = "btnLimpiarAntiguos";
+            btnLimpiarAntiguos.Size = new Size(90, 53);
+            btnLimpiarAntiguos.TabIndex = 4;
+            btnLimpiarAntiguos.Text = "Limpiar Backups";
+            btnLimpiarAntiguos.UseVisualStyleBackColor = true;
+            btnLimpiarAntiguos.Click += btnLimpiarAntiguos_Click;
+            // 
+            // labelDescripcion
+            // 
+            labelDescripcion.AutoSize = true;
+            labelDescripcion.Location = new Point(11, 27);
+            labelDescripcion.Name = "labelDescripcion";
+            labelDescripcion.Size = new Size(162, 20);
+            labelDescripcion.TabIndex = 0;
+            labelDescripcion.Text = "Descripción (opcional):";
+            // 
             // labelTotalBackups
-            this.labelTotalBackups.AutoSize = true;
-            this.labelTotalBackups.Location = new System.Drawing.Point(10, 20);
-            this.labelTotalBackups.Name = "labelTotalBackups";
-            this.labelTotalBackups.Size = new System.Drawing.Size(100, 15);
-            this.labelTotalBackups.TabIndex = 0;
-            this.labelTotalBackups.Text = "Total: 0 backups";
-
-            // labelTamanoTotal
-            this.labelTamanoTotal.AutoSize = true;
-            this.labelTamanoTotal.Location = new System.Drawing.Point(350, 20);
-            this.labelTamanoTotal.Name = "labelTamanoTotal";
-            this.labelTamanoTotal.Size = new System.Drawing.Size(130, 15);
-            this.labelTamanoTotal.TabIndex = 1;
-            this.labelTamanoTotal.Text = "Tamaño total: 0 KB";
-
+            // 
+            labelTotalBackups.AutoSize = true;
+            labelTotalBackups.Location = new Point(11, 27);
+            labelTotalBackups.Name = "labelTotalBackups";
+            labelTotalBackups.Size = new Size(115, 20);
+            labelTotalBackups.TabIndex = 0;
+            labelTotalBackups.Text = "Total: 0 backups";
+            // 
+            // labelTamanioTotal
+            // 
+            labelTamanioTotal.AutoSize = true;
+            labelTamanioTotal.Location = new Point(400, 27);
+            labelTamanioTotal.Name = "labelTamanioTotal";
+            labelTamanioTotal.Size = new Size(133, 20);
+            labelTamanioTotal.TabIndex = 1;
+            labelTamanioTotal.Text = "Tamaño total: 0 KB";
+            // 
             // labelUltimoBackup
-            this.labelUltimoBackup.AutoSize = true;
-            this.labelUltimoBackup.Location = new System.Drawing.Point(700, 20);
-            this.labelUltimoBackup.Name = "labelUltimoBackup";
-            this.labelUltimoBackup.Size = new System.Drawing.Size(150, 15);
-            this.labelUltimoBackup.TabIndex = 2;
-            this.labelUltimoBackup.Text = "Último backup: No disponible";
-
+            // 
+            labelUltimoBackup.AutoSize = true;
+            labelUltimoBackup.Location = new Point(800, 27);
+            labelUltimoBackup.Name = "labelUltimoBackup";
+            labelUltimoBackup.Size = new Size(207, 20);
+            labelUltimoBackup.TabIndex = 2;
+            labelUltimoBackup.Text = "Último backup: No disponible";
+            // 
             // labelInfoSeleccionado
-            this.labelInfoSeleccionado.AutoSize = true;
-            this.labelInfoSeleccionado.Location = new System.Drawing.Point(12, 565);
-            this.labelInfoSeleccionado.Name = "labelInfoSeleccionado";
-            this.labelInfoSeleccionado.Size = new System.Drawing.Size(250, 15);
-            this.labelInfoSeleccionado.TabIndex = 4;
-            this.labelInfoSeleccionado.Text = "Seleccione un backup para ver más detalles";
-
+            // 
+            labelInfoSeleccionado.AutoSize = true;
+            labelInfoSeleccionado.Location = new Point(18, 229);
+            labelInfoSeleccionado.Name = "labelInfoSeleccionado";
+            labelInfoSeleccionado.Size = new Size(297, 20);
+            labelInfoSeleccionado.TabIndex = 4;
+            labelInfoSeleccionado.Text = "Seleccione un backup para ver más detalles";
+            // 
+            // groupBoxNuevoBackup
+            // 
+            groupBoxNuevoBackup.Controls.Add(labelDescripcion);
+            groupBoxNuevoBackup.Controls.Add(textBoxDescripcion);
+            groupBoxNuevoBackup.Controls.Add(btnCrearBackup);
+            groupBoxNuevoBackup.Location = new Point(18, 16);
+            groupBoxNuevoBackup.Margin = new Padding(3, 4, 3, 4);
+            groupBoxNuevoBackup.Name = "groupBoxNuevoBackup";
+            groupBoxNuevoBackup.Padding = new Padding(3, 4, 3, 4);
+            groupBoxNuevoBackup.Size = new Size(460, 120);
+            groupBoxNuevoBackup.TabIndex = 1;
+            groupBoxNuevoBackup.TabStop = false;
+            groupBoxNuevoBackup.Text = "Crear Nuevo Backup";
+            // 
+            // groupBoxOpciones
+            // 
+            groupBoxOpciones.Controls.Add(btnSalir);
+            groupBoxOpciones.Controls.Add(btnRestaurar);
+            groupBoxOpciones.Controls.Add(btnEliminar);
+            groupBoxOpciones.Controls.Add(btnRecargar);
+            groupBoxOpciones.Controls.Add(btnVerArchivos);
+            groupBoxOpciones.Controls.Add(btnLimpiarAntiguos);
+            groupBoxOpciones.Location = new Point(484, 16);
+            groupBoxOpciones.Margin = new Padding(3, 4, 3, 4);
+            groupBoxOpciones.Name = "groupBoxOpciones";
+            groupBoxOpciones.Padding = new Padding(3, 4, 3, 4);
+            groupBoxOpciones.Size = new Size(620, 120);
+            groupBoxOpciones.TabIndex = 2;
+            groupBoxOpciones.TabStop = false;
+            groupBoxOpciones.Text = "Opciones";
+            // 
+            // btnSalir
+            // 
+            btnSalir.Location = new Point(508, 40);
+            btnSalir.Margin = new Padding(3, 4, 3, 4);
+            btnSalir.Name = "btnSalir";
+            btnSalir.Size = new Size(90, 53);
+            btnSalir.TabIndex = 5;
+            btnSalir.Text = "Salir";
+            btnSalir.UseVisualStyleBackColor = true;
+            btnSalir.Click += btnSalir_Click;
+            // 
+            // groupBoxInformacion
+            // 
+            groupBoxInformacion.Controls.Add(labelTotalBackups);
+            groupBoxInformacion.Controls.Add(labelTamanioTotal);
+            groupBoxInformacion.Controls.Add(labelUltimoBackup);
+            groupBoxInformacion.Location = new Point(18, 144);
+            groupBoxInformacion.Margin = new Padding(3, 4, 3, 4);
+            groupBoxInformacion.Name = "groupBoxInformacion";
+            groupBoxInformacion.Padding = new Padding(3, 4, 3, 4);
+            groupBoxInformacion.Size = new Size(1086, 80);
+            groupBoxInformacion.TabIndex = 3;
+            groupBoxInformacion.TabStop = false;
+            groupBoxInformacion.Text = "Información";
+            // 
             // FormBackup
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(984, 591);
-            this.Controls.Add(this.labelInfoSeleccionado);
-            this.Controls.Add(this.groupBoxInformacion);
-            this.Controls.Add(this.groupBoxOpciones);
-            this.Controls.Add(this.groupBoxNuevoBackup);
-            this.Controls.Add(this.dgvBackups);
-            this.Name = "FormBackup";
-            this.Text = "Gestión de Backups";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            ((System.ComponentModel.ISupportInitialize)(this.dgvBackups)).EndInit();
-            this.groupBoxNuevoBackup.ResumeLayout(false);
-            this.groupBoxNuevoBackup.PerformLayout();
-            this.groupBoxOpciones.ResumeLayout(false);
-            this.groupBoxInformacion.ResumeLayout(false);
-            this.groupBoxInformacion.PerformLayout();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1125, 749);
+            Controls.Add(labelInfoSeleccionado);
+            Controls.Add(groupBoxInformacion);
+            Controls.Add(groupBoxOpciones);
+            Controls.Add(groupBoxNuevoBackup);
+            Controls.Add(dgvBackups);
+            Margin = new Padding(3, 4, 3, 4);
+            Name = "FormBackup";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Gestión de Backups";
+            ((System.ComponentModel.ISupportInitialize)dgvBackups).EndInit();
+            groupBoxNuevoBackup.ResumeLayout(false);
+            groupBoxNuevoBackup.PerformLayout();
+            groupBoxOpciones.ResumeLayout(false);
+            groupBoxInformacion.ResumeLayout(false);
+            groupBoxInformacion.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
         }
+        private Button btnSalir;
     }
 }

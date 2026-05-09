@@ -12,12 +12,11 @@ namespace Services
     {
         private readonly string _dataDirectory;
         private readonly string _backupDirectory;
-        private const string BACKUP_FOLDER_NAME = "backups";
 
-        public BackupManager(string dataDirectory = "data")
+        public BackupManager()
         {
-            _dataDirectory = dataDirectory;
-            _backupDirectory = Path.Combine(dataDirectory, BACKUP_FOLDER_NAME);
+            _dataDirectory = DirectoryManager.getDataDirectory();
+            _backupDirectory = DirectoryManager.getBackupsDirectory();
 
             // Crear carpeta de backups si no existe
             if (!Directory.Exists(_backupDirectory))
@@ -79,7 +78,7 @@ namespace Services
                     FechaCreacion = DateTime.Now,
                     Descripcion = descripcion,
                     CantidadArchivos = xmlFiles.Length,
-                    TamanoTotal = xmlFiles.Sum(f => new FileInfo(f).Length)
+                    TamanioTotal = xmlFiles.Sum(f => new FileInfo(f).Length)
                 };
             }
             catch (Exception ex)
@@ -134,7 +133,7 @@ namespace Services
                             FechaCreacion = dirInfo.CreationTime,
                             Descripcion = descripcion,
                             CantidadArchivos = cantidadArchivos > 0 ? cantidadArchivos : xmlFiles.Length,
-                            TamanoTotal = tamanioTotal
+                            TamanioTotal = tamanioTotal
                         });
                     }
                     catch
@@ -171,7 +170,7 @@ namespace Services
                 Ruta = backupPath,
                 FechaCreacion = dirInfo.CreationTime,
                 CantidadArchivos = xmlFiles.Length,
-                TamanoTotal = xmlFiles.Sum(f => new FileInfo(f).Length)
+                TamanioTotal = xmlFiles.Sum(f => new FileInfo(f).Length)
             };
         }
 
@@ -194,8 +193,8 @@ namespace Services
                     throw new Exception("El backup no contiene archivos XML para restaurar");
 
                 // Crear backup de los datos actuales antes de restaurar
-                string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-                string preRestoreBackup = $"pre_restore_{timestamp}";
+                string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+                string preRestoreBackup = $"restore_{timestamp}";
                 string preRestorePath = Path.Combine(_backupDirectory, preRestoreBackup);
                 Directory.CreateDirectory(preRestorePath);
 
@@ -280,7 +279,7 @@ namespace Services
         /// <summary>
         /// Obtiene el tamaño total de la carpeta de backups
         /// </summary>
-        public long ObtenerTamanoTotalBackups()
+        public long ObtenerTamanioTotalBackups()
         {
             try
             {
@@ -338,13 +337,11 @@ namespace Services
             }
         }
 
-        // ==================== MÉTODOS PRIVADOS ====================
-
         private string ExtraerDescripcion(string contenido)
         {
             try
             {
-                string[] lineas = contenido.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
+                string[] lineas = contenido.Split(new string[] { "\n" }, StringSplitOptions.None);
                 foreach (string linea in lineas)
                 {
                     if (linea.StartsWith("Descripción:"))
@@ -353,7 +350,7 @@ namespace Services
                     }
                 }
             }
-            catch { }
+            catch (Exception) { }
 
             return "";
         }
@@ -362,7 +359,7 @@ namespace Services
         {
             try
             {
-                string[] lineas = contenido.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
+                string[] lineas = contenido.Split(new string[] { "\n" }, StringSplitOptions.None);
                 foreach (string linea in lineas)
                 {
                     if (linea.StartsWith("Archivos respaldados:"))
@@ -374,7 +371,7 @@ namespace Services
                     }
                 }
             }
-            catch { }
+            catch (Exception) { }
 
             return 0;
         }
@@ -391,17 +388,11 @@ namespace Services
         public DateTime FechaCreacion { get; set; }
         public string Descripcion { get; set; }
         public int CantidadArchivos { get; set; }
-        public long TamanoTotal { get; set; }
+        public long TamanioTotal { get; set; }
 
-        public string TamanoTotalFormatado
-        {
-            get
-            {
-                return FormatearTamano(TamanoTotal);
-            }
-        }
+        public string TamanioTotalFormateado => FormatearTamanio(TamanioTotal);
 
-        private string FormatearTamano(long bytes)
+        private string FormatearTamanio(long bytes)
         {
             string[] sizes = { "B", "KB", "MB", "GB" };
             double len = bytes;
@@ -427,22 +418,22 @@ namespace Services
         public DateTime FechaModificacion { get; set; }
         public string Ruta { get; set; }
 
-        public string TamanoFormateado
-        {
-            get
-            {
-                string[] sizes = { "B", "KB", "MB", "GB" };
-                double len = Tamanio;
-                int order = 0;
+        //public string TamanioFormateado
+        //{
+        //    get
+        //    {
+        //        string[] sizes = { "B", "KB", "MB", "GB" };
+        //        double len = Tamanio;
+        //        int order = 0;
 
-                while (len >= 1024 && order < sizes.Length - 1)
-                {
-                    order++;
-                    len = len / 1024;
-                }
+        //        while (len >= 1024 && order < sizes.Length - 1)
+        //        {
+        //            order++;
+        //            len = len / 1024;
+        //        }
 
-                return $"{len:0.##} {sizes[order]}";
-            }
-        }
+        //        return $"{len:0.##} {sizes[order]}";
+        //    }
+        //}
     }
 }

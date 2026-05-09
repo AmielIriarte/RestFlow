@@ -5,12 +5,17 @@ namespace UI
 {
     public partial class FormSeleccionarDias : Form
     {
-        public int DiasSeleccionados { get; set; } = 30;
+        public int DiasSeleccionados { get; set; } = 1;
 
         public FormSeleccionarDias()
         {
             InitializeComponent();
-            numericUpDownDias.Value = 30;
+            numericUpDownDias.Value = 1;
+        }
+
+        private void btnOK_Click(object sender, EventArgs e)
+        {
+            DiasSeleccionados = (int)numericUpDownDias.Value;
         }
     }
 }
