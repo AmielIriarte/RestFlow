@@ -1,4 +1,7 @@
-﻿namespace BE
+﻿using System;
+using System.Collections.Generic;
+
+namespace BE
 {
     public abstract class MetodoPagoBE
     {

@@ -1,4 +1,8 @@
-﻿namespace UI
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace UI
 {
     partial class FormLogin
     {

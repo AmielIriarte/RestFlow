@@ -1,4 +1,6 @@
-﻿namespace UI
+﻿using System.Windows.Forms;
+
+namespace UI
 {
     public static class Utils
     {

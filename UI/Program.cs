@@ -1,3 +1,6 @@
+using System;
+using System.Windows.Forms;
+
 namespace UI
 {
     internal static class Program
@@ -8,10 +11,11 @@ namespace UI
         [STAThread]
         static void Main()
         {
-            ApplicationConfiguration.Initialize();
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
 
             var login = new FormLogin();
-            if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado is not null)
+            if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
             {
                 Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
             }

@@ -1,4 +1,9 @@
-﻿using CTRL_UI;
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using CTRL_UI;
 using BE;
 using Services;
 
@@ -222,7 +227,7 @@ namespace UI
             treeViewUsuarios.Nodes.Clear();
 
             // Solo nombres de usuarios sin duplicados
-            var usuariosUnicos = _listaUsuarios.DistinctBy(u => u.Id).ToList();
+            var usuariosUnicos = _listaUsuarios.GroupBy(u => u.Id).Select(g => g.First()).ToList();
 
             foreach (var usuario in usuariosUnicos)
             {
@@ -237,7 +242,7 @@ namespace UI
             treeViewRoles.Nodes.Clear();
 
             // Todos los roles disponibles sin duplicados
-            var rolesUnicos = _listaRoles.DistinctBy(r => r.Id).ToList();
+            var rolesUnicos = _listaRoles.GroupBy(r => r.Id).Select(g => g.First()).ToList();
 
             foreach (var rol in rolesUnicos)
             {
@@ -252,7 +257,7 @@ namespace UI
             treeViewPermisos.Nodes.Clear();
 
             // Todos los permisos simples sin duplicados
-            var permisosUnicos = _listaPermisos.DistinctBy(p => p.Id).ToList();
+            var permisosUnicos = _listaPermisos.GroupBy(p => p.Id).Select(g => g.First()).ToList();
 
             foreach (var permiso in permisosUnicos)
             {
