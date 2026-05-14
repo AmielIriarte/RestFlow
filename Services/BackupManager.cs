@@ -392,7 +392,7 @@ namespace Services
 
         public string TamanioTotalFormateado => FormatearTamanio(TamanioTotal);
 
-        private string FormatearTamanio(long bytes)
+        protected string FormatearTamanio(long bytes)
         {
             string[] sizes = { "B", "KB", "MB", "GB" };
             double len = bytes;
@@ -411,29 +411,12 @@ namespace Services
     /// <summary>
     /// Información de un archivo dentro de un backup
     /// </summary>
-    public class BackupFileInfo
+    public class BackupFileInfo : BackupInfo
     {
         public string Nombre { get; set; }
         public long Tamanio { get; set; }
         public DateTime FechaModificacion { get; set; }
         public string Ruta { get; set; }
-
-        //public string TamanioFormateado
-        //{
-        //    get
-        //    {
-        //        string[] sizes = { "B", "KB", "MB", "GB" };
-        //        double len = Tamanio;
-        //        int order = 0;
-
-        //        while (len >= 1024 && order < sizes.Length - 1)
-        //        {
-        //            order++;
-        //            len = len / 1024;
-        //        }
-
-        //        return $"{len:0.##} {sizes[order]}";
-        //    }
-        //}
+        public string TamanioFormateado => base.FormatearTamanio(Tamanio);
     }
 }

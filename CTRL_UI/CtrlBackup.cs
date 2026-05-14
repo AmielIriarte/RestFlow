@@ -78,14 +78,6 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Obtiene tamaño total de backups
-        /// </summary>
-        public long ObtenerTamanioTotalBackups()
-        {
-            return _backupManager.ObtenerTamanioTotalBackups();
-        }
-
-        /// <summary>
         /// Limpia backups antiguos
         /// </summary>
         public int LimpiarBackupsAntiguos(int diasRetencion)
@@ -101,7 +93,7 @@ namespace CTRL_UI
         /// <summary>
         /// Formatea tamaño en bytes a formato legible
         /// </summary>
-        public string FormatearTamano(long bytes)
+        public string FormatearTamanio(long bytes)
         {
             string[] sizes = { "B", "KB", "MB", "GB" };
             double len = bytes;
@@ -114,28 +106,6 @@ namespace CTRL_UI
             }
 
             return $"{len:0.##} {sizes[order]}";
-        }
-
-        /// <summary>
-        /// Obtiene información de un backup específico
-        /// </summary>
-        public BackupInfo ObtenerInformacionBackup(string nombreBackup)
-        {
-            if (string.IsNullOrWhiteSpace(nombreBackup))
-            {
-                throw new ArgumentException("Nombre de backup inválido");
-            }
-
-            return _backupManager.ObtenerBackupPorNombre(nombreBackup);
-        }
-
-        /// <summary>
-        /// Obtiene el backup más reciente
-        /// </summary>
-        public BackupInfo ObtenerBackupMasReciente()
-        {
-            var backups = _backupManager.ObtenerBackups();
-            return backups.OrderByDescending(b => b.FechaCreacion).FirstOrDefault();
         }
     }
 }

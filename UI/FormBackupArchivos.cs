@@ -1,3 +1,4 @@
+using CTRL_UI;
 using Services;
 using System;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ namespace UI
 {
     public partial class FormBackupArchivos : Form
     {
+        private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
         private List<BackupFileInfo> _archivos;
         private BackupInfo _backupInfo;
 
@@ -42,9 +44,9 @@ namespace UI
 
                 dgvArchivos.Columns.Add(new DataGridViewTextBoxColumn
                 {
-                    Name = "TamanoFormateado",
+                    Name = "TamanioFormateado",
                     HeaderText = "Tamaño",
-                    DataPropertyName = "TamanoFormateado",
+                    DataPropertyName = "TamanioFormateado",
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 });
@@ -82,27 +84,12 @@ namespace UI
                     tamanioTotal += archivo.Tamanio;
                 }
 
-                labelTamanioTotal.Text = $"Tamaño total: {FormatearTamano(tamanioTotal)}";
+                labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
             }
             catch (Exception ex)
             {
                 Utils.MsgError("Error", $"Error al cargar archivos: {ex.Message}");
             }
-        }
-
-        private string FormatearTamano(long bytes)
-        {
-            string[] sizes = { "B", "KB", "MB", "GB" };
-            double len = bytes;
-            int order = 0;
-
-            while (len >= 1024 && order < sizes.Length - 1)
-            {
-                order++;
-                len = len / 1024;
-            }
-
-            return $"{len:0.##} {sizes[order]}";
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)

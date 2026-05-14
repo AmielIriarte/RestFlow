@@ -125,7 +125,7 @@ namespace UI
                         tamanioTotal += backup.TamanioTotal;
                     }
 
-                    labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamano(tamanioTotal)}";
+                    labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
 
                     var backupMasReciente = _listaBackups[0];
                     labelUltimoBackup.Text = $"Último backup: {backupMasReciente.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
