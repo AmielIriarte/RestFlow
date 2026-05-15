@@ -1,30 +1,18 @@
 ﻿using BE;
+using BLL;
 using Mapper;
 using Services;
 
 namespace CTRL_UI
 {
-    //public class CtrlLogin
-    //{
-    //    public CtrlLogin()
-    //    {
-    //        Usuarios = UsuarioMPP<UsuarioBE>();
-    //    }
-    //    private List<UsuarioBE>? Usuarios { get; set; }
-
-    //    public bool ValidarLogin(string usuario, string clave)
-    //    {   // Valida que el usuario y la clave sean correctas
-    //        if (Usuarios == null) throw new Exception("No existen usuarios cargados.");
-
-    //        bool validacion = Usuarios.Any(x => (x.Nombre == usuario) & (x.Clave == clave));
-    //        return validacion;
-    //    }
-    //}
-
     public class CtrlLogin
     {
-        private readonly UsuarioMPP _mapper = new();
+        private readonly UsuarioBLL _usuarioBLL = new();
 
+        /// <summary>
+        /// Valida las credenciales del usuario.
+        /// Retorna el usuario si las credenciales son correctas, null en caso contrario.
+        /// </summary>
         public UsuarioBE? ValidarLogin(string usuario, string clave)
         {
             if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(clave))
@@ -32,7 +20,7 @@ namespace CTRL_UI
                 return null;
             }
 
-            return _mapper.BuscarPorNombreYClave(usuario.Trim(), clave.Trim());
+            return _usuarioBLL.ValidarCredenciales(usuario.Trim(), clave.Trim());
         }
     }
 }

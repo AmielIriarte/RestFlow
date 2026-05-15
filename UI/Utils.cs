@@ -8,9 +8,15 @@ namespace UI
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
         public static void MsgInfo(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public static void MsgWarning(string titulo, string msj)
+        {
+            MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         public static int Login()
         {

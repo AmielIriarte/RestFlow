@@ -18,11 +18,13 @@ namespace Mapper
 
         public void Guardar(UsuarioBE usuario) => _repo.Add(usuario);
 
+        public void Crear(UsuarioBE usuario) => _repo.Add(usuario);
+
         public void Actualizar(UsuarioBE usuario) => _repo.Update(usuario);
 
         public void Eliminar(int id) => _repo.Delete(id);
 
-        public UsuarioBE? ObtenerPorId(int id) => _repo.GetById(id);
+        public UsuarioBE ObtenerPorId(int id) => _repo.GetById(id);
 
         public UsuarioBE? BuscarPorNombreYClave(string nombre, string clave)
         {

@@ -21,11 +21,49 @@ namespace BE
         }
 
         public string Clave { get; set; } = string.Empty;
+        public bool ClaveEncriptada { get; set; } = false;
+        public bool Activo { get; set; } = true; // Baja lógica
 
         [XmlArray("Permisos")]
         [XmlArrayItem("Permiso", typeof(PermisoSimple))]
         [XmlArrayItem("Rol", typeof(Rol))]
         public List<PermisoComponent> Permisos { get; set; } = new List<PermisoComponent>();
+
+        /// <summary>
+        /// Encripta la contraseña del usuario.
+        /// </summary>
+        public void EncriptarClave()
+        {
+            if (!ClaveEncriptada && !string.IsNullOrEmpty(Clave))
+            {
+                Clave = Encriptacion.Encriptar(Clave);
+                ClaveEncriptada = true;
+            }
+        }
+
+        /// <summary>
+        /// Desencripta la contraseña del usuario.
+        /// </summary>
+        public string ObtenerClaveDesencriptada()
+        {
+            if (ClaveEncriptada && !string.IsNullOrEmpty(Clave))
+            {
+                return Encriptacion.Desencriptar(Clave);
+            }
+            return Clave;
+        }
+
+        /// <summary>
+        /// Valida si la contraseña proporcionada coincide con la del usuario.
+        /// </summary>
+        public bool ValidarClave(string claveIntento)
+        {
+            if (ClaveEncriptada)
+            {
+                return ObtenerClaveDesencriptada() == claveIntento;
+            }
+            return Clave == claveIntento;
+        }
 
         public bool TienePermiso(string nombrePermiso)
         {

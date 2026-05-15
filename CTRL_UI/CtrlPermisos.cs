@@ -1,327 +1,272 @@
-锘縰sing System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BE;
+using BLL;
 using Services;
-using Mapper;
 
 namespace CTRL_UI
 {
+    /// <summary>
+    /// Controlador para la gesti髇 de usuarios y permisos.
+    /// Maneja ABM de usuarios, asignaci髇 de permisos y encriptaci髇 de contrase馻s.
+    /// </summary>
     public class CtrlPermisos
     {
-        private readonly UsuarioMPP _usuarioMapper = new();
-        private readonly XmlRepository<Rol> _repoRoles = new();
-        private readonly XmlRepository<PermisoSimple> _repoPermisos = new();
+        private readonly UsuarioBLL _usuarioBLL;
+        private readonly BitacoraBLL _bitacoraBLL;
+        private readonly UsuarioBE _usuarioAdmin;
+
+        public CtrlPermisos(UsuarioBE usuarioAdmin)
+        {
+            _usuarioBLL = new UsuarioBLL();
+            _bitacoraBLL = new BitacoraBLL();
+            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
+        }
+
+        // ==================== GESTI覰 DE USUARIOS ====================
 
         /// <summary>
-        /// Obtiene todos los usuarios del sistema
+        /// Obtiene todos los usuarios activos.
         /// </summary>
-        public List<UsuarioBE> ObtenerTodosUsuarios()
+        public List<UsuarioBE> ObtenerUsuarios()
         {
-            return _usuarioMapper.ObtenerTodos();
+            return _usuarioBLL.ObtenerActivos();
         }
 
         /// <summary>
-        /// Obtiene todos los roles del sistema
+        /// Obtiene todos los usuarios incluyendo inactivos.
         /// </summary>
-        public List<Rol> ObtenerTodosRoles()
+        public List<UsuarioBE> ObtenerTodosLosUsuarios()
         {
-            return _repoRoles.GetAll();
+            return _usuarioBLL.ObtenerTodos();
         }
 
         /// <summary>
-        /// Obtiene todos los permisos simples del sistema
+        /// Crea un nuevo usuario con contrase馻 encriptada.
         /// </summary>
-        public List<PermisoSimple> ObtenerTodosPermisos()
-        {
-            return _repoPermisos.GetAll();
-        }
-
-        /// <summary>
-        /// Crea un nuevo permiso simple
-        /// </summary>
-        public void CrearPermiso(string nombre)
+        public void CrearUsuario(string nombre, string telefono, string clave, List<PermisoComponent> permisos)
         {
             if (string.IsNullOrWhiteSpace(nombre))
-                throw new ArgumentException("El nombre del permiso no puede estar vac铆o");
+                throw new InvalidOperationException("El nombre del usuario es requerido.");
 
-            var permiso = new PermisoSimple(nombre);
-            _repoPermisos.Add(permiso);
+            if (string.IsNullOrWhiteSpace(clave) || clave.Length < 4)
+                throw new InvalidOperationException("La contrase馻 debe tener al menos 4 caracteres.");
+
+            var usuarioExistente = _usuarioBLL.ObtenerTodos().FirstOrDefault(u => u.Nombre == nombre);
+            if (usuarioExistente != null)
+                throw new InvalidOperationException("Ya existe un usuario con ese nombre.");
+
+            var nuevoUsuario = new UsuarioBE
+            {
+                Nombre = nombre,
+                Clave = clave,
+                ClaveEncriptada = false,
+                Activo = true
+            };
+
+            if (!string.IsNullOrEmpty(telefono))
+                nuevoUsuario.Telefono = telefono;
+
+            if (permisos != null && permisos.Count > 0)
+            {
+                foreach (var permiso in permisos)
+                {
+                    nuevoUsuario.AgregarPermiso(permiso);
+                }
+            }
+
+            _usuarioBLL.CrearUsuario(nuevoUsuario, _usuarioAdmin.Id);
         }
 
         /// <summary>
-        /// Actualiza un permiso existente
+        /// Actualiza un usuario existente.
         /// </summary>
-        public void ActualizarPermiso(int id, string nombre) //?
+        public void ActualizarUsuario(UsuarioBE usuario)
         {
-            var permiso = _repoPermisos.GetById(id);
-            if (permiso == null)
-                throw new Exception($"No se encontr贸 el permiso con ID {id}");
-
-            permiso.Nombre = nombre;
-            _repoPermisos.Update(permiso);
-        }
-
-        /// <summary>
-        /// Elimina un permiso por ID
-        /// </summary>
-        public void EliminarPermiso(int id)
-        {
-            _repoPermisos.Delete(id);
-        }
-
-        /// <summary>
-        /// Crea un nuevo rol vac铆o
-        /// </summary>
-        public void CrearRol(string nombre)
-        {
-            if (string.IsNullOrWhiteSpace(nombre))
-                throw new ArgumentException("El nombre del rol no puede estar vac铆o");
-
-            var rol = new Rol(nombre);
-            _repoRoles.Add(rol);
-        }
-
-        /// <summary>
-        /// Actualiza un rol existente
-        /// </summary>
-        public void ActualizarRol(int id, string nombre)
-        {
-            var rol = _repoRoles.GetById(id);
-            if (rol == null)
-                throw new Exception($"No se encontr贸 el rol con ID {id}");
-
-            rol.Nombre = nombre;
-            _repoRoles.Update(rol);
-        }
-
-        /// <summary>
-        /// Elimina un rol por ID
-        /// </summary>
-        public void EliminarRol(int id)
-        {
-            _repoRoles.Delete(id);
-        }
-
-        /// <summary>
-        /// Agrega un permiso a un rol
-        /// </summary>
-        public void AgregarPermisoARol(int idRol, PermisoComponent permiso)
-        {
-            var rol = _repoRoles.GetById(idRol);
-            if (rol == null)
-                throw new Exception($"No se encontr贸 el rol con ID {idRol}");
-
-            rol.AgregarPermiso(permiso);
-            _repoRoles.Update(rol);
-        }
-
-        /// <summary>
-        /// Elimina un permiso de un rol
-        /// </summary>
-        public void EliminarPermisoDeRol(int idRol, PermisoComponent permiso)
-        {
-            var rol = _repoRoles.GetById(idRol);
-            if (rol == null)
-                throw new Exception($"No se encontr贸 el rol con ID {idRol}");
-
-            rol.EliminarPermiso(permiso);
-            _repoRoles.Update(rol);
-        }
-
-        /// <summary>
-        /// Asigna un rol a un usuario
-        /// </summary>
-        public void AsignarRolAUsuario(int idUsuario, Rol rol)
-        {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
             if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
+                throw new InvalidOperationException("Usuario inv醠ido.");
 
-            usuario.AgregarPermiso(rol);
-            _usuarioMapper.Actualizar(usuario);
+            _usuarioBLL.ActualizarUsuario(usuario, _usuarioAdmin.Id);
         }
 
         /// <summary>
-        /// Elimina un rol de un usuario
+        /// Desactiva un usuario (baja l骻ica).
         /// </summary>
-        public void EliminarRolDeUsuario(int idUsuario, Rol rol)
+        public void DesactivarUsuario(int usuarioId)
         {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
-            if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
-
-            usuario.EliminarPermiso(rol);
-            _usuarioMapper.Actualizar(usuario);
+            _usuarioBLL.DesactivarUsuario(usuarioId, _usuarioAdmin.Id);
         }
 
         /// <summary>
-        /// Asigna un permiso directo a un usuario (sin rol)
+        /// Reactiva un usuario desactivado.
         /// </summary>
-        public void AsignarPermisoAUsuario(int idUsuario, PermisoSimple permiso)
+        public void ReactivarUsuario(int usuarioId)
         {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
+            _usuarioBLL.ReactivarUsuario(usuarioId, _usuarioAdmin.Id);
+        }
+
+        // ==================== GESTI覰 DE CONTRASE袮S ====================
+
+        /// <summary>
+        /// Obtiene la contrase馻 desencriptada de un usuario (solo para demostraci髇).
+        /// Registra en bit醕ora.
+        /// </summary>
+        public string ObtenerClaveDesencriptada(int usuarioId)
+        {
+            return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioAdmin.Id);
+        }
+
+        /// <summary>
+        /// Cambia la contrase馻 de un usuario.
+        /// </summary>
+        public void CambiarClave(int usuarioId, string claveActual, string claveNueva)
+        {
+            if (string.IsNullOrWhiteSpace(claveNueva) || claveNueva.Length < 4)
+                throw new InvalidOperationException("La nueva contrase馻 debe tener al menos 4 caracteres.");
+
+            _usuarioBLL.CambiarClave(usuarioId, claveActual, claveNueva, _usuarioAdmin.Id);
+        }
+
+        /// <summary>
+        /// Resetea la contrase馻 de un usuario (solo admin).
+        /// </summary>
+        public void ResetearClave(int usuarioId, string claveNueva)
+        {
+            if (string.IsNullOrWhiteSpace(claveNueva) || claveNueva.Length < 4)
+                throw new InvalidOperationException("La nueva contrase馻 debe tener al menos 4 caracteres.");
+
+            _usuarioBLL.ResetearClave(usuarioId, claveNueva, _usuarioAdmin.Id);
+        }
+
+        // ==================== GESTI覰 DE PERMISOS ====================
+
+        /// <summary>
+        /// Obtiene todos los permisos simples disponibles en el sistema.
+        /// </summary>
+        public List<PermisoSimple> ObtenerPermisosSimples()
+        {
+            return new List<PermisoSimple>
+            {
+                new PermisoSimple("GestionarUsuarios") { Id = 1 },
+                new PermisoSimple("GestionarPermisos") { Id = 2 },
+                new PermisoSimple("RealizarBackup") { Id = 3 },
+                new PermisoSimple("RealizarRestore") { Id = 4 },
+                new PermisoSimple("VerBitacora") { Id = 5 },
+                new PermisoSimple("TomarPedido") { Id = 6 },
+                new PermisoSimple("PrepararPedido") { Id = 7 },
+                new PermisoSimple("GenerarFactura") { Id = 8 },
+                new PermisoSimple("GenerarDashboard") { Id = 9 },
+                new PermisoSimple("GestionarStock") { Id = 10 },
+                new PermisoSimple("GestionarProveedores") { Id = 11 },
+                new PermisoSimple("ReservarMesa") { Id = 12 },
+                new PermisoSimple("GestionarClientes") { Id = 13 }
+            };
+        }
+
+        /// <summary>
+        /// Crea un rol con los permisos especificados.
+        /// </summary>
+        public Rol CrearRol(string nombreRol, List<PermisoComponent> permisos)
+        {
+            var rol = new Rol(nombreRol);
+
+            if (permisos != null && permisos.Count > 0)
+            {
+                foreach (var permiso in permisos)
+                {
+                    rol.AgregarPermiso(permiso);
+                }
+            }
+
+            return rol;
+        }
+
+        /// <summary>
+        /// Agrega un permiso a un usuario.
+        /// </summary>
+        public void AgregarPermisoAUsuario(int usuarioId, PermisoComponent permiso)
+        {
+            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
+                throw new InvalidOperationException("Usuario no encontrado.");
 
             usuario.AgregarPermiso(permiso);
-            _usuarioMapper.Actualizar(usuario);
+            _usuarioBLL.ActualizarUsuario(usuario, _usuarioAdmin.Id);
         }
 
         /// <summary>
-        /// Elimina un permiso de un usuario
+        /// Quita un permiso de un usuario.
         /// </summary>
-        public void EliminarPermisoDeUsuario(int idUsuario, PermisoComponent permiso)
+        public void QuitarPermisoDeUsuario(int usuarioId, PermisoComponent permiso)
         {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
+            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
+                throw new InvalidOperationException("Usuario no encontrado.");
 
             usuario.EliminarPermiso(permiso);
-            _usuarioMapper.Actualizar(usuario);
+            _usuarioBLL.ActualizarUsuario(usuario, _usuarioAdmin.Id);
         }
 
         /// <summary>
-        /// Limpia todos los permisos de un usuario
+        /// Obtiene todos los permisos de un usuario (simples y compuestos).
         /// </summary>
-        public void LimpiarPermisosDeUsuario(int idUsuario) //?
+        public List<PermisoComponent> ObtenerPermisosDelUsuario(int usuarioId)
         {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
+            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
-
-            usuario.Permisos.Clear();
-            _usuarioMapper.Actualizar(usuario);
-        }
-
-        /// <summary>
-        /// Obtiene los permisos de un usuario
-        /// </summary>
-        public List<PermisoComponent> ObtenerPermisosDeUsuario(int idUsuario) //?
-        {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
-            if (usuario == null)
-                throw new Exception($"No se encontr贸 el usuario con ID {idUsuario}");
+                return new List<PermisoComponent>();
 
             return usuario.Permisos;
         }
 
         /// <summary>
-        /// Obtiene todos los permisos de un rol (recursivos)
+        /// Obtiene todos los permisos simples que tiene un usuario (incluyendo los de los roles).
         /// </summary>
-        public List<PermisoComponent> ObtenerPermisosDeRol(int idRol) //?
+        public List<PermisoSimple> ObtenerPermisosSimpleDelUsuario(int usuarioId)
         {
-            var rol = _repoRoles.GetById(idRol);
-            if (rol == null)
-                throw new Exception($"No se encontr贸 el rol con ID {idRol}");
+            var permisos = new List<PermisoSimple>();
+            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
 
-            return rol.ObtenerPermisos();
-        }
-
-        /// <summary>
-        /// Valida si un usuario tiene un permiso espec铆fico
-        /// </summary>
-        public bool UsuarioTienePermiso(int idUsuario, string nombrePermiso) //?
-        {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
             if (usuario == null)
-                return false;
+                return permisos;
 
-            return usuario.TienePermiso(nombrePermiso);
+            foreach (var permiso in usuario.Permisos)
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                {
+                    permisos.Add(permisoSimple);
+                }
+                else if (permiso is Rol rol)
+                {
+                    // Obtener permisos simples del rol recursivamente
+                    permisos.AddRange(ObtenerPermisosSimpleDelRol(rol));
+                }
+            }
+
+            return permisos.Distinct().ToList();
         }
 
         /// <summary>
-        /// Obtiene un rol por ID
+        /// Obtiene recursivamente todos los permisos simples de un rol.
         /// </summary>
-        public Rol ObtenerRolPorId(int idRol)
+        private List<PermisoSimple> ObtenerPermisosSimpleDelRol(Rol rol)
         {
-            return _repoRoles.GetById(idRol);
-        }
+            var permisos = new List<PermisoSimple>();
 
-        /// <summary>
-        /// Obtiene un permiso por ID
-        /// </summary>
-        public PermisoSimple ObtenerPermisoPorId(int idPermiso) //?
-        {
-            return _repoPermisos.GetById(idPermiso);
-        }
+            foreach (var permiso in rol.ObtenerPermisos())
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                {
+                    permisos.Add(permisoSimple);
+                }
+                else if (permiso is Rol rolAnidado)
+                {
+                    permisos.AddRange(ObtenerPermisosSimpleDelRol(rolAnidado));
+                }
+            }
 
-        /// <summary>
-        /// Obtiene un usuario por ID
-        /// </summary>
-        public UsuarioBE ObtenerUsuarioPorId(int idUsuario) //?
-        {
-            return _usuarioMapper.ObtenerPorId(idUsuario);
-        }
-
-        /// <summary>
-        /// Genera un nuevo ID para rol
-        /// </summary>
-        public int GenerarIdRol() //?
-        {
-            var roles = _repoRoles.GetAll();
-            return roles.Any() ? roles.Max(r => r.Id) + 1 : 1;
-        }
-
-        /// <summary>
-        /// Genera un nuevo ID para permiso
-        /// </summary>
-        public int GenerarIdPermiso() //?
-        {
-            var permisos = _repoPermisos.GetAll();
-            return permisos.Any() ? permisos.Max(p => p.Id) + 1 : 1;
-        }
-
-        /// <summary>
-        /// Verifica si existe un rol con el nombre especificado
-        /// </summary>
-        public bool ExisteRolConNombre(string nombre) //?
-        {
-            return _repoRoles.GetAll().Any(r => r.Nombre == nombre);
-        }
-
-        /// <summary>
-        /// Verifica si existe un permiso con el nombre especificado
-        /// </summary>
-        public bool ExistePermisoConNombre(string nombre) //?
-        {
-            return _repoPermisos.GetAll().Any(p => p.Nombre == nombre);
-        }
-
-        /// <summary>
-        /// Verifica si un rol contiene un permiso espec铆fico
-        /// </summary>
-        public bool RolContienePermiso(int idRol, int idPermiso)
-        {
-            var rol = _repoRoles.GetById(idRol);
-            if (rol == null)
-                return false;
-
-            return rol.ObtenerPermisos().Any(p => p.Id == idPermiso);
-        }
-
-        /// <summary>
-        /// Verifica si un usuario tiene un rol espec铆fico
-        /// </summary>
-        public bool UsuarioTieneRol(int idUsuario, int idRol)
-        {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
-            if (usuario == null)
-                return false;
-
-            return usuario.Permisos.OfType<Rol>().Any(r => r.Id == idRol);
-        }
-
-        /// <summary>
-        /// Verifica si un usuario tiene un permiso directo (sin rol)
-        /// </summary>
-        public bool UsuarioTienePermisoDirecto(int idUsuario, int idPermiso)
-        {
-            var usuario = _usuarioMapper.ObtenerPorId(idUsuario);
-            if (usuario == null)
-                return false;
-
-            return usuario.Permisos.OfType<PermisoSimple>().Any(p => p.Id == idPermiso);
+            return permisos;
         }
     }
 }

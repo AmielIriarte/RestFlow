@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BE;
+using BLL;
 using Services;
 
 namespace CTRL_UI
@@ -9,10 +10,12 @@ namespace CTRL_UI
     public class CtrlMenuPrincipal
     {
         private readonly UsuarioBE _usuarioLogueado;
+        private readonly BitacoraBLL _bitacoraBLL;
 
         public CtrlMenuPrincipal(UsuarioBE usuarioLogueado)
         {
             _usuarioLogueado = usuarioLogueado ?? throw new ArgumentNullException(nameof(usuarioLogueado));
+            _bitacoraBLL = new BitacoraBLL();
         }
 
         public MenuPrincipalConfig ObtenerConfiguracion()
@@ -31,6 +34,15 @@ namespace CTRL_UI
         public string ObtenerMensajeModulo(string modulo) // TODO : Reemplazar por implementación real
         {
             return $"Acceso habilitado a {modulo}.";
+        }
+
+        /// <summary>
+        /// Registra el logout del usuario en la bitácora.
+        /// Se debe llamar antes de cerrar sesión.
+        /// </summary>
+        public void RegistrarLogout()
+        {
+            _bitacoraBLL.RegistrarLogout(_usuarioLogueado.Id, _usuarioLogueado.Nombre);
         }
 
         private string ConstruirMensajeBienvenida()
