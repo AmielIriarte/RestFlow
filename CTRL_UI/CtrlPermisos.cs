@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using BLL;
+using Mapper;
 using Services;
 
 namespace CTRL_UI
@@ -15,22 +16,60 @@ namespace CTRL_UI
     {
         private readonly UsuarioBLL _usuarioBLL;
         private readonly BitacoraBLL _bitacoraBLL;
-        private readonly UsuarioBE _usuarioAdmin;
+        private readonly UsuarioMPP _usuarioMPP;
+        private readonly XmlRepository<Rol> _repoRoles;
+        private readonly XmlRepository<PermisoSimple> _repoPermisos;
+        private UsuarioBE _usuarioAdmin;
 
-        public CtrlPermisos(UsuarioBE usuarioAdmin)
+        public CtrlPermisos()
+        {
+            _usuarioMPP = new UsuarioMPP();
+            _repoRoles = new XmlRepository<Rol>();
+            _repoPermisos = new XmlRepository<PermisoSimple>();
+        }
+
+        public CtrlPermisos(UsuarioBE usuarioAdmin) : this()
         {
             _usuarioBLL = new UsuarioBLL();
             _bitacoraBLL = new BitacoraBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
-        // ==================== GESTIÓN DE USUARIOS ====================
+        // ==================== MÉTODOS COMPATIBLES CON FORMULARIO ANTERIOR ====================
+
+        /// <summary>
+        /// Obtiene todos los usuarios del sistema (método compatible con formulario anterior).
+        /// </summary>
+        public List<UsuarioBE> ObtenerTodosUsuarios()
+        {
+            return _usuarioMPP.ObtenerTodos();
+        }
+
+        /// <summary>
+        /// Obtiene todos los roles del sistema (método compatible con formulario anterior).
+        /// </summary>
+        public List<Rol> ObtenerTodosRoles()
+        {
+            return _repoRoles.GetAll();
+        }
+
+        /// <summary>
+        /// Obtiene todos los permisos simples del sistema (método compatible con formulario anterior).
+        /// </summary>
+        public List<PermisoSimple> ObtenerTodosPermisos()
+        {
+            return _repoPermisos.GetAll();
+        }
+
+        // ==================== MÉTODOS NUEVOS PARA ABM DE USUARIOS ====================
 
         /// <summary>
         /// Obtiene todos los usuarios activos.
         /// </summary>
         public List<UsuarioBE> ObtenerUsuarios()
         {
+            if (_usuarioBLL == null)
+                return ObtenerTodosUsuarios();
             return _usuarioBLL.ObtenerActivos();
         }
 
@@ -39,6 +78,8 @@ namespace CTRL_UI
         /// </summary>
         public List<UsuarioBE> ObtenerTodosLosUsuarios()
         {
+            if (_usuarioBLL == null)
+                return ObtenerTodosUsuarios();
             return _usuarioBLL.ObtenerTodos();
         }
 
@@ -47,6 +88,9 @@ namespace CTRL_UI
         /// </summary>
         public void CrearUsuario(string nombre, string telefono, string clave, List<PermisoComponent> permisos)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             if (string.IsNullOrWhiteSpace(nombre))
                 throw new InvalidOperationException("El nombre del usuario es requerido.");
 
@@ -84,6 +128,9 @@ namespace CTRL_UI
         /// </summary>
         public void ActualizarUsuario(UsuarioBE usuario)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             if (usuario == null)
                 throw new InvalidOperationException("Usuario inválido.");
 
@@ -95,6 +142,9 @@ namespace CTRL_UI
         /// </summary>
         public void DesactivarUsuario(int usuarioId)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             _usuarioBLL.DesactivarUsuario(usuarioId, _usuarioAdmin.Id);
         }
 
@@ -103,6 +153,9 @@ namespace CTRL_UI
         /// </summary>
         public void ReactivarUsuario(int usuarioId)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             _usuarioBLL.ReactivarUsuario(usuarioId, _usuarioAdmin.Id);
         }
 
@@ -114,6 +167,9 @@ namespace CTRL_UI
         /// </summary>
         public string ObtenerClaveDesencriptada(int usuarioId)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioAdmin.Id);
         }
 
@@ -122,6 +178,9 @@ namespace CTRL_UI
         /// </summary>
         public void CambiarClave(int usuarioId, string claveActual, string claveNueva)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             if (string.IsNullOrWhiteSpace(claveNueva) || claveNueva.Length < 4)
                 throw new InvalidOperationException("La nueva contraseña debe tener al menos 4 caracteres.");
 
@@ -133,6 +192,9 @@ namespace CTRL_UI
         /// </summary>
         public void ResetearClave(int usuarioId, string claveNueva)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             if (string.IsNullOrWhiteSpace(claveNueva) || claveNueva.Length < 4)
                 throw new InvalidOperationException("La nueva contraseña debe tener al menos 4 caracteres.");
 
@@ -167,7 +229,7 @@ namespace CTRL_UI
         /// <summary>
         /// Crea un rol con los permisos especificados.
         /// </summary>
-        public Rol CrearRol(string nombreRol, List<PermisoComponent> permisos)
+        public Rol CrearRol(string nombreRol, List<PermisoComponent> permisos = null)
         {
             var rol = new Rol(nombreRol);
 
@@ -183,10 +245,171 @@ namespace CTRL_UI
         }
 
         /// <summary>
+        /// Crea un nuevo rol y lo persiste en XML.
+        /// </summary>
+        public void CrearRol(string nombreRol)
+        {
+            var rol = new Rol(nombreRol) { Id = _repoRoles.GetAll().Count > 0 ? _repoRoles.GetAll().Max(r => r.Id) + 1 : 1 };
+            _repoRoles.Add(rol);
+        }
+
+        /// <summary>
+        /// Actualiza un rol existente.
+        /// </summary>
+        public void ActualizarRol(int idRol, string nombreRol)
+        {
+            var rol = _repoRoles.GetById(idRol);
+            if (rol != null)
+            {
+                rol.Nombre = nombreRol;
+                _repoRoles.Update(rol);
+            }
+        }
+
+        /// <summary>
+        /// Elimina un rol del sistema.
+        /// </summary>
+        public void EliminarRol(int idRol)
+        {
+            _repoRoles.Delete(idRol);
+        }
+
+        /// <summary>
+        /// Crea un nuevo permiso simple.
+        /// </summary>
+        public void CrearPermiso(string nombrePermiso)
+        {
+            var permiso = new PermisoSimple(nombrePermiso) { Id = _repoPermisos.GetAll().Count > 0 ? _repoPermisos.GetAll().Max(p => p.Id) + 1 : 1 };
+            _repoPermisos.Add(permiso);
+        }
+
+        /// <summary>
+        /// Elimina un permiso del sistema.
+        /// </summary>
+        public void EliminarPermiso(int idPermiso)
+        {
+            _repoPermisos.Delete(idPermiso);
+        }
+
+        /// <summary>
+        /// Verifica si un rol contiene un permiso específico.
+        /// </summary>
+        public bool RolContienePermiso(int rolId, int permisoId)
+        {
+            var rol = _repoRoles.GetById(rolId);
+            if (rol == null) return false;
+
+            return rol.ObtenerPermisos().Any(p => p.Id == permisoId);
+        }
+
+        /// <summary>
+        /// Agrega un permiso a un rol.
+        /// </summary>
+        public void AgregarPermisoARol(int rolId, PermisoSimple permiso)
+        {
+            var rol = _repoRoles.GetById(rolId);
+            if (rol != null)
+            {
+                rol.AgregarPermiso(permiso);
+                _repoRoles.Update(rol);
+            }
+        }
+
+        /// <summary>
+        /// Elimina un permiso de un rol.
+        /// </summary>
+        public void EliminarPermisoDeRol(int rolId, PermisoSimple permiso)
+        {
+            var rol = _repoRoles.GetById(rolId);
+            if (rol != null)
+            {
+                rol.EliminarPermiso(permiso);
+                _repoRoles.Update(rol);
+            }
+        }
+
+        /// <summary>
+        /// Verifica si un usuario tiene un rol específico.
+        /// </summary>
+        public bool UsuarioTieneRol(int usuarioId, int rolId)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario == null) return false;
+
+            return usuario.Permisos.Any(p => p.Id == rolId);
+        }
+
+        /// <summary>
+        /// Asigna un rol a un usuario.
+        /// </summary>
+        public void AsignarRolAUsuario(int usuarioId, Rol rol)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario != null)
+            {
+                usuario.AgregarPermiso(rol);
+                _usuarioMPP.Actualizar(usuario);
+            }
+        }
+
+        /// <summary>
+        /// Elimina un rol de un usuario.
+        /// </summary>
+        public void EliminarRolDeUsuario(int usuarioId, Rol rol)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario != null)
+            {
+                usuario.EliminarPermiso(rol);
+                _usuarioMPP.Actualizar(usuario);
+            }
+        }
+
+        /// <summary>
+        /// Verifica si un usuario tiene un permiso directo (no a través de rol).
+        /// </summary>
+        public bool UsuarioTienePermisoDirecto(int usuarioId, int permisoId)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario == null) return false;
+
+            return usuario.Permisos.OfType<PermisoSimple>().Any(p => p.Id == permisoId);
+        }
+
+        /// <summary>
+        /// Asigna un permiso directo a un usuario.
+        /// </summary>
+        public void AsignarPermisoAUsuario(int usuarioId, PermisoSimple permiso)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario != null)
+            {
+                usuario.AgregarPermiso(permiso);
+                _usuarioMPP.Actualizar(usuario);
+            }
+        }
+
+        /// <summary>
+        /// Elimina un permiso directo de un usuario.
+        /// </summary>
+        public void EliminarPermisoDeUsuario(int usuarioId, PermisoSimple permiso)
+        {
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+            if (usuario != null)
+            {
+                usuario.EliminarPermiso(permiso);
+                _usuarioMPP.Actualizar(usuario);
+            }
+        }
+
+        /// <summary>
         /// Agrega un permiso a un usuario.
         /// </summary>
         public void AgregarPermisoAUsuario(int usuarioId, PermisoComponent permiso)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
@@ -200,6 +423,9 @@ namespace CTRL_UI
         /// </summary>
         public void QuitarPermisoDeUsuario(int usuarioId, PermisoComponent permiso)
         {
+            if (_usuarioBLL == null)
+                throw new InvalidOperationException("No hay usuario admin autenticado");
+
             var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
@@ -213,11 +439,19 @@ namespace CTRL_UI
         /// </summary>
         public List<PermisoComponent> ObtenerPermisosDelUsuario(int usuarioId)
         {
-            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
-            if (usuario == null)
+            if (_usuarioBLL == null)
+            {
+                var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
+                if (usuario == null)
+                    return new List<PermisoComponent>();
+                return usuario.Permisos;
+            }
+
+            var usr = _usuarioBLL.ObtenerPorId(usuarioId);
+            if (usr == null)
                 return new List<PermisoComponent>();
 
-            return usuario.Permisos;
+            return usr.Permisos;
         }
 
         /// <summary>
@@ -226,7 +460,7 @@ namespace CTRL_UI
         public List<PermisoSimple> ObtenerPermisosSimpleDelUsuario(int usuarioId)
         {
             var permisos = new List<PermisoSimple>();
-            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
+            var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
 
             if (usuario == null)
                 return permisos;
