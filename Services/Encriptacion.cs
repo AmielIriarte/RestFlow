@@ -1,4 +1,5 @@
 using System;
+using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -11,12 +12,20 @@ namespace Services
     /// </summary>
     public static class Encriptacion
     {
-        // Clave de encriptación (24 bytes para Triple DES)
+        // Clave de encriptación (exactamente 24 bytes para Triple DES)
         // En producción, esta debería venir de un archivo de configuración
-        private static readonly byte[] Clave = Encoding.UTF8.GetBytes("RestFlow2026SecureKeyForTripleDES12");
+        private static readonly byte[] Clave = new byte[24]
+        {
+            0x52, 0x65, 0x73, 0x74, 0x46, 0x6C, 0x6F, 0x77,  // "RestFlow" (8 bytes)
+            0x32, 0x30, 0x32, 0x36, 0x53, 0x65, 0x63, 0x75,  // "2026Secu" (8 bytes)
+            0x72, 0x65, 0x4B, 0x65, 0x79, 0x31, 0x32, 0x33   // "reKey123" (8 bytes)
+        };
 
-        // Vector de inicialización (8 bytes para Triple DES)
-        private static readonly byte[] IV = Encoding.UTF8.GetBytes("RestFlowIV");
+        // Vector de inicialización (exactamente 8 bytes para Triple DES)
+        private static readonly byte[] IV = new byte[8]
+        {
+            0x52, 0x65, 0x73, 0x74, 0x46, 0x6C, 0x6F, 0x77   // "RestFlow" (8 bytes)
+        };
 
         /// <summary>
         /// Encripta una cadena de texto usando Triple DES.
