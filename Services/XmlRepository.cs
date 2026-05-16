@@ -20,8 +20,7 @@ namespace Services
 
         public XmlRepository()
         {
-            var rutaBase = AppDomain.CurrentDomain.BaseDirectory;
-            var dataFolder = Path.Combine(rutaBase, "data");
+            string dataFolder = DirectoryManager.getDataDirectory();
 
             if (!Directory.Exists(dataFolder))
             {

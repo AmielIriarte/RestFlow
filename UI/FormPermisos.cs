@@ -193,7 +193,6 @@ namespace UI
         }
 
         // ==================== MOSTRAR DETALLES ====================
-
         private void MostrarDetallesUsuario()
         {
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();

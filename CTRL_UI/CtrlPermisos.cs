@@ -15,7 +15,6 @@ namespace CTRL_UI
     public class CtrlPermisos
     {
         private readonly UsuarioBLL _usuarioBLL;
-        private readonly BitacoraBLL _bitacoraBLL;
         private readonly UsuarioMPP _usuarioMPP;
         private readonly XmlRepository<Rol> _repoRoles;
         private readonly XmlRepository<PermisoSimple> _repoPermisos;
@@ -31,7 +30,6 @@ namespace CTRL_UI
         public CtrlPermisos(UsuarioBE usuarioAdmin) : this()
         {
             _usuarioBLL = new UsuarioBLL();
-            _bitacoraBLL = new BitacoraBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
