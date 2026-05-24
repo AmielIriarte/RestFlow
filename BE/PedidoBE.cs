@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using Services;
 
 namespace BE
 {
-    public class PedidoBE
+    public class PedidoBE : IIdentificable
     {
         public PedidoBE() { }
         public PedidoBE(object[] pO)

@@ -1,6 +1,8 @@
-﻿namespace BE
+﻿using Services;
+
+namespace BE
 {
-    public class InsumoBE
+    public class InsumoBE : IIdentificable
     {
         public int Id { get; set; }
         public string Nombre { get; set; }

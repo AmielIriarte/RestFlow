@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using BE;
+using BLL;
+
+namespace CTRL_UI
+{
+    public class CtrlPedidos
+    {
+        private readonly PedidoBLL _pedidoBLL;
+        private readonly UsuarioBE _usuarioAdmin;
+
+        public CtrlPedidos(UsuarioBE usuarioAdmin)
+        {
+            _pedidoBLL = new PedidoBLL();
+            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
+        }
+
+        public void CrearPedido(PedidoBE pedido)
+        {
+            _pedidoBLL.CrearPedido(pedido, _usuarioAdmin.Id);
+        }
+
+        public PedidoBE ObtenerPorId(int pedidoId)
+        {
+            return _pedidoBLL.ObtenerPorId(pedidoId);
+        }
+
+        public List<PedidoBE> ObtenerTodos()
+        {
+            return _pedidoBLL.ObtenerTodos();
+        }
+
+        public List<PedidoBE> ObtenerActivos()
+        {
+            return _pedidoBLL.ObtenerActivos();
+        }
+
+        public void CambiarEstado(int pedidoId, string nuevoEstado)
+        {
+            _pedidoBLL.ActualizarEstado(pedidoId, nuevoEstado, _usuarioAdmin.Id);
+        }
+
+        public decimal CalcularTotal(int pedidoId)
+        {
+            return _pedidoBLL.CalcularTotal(pedidoId);
+        }
+
+        public void Cancelar(int pedidoId)
+        {
+            _pedidoBLL.CancelarPedido(pedidoId, _usuarioAdmin.Id);
+        }
+
+        public void Completar(int pedidoId)
+        {
+            _pedidoBLL.CompletarPedido(pedidoId, _usuarioAdmin.Id);
+        }
+    }
+}

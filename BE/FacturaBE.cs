@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using Services;
 
 namespace BE
 {
-    public class FacturaBE
+    public class FacturaBE : IIdentificable
     {
 
         public FacturaBE() { }
