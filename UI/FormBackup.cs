@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
-    public partial class FormBackup : Form
+    public partial class FormBackup : FormUtils
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
         private List<BackupInfo> _listaBackups = new List<BackupInfo>();
@@ -85,7 +85,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
+                MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
             }
         }
 
@@ -101,7 +101,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al cargar backups: {ex.Message}");
+                MsgError("Error", $"Error al cargar backups: {ex.Message}");
             }
         }
 
@@ -133,7 +133,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al actualizar información: {ex.Message}");
+                MsgError("Error", $"Error al actualizar información: {ex.Message}");
             }
         }
 
@@ -151,14 +151,14 @@ namespace UI
 
                 var backupCreado = _ctrlBackup.CrearBackupNuevo(descripcion);
 
-                Utils.MsgInfo("Éxito", $"Backup creado correctamente:\n{backupCreado.Nombre}");
+                MsgInfo("Éxito", $"Backup creado correctamente:\n{backupCreado.Nombre}");
 
                 textBoxDescripcion.Clear();
                 CargarBackups();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al crear backup: {ex.Message}");
+                MsgError("Error", $"Error al crear backup: {ex.Message}");
             }
         }
 
@@ -169,7 +169,7 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    Utils.MsgError("Validación", "Debe seleccionar un backup para restaurar");
+                    MsgError("Validación", "Debe seleccionar un backup para restaurar");
                     return;
                 }
 
@@ -187,12 +187,12 @@ namespace UI
 
                 _ctrlBackup.RestaurarBackupSeleccionado(backupSeleccionado.Nombre);
 
-                Utils.MsgInfo("Éxito", "Backup restaurado correctamente");
+                MsgInfo("Éxito", "Backup restaurado correctamente");
                 CargarBackups();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al restaurar backup: {ex.Message}");
+                MsgError("Error", $"Error al restaurar backup: {ex.Message}");
             }
         }
 
@@ -203,7 +203,7 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    Utils.MsgError("Validación", "Debe seleccionar un backup para eliminar");
+                    MsgError("Validación", "Debe seleccionar un backup para eliminar");
                     return;
                 }
 
@@ -220,12 +220,12 @@ namespace UI
 
                 _ctrlBackup.EliminarBackupSeleccionado(backupSeleccionado.Nombre);
 
-                Utils.MsgInfo("Éxito", "Backup eliminado correctamente");
+                MsgInfo("Éxito", "Backup eliminado correctamente");
                 CargarBackups();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al eliminar backup: {ex.Message}");
+                MsgError("Error", $"Error al eliminar backup: {ex.Message}");
             }
         }
 
@@ -235,11 +235,11 @@ namespace UI
             try
             {
                 CargarBackups();
-                Utils.MsgInfo("Información", "Lista de backups actualizada");
+                MsgInfo("Información", "Lista de backups actualizada");
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al recargar: {ex.Message}");
+                MsgError("Error", $"Error al recargar: {ex.Message}");
             }
         }
 
@@ -250,7 +250,7 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    Utils.MsgError("Validación", "Debe seleccionar un backup");
+                    MsgError("Validación", "Debe seleccionar un backup");
                     return;
                 }
 
@@ -263,7 +263,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al mostrar archivos: {ex.Message}");
+                MsgError("Error", $"Error al mostrar archivos: {ex.Message}");
             }
         }
 
@@ -280,12 +280,12 @@ namespace UI
                 int diasRetencion = formDias.DiasSeleccionados;
                 int backupsEliminados = _ctrlBackup.LimpiarBackupsAntiguos(diasRetencion);
 
-                Utils.MsgInfo("Éxito", $"Se eliminaron {backupsEliminados} backup(s) más antiguo(s) de {diasRetencion} días");
+                MsgInfo("Éxito", $"Se eliminaron {backupsEliminados} backup(s) más antiguo(s) de {diasRetencion} días");
                 CargarBackups();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al limpiar backups antiguos: {ex.Message}");
+                MsgError("Error", $"Error al limpiar backups antiguos: {ex.Message}");
             }
         }
 

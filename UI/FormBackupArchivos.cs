@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
-    public partial class FormBackupArchivos : Form
+    public partial class FormBackupArchivos : FormUtils
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
         private List<BackupFileInfo> _archivos;
@@ -63,7 +63,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
+                MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
             }
         }
 
@@ -88,7 +88,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al cargar archivos: {ex.Message}");
+                MsgError("Error", $"Error al cargar archivos: {ex.Message}");
             }
         }
 

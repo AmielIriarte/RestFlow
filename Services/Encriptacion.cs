@@ -8,49 +8,25 @@ namespace Services
 {
     /// <summary>
     /// Gestor de encriptación reversible para contraseñas y datos sensibles.
-    /// Utiliza Triple DES (3DES) con una clave fija para encriptación y desencriptación.
+    /// Utiliza UTF-16 (Unicode).
     /// </summary>
     public static class Encriptacion
     {
-        // Clave de encriptación (exactamente 24 bytes para Triple DES)
-        // En producción, esta debería venir de un archivo de configuración
-        private static readonly byte[] Clave = new byte[24]
-        {
-            0x52, 0x65, 0x73, 0x74, 0x46, 0x6C, 0x6F, 0x77,  // "RestFlow" (8 bytes)
-            0x32, 0x30, 0x32, 0x36, 0x53, 0x65, 0x63, 0x75,  // "2026Secu" (8 bytes)
-            0x72, 0x65, 0x4B, 0x65, 0x79, 0x31, 0x32, 0x33   // "reKey123" (8 bytes)
-        };
-
-        // Vector de inicialización (exactamente 8 bytes para Triple DES)
-        private static readonly byte[] IV = new byte[8]
-        {
-            0x52, 0x65, 0x73, 0x74, 0x46, 0x6C, 0x6F, 0x77   // "RestFlow" (8 bytes)
-        };
-
         /// <summary>
-        /// Encripta una cadena de texto usando Triple DES.
+        /// Encripta una cadena de texto usando UTF-16.
         /// </summary>
-        /// <param name="textoPlano">Texto a encriptar</param>
+        /// <param name="texto">Texto a encriptar</param>
         /// <returns>Texto encriptado en Base64</returns>
-        public static string Encriptar(string textoPlano)
+        public static string Encriptar(string texto)
         {
-            if (string.IsNullOrEmpty(textoPlano))
+            if (string.IsNullOrEmpty(texto))
                 return string.Empty;
 
             try
             {
-                using (TripleDESCryptoServiceProvider tripleDesProvider = new TripleDESCryptoServiceProvider())
-                {
-                    tripleDesProvider.Mode = CipherMode.CBC;
-                    tripleDesProvider.Padding = PaddingMode.PKCS7;
-
-                    using (ICryptoTransform encryptor = tripleDesProvider.CreateEncryptor(Clave, IV))
-                    {
-                        byte[] textoBytes = Encoding.UTF8.GetBytes(textoPlano);
-                        byte[] textoEncriptado = encryptor.TransformFinalBlock(textoBytes, 0, textoBytes.Length);
-                        return Convert.ToBase64String(textoEncriptado);
-                    }
-                }
+                byte[] encrypted = Encoding.Unicode.GetBytes(texto);
+                string result = Convert.ToBase64String(encrypted);
+                return result;
             }
             catch (Exception ex)
             {
@@ -59,7 +35,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Desencripta una cadena de texto previamente encriptada con Triple DES.
+        /// Desencripta una cadena de texto previamente encriptada con UTF-16.
         /// </summary>
         /// <param name="textoEncriptado">Texto encriptado en Base64</param>
         /// <returns>Texto desencriptado en texto plano</returns>
@@ -72,15 +48,9 @@ namespace Services
             {
                 using (TripleDESCryptoServiceProvider tripleDesProvider = new TripleDESCryptoServiceProvider())
                 {
-                    tripleDesProvider.Mode = CipherMode.CBC;
-                    tripleDesProvider.Padding = PaddingMode.PKCS7;
-
-                    using (ICryptoTransform decryptor = tripleDesProvider.CreateDecryptor(Clave, IV))
-                    {
-                        byte[] textoEncriptadoBytes = Convert.FromBase64String(textoEncriptado);
-                        byte[] textoDesencriptado = decryptor.TransformFinalBlock(textoEncriptadoBytes, 0, textoEncriptadoBytes.Length);
-                        return Encoding.UTF8.GetString(textoDesencriptado);
-                    }
+                    byte[] decrypted = Convert.FromBase64String(textoEncriptado);
+                    string result = Encoding.Unicode.GetString(decrypted);
+                    return result;
                 }
             }
             catch (Exception ex)

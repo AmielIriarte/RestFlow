@@ -31,6 +31,46 @@ namespace CTRL_UI
             };
         }
 
+        /// <summary>
+        /// Obtiene lista dinámica de menús según permisos del usuario.
+        /// </summary>
+        public List<MenuItem> ObtenerMenusDinamicos()
+        {
+            var menus = new List<MenuItem>();
+
+            if (_usuarioLogueado.TienePermiso("ReservarMesa"))
+                menus.Add(new MenuItem { Nombre = "Reservas", Permiso = "ReservarMesa" });
+
+            if (_usuarioLogueado.TienePermiso("TomarPedido"))
+                menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = "TomarPedido" });
+
+            if (_usuarioLogueado.TienePermiso("GenerarFactura"))
+                menus.Add(new MenuItem { Nombre = "Facturación", Permiso = "GenerarFactura" });
+
+            if (_usuarioLogueado.TienePermiso("PrepararPedido"))
+                menus.Add(new MenuItem { Nombre = "Cocina", Permiso = "PrepararPedido" });
+
+            if (_usuarioLogueado.TienePermiso("GestionarStock"))
+                menus.Add(new MenuItem { Nombre = "Stock", Permiso = "GestionarStock" });
+
+            if (_usuarioLogueado.TienePermiso("GestionarProveedores"))
+                menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = "GestionarProveedores" });
+
+            if (_usuarioLogueado.TienePermiso("GenerarDashboard"))
+                menus.Add(new MenuItem { Nombre = "Dashboard", Permiso = "GenerarDashboard" });
+
+            if (_usuarioLogueado.TienePermiso("VerBitacora"))
+                menus.Add(new MenuItem { Nombre = "Bitácora", Permiso = "VerBitacora" });
+
+            if (_usuarioLogueado.TienePermiso("RealizarBackup"))
+                menus.Add(new MenuItem { Nombre = "Backup", Permiso = "RealizarBackup" });
+
+            if (_usuarioLogueado.TienePermiso("GestionarPermisos"))
+                menus.Add(new MenuItem { Nombre = "Permisos", Permiso = "GestionarPermisos" });
+
+            return menus.OrderBy(m => m.Nombre).ToList();
+        }
+
         public string ObtenerMensajeModulo(string modulo) // TODO : Reemplazar por implementación real
         {
             return $"Acceso habilitado a {modulo}.";
@@ -69,5 +109,11 @@ namespace CTRL_UI
         public bool MostrarCocina { get; set; }
         public bool MostrarReportes { get; set; }
         public bool MostrarPermisos { get; set; }
+    }
+
+    public class MenuItem
+    {
+        public string Nombre { get; set; }
+        public string Permiso { get; set; }
     }
 }

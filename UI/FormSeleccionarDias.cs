@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
-    public partial class FormSeleccionarDias : Form
+    public partial class FormSeleccionarDias : FormUtils
     {
         public int DiasSeleccionados { get; set; } = 1;
 

@@ -8,7 +8,7 @@ using BE;
 
 namespace UI
 {
-    public class FormMenuPrincipal : Form
+    public class FormMenuPrincipal : FormUtils
     {
         private readonly CtrlMenuPrincipal _controlador;
         private readonly UsuarioBE _usuarioLogueado;
@@ -74,7 +74,7 @@ namespace UI
 
         private void MostrarModulo(string modulo)
         {
-            Utils.MsgInfo("Módulo", _controlador.ObtenerMensajeModulo(modulo));
+            MsgInfo("Módulo", _controlador.ObtenerMensajeModulo(modulo));
         }
 
         private void AbrirFormPermisos()
@@ -87,7 +87,7 @@ namespace UI
             // Verificar que solo el administrador puede acceder
             if (!_usuarioLogueado.TienePermiso("GestionarPermisos"))
             {
-                Utils.MsgError("Acceso Denegado", "Solo administradores pueden acceder a la gestión de backups.");
+                MsgError("Acceso Denegado", "Solo administradores pueden acceder a la gestión de backups.");
                 return;
             }
 

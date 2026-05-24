@@ -5,7 +5,7 @@ using BE;
 
 namespace UI
 {
-    public partial class FormLogin : Form
+    public partial class FormLogin : FormUtils
     {
         private readonly CtrlLogin loginControl = new CtrlLogin();
 
@@ -29,13 +29,13 @@ namespace UI
                 {
                     UsuarioLogueado = usuario;
                     Logueado = true;
-                    Utils.MsgInfo("Éxito", $"Bienvenido {usuario.Nombre}");
+                    MsgInfo("Éxito", $"Bienvenido {usuario.Nombre}");
                     DialogResult = DialogResult.OK;
                     Close();
                     return;
                 }
 
-                Utils.MsgError("Error", "Usuario o clave incorrectos");
+                MsgError("Error", "Usuario o clave incorrectos");
                 textBoxClave.Clear();
                 textBoxClave.Focus();
             }

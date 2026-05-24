@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using BLL;
+using Services;
 
 namespace UI
 {
@@ -14,6 +15,8 @@ namespace UI
         {
             try
             {
+                Test();
+
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
@@ -32,6 +35,20 @@ namespace UI
             {
                 MessageBox.Show($"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private static void Test()
+        {
+            bool enable = false;
+
+            if (!enable) return;
+
+            TestFunc();
+        }
+        private static void TestFunc()
+        {
+            var pass = Encriptacion.Encriptar("Amiel1234");
+            var des = Encriptacion.Desencriptar(pass);
         }
     }
 }

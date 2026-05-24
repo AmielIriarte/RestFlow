@@ -8,7 +8,7 @@ using Services;
 
 namespace UI
 {
-    public partial class FormPermisos : Form
+    public partial class FormPermisos : FormUtils
     {
         private readonly CtrlPermisos _ctrlPermisos;
         private readonly UsuarioBE _usuarioAdmin;
@@ -32,7 +32,7 @@ namespace UI
         {
             if (!_usuarioAdmin.TienePermiso("GestionarPermisos"))
             {
-                Utils.MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
+                MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
                 this.Close();
             }
         }
@@ -41,7 +41,6 @@ namespace UI
         {
             // Usuarios
             treeViewUsuarios.NodeMouseClick += (s, e) => SeleccionarUsuario(e);
-            btnAgregarUsuario.Click += (s, e) => AgregarUsuario();
             btnModificarUsuario.Click += (s, e) => ModificarUsuario();
             btnEliminarUsuario.Click += (s, e) => EliminarUsuario();
             checkBoxEnriptarDesencriptar.CheckedChanged += (s, e) => MostrarOcultarContraseña();
@@ -82,7 +81,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al cargar datos: {ex.Message}");
+                MsgError("Error", $"Error al cargar datos: {ex.Message}");
             }
         }
 
@@ -219,7 +218,7 @@ namespace UI
                 if (_usuarioSeleccionado == null)
                 {
                     checkBoxEnriptarDesencriptar.Checked = false;
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario primero.");
+                    MsgWarning("Aviso", "Selecciona un usuario primero.");
                     return;
                 }
 
@@ -235,53 +234,19 @@ namespace UI
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
+                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
                 checkBoxEnriptarDesencriptar.Checked = false;
             }
         }
 
         // ==================== USUARIOS ====================
-
-        private void AgregarUsuario()
-        {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(textBoxNombreUsuario.Text))
-                {
-                    Utils.MsgError("Validación", "El nombre del usuario no puede estar vacío.");
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(textBoxClaveUsuario.Text) || textBoxClaveUsuario.Text.Length < 4)
-                {
-                    Utils.MsgError("Validación", "La contraseña debe tener al menos 4 caracteres.");
-                    return;
-                }
-
-                _ctrlPermisos.CrearUsuario(
-                    textBoxNombreUsuario.Text,
-                    textBox1.Text,
-                    textBoxClaveUsuario.Text,
-                    new List<PermisoComponent>()
-                );
-
-                Utils.MsgInfo("Éxito", "Usuario creado correctamente.");
-                CargarDatos();
-                LimpiarCampos();
-            }
-            catch (Exception ex)
-            {
-                Utils.MsgError("Error", $"Error al crear usuario: {ex.Message}");
-            }
-        }
-
         private void ModificarUsuario()
         {
             try
             {
                 if (_usuarioSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario para modificar.");
+                    MsgWarning("Aviso", "Selecciona un usuario para modificar.");
                     return;
                 }
 
@@ -298,13 +263,13 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarUsuario(_usuarioSeleccionado);
-                Utils.MsgInfo("Éxito", "Usuario modificado correctamente.");
+                MsgInfo("Éxito", "Usuario modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al modificar usuario: {ex.Message}");
+                MsgError("Error", $"Error al modificar usuario: {ex.Message}");
             }
         }
 
@@ -314,7 +279,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario para eliminar.");
+                    MsgWarning("Aviso", "Selecciona un usuario para eliminar.");
                     return;
                 }
 
@@ -325,37 +290,36 @@ namespace UI
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.DesactivarUsuario(_usuarioSeleccionado.Id);
-                    Utils.MsgInfo("Éxito", "Usuario desactivado correctamente.");
+                    MsgInfo("Éxito", "Usuario desactivado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al eliminar usuario: {ex.Message}");
+                MsgError("Error", $"Error al eliminar usuario: {ex.Message}");
             }
         }
 
         // ==================== ROLES ====================
-
         private void AgregarRol()
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    Utils.MsgError("Validación", "El nombre del rol no puede estar vacío.");
+                    MsgError("Validación", "El nombre del rol no puede estar vacío.");
                     return;
                 }
 
                 _ctrlPermisos.CrearRol(textBoxNombreRol.Text);
-                Utils.MsgInfo("Éxito", "Rol creado correctamente.");
+                MsgInfo("Éxito", "Rol creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al crear rol: {ex.Message}");
+                MsgError("Error", $"Error al crear rol: {ex.Message}");
             }
         }
 
@@ -365,18 +329,18 @@ namespace UI
             {
                 if (_rolSeleccionado == null || string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un rol y completa los datos.");
+                    MsgWarning("Aviso", "Selecciona un rol y completa los datos.");
                     return;
                 }
 
                 _ctrlPermisos.ActualizarRol(_rolSeleccionado.Id, textBoxNombreRol.Text);
-                Utils.MsgInfo("Éxito", "Rol modificado correctamente.");
+                MsgInfo("Éxito", "Rol modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al modificar rol: {ex.Message}");
+                MsgError("Error", $"Error al modificar rol: {ex.Message}");
             }
         }
 
@@ -386,7 +350,7 @@ namespace UI
             {
                 if (_rolSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un rol para eliminar.");
+                    MsgWarning("Aviso", "Selecciona un rol para eliminar.");
                     return;
                 }
 
@@ -397,37 +361,36 @@ namespace UI
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarRol(_rolSeleccionado.Id);
-                    Utils.MsgInfo("Éxito", "Rol eliminado correctamente.");
+                    MsgInfo("Éxito", "Rol eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al eliminar rol: {ex.Message}");
+                MsgError("Error", $"Error al eliminar rol: {ex.Message}");
             }
         }
 
         // ==================== PERMISOS ====================
-
         private void AgregarPermiso()
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
                 {
-                    Utils.MsgError("Validación", "El nombre del permiso no puede estar vacío.");
+                    MsgError("Validación", "El nombre del permiso no puede estar vacío.");
                     return;
                 }
 
                 _ctrlPermisos.CrearPermiso(textBoxNombrePermiso.Text);
-                Utils.MsgInfo("Éxito", "Permiso creado correctamente.");
+                MsgInfo("Éxito", "Permiso creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al crear permiso: {ex.Message}");
+                MsgError("Error", $"Error al crear permiso: {ex.Message}");
             }
         }
 
@@ -437,18 +400,18 @@ namespace UI
             {
                 if (_permisoSeleccionado == null || string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un permiso y completa los datos.");
+                    MsgWarning("Aviso", "Selecciona un permiso y completa los datos.");
                     return;
                 }
 
                 _permisoSeleccionado.Nombre = textBoxNombrePermiso.Text;
-                Utils.MsgInfo("Éxito", "Permiso modificado correctamente.");
+                MsgInfo("Éxito", "Permiso modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al modificar permiso: {ex.Message}");
+                MsgError("Error", $"Error al modificar permiso: {ex.Message}");
             }
         }
 
@@ -458,7 +421,7 @@ namespace UI
             {
                 if (_permisoSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un permiso para eliminar.");
+                    MsgWarning("Aviso", "Selecciona un permiso para eliminar.");
                     return;
                 }
 
@@ -469,14 +432,14 @@ namespace UI
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarPermiso(_permisoSeleccionado.Id);
-                    Utils.MsgInfo("Éxito", "Permiso eliminado correctamente.");
+                    MsgInfo("Éxito", "Permiso eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al eliminar permiso: {ex.Message}");
+                MsgError("Error", $"Error al eliminar permiso: {ex.Message}");
             }
         }
 
@@ -488,18 +451,18 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _rolSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
                     return;
                 }
 
                 _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                Utils.MsgInfo("Éxito", $"Rol asignado correctamente.");
+                MsgInfo("Éxito", $"Rol asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al asignar rol: {ex.Message}");
+                MsgError("Error", $"Error al asignar rol: {ex.Message}");
             }
         }
 
@@ -509,18 +472,18 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _rolSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
                     return;
                 }
 
                 _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                Utils.MsgInfo("Éxito", "Rol quitado correctamente.");
+                MsgInfo("Éxito", "Rol quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al quitar rol: {ex.Message}");
+                MsgError("Error", $"Error al quitar rol: {ex.Message}");
             }
         }
 
@@ -530,18 +493,18 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _permisoSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
                     return;
                 }
 
                 _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
-                Utils.MsgInfo("Éxito", "Permiso asignado correctamente.");
+                MsgInfo("Éxito", "Permiso asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al asignar permiso: {ex.Message}");
+                MsgError("Error", $"Error al asignar permiso: {ex.Message}");
             }
         }
 
@@ -551,18 +514,18 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _permisoSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
                     return;
                 }
 
                 _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
-                Utils.MsgInfo("Éxito", "Permiso quitado correctamente.");
+                MsgInfo("Éxito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al quitar permiso: {ex.Message}");
+                MsgError("Error", $"Error al quitar permiso: {ex.Message}");
             }
         }
 
@@ -572,18 +535,18 @@ namespace UI
             {
                 if (_rolSeleccionado == null || _permisoSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un rol y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un rol y un permiso.");
                     return;
                 }
 
                 _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado);
-                Utils.MsgInfo("Éxito", "Permiso asociado correctamente.");
+                MsgInfo("Éxito", "Permiso asociado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al asociar permiso: {ex.Message}");
+                MsgError("Error", $"Error al asociar permiso: {ex.Message}");
             }
         }
 
@@ -593,18 +556,18 @@ namespace UI
             {
                 if (_rolSeleccionado == null || _permisoSeleccionado == null)
                 {
-                    Utils.MsgWarning("Aviso", "Selecciona un rol y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un rol y un permiso.");
                     return;
                 }
 
                 _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado);
-                Utils.MsgInfo("Éxito", "Permiso quitado correctamente.");
+                MsgInfo("Éxito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
             catch (Exception ex)
             {
-                Utils.MsgError("Error", $"Error al quitar permiso: {ex.Message}");
+                MsgError("Error", $"Error al quitar permiso: {ex.Message}");
             }
         }
 
