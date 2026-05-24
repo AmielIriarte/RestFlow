@@ -14,10 +14,18 @@ namespace UI
         private readonly UsuarioBE _usuarioLogueado;
         private readonly MenuStrip _menuStrip = new MenuStrip();
         private readonly ToolStripMenuItem menuReservas = new ToolStripMenuItem("Reservas");
+        private readonly ToolStripMenuItem menuClientes = new ToolStripMenuItem("Clientes");
         private readonly ToolStripMenuItem menuFacturacion = new ToolStripMenuItem("Facturación");
+        private readonly ToolStripMenuItem menuPagos = new ToolStripMenuItem("Pagos");
+        private readonly ToolStripMenuItem menuMesas = new ToolStripMenuItem("Mesas");
+        private readonly ToolStripMenuItem menuPedidos = new ToolStripMenuItem("Pedidos");
         private readonly ToolStripMenuItem menuCocina = new ToolStripMenuItem("Cocina");
+        private readonly ToolStripMenuItem menuStock = new ToolStripMenuItem("Stock");
+        private readonly ToolStripMenuItem menuInsumos = new ToolStripMenuItem("Insumos");
+        private readonly ToolStripMenuItem menuProveedores = new ToolStripMenuItem("Proveedores");
+        private readonly ToolStripMenuItem menuOrdenesCompra = new ToolStripMenuItem("Órdenes de Compra");
         private readonly ToolStripMenuItem menuReportes = new ToolStripMenuItem("Reportes");
-        private readonly ToolStripMenuItem menuPermisos = new ToolStripMenuItem("Permisos");
+        private readonly ToolStripMenuItem menuAdministracion = new ToolStripMenuItem("Administración");
         private readonly ToolStripMenuItem menuBackups = new ToolStripMenuItem("Backups");
         private readonly ToolStripMenuItem menuSalir = new ToolStripMenuItem("Salir");
         private readonly Label lblBienvenida = new Label();
@@ -39,19 +47,35 @@ namespace UI
             _menuStrip.Items.AddRange(new ToolStripItem[]
             {
                 menuReservas,
+                menuClientes,
                 menuFacturacion,
+                menuPagos,
+                menuMesas,
+                menuPedidos,
                 menuCocina,
+                menuStock,
+                menuInsumos,
+                menuProveedores,
+                menuOrdenesCompra,
                 menuReportes,
-                menuPermisos,
+                menuAdministracion,
                 menuBackups,
                 menuSalir
             });
 
-            menuReservas.Click += (_, _) => MostrarModulo("Reservas");
-            menuFacturacion.Click += (_, _) => MostrarModulo("Facturación");
-            menuCocina.Click += (_, _) => MostrarModulo("Cocina");
-            menuReportes.Click += (_, _) => MostrarModulo("Reportes");
-            menuPermisos.Click += (_, _) => AbrirFormPermisos();
+            menuReservas.Click += (_, _) => new FormReservas(_usuarioLogueado).ShowDialog(this);
+            menuClientes.Click += (_, _) => new FormClientes(_usuarioLogueado).ShowDialog(this);
+            menuFacturacion.Click += (_, _) => new FormFacturacion(_usuarioLogueado).ShowDialog(this);
+            menuPagos.Click += (_, _) => new FormPagos(_usuarioLogueado).ShowDialog(this);
+            menuMesas.Click += (_, _) => new FormMesas(_usuarioLogueado).ShowDialog(this);
+            menuPedidos.Click += (_, _) => new FormPedidos(_usuarioLogueado).ShowDialog(this);
+            menuCocina.Click += (_, _) => new FormCocina(_usuarioLogueado).ShowDialog(this);
+            menuStock.Click += (_, _) => new FormStock(_usuarioLogueado).ShowDialog(this);
+            menuInsumos.Click += (_, _) => new FormInsumos(_usuarioLogueado).ShowDialog(this);
+            menuProveedores.Click += (_, _) => new FormProveedores(_usuarioLogueado).ShowDialog(this);
+            menuOrdenesCompra.Click += (_, _) => new FormOrdenesCompra(_usuarioLogueado).ShowDialog(this);
+            menuReportes.Click += (_, _) => new FormReportes(_usuarioLogueado).ShowDialog(this);
+            menuAdministracion.Click += (_, _) => new FormAdministracion(_usuarioLogueado).ShowDialog(this);
             menuBackups.Click += (_, _) => AbrirFormBackups();
             menuSalir.Click += (_, _) => Close();
 
@@ -98,14 +122,26 @@ namespace UI
         {
             var config = _controlador.ObtenerConfiguracion();
 
-            menuReservas.Visible = config.MostrarReservas;
-            menuFacturacion.Visible = config.MostrarFacturacion;
-            menuCocina.Visible = config.MostrarCocina;
-            menuReportes.Visible = config.MostrarReportes;
-            menuPermisos.Visible = config.MostrarPermisos;
+            menuReservas.Visible = TieneAlguno("ConsultarDisponibilidadMesas", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva");
+            menuClientes.Visible = TieneAlguno("RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente");
+            menuFacturacion.Visible = TieneAlguno("GenerarFactura", "AplicarDescuentos", "EmitirFactura");
+            menuPagos.Visible = TieneAlguno("RegistrarPago", "ValidarTransaccion", "EmitirRecibo");
+            menuMesas.Visible = TieneAlguno("OcuparMesa", "LiberarMesa", "ConsultarEstadoMesas");
+            menuPedidos.Visible = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidos");
+            menuCocina.Visible = TieneAlguno("ConsultarPedidosCocinero", "PreparerPedido", "FinalizarPedido");
+            menuStock.Visible = TieneAlguno("DescontarInsumos", "ConsultarStock", "GestionarAlertas");
+            menuInsumos.Visible = TieneAlguno("RegistrarInsumo", "IngresarInsumo", "ActualizarInsumo");
+            menuProveedores.Visible = TieneAlguno("RegistrarProveedor", "ConsultarProveedores", "ModificarProveedor");
+            menuOrdenesCompra.Visible = TieneAlguno("GenerarOrdenCompra", "EnviarOrdenProveedor", "RecibirMercaderia");
+            menuReportes.Visible = TieneAlguno("GenerarReporteVentas", "GenerarReporteStock", "GenerarReporteFinanciero", "GenerarReportePedidos");
+            menuAdministracion.Visible = TieneAlguno("GestionarPermisos", "GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema");
 
-            // Solo mostrar Backups si es administrador
             menuBackups.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
+        }
+
+        private bool TieneAlguno(params string[] permisos)
+        {
+            return permisos.Any(p => _usuarioLogueado.TienePermiso(p));
         }
     }
 }
