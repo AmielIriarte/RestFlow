@@ -1,25 +1,22 @@
-﻿using BE;
-using Services;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using BE;
+using Services;
 
 namespace Mapper
 {
     public class ClienteMPP
     {
-        //public void Eliminar(ClienteBE clienteAEliminar)
-        //{
-        //    // 1. Cargar la "DB" completa a memoria (Lista de BEs)
-        //    List<ClienteBE> lista = XmlManager<ClienteBE>.LeerLista() ?? new List<ClienteBE>();
+        private readonly XmlRepository<ClienteBE> _repository;
 
-        //    // 2. Buscar y quitar de la lista usando el Id
-        //    lista.RemoveAll(x => x.Id == clienteAEliminar.Id);
+        public ClienteMPP()
+        {
+            _repository = new XmlRepository<ClienteBE>();
+        }
 
-        //    // 3. Persistir la lista actualizada (sobrescribir el XML)
-        //    XmlManager<ClienteBE>.GuardarLista(lista);
-        //}
+        public void Crear(ClienteBE cliente) => _repository.Add(cliente);
+        public void Actualizar(ClienteBE cliente) => _repository.Update(cliente);
+        public void Eliminar(int id) => _repository.Delete(id);
+        public ClienteBE ObtenerPorId(int id) => _repository.GetById(id);
+        public List<ClienteBE> ObtenerTodos() => _repository.GetAll();
     }
 }

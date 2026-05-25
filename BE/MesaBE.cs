@@ -1,6 +1,8 @@
-﻿namespace BE
+﻿using Services;
+
+namespace BE
 {
-    public class MesaBE
+    public class MesaBE : IIdentificable
     {
         public MesaBE() { }
         public MesaBE(object[] pO)

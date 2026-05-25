@@ -1,8 +1,9 @@
 ﻿using System;
+using Services;
 
 namespace BE
 {
-    public class ReservaBE
+    public class ReservaBE : IIdentificable
     {
         public ReservaBE() { }
         public ReservaBE(object[] pO)

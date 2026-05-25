@@ -26,6 +26,7 @@ namespace UI
         private readonly ToolStripMenuItem menuOrdenesCompra = new ToolStripMenuItem("Órdenes de Compra");
         private readonly ToolStripMenuItem menuReportes = new ToolStripMenuItem("Reportes");
         private readonly ToolStripMenuItem menuAdministracion = new ToolStripMenuItem("Administración");
+        private readonly ToolStripMenuItem menuPermisos = new ToolStripMenuItem("Permisos");
         private readonly ToolStripMenuItem menuBackups = new ToolStripMenuItem("Backups");
         private readonly ToolStripMenuItem menuSalir = new ToolStripMenuItem("Salir");
         private readonly Label lblBienvenida = new Label();
@@ -59,6 +60,7 @@ namespace UI
                 menuOrdenesCompra,
                 menuReportes,
                 menuAdministracion,
+                menuPermisos,
                 menuBackups,
                 menuSalir
             });
@@ -76,6 +78,7 @@ namespace UI
             menuOrdenesCompra.Click += (_, _) => new FormOrdenesCompra(_usuarioLogueado).ShowDialog(this);
             menuReportes.Click += (_, _) => new FormReportes(_usuarioLogueado).ShowDialog(this);
             menuAdministracion.Click += (_, _) => new FormAdministracion(_usuarioLogueado).ShowDialog(this);
+            menuPermisos.Click += (_, _) => new FormPermisos(_usuarioLogueado).ShowDialog(this);
             menuBackups.Click += (_, _) => AbrirFormBackups();
             menuSalir.Click += (_, _) => Close();
 
@@ -134,8 +137,8 @@ namespace UI
             menuProveedores.Visible = TieneAlguno("RegistrarProveedor", "ConsultarProveedores", "ModificarProveedor");
             menuOrdenesCompra.Visible = TieneAlguno("GenerarOrdenCompra", "EnviarOrdenProveedor", "RecibirMercaderia");
             menuReportes.Visible = TieneAlguno("GenerarReporteVentas", "GenerarReporteStock", "GenerarReporteFinanciero", "GenerarReportePedidos");
-            menuAdministracion.Visible = TieneAlguno("GestionarPermisos", "GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema");
-
+            menuAdministracion.Visible = TieneAlguno("GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema");
+            menuPermisos.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
             menuBackups.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
         }
 
