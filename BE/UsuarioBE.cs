@@ -1,4 +1,5 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Services;
@@ -67,7 +68,48 @@ namespace BE
 
         public bool TienePermiso(string nombrePermiso)
         {
+            // Recorre todos los permisos del usuario (roles y permisos simples)
             return Permisos.Any(p => p.TienePermiso(nombrePermiso));
+        }
+
+        /// <summary>
+        /// Obtiene todos los permisos simples del usuario (recursivamente desde roles y permisos directos).
+        /// </summary>
+        public List<string> ObtenerTodosPermisosSimples()
+        {
+            var permisosSimples = new List<string>();
+
+            foreach (var permiso in Permisos)
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                {
+                    permisosSimples.Add(permisoSimple.Nombre);
+                }
+                else if (permiso is Rol rol)
+                {
+                    ObtenerPermisosSimplesDe(rol, permisosSimples);
+                }
+            }
+
+            return permisosSimples.Distinct().ToList();
+        }
+
+        /// <summary>
+        /// Recursivamente obtiene permisos simples de un rol.
+        /// </summary>
+        private void ObtenerPermisosSimplesDe(Rol rol, List<string> permisosSimples)
+        {
+            foreach (var permiso in rol.ObtenerPermisos())
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                {
+                    permisosSimples.Add(permisoSimple.Nombre);
+                }
+                else if (permiso is Rol rolAnidado)
+                {
+                    ObtenerPermisosSimplesDe(rolAnidado, permisosSimples);
+                }
+            }
         }
 
         public void AgregarPermiso(PermisoComponent permiso)
