@@ -125,21 +125,21 @@ namespace UI
         {
             var config = _controlador.ObtenerConfiguracion();
 
-            menuReservas.Visible = TieneAlguno("ConsultarDisponibilidad", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva", "RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente");
-            menuClientes.Visible = TieneAlguno("RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente");
-            menuFacturacion.Visible = TieneAlguno("GenerarFactura", "AplicarDescuentos", "EmitirFactura");
-            menuPagos.Visible = TieneAlguno("RegistrarPago", "ValidarTransaccion", "EmitirRecibo");
-            menuMesas.Visible = TieneAlguno("OcuparMesa", "LiberarMesa", "ConsultarEstadoMesas");
-            menuPedidos.Visible = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidosOperativo");
-            menuCocina.Visible = TieneAlguno("ConsultarPedidosCocinero", "PreparerPedido", "FinalizarPedido");
-            menuStock.Visible = TieneAlguno("DescontarInsumos", "ConsultarStock", "GestionarAlertas");
-            menuInsumos.Visible = TieneAlguno("RegistrarInsumo", "IngresarInsumo", "ActualizarInsumo");
-            menuProveedores.Visible = TieneAlguno("RegistrarProveedor", "ConsultarProveedores", "ModificarProveedor");
-            menuOrdenesCompra.Visible = TieneAlguno("GenerarOrdenCompra", "EnviarOrdenProveedor", "RecibirMercaderia");
-            menuReportes.Visible = TieneAlguno("GenerarReporteVentas", "GenerarReporteStock", "GenerarReporteFinanciero", "GenerarReportePedidos");
-            menuAdministracion.Visible = TieneAlguno("GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema");
-            menuPermisos.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
-            menuBackups.Visible = _usuarioLogueado.TienePermiso("GestionarPermisos");
+            menuReservas.Visible = config.MostrarReservas;
+            menuClientes.Visible = config.MostrarClientes;
+            menuFacturacion.Visible = config.MostrarFacturacion;
+            menuPagos.Visible = config.MostrarPagos;
+            menuMesas.Visible = config.MostrarMesas;
+            menuPedidos.Visible = config.MostrarPedidos;
+            menuCocina.Visible = config.MostrarCocina;
+            menuStock.Visible = config.MostrarStock;
+            menuInsumos.Visible = config.MostrarInsumos;
+            menuProveedores.Visible = config.MostrarProveedores;
+            menuOrdenesCompra.Visible = config.MostrarOrdenesCompra;
+            menuReportes.Visible = config.MostrarReportes;
+            menuAdministracion.Visible = config.MostrarAdministracion;
+            menuPermisos.Visible = config.MostrarPermisos;
+            menuBackups.Visible = config.MostrarBackups;
         }
 
         private bool TieneAlguno(params string[] permisos)

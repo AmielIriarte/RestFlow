@@ -69,7 +69,7 @@ namespace BE
         public bool TienePermiso(string nombrePermiso)
         {
             // Recorre todos los permisos del usuario (roles y permisos simples)
-            return Permisos.Any(p => p.TienePermiso(nombrePermiso));
+            return ObtenerTodosPermisosSimples().Any(p => p == nombrePermiso);
         }
 
         /// <summary>

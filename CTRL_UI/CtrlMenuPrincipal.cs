@@ -23,12 +23,27 @@ namespace CTRL_UI
             return new MenuPrincipalConfig
             {
                 MensajeBienvenida = ConstruirMensajeBienvenida(),
-                MostrarReservas = _usuarioLogueado.TienePermiso("ReservarMesa"),
-                MostrarFacturacion = _usuarioLogueado.TienePermiso("GenerarFactura"),
-                MostrarCocina = _usuarioLogueado.TienePermiso("PrepararPedido"),
-                MostrarReportes = _usuarioLogueado.TienePermiso("GenerarReporteFinanciero"),
-                MostrarPermisos = _usuarioLogueado.TienePermiso("GestionarPermisos")
+                MostrarReservas = TieneAlguno("ConsultarDisponibilidad", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva", "RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente"),
+                MostrarClientes = TieneAlguno("RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente"),
+                MostrarFacturacion = TieneAlguno("GenerarFactura", "AplicarDescuentos", "EmitirFactura"),
+                MostrarPagos = TieneAlguno("RegistrarPago", "ValidarTransaccion", "EmitirRecibo"),
+                MostrarMesas = TieneAlguno("OcuparMesa", "LiberarMesa", "ConsultarEstadoMesas"),
+                MostrarPedidos = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidosOperativo"),
+                MostrarCocina = TieneAlguno("ConsultarPedidosCocinero", "PreparerPedido", "FinalizarPedido"),
+                MostrarStock = TieneAlguno("DescontarInsumos", "ConsultarStock", "GestionarAlertas"),
+                MostrarInsumos = TieneAlguno("RegistrarInsumo", "IngresarInsumo", "ActualizarInsumo"),
+                MostrarProveedores = TieneAlguno("RegistrarProveedor", "ConsultarProveedores", "ModificarProveedor"),
+                MostrarOrdenesCompra = TieneAlguno("GenerarOrdenCompra", "EnviarOrdenProveedor", "RecibirMercaderia"),
+                MostrarReportes = TieneAlguno("GenerarReporteVentas", "GenerarReporteStock", "GenerarReporteFinanciero", "GenerarReportePedidos"),
+                MostrarAdministracion = TieneAlguno("GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema"),
+                MostrarPermisos = _usuarioLogueado.TienePermiso("GestionarPermisos"),
+                MostrarBackups = _usuarioLogueado.TienePermiso("GestionarPermisos")
             };
+        }
+
+        private bool TieneAlguno(params string[] permisos)
+        {
+            return permisos.Any(p => _usuarioLogueado.TienePermiso(p));
         }
 
         /// <summary>
@@ -105,10 +120,20 @@ namespace CTRL_UI
     {
         public string MensajeBienvenida { get; set; } = string.Empty;
         public bool MostrarReservas { get; set; }
+        public bool MostrarClientes { get; set; }
         public bool MostrarFacturacion { get; set; }
+        public bool MostrarPagos { get; set; }
+        public bool MostrarMesas { get; set; }
+        public bool MostrarPedidos { get; set; }
         public bool MostrarCocina { get; set; }
+        public bool MostrarStock { get; set; }
+        public bool MostrarInsumos { get; set; }
+        public bool MostrarProveedores { get; set; }
+        public bool MostrarOrdenesCompra { get; set; }
         public bool MostrarReportes { get; set; }
+        public bool MostrarAdministracion { get; set; }
         public bool MostrarPermisos { get; set; }
+        public bool MostrarBackups { get; set; }
     }
 
     public class MenuItem
