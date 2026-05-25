@@ -208,19 +208,73 @@ namespace CTRL_UI
         {
             return new List<PermisoSimple>
             {
-                new PermisoSimple("GestionarUsuarios") { Id = 1 },
-                new PermisoSimple("GestionarPermisos") { Id = 2 },
-                new PermisoSimple("RealizarBackup") { Id = 3 },
-                new PermisoSimple("RealizarRestore") { Id = 4 },
-                new PermisoSimple("VerBitacora") { Id = 5 },
-                new PermisoSimple("TomarPedido") { Id = 6 },
-                new PermisoSimple("PrepararPedido") { Id = 7 },
-                new PermisoSimple("GenerarFactura") { Id = 8 },
-                new PermisoSimple("GenerarDashboard") { Id = 9 },
-                new PermisoSimple("GestionarStock") { Id = 10 },
-                new PermisoSimple("GestionarProveedores") { Id = 11 },
-                new PermisoSimple("ReservarMesa") { Id = 12 },
-                new PermisoSimple("GestionarClientes") { Id = 13 }
+                // GESTIÓN DE RESERVAS
+                new PermisoSimple("ConsultarDisponibilidad") { Id = 1 },
+                new PermisoSimple("RegistrarReserva") { Id = 2 },
+                new PermisoSimple("ModificarReserva") { Id = 3 },
+                new PermisoSimple("CancelarReserva") { Id = 4 },
+                new PermisoSimple("ConfirmarReserva") { Id = 5 },
+                new PermisoSimple("RegistrarCliente") { Id = 6 },
+                new PermisoSimple("ModificarCliente") { Id = 7 },
+                new PermisoSimple("ConsultarHistorialCliente") { Id = 8 },
+
+                // GESTIÓN DE VENTAS Y FACTURACIÓN - Facturación
+                new PermisoSimple("GenerarFactura") { Id = 9 },
+                new PermisoSimple("AplicarDescuentos") { Id = 10 },
+                new PermisoSimple("EmitirFactura") { Id = 11 },
+
+                // GESTIÓN DE VENTAS Y FACTURACIÓN - Pagos
+                new PermisoSimple("RegistrarPago") { Id = 12 },
+                new PermisoSimple("ValidarTransaccion") { Id = 13 },
+                new PermisoSimple("EmitirRecibo") { Id = 14 },
+
+                // GESTIÓN OPERATIVA - Mesas
+                new PermisoSimple("OcuparMesa") { Id = 15 },
+                new PermisoSimple("LiberarMesa") { Id = 16 },
+                new PermisoSimple("ConsultarEstadoMesas") { Id = 17 },
+
+                // GESTIÓN OPERATIVA - Pedidos
+                new PermisoSimple("RegistrarPedido") { Id = 18 },
+                new PermisoSimple("EntregarPedido") { Id = 19 },
+                new PermisoSimple("ConsultarPedidosOperativo") { Id = 20 },
+
+                // GESTIÓN OPERATIVA - Cocina
+                new PermisoSimple("ConsultarPedidosCocinero") { Id = 21 },
+                new PermisoSimple("PreparerPedido") { Id = 22 },
+                new PermisoSimple("FinalizarPedido") { Id = 23 },
+
+                // GESTIÓN DE INVENTARIO - Control de Stock
+                new PermisoSimple("DescontarInsumos") { Id = 24 },
+                new PermisoSimple("ConsultarStock") { Id = 25 },
+                new PermisoSimple("GestionarAlertas") { Id = 26 },
+
+                // GESTIÓN DE INVENTARIO - Gestión de Insumos
+                new PermisoSimple("RegistrarInsumo") { Id = 27 },
+                new PermisoSimple("IngresarInsumo") { Id = 28 },
+                new PermisoSimple("ActualizarInsumo") { Id = 29 },
+
+                // GESTIÓN DE INVENTARIO - Proveedores
+                new PermisoSimple("RegistrarProveedor") { Id = 30 },
+                new PermisoSimple("ConsultarProveedores") { Id = 31 },
+                new PermisoSimple("ModificarProveedor") { Id = 32 },
+
+                // GESTIÓN DE INVENTARIO - Órdenes de Compra
+                new PermisoSimple("GenerarOrdenCompra") { Id = 33 },
+                new PermisoSimple("EnviarOrdenProveedor") { Id = 34 },
+                new PermisoSimple("RecibirMercaderia") { Id = 35 },
+
+                // GESTIÓN DE REPORTES
+                new PermisoSimple("GenerarReporteVentas") { Id = 36 },
+                new PermisoSimple("GenerarReporteStock") { Id = 37 },
+                new PermisoSimple("GenerarReporteFinanciero") { Id = 38 },
+                new PermisoSimple("GenerarReportePedidos") { Id = 39 },
+
+                // GESTIÓN DE ADMINISTRACIÓN Y SISTEMA
+                new PermisoSimple("GestionarPermisos") { Id = 40 },
+                new PermisoSimple("GestionarRoles") { Id = 41 },
+                new PermisoSimple("GestionarUsuarios") { Id = 42 },
+                new PermisoSimple("VerRegistrosAuditoria") { Id = 43 },
+                new PermisoSimple("ConfigurarSistema") { Id = 44 }
             };
         }
 

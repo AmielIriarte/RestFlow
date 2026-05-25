@@ -125,12 +125,12 @@ namespace UI
         {
             var config = _controlador.ObtenerConfiguracion();
 
-            menuReservas.Visible = TieneAlguno("ConsultarDisponibilidadMesas", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva");
+            menuReservas.Visible = TieneAlguno("ConsultarDisponibilidad", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva", "RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente");
             menuClientes.Visible = TieneAlguno("RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente");
             menuFacturacion.Visible = TieneAlguno("GenerarFactura", "AplicarDescuentos", "EmitirFactura");
             menuPagos.Visible = TieneAlguno("RegistrarPago", "ValidarTransaccion", "EmitirRecibo");
             menuMesas.Visible = TieneAlguno("OcuparMesa", "LiberarMesa", "ConsultarEstadoMesas");
-            menuPedidos.Visible = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidos");
+            menuPedidos.Visible = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidosOperativo");
             menuCocina.Visible = TieneAlguno("ConsultarPedidosCocinero", "PreparerPedido", "FinalizarPedido");
             menuStock.Visible = TieneAlguno("DescontarInsumos", "ConsultarStock", "GestionarAlertas");
             menuInsumos.Visible = TieneAlguno("RegistrarInsumo", "IngresarInsumo", "ActualizarInsumo");
