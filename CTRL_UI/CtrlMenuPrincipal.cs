@@ -23,35 +23,20 @@ namespace CTRL_UI
             return new MenuPrincipalConfig
             {
                 MensajeBienvenida = ConstruirMensajeBienvenida(),
-                // Gestión de Reservas (1-5) + Recepción (6-8)
-                MostrarReservas = TieneAlguno("ConsultarDisponibilidad", "RegistrarReserva", "ModificarReserva", "CancelarReserva", "ConfirmarReserva", "RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente"),
-                // Recepción (6-8)
-                MostrarClientes = TieneAlguno("RegistrarCliente", "ModificarCliente", "ConsultarHistorialCliente"),
-                // Facturación (9-11)
-                MostrarFacturacion = TieneAlguno("GenerarFactura", "AplicarDescuentos", "EmitirFactura"),
-                // Pagos (12-14)
-                MostrarPagos = TieneAlguno("RegistrarPago", "ValidarTransaccion", "EmitirRecibo"),
-                // Mesas (15-17)
-                MostrarMesas = TieneAlguno("OcuparMesa", "LiberarMesa", "ConsultarEstadoMesas"),
-                // Pedidos (18-20)
-                MostrarPedidos = TieneAlguno("RegistrarPedido", "EntregarPedido", "ConsultarPedidosOperativo"),
-                // Cocina (21-23)
-                MostrarCocina = TieneAlguno("ConsultarPedidosCocinero", "PreparerPedido", "FinalizarPedido"),
-                // Stock (24-26)
-                MostrarStock = TieneAlguno("DescontarInsumos", "ConsultarStock", "GestionarAlertas"),
-                // Insumos (27-29)
-                MostrarInsumos = TieneAlguno("RegistrarInsumo", "IngresarInsumo", "ActualizarInsumo"),
-                // Proveedores (30-32)
-                MostrarProveedores = TieneAlguno("RegistrarProveedor", "ConsultarProveedores", "ModificarProveedor"),
-                // Órdenes de Compra (33-35)
-                MostrarOrdenesCompra = TieneAlguno("GenerarOrdenCompra", "EnviarOrdenProveedor", "RecibirMercaderia"),
-                // Reportes (36-39)
-                MostrarReportes = TieneAlguno("GenerarReporteVentas", "GenerarReporteStock", "GenerarReporteFinanciero", "GenerarReportePedidos"),
-                // Administración (40-44)
-                MostrarAdministracion = TieneAlguno("GestionarRoles", "GestionarUsuarios", "VerRegistrosAuditoria", "ConfigurarSistema"),
-                // Permisos (40)
+                MostrarReservas = _usuarioLogueado.TienePermiso("ReservarMesa"),
+                MostrarClientes = _usuarioLogueado.TienePermiso("GestionarClientes"),
+                MostrarFacturacion = _usuarioLogueado.TienePermiso("GenerarFactura"),
+                MostrarPagos = _usuarioLogueado.TienePermiso("GenerarFactura"),
+                MostrarMesas = _usuarioLogueado.TienePermiso("ReservarMesa"),
+                MostrarPedidos = _usuarioLogueado.TienePermiso("TomarPedido"),
+                MostrarCocina = _usuarioLogueado.TienePermiso("PrepararPedido"),
+                MostrarStock = _usuarioLogueado.TienePermiso("GestionarStock"),
+                MostrarInsumos = _usuarioLogueado.TienePermiso("GestionarStock"),
+                MostrarProveedores = _usuarioLogueado.TienePermiso("GestionarProveedores"),
+                MostrarOrdenesCompra = _usuarioLogueado.TienePermiso("GestionarProveedores"),
+                MostrarReportes = _usuarioLogueado.TienePermiso("GenerarDashboard"),
+                MostrarAdministracion = _usuarioLogueado.TienePermiso("GestionarPermisos"),
                 MostrarPermisos = _usuarioLogueado.TienePermiso("GestionarPermisos"),
-                // Backups (dentro de admin)
                 MostrarBackups = _usuarioLogueado.TienePermiso("GestionarPermisos")
             };
         }
