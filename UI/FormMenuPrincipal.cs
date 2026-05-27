@@ -1,4 +1,5 @@
 using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -36,11 +37,12 @@ namespace UI
             _usuarioLogueado = usuario;
             _controlador = new CtrlMenuPrincipal(usuario);
 
-            InicializarVista();
+            InitializeComponent();
             ConfigurarMenuSegunPermisos();
+            lblBienvenida.Text = _controlador.ObtenerConfiguracion().MensajeBienvenida;
         }
 
-        private void InicializarVista()
+        private void InitializeComponent()
         {
             SuspendLayout();
 
@@ -85,7 +87,6 @@ namespace UI
             lblBienvenida.Dock = DockStyle.Fill;
             lblBienvenida.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
             lblBienvenida.TextAlign = ContentAlignment.MiddleCenter;
-            lblBienvenida.Text = _controlador.ObtenerConfiguracion().MensajeBienvenida;
 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
