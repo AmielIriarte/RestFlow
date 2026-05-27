@@ -63,15 +63,15 @@ namespace UI
             _txtObservaciones.Left = 310; _txtObservaciones.Top = 52; _txtObservaciones.Width = 500;
 
             _btnRegistrar.Text = "Registrar"; _btnRegistrar.Left = 20; _btnRegistrar.Top = 90; _btnRegistrar.Width = 100;
-            _btnRegistrar.Click += (s, e) => RegistrarReserva();
+            _btnRegistrar.Click += BtnRegistrar_Click;
             _btnModificar.Text = "Modificar"; _btnModificar.Left = 130; _btnModificar.Top = 90; _btnModificar.Width = 100;
-            _btnModificar.Click += (s, e) => ModificarReserva();
+            _btnModificar.Click += BtnModificar_Click;
             _btnCancelar.Text = "Cancelar"; _btnCancelar.Left = 240; _btnCancelar.Top = 90; _btnCancelar.Width = 100;
-            _btnCancelar.Click += (s, e) => CancelarReserva();
+            _btnCancelar.Click += BtnCancelar_Click;
             _btnConfirmar.Text = "Confirmar"; _btnConfirmar.Left = 350; _btnConfirmar.Top = 90; _btnConfirmar.Width = 100;
-            _btnConfirmar.Click += (s, e) => ConfirmarReserva();
+            _btnConfirmar.Click += BtnConfirmar_Click;
             _btnRefrescarMesas.Text = "Mesas"; _btnRefrescarMesas.Left = 460; _btnRefrescarMesas.Top = 90; _btnRefrescarMesas.Width = 100;
-            _btnRefrescarMesas.Click += (s, e) => CargarMesasDisponibles();
+            _btnRefrescarMesas.Click += BtnRefrescarMesas_Click;
 
             _gridReservas.Left = 20; _gridReservas.Top = 130; _gridReservas.Width = 840; _gridReservas.Height = 400;
             _gridReservas.ReadOnly = true;
@@ -84,7 +84,7 @@ namespace UI
             _gridReservas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Mesa", DataPropertyName = "Mesa", Width = 80 });
             _gridReservas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Personas", DataPropertyName = "CantidadPersonas", Width = 80 });
             _gridReservas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Estado", Width = 100 });
-            _gridReservas.SelectionChanged += (s, e) => SeleccionarReserva();
+            _gridReservas.SelectionChanged += GridReservas_SelectionChanged;
 
             Controls.Add(lblCliente);
             Controls.Add(_comboClientes);
@@ -106,6 +106,13 @@ namespace UI
             ResumeLayout(false);
             PerformLayout();
         }
+
+        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarReserva();
+        private void BtnModificar_Click(object sender, EventArgs e) => ModificarReserva();
+        private void BtnCancelar_Click(object sender, EventArgs e) => CancelarReserva();
+        private void BtnConfirmar_Click(object sender, EventArgs e) => ConfirmarReserva();
+        private void BtnRefrescarMesas_Click(object sender, EventArgs e) => CargarMesasDisponibles();
+        private void GridReservas_SelectionChanged(object sender, EventArgs e) => SeleccionarReserva();
 
         private void CargarDatos()
         {

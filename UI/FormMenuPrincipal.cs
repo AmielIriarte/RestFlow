@@ -67,22 +67,22 @@ namespace UI
                 menuSalir
             });
 
-            menuReservas.Click += (_, _) => new FormReservas(_usuarioLogueado).ShowDialog(this);
-            menuClientes.Click += (_, _) => new FormClientes(_usuarioLogueado).ShowDialog(this);
-            menuFacturacion.Click += (_, _) => new FormFacturacion(_usuarioLogueado).ShowDialog(this);
-            menuPagos.Click += (_, _) => new FormPagos(_usuarioLogueado).ShowDialog(this);
-            menuMesas.Click += (_, _) => new FormMesas(_usuarioLogueado).ShowDialog(this);
-            menuPedidos.Click += (_, _) => new FormPedidos(_usuarioLogueado).ShowDialog(this);
-            menuCocina.Click += (_, _) => new FormCocina(_usuarioLogueado).ShowDialog(this);
-            menuStock.Click += (_, _) => new FormStock(_usuarioLogueado).ShowDialog(this);
-            menuInsumos.Click += (_, _) => new FormInsumos(_usuarioLogueado).ShowDialog(this);
-            menuProveedores.Click += (_, _) => new FormProveedores(_usuarioLogueado).ShowDialog(this);
-            menuOrdenesCompra.Click += (_, _) => new FormOrdenesCompra(_usuarioLogueado).ShowDialog(this);
-            menuReportes.Click += (_, _) => new FormReportes(_usuarioLogueado).ShowDialog(this);
-            menuAdministracion.Click += (_, _) => new FormAdministracion(_usuarioLogueado).ShowDialog(this);
-            menuPermisos.Click += (_, _) => new FormPermisos(_usuarioLogueado).ShowDialog(this);
-            menuBackups.Click += (_, _) => AbrirFormBackups();
-            menuSalir.Click += (_, _) => Close();
+            menuReservas.Click += MenuReservas_Click;
+            menuClientes.Click += MenuClientes_Click;
+            menuFacturacion.Click += MenuFacturacion_Click;
+            menuPagos.Click += MenuPagos_Click;
+            menuMesas.Click += MenuMesas_Click;
+            menuPedidos.Click += MenuPedidos_Click;
+            menuCocina.Click += MenuCocina_Click;
+            menuStock.Click += MenuStock_Click;
+            menuInsumos.Click += MenuInsumos_Click;
+            menuProveedores.Click += MenuProveedores_Click;
+            menuOrdenesCompra.Click += MenuOrdenesCompra_Click;
+            menuReportes.Click += MenuReportes_Click;
+            menuAdministracion.Click += MenuAdministracion_Click;
+            menuPermisos.Click += MenuPermisos_Click;
+            menuBackups.Click += MenuBackups_Click;
+            menuSalir.Click += MenuSalir_Click;
 
             lblBienvenida.Dock = DockStyle.Fill;
             lblBienvenida.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
@@ -99,6 +99,23 @@ namespace UI
             ResumeLayout(false);
             PerformLayout();
         }
+
+        private void MenuReservas_Click(object sender, EventArgs e) => new FormReservas(_usuarioLogueado).ShowDialog(this);
+        private void MenuClientes_Click(object sender, EventArgs e) => new FormClientes(_usuarioLogueado).ShowDialog(this);
+        private void MenuFacturacion_Click(object sender, EventArgs e) => new FormFacturacion(_usuarioLogueado).ShowDialog(this);
+        private void MenuPagos_Click(object sender, EventArgs e) => new FormPagos(_usuarioLogueado).ShowDialog(this);
+        private void MenuMesas_Click(object sender, EventArgs e) => new FormMesas(_usuarioLogueado).ShowDialog(this);
+        private void MenuPedidos_Click(object sender, EventArgs e) => new FormPedidos(_usuarioLogueado).ShowDialog(this);
+        private void MenuCocina_Click(object sender, EventArgs e) => new FormCocina(_usuarioLogueado).ShowDialog(this);
+        private void MenuStock_Click(object sender, EventArgs e) => new FormStock(_usuarioLogueado).ShowDialog(this);
+        private void MenuInsumos_Click(object sender, EventArgs e) => new FormInsumos(_usuarioLogueado).ShowDialog(this);
+        private void MenuProveedores_Click(object sender, EventArgs e) => new FormProveedores(_usuarioLogueado).ShowDialog(this);
+        private void MenuOrdenesCompra_Click(object sender, EventArgs e) => new FormOrdenesCompra(_usuarioLogueado).ShowDialog(this);
+        private void MenuReportes_Click(object sender, EventArgs e) => new FormReportes(_usuarioLogueado).ShowDialog(this);
+        private void MenuAdministracion_Click(object sender, EventArgs e) => new FormAdministracion(_usuarioLogueado).ShowDialog(this);
+        private void MenuPermisos_Click(object sender, EventArgs e) => new FormPermisos(_usuarioLogueado).ShowDialog(this);
+        private void MenuBackups_Click(object sender, EventArgs e) => AbrirFormBackups();
+        private void MenuSalir_Click(object sender, EventArgs e) => Close();
 
         private void MostrarModulo(string modulo)
         {
