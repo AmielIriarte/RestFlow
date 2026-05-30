@@ -6,24 +6,35 @@ namespace BE
 {
     public class FacturaBE : IIdentificable
     {
-
         public FacturaBE() { }
+
         public FacturaBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
-            FechaEmision = DateTime.Parse(pO[1].ToString());
-            MontoFinal = float.Parse(pO[2].ToString());
+            Numero = pO[1].ToString();
+            Fecha = DateTime.Parse(pO[2].ToString());
+            Subtotal = decimal.Parse(pO[3].ToString());
+            DescuentoAplicado = decimal.Parse(pO[4].ToString());
+            Total = decimal.Parse(pO[5].ToString());
         }
-        public FacturaBE(int id, DateTime fecha, float monto)
+
+        public FacturaBE(int id, string numero, DateTime fecha, decimal subtotal, decimal descuento, decimal total)
         {
             Id = id;
-            FechaEmision = fecha;
-            MontoFinal = monto;
+            Numero = numero;
+            Fecha = fecha;
+            Subtotal = subtotal;
+            DescuentoAplicado = descuento;
+            Total = total;
         }
-        public int Id { get; set; }
-        public DateTime FechaEmision { get; set; }
-        public float MontoFinal { get; set; }
-        public List<PagoBE> Pagos { get; set; } = [];
 
+        public int Id { get; set; }
+        public string Numero { get; set; }
+        public DateTime Fecha { get; set; }
+        public ClienteBE Cliente { get; set; }
+        public decimal Subtotal { get; set; }
+        public decimal DescuentoAplicado { get; set; }
+        public decimal Total { get; set; }
+        public List<PagoBE> Pagos { get; set; } = [];
     }
 }

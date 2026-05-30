@@ -19,12 +19,12 @@ namespace BLL
 
         public void GenerarFactura(FacturaBE factura, int usuarioId)
         {
-            if (factura.MontoFinal <= 0)
+            if (factura.Total <= 0)
                 throw new InvalidOperationException("El monto debe ser mayor a 0.");
 
-            factura.FechaEmision = DateTime.Now;
+            factura.Fecha = DateTime.Now;
             _facturaMPP.Crear(factura);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Factura", $"Factura #{factura.Id} generada - Monto: ${factura.MontoFinal}");
+            _bitacoraBLL.RegistrarAlta(usuarioId, "Factura", $"Factura {factura.Numero} generada - Monto: ${factura.Total}");
         }
 
         public FacturaBE ObtenerPorId(int facturaId)
@@ -49,7 +49,7 @@ namespace BLL
                 throw new InvalidOperationException("Factura no encontrada.");
 
             _facturaMPP.Actualizar(factura);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura #{facturaId} pagada");
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} pagada");
         }
 
         public void CancelarFactura(int facturaId, int usuarioId)
@@ -59,13 +59,13 @@ namespace BLL
                 throw new InvalidOperationException("Factura no encontrada.");
 
             _facturaMPP.Actualizar(factura);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura #{facturaId} cancelada");
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} cancelada");
         }
 
         public decimal CalcularTotalPendiente()
         {
-            return (decimal)_facturaMPP.ObtenerTodos()
-                .Sum(f => f.MontoFinal);
+            return _facturaMPP.ObtenerTodos()
+                .Sum(f => f.Total);
         }
     }
 }
