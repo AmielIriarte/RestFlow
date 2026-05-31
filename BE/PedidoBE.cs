@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using Services;
 
 namespace BE
@@ -16,18 +17,19 @@ namespace BE
             Mozo = new BEMozo { Id = int.Parse(pO[4].ToString()) };
         }
 
-        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pMesa, BEMozo pMozo)
+        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pCliente, BEMozo pMozo)
         {
             Id = pId;
             FechaHora = pFecha;
             Estado = pEstado;
-            Cliente = pMesa;
+            Cliente = pCliente;
             Mozo = pMozo;
         }
 
         public int Id { get; set; }
         public DateTime FechaHora { get; set; }
         public string Estado { get; set; }
+        public MesaBE Mesa { get; set; }
         public ClienteBE Cliente { get; set; }
         public BEMozo Mozo { get; set; }
         public BECocinero Cocinero { get; set; }
@@ -55,7 +57,10 @@ namespace BE
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }
         public int TiempoEstimadoTotal { get; set; }
+
+        [XmlIgnore]
         public PedidoBE Pedido { get; set; }
+
         public ItemMenuBE Item { get; set; }
     }
 }

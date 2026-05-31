@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 
 namespace BE
 {
+    [XmlInclude(typeof(BEPagoEfectivo))]
+    [XmlInclude(typeof(BEPagoTarjeta))]
+    [XmlInclude(typeof(BEPagoTransferencia))]
     public abstract class MetodoPagoBE
     {
         protected MetodoPagoBE() { }
@@ -22,6 +26,11 @@ namespace BE
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
         public List<PagoBE> Pagos { get; set; } = [];
+
+        public override string ToString()
+        {
+            return Nombre;
+        }
     }
 
     public class BEPagoEfectivo : MetodoPagoBE

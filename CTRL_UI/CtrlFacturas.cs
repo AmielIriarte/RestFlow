@@ -36,6 +36,26 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerActivas();
         }
 
+        public List<FacturaBE> ObtenerPendientesDePago()
+        {
+            return _facturaBLL.ObtenerPendientesDePago();
+        }
+
+        public decimal CalcularTotalPagado(FacturaBE factura)
+        {
+            return _facturaBLL.CalcularTotalPagado(factura);
+        }
+
+        public decimal CalcularSaldoPendiente(FacturaBE factura)
+        {
+            return _facturaBLL.CalcularSaldoPendiente(factura);
+        }
+
+        public PagoBE RegistrarPago(int facturaId, MetodoPagoBE metodoPago, decimal montoRecibido)
+        {
+            return _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
+        }
+
         public void MarcarPagada(int facturaId)
         {
             _facturaBLL.MarcarPagada(facturaId, _usuarioAdmin.Id);

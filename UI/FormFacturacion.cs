@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Forms;
 using BE;
 using BLL;
+using CTRL_UI;
 
 namespace UI
 {
@@ -11,6 +11,7 @@ namespace UI
     {
         private readonly UsuarioBE _usuario;
         private readonly ClienteBLL _clienteBLL;
+        private readonly CtrlFacturas _ctrlFacturas;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
         private ClienteBE _clienteSeleccionado;
@@ -22,8 +23,10 @@ namespace UI
         {
             _usuario = usuario;
             _clienteBLL = new ClienteBLL();
+            _ctrlFacturas = new CtrlFacturas(usuario);
 
             InitializeComponent();
+            gridItems.AllowUserToAddRows = false;
             CargarClientes();
         }
 
@@ -40,7 +43,7 @@ namespace UI
             _clienteSeleccionado = comboCliente.SelectedItem as ClienteBE;
             if (_clienteSeleccionado != null)
             {
-                lblClienteInfo.Text = $"Teléfono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
+                lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
             }
         }
 
@@ -48,19 +51,19 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtDescripcion.Text))
             {
-                MsgError("Validación", "Descripción requerida.");
+                MsgError("Validacion", "Descripcion requerida.");
                 return;
             }
 
             if (!decimal.TryParse(txtPrecio.Text, out decimal precio) || precio <= 0)
             {
-                MsgError("Validación", "Precio inválido.");
+                MsgError("Validacion", "Precio invalido.");
                 return;
             }
 
             if (!int.TryParse(numCantidad.Text, out int cantidad) || cantidad <= 0)
             {
-                MsgError("Validación", "Cantidad inválida.");
+                MsgError("Validacion", "Cantidad invalida.");
                 return;
             }
 
@@ -89,7 +92,7 @@ namespace UI
         {
             if (!decimal.TryParse(txtDescuentoPorcentaje.Text, out decimal porcentaje) || porcentaje < 0 || porcentaje > 100)
             {
-                MsgError("Validación", "Porcentaje de descuento inválido.");
+                MsgError("Validacion", "Porcentaje de descuento invalido.");
                 return;
             }
 
@@ -109,7 +112,7 @@ namespace UI
         {
             if (_clienteSeleccionado == null)
             {
-                MsgError("Selección", "Seleccione un cliente.");
+                MsgError("Seleccion", "Seleccione un cliente.");
                 return;
             }
 
@@ -123,7 +126,7 @@ namespace UI
             {
                 var factura = new FacturaBE
                 {
-                    Id = 1, // TODO: Generar ID desde BD
+                    Id = 0,
                     Numero = $"F-{DateTime.Now:yyyyMMddHHmmss}",
                     Fecha = DateTime.Now,
                     Cliente = _clienteSeleccionado,
@@ -132,7 +135,8 @@ namespace UI
                     Total = _total
                 };
 
-                MsgInfo("Éxito", $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}");
+                _ctrlFacturas.GenerarFactura(factura);
+                MsgInfo("Exito", $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}");
                 LimpiarFormulario();
             }
             catch (Exception ex)
@@ -159,4 +163,3 @@ namespace UI
         private void ComboCliente_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarCliente();
     }
 }
-

@@ -3,22 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
-using BLL;
+using CTRL_UI;
 
 namespace UI
 {
     public partial class FormMesas : FormUtils
     {
-        private readonly UsuarioBE _usuario;
-        private readonly MesaBLL _mesaBLL;
+        private readonly CtrlMesas _controlador;
 
         private List<MesaBE> _mesas = new List<MesaBE>();
         private MesaBE _mesaSeleccionada;
 
         public FormMesas(UsuarioBE usuario)
         {
-            _usuario = usuario;
-            _mesaBLL = new MesaBLL();
+            _controlador = new CtrlMesas(usuario);
 
             InitializeComponent();
             ConfigurarGrid();
@@ -27,16 +25,18 @@ namespace UI
 
         private void ConfigurarGrid()
         {
+            comboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             gridMesas.AutoGenerateColumns = false;
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nro Mesa", DataPropertyName = "NroMesa", Width = 80 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Capacidad", DataPropertyName = "Capacidad", Width = 80 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Estado", Width = 100 });
+            gridMesas.Columns.Clear();
+            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
+            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNroMesa", HeaderText = "Nro Mesa", DataPropertyName = "NroMesa", Width = 90 });
+            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCapacidad", HeaderText = "Capacidad", DataPropertyName = "Capacidad", Width = 90 });
+            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 120 });
         }
 
         private void CargarMesas()
         {
-            _mesas = _mesaBLL.ObtenerTodas();
+            _mesas = _controlador.ObtenerTodas();
             gridMesas.DataSource = _mesas.Select(m => new
             {
                 m.Id,
@@ -56,10 +56,13 @@ namespace UI
 
         private void SeleccionarMesa()
         {
-            if (gridMesas.CurrentRow == null) return;
-            var id = (int)gridMesas.CurrentRow.Cells[0].Value;
+            if (gridMesas.CurrentRow == null || gridMesas.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(gridMesas.CurrentRow.Cells["colId"].Value);
             _mesaSeleccionada = _mesas.FirstOrDefault(m => m.Id == id);
-            if (_mesaSeleccionada == null) return;
+            if (_mesaSeleccionada == null)
+                return;
 
             numNroMesa.Value = _mesaSeleccionada.NroMesa;
             numCapacidad.Value = _mesaSeleccionada.Capacidad;
@@ -72,14 +75,14 @@ namespace UI
             {
                 var mesa = new MesaBE
                 {
-                    Id = _mesas.Any() ? _mesas.Max(m => m.Id) + 1 : 1,
+                    Id = 0,
                     NroMesa = (int)numNroMesa.Value,
                     Capacidad = (int)numCapacidad.Value,
-                    Estado = "Libre"
+                    Estado = comboEstado.SelectedItem?.ToString() ?? "Libre"
                 };
 
-                _mesas.Add(mesa);
-                MsgInfo("Éxito", "Mesa registrada exitosamente.");
+                _controlador.CrearMesa(mesa);
+                MsgInfo("Exito", "Mesa registrada.");
                 LimpiarCampos();
                 CargarMesas();
             }
@@ -93,7 +96,7 @@ namespace UI
         {
             if (_mesaSeleccionada == null)
             {
-                MsgError("Selección", "Seleccione una mesa para modificar.");
+                MsgError("Seleccion", "Seleccione una mesa.");
                 return;
             }
 
@@ -101,9 +104,10 @@ namespace UI
             {
                 _mesaSeleccionada.NroMesa = (int)numNroMesa.Value;
                 _mesaSeleccionada.Capacidad = (int)numCapacidad.Value;
-                _mesaSeleccionada.Estado = comboEstado.SelectedItem.ToString();
+                _mesaSeleccionada.Estado = comboEstado.SelectedItem?.ToString() ?? "Libre";
 
-                MsgInfo("Éxito", "Mesa modificada exitosamente.");
+                _controlador.ActualizarMesa(_mesaSeleccionada);
+                MsgInfo("Exito", "Mesa modificada.");
                 LimpiarCampos();
                 CargarMesas();
             }
@@ -117,19 +121,18 @@ namespace UI
         {
             if (_mesaSeleccionada == null)
             {
-                MsgError("Selección", "Seleccione una mesa para ocupar.");
+                MsgError("Seleccion", "Seleccione una mesa.");
                 return;
             }
 
             if (_mesaSeleccionada.Estado == "Ocupada")
             {
-                MsgError("Error", "La mesa ya está ocupada.");
+                MsgError("Error", "La mesa ya esta ocupada.");
                 return;
             }
 
-            _mesaBLL.ActualizarEstado(_mesaSeleccionada.Id, "Ocupada");
-            _mesaSeleccionada.Estado = "Ocupada";
-            MsgInfo("Éxito", "Mesa ocupada.");
+            _controlador.OcuparMesa(_mesaSeleccionada.Id);
+            MsgInfo("Exito", "Mesa ocupada.");
             CargarMesas();
         }
 
@@ -137,13 +140,12 @@ namespace UI
         {
             if (_mesaSeleccionada == null)
             {
-                MsgError("Selección", "Seleccione una mesa para liberar.");
+                MsgError("Seleccion", "Seleccione una mesa.");
                 return;
             }
 
-            _mesaBLL.ActualizarEstado(_mesaSeleccionada.Id, "Libre");
-            _mesaSeleccionada.Estado = "Libre";
-            MsgInfo("Éxito", "Mesa liberada.");
+            _controlador.LiberarMesa(_mesaSeleccionada.Id);
+            MsgInfo("Exito", "Mesa liberada.");
             CargarMesas();
         }
 
@@ -155,4 +157,3 @@ namespace UI
         private void GridMesas_SelectionChanged(object sender, EventArgs e) => SeleccionarMesa();
     }
 }
-

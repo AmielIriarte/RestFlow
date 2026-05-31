@@ -1,17 +1,331 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Windows.Forms;
 using BE;
+using CTRL_UI;
 
 namespace UI
 {
     public partial class FormPedidos : FormUtils
     {
         private readonly UsuarioBE _usuario;
+        private readonly CtrlPedidos _controlador;
+
+        private List<MesaBE> _mesas = new List<MesaBE>();
+        private List<ClienteBE> _clientes = new List<ClienteBE>();
+        private List<PedidoBE> _pedidos = new List<PedidoBE>();
+        private readonly List<BEDetallePedido> _detalles = new List<BEDetallePedido>();
+        private PedidoBE _pedidoSeleccionado;
 
         public FormPedidos(UsuarioBE usuario)
         {
             _usuario = usuario;
+            _controlador = new CtrlPedidos(usuario);
+
             InitializeComponent();
+            ConfigurarGrids();
+            CargarCombos();
+            CargarPedidos();
+            RefrescarDetalle();
         }
+
+        private void ConfigurarGrids()
+        {
+            gridPedidos.AutoGenerateColumns = false;
+            gridPedidos.Columns.Clear();
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPedidoId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colMesa", HeaderText = "Mesa", DataPropertyName = "Mesa", Width = 90 });
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCliente", HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 160 });
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 120 });
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 90 });
+            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 140 });
+
+            gridDetalle.AutoGenerateColumns = false;
+            gridDetalle.Columns.Clear();
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDetalleId", HeaderText = "Id", DataPropertyName = "Id", Width = 45 });
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colItem", HeaderText = "Item", DataPropertyName = "Item", Width = 180 });
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCantidad", HeaderText = "Cant.", DataPropertyName = "Cantidad", Width = 60 });
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio", DataPropertyName = "Precio", Width = 80 });
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSubtotal", HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 90 });
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTiempo", HeaderText = "Min.", DataPropertyName = "Tiempo", Width = 60 });
+        }
+
+        private void CargarCombos()
+        {
+            _mesas = _controlador.ObtenerMesas();
+            if (!_mesas.Any())
+                _mesas.Add(new MesaBE { Id = 0, NroMesa = 0, Estado = "Sin mesa", Capacidad = 0 });
+
+            comboMesa.DataSource = _mesas;
+            comboMesa.DisplayMember = "NroMesa";
+            comboMesa.ValueMember = "Id";
+            comboMesa.Format -= ComboMesa_Format;
+            comboMesa.Format += ComboMesa_Format;
+
+            _clientes = _controlador.ObtenerClientes();
+            if (!_clientes.Any())
+                _clientes.Add(new ClienteBE { Id = 0, Nombre = "Consumidor Final", Telefono = "-", Email = string.Empty, FechaNacimiento = DateTime.Now });
+
+            comboCliente.DataSource = _clientes;
+            comboCliente.DisplayMember = "Nombre";
+            comboCliente.ValueMember = "Id";
+        }
+
+        private void ComboMesa_Format(object sender, ListControlConvertEventArgs e)
+        {
+            if (e.ListItem is MesaBE mesa)
+                e.Value = mesa.Id == 0 ? "Sin mesa" : $"Mesa {mesa.NroMesa} ({mesa.Estado})";
+        }
+
+        private void CargarPedidos()
+        {
+            _pedidos = _controlador.ObtenerActivos();
+            gridPedidos.DataSource = _pedidos.Select(p => new
+            {
+                p.Id,
+                Mesa = p.Mesa == null || p.Mesa.Id == 0 ? "N/A" : $"Mesa {p.Mesa.NroMesa}",
+                Cliente = p.Cliente?.Nombre ?? "N/A",
+                p.Estado,
+                Total = CalcularTotalLocal(p).ToString("N2"),
+                Fecha = p.FechaHora.ToString("dd/MM/yyyy HH:mm")
+            }).ToList();
+        }
+
+        private void AgregarItem()
+        {
+            if (string.IsNullOrWhiteSpace(txtItem.Text))
+            {
+                MsgError("Validacion", "Ingrese el item.");
+                return;
+            }
+
+            if (!TryParseMonto(txtPrecio.Text, out var precio) || precio <= 0)
+            {
+                MsgError("Validacion", "Precio invalido.");
+                return;
+            }
+
+            var cantidad = (int)numCantidad.Value;
+            var tiempo = (int)numTiempo.Value;
+            var item = new ItemMenuBE
+            {
+                Id = _detalles.Count + 1,
+                Nombre = txtItem.Text.Trim(),
+                Descripcion = txtItem.Text.Trim(),
+                Tipo = "Manual",
+                Precio = (float)precio,
+                TiempoPreparacion = tiempo
+            };
+
+            _detalles.Add(new BEDetallePedido
+            {
+                Id = _detalles.Count + 1,
+                Cantidad = cantidad,
+                Item = item,
+                PrecioTotal = (float)(precio * cantidad),
+                TiempoEstimadoTotal = tiempo * cantidad
+            });
+
+            txtItem.Clear();
+            txtPrecio.Clear();
+            numCantidad.Value = 1;
+            numTiempo.Value = 10;
+            RefrescarDetalle();
+        }
+
+        private void QuitarItem()
+        {
+            if (gridDetalle.CurrentRow == null)
+                return;
+
+            var id = Convert.ToInt32(gridDetalle.CurrentRow.Cells["colDetalleId"].Value);
+            _detalles.RemoveAll(d => d.Id == id);
+            ReordenarDetalles();
+            RefrescarDetalle();
+        }
+
+        private void CrearPedido()
+        {
+            if (!_detalles.Any())
+            {
+                MsgError("Validacion", "Agregue al menos un item.");
+                return;
+            }
+
+            try
+            {
+                var pedido = new PedidoBE
+                {
+                    Id = 0,
+                    Mesa = comboMesa.SelectedItem as MesaBE,
+                    Cliente = comboCliente.SelectedItem as ClienteBE,
+                    Mozo = CrearMozoDesdeUsuario(),
+                    Detalles = ClonarDetalles()
+                };
+
+                _controlador.CrearPedido(pedido);
+                MsgInfo("Exito", $"Pedido #{pedido.Id} creado.");
+                LimpiarNuevoPedido();
+                CargarCombos();
+                CargarPedidos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        private void CambiarEstado(string estado)
+        {
+            if (_pedidoSeleccionado == null)
+            {
+                MsgError("Seleccion", "Seleccione un pedido.");
+                return;
+            }
+
+            try
+            {
+                _controlador.CambiarEstado(_pedidoSeleccionado.Id, estado);
+                MsgInfo("Exito", $"Pedido actualizado a {estado}.");
+                CargarPedidos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        private void CompletarPedido()
+        {
+            if (_pedidoSeleccionado == null)
+            {
+                MsgError("Seleccion", "Seleccione un pedido.");
+                return;
+            }
+
+            try
+            {
+                _controlador.Completar(_pedidoSeleccionado.Id);
+                MsgInfo("Exito", "Pedido completado.");
+                CargarCombos();
+                CargarPedidos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        private void CancelarPedido()
+        {
+            if (_pedidoSeleccionado == null)
+            {
+                MsgError("Seleccion", "Seleccione un pedido.");
+                return;
+            }
+
+            try
+            {
+                _controlador.Cancelar(_pedidoSeleccionado.Id);
+                MsgInfo("Exito", "Pedido cancelado.");
+                CargarCombos();
+                CargarPedidos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        private void SeleccionarPedido()
+        {
+            if (gridPedidos.CurrentRow == null || gridPedidos.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(gridPedidos.CurrentRow.Cells["colPedidoId"].Value);
+            _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
+            lblPedidoSeleccionado.Text = _pedidoSeleccionado == null
+                ? "Pedido seleccionado: ninguno"
+                : $"Pedido seleccionado: #{_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+        }
+
+        private void RefrescarDetalle()
+        {
+            gridDetalle.DataSource = _detalles.Select(d => new
+            {
+                d.Id,
+                Item = d.Item?.Nombre ?? "N/A",
+                d.Cantidad,
+                Precio = d.Item?.Precio.ToString("N2") ?? "0.00",
+                Subtotal = d.PrecioTotal.ToString("N2"),
+                Tiempo = d.TiempoEstimadoTotal
+            }).ToList();
+
+            lblTotal.Text = $"Total: ${_detalles.Sum(d => d.PrecioTotal):N2}";
+        }
+
+        private void LimpiarNuevoPedido()
+        {
+            _detalles.Clear();
+            txtItem.Clear();
+            txtPrecio.Clear();
+            numCantidad.Value = 1;
+            numTiempo.Value = 10;
+            RefrescarDetalle();
+        }
+
+        private void ReordenarDetalles()
+        {
+            for (var i = 0; i < _detalles.Count; i++)
+                _detalles[i].Id = i + 1;
+        }
+
+        private List<BEDetallePedido> ClonarDetalles()
+        {
+            return _detalles.Select(d => new BEDetallePedido
+            {
+                Id = d.Id,
+                Cantidad = d.Cantidad,
+                PrecioTotal = d.PrecioTotal,
+                TiempoEstimadoTotal = d.TiempoEstimadoTotal,
+                Item = new ItemMenuBE
+                {
+                    Id = d.Item.Id,
+                    Nombre = d.Item.Nombre,
+                    Descripcion = d.Item.Descripcion,
+                    Tipo = d.Item.Tipo,
+                    Precio = d.Item.Precio,
+                    TiempoPreparacion = d.Item.TiempoPreparacion
+                }
+            }).ToList();
+        }
+
+        private BEMozo CrearMozoDesdeUsuario()
+        {
+            return new BEMozo(_usuario.Id, _usuario.Nombre, _usuario.Telefono, _usuario.Clave);
+        }
+
+        private decimal CalcularTotalLocal(PedidoBE pedido)
+        {
+            return (decimal)(pedido.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
+        }
+
+        private bool TryParseMonto(string texto, out decimal monto)
+        {
+            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
+                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
+        }
+
+        private void BtnAgregarItem_Click(object sender, EventArgs e) => AgregarItem();
+        private void BtnQuitarItem_Click(object sender, EventArgs e) => QuitarItem();
+        private void BtnCrearPedido_Click(object sender, EventArgs e) => CrearPedido();
+        private void BtnEnPreparacion_Click(object sender, EventArgs e) => CambiarEstado("En Preparacion");
+        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado("Listo");
+        private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
+        private void BtnCancelar_Click(object sender, EventArgs e) => CancelarPedido();
+        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarNuevoPedido();
+        private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
     }
 }

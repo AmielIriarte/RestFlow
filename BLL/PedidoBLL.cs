@@ -10,21 +10,27 @@ namespace BLL
     {
         private readonly PedidoMPP _pedidoMPP;
         private readonly BitacoraBLL _bitacoraBLL;
+        private readonly MesaBLL _mesaBLL;
 
         public PedidoBLL()
         {
             _pedidoMPP = new PedidoMPP();
             _bitacoraBLL = new BitacoraBLL();
+            _mesaBLL = new MesaBLL();
         }
 
         public void CrearPedido(PedidoBE pedido, int usuarioId)
         {
-            if (pedido.Detalles == null || pedido.Detalles.Count == 0)
-                throw new InvalidOperationException("El pedido debe tener al menos un item.");
+            ValidarPedido(pedido);
+            PrepararDetalles(pedido);
 
             pedido.FechaHora = DateTime.Now;
             pedido.Estado = "Pendiente";
             _pedidoMPP.Crear(pedido);
+
+            if (pedido.Mesa?.Id > 0)
+                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Ocupada");
+
             _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido #{pedido.Id} creado");
         }
 
@@ -53,7 +59,11 @@ namespace BLL
 
             pedido.Estado = nuevoEstado;
             _pedidoMPP.Actualizar(pedido);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido #{pedidoId} cambió a {nuevoEstado}");
+
+            if ((nuevoEstado == "Completado" || nuevoEstado == "Cancelado") && pedido.Mesa?.Id > 0)
+                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Libre");
+
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido #{pedidoId} cambio a {nuevoEstado}");
         }
 
         public decimal CalcularTotal(int pedidoId)
@@ -72,6 +82,33 @@ namespace BLL
         public void CompletarPedido(int pedidoId, int usuarioId)
         {
             ActualizarEstado(pedidoId, "Completado", usuarioId);
+        }
+
+        private static void ValidarPedido(PedidoBE pedido)
+        {
+            if (pedido == null)
+                throw new InvalidOperationException("Pedido invalido.");
+
+            if (pedido.Detalles == null || pedido.Detalles.Count == 0)
+                throw new InvalidOperationException("El pedido debe tener al menos un item.");
+        }
+
+        private static void PrepararDetalles(PedidoBE pedido)
+        {
+            for (var i = 0; i < pedido.Detalles.Count; i++)
+            {
+                var detalle = pedido.Detalles[i];
+                if (detalle.Item == null || string.IsNullOrWhiteSpace(detalle.Item.Nombre))
+                    throw new InvalidOperationException("Cada detalle debe tener un item.");
+
+                if (detalle.Cantidad <= 0)
+                    throw new InvalidOperationException("La cantidad debe ser mayor a 0.");
+
+                detalle.Id = detalle.Id == 0 ? i + 1 : detalle.Id;
+                detalle.PrecioTotal = detalle.Item.Precio * detalle.Cantidad;
+                detalle.TiempoEstimadoTotal = detalle.Item.TiempoPreparacion * detalle.Cantidad;
+                detalle.Pedido = null;
+            }
         }
     }
 }
