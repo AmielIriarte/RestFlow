@@ -7,12 +7,6 @@ namespace BE
     {
         public ClienteBE() { }
 
-        public ClienteBE(object[] pO) : base(pO)
-        {
-            Email = pO[3].ToString();
-            FechaNacimiento = DateTime.Parse(pO[4].ToString());
-        }
-
         public ClienteBE(int pId, string pNombre, string pTelefono, string pEmail, DateTime pFechaNacimiento) : base(pId, pNombre, pTelefono)
         {
             Email = pEmail;
