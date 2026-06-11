@@ -30,22 +30,29 @@ namespace UI
             gridInsumos.AutoGenerateColumns = false;
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad", DataPropertyName = "Unidad", Width = 80 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio", DataPropertyName = "PrecioUnitario", Width = 100 });
+            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad de Medida", DataPropertyName = "UnidadMedida", Width = 100 });
+            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio Unitario", DataPropertyName = "PrecioUnitario", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mínimo", DataPropertyName = "StockMinimo", Width = 100 });
         }
 
         private void CargarInsumos()
         {
-            _insumos = _insumoBLL.ObtenerTodos();
-            gridInsumos.DataSource = _insumos;
+            try
+            {
+                _insumos = _insumoBLL.ObtenerTodos();
+                gridInsumos.DataSource = _insumos;
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error al cargar", ex.Message);
+            }
         }
 
         private void LimpiarCampos()
         {
             txtNombre.Clear();
-            txtUnidad.Clear();
+            txtUnidadMedida.Clear();
             numPrecio.Value = 0;
             numStockActual.Value = 0;
             numStockMinimo.Value = 0;
@@ -60,7 +67,7 @@ namespace UI
             if (_insumoSeleccionado == null) return;
 
             txtNombre.Text = _insumoSeleccionado.Nombre;
-            txtUnidad.Text = _insumoSeleccionado.Unidad;
+            txtUnidadMedida.Text = _insumoSeleccionado.UnidadMedida;
             numPrecio.Value = (decimal)_insumoSeleccionado.PrecioUnitario;
             numStockActual.Value = _insumoSeleccionado.StockActual;
             numStockMinimo.Value = _insumoSeleccionado.StockMinimo;
@@ -70,7 +77,19 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validación", "Nombre requerido.");
+                MsgError("Validación", "Nombre del insumo requerido.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtUnidadMedida.Text))
+            {
+                MsgError("Validación", "Unidad de medida requerida.");
+                return;
+            }
+
+            if (numPrecio.Value <= 0)
+            {
+                MsgError("Validación", "Precio debe ser mayor a 0.");
                 return;
             }
 
@@ -78,15 +97,15 @@ namespace UI
             {
                 var insumo = new InsumoBE
                 {
-                    Id = _insumos.Any() ? _insumos.Max(i => i.Id) + 1 : 1,
                     Nombre = txtNombre.Text,
-                    Unidad = txtUnidad.Text,
+                    UnidadMedida = txtUnidadMedida.Text,
                     PrecioUnitario = (float)numPrecio.Value,
                     StockActual = (int)numStockActual.Value,
-                    StockMinimo = (int)numStockMinimo.Value
+                    StockMinimo = (int)numStockMinimo.Value,
+                    Estado = "Activo"
                 };
 
-                _insumoBLL.Crear(insumo);
+                _insumoBLL.CrearInsumo(insumo, _usuario.Id);
                 MsgInfo("Éxito", "Insumo registrado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
@@ -105,15 +124,20 @@ namespace UI
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                MsgError("Validación", "Nombre del insumo requerido.");
+                return;
+            }
+
             try
             {
                 _insumoSeleccionado.Nombre = txtNombre.Text;
-                _insumoSeleccionado.Unidad = txtUnidad.Text;
+                _insumoSeleccionado.UnidadMedida = txtUnidadMedida.Text;
                 _insumoSeleccionado.PrecioUnitario = (float)numPrecio.Value;
-                _insumoSeleccionado.StockActual = (int)numStockActual.Value;
                 _insumoSeleccionado.StockMinimo = (int)numStockMinimo.Value;
 
-                _insumoBLL.Actualizar(_insumoSeleccionado);
+                //_insumoMPP.Actualizar(_insumoSeleccionado);
                 MsgInfo("Éxito", "Insumo modificado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
@@ -133,14 +157,14 @@ namespace UI
             }
 
             var resultado = MessageBox.Show(
-                $"¿Está seguro de que desea eliminar a {_insumoSeleccionado.Nombre}?",
-                "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                $"¿Está seguro de que desea eliminar '{_insumoSeleccionado.Nombre}'?",
+                "Confirmación de Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 try
                 {
-                    _insumoBLL.Eliminar(_insumoSeleccionado.Id);
+                    //_insumoBLLEliminarInsumo(_insumoSeleccionado.Id, _usuario.Id);
                     MsgInfo("Éxito", "Insumo eliminado exitosamente.");
                     LimpiarCampos();
                     CargarInsumos();

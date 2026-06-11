@@ -54,22 +54,7 @@ namespace UI
             _mesaSeleccionada = null;
         }
 
-        private void SeleccionarMesa()
-        {
-            if (gridMesas.CurrentRow == null || gridMesas.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(gridMesas.CurrentRow.Cells["colId"].Value);
-            _mesaSeleccionada = _mesas.FirstOrDefault(m => m.Id == id);
-            if (_mesaSeleccionada == null)
-                return;
-
-            numNroMesa.Value = _mesaSeleccionada.NroMesa;
-            numCapacidad.Value = _mesaSeleccionada.Capacidad;
-            comboEstado.SelectedItem = _mesaSeleccionada.Estado;
-        }
-
-        private void RegistrarMesa()
+        private void BtnRegistrar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -91,8 +76,7 @@ namespace UI
                 MsgError("Error", ex.Message);
             }
         }
-
-        private void ModificarMesa()
+        private void BtnModificar_Click(object sender, EventArgs e)
         {
             if (_mesaSeleccionada == null)
             {
@@ -116,8 +100,7 @@ namespace UI
                 MsgError("Error", ex.Message);
             }
         }
-
-        private void OcuparMesa()
+        private void BtnOcupar_Click(object sender, EventArgs e)
         {
             if (_mesaSeleccionada == null)
             {
@@ -136,7 +119,7 @@ namespace UI
             CargarMesas();
         }
 
-        private void LiberarMesa()
+        private void BtnLiberar_Click(object sender, EventArgs e)
         {
             if (_mesaSeleccionada == null)
             {
@@ -149,11 +132,24 @@ namespace UI
             CargarMesas();
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarMesa();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarMesa();
-        private void BtnOcupar_Click(object sender, EventArgs e) => OcuparMesa();
-        private void BtnLiberar_Click(object sender, EventArgs e) => LiberarMesa();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridMesas_SelectionChanged(object sender, EventArgs e) => SeleccionarMesa();
+        /// <summary>
+        /// Al seleccionar una fila, se carga la info de la mesa en los campos para su modificación o para ocupar/liberar la misma.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void GridMesas_SelectionChanged(object sender, EventArgs e)
+        {
+            if (gridMesas.CurrentRow == null || gridMesas.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(gridMesas.CurrentRow.Cells["colId"].Value);
+            _mesaSeleccionada = _mesas.FirstOrDefault(m => m.Id == id);
+            if (_mesaSeleccionada == null)
+                return;
+
+            numNroMesa.Value = _mesaSeleccionada.NroMesa;
+            numCapacidad.Value = _mesaSeleccionada.Capacidad;
+            comboEstado.SelectedItem = _mesaSeleccionada.Estado;
+        }
     }
 }

@@ -31,7 +31,7 @@ namespace BLL
             if (pedido.Mesa?.Id > 0)
                 _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Ocupada");
 
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido #{pedido.Id} creado");
+            _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido Nro {pedido.Id} creado");
         }
 
         public PedidoBE ObtenerPorId(int pedidoId)
@@ -63,7 +63,7 @@ namespace BLL
             if ((nuevoEstado == "Completado" || nuevoEstado == "Cancelado") && pedido.Mesa?.Id > 0)
                 _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Libre");
 
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido #{pedidoId} cambio a {nuevoEstado}");
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido Nro {pedidoId} cambio a {nuevoEstado}");
         }
 
         public decimal CalcularTotal(int pedidoId)

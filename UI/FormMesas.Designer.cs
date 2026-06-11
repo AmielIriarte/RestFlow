@@ -27,49 +27,75 @@ namespace UI
             this.lblNroMesa = new System.Windows.Forms.Label();
             this.lblCapacidad = new System.Windows.Forms.Label();
             this.lblEstado = new System.Windows.Forms.Label();
-
             ((System.ComponentModel.ISupportInitialize)(this.numNroMesa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCapacidad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridMesas)).BeginInit();
             this.SuspendLayout();
-
+            // 
             // numNroMesa
+            // 
             this.numNroMesa.Location = new System.Drawing.Point(110, 18);
-            this.numNroMesa.Minimum = 1;
-            this.numNroMesa.Maximum = 100;
+            this.numNroMesa.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.numNroMesa.Name = "numNroMesa";
             this.numNroMesa.Size = new System.Drawing.Size(100, 22);
             this.numNroMesa.TabIndex = 0;
-            this.numNroMesa.Value = 1;
-
+            this.numNroMesa.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
             // numCapacidad
+            // 
             this.numCapacidad.Location = new System.Drawing.Point(110, 52);
-            this.numCapacidad.Minimum = 1;
-            this.numCapacidad.Maximum = 20;
+            this.numCapacidad.Maximum = new decimal(new int[] {
+            20,
+            0,
+            0,
+            0});
+            this.numCapacidad.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.numCapacidad.Name = "numCapacidad";
             this.numCapacidad.Size = new System.Drawing.Size(100, 22);
             this.numCapacidad.TabIndex = 1;
-            this.numCapacidad.Value = 2;
-
+            this.numCapacidad.Value = new decimal(new int[] {
+            2,
+            0,
+            0,
+            0});
+            // 
             // comboEstado
+            // 
             this.comboEstado.FormattingEnabled = true;
-            this.comboEstado.Items.AddRange(new object[] { "Libre", "Ocupada", "Reservada" });
+            this.comboEstado.Items.AddRange(new object[] {
+            "Libre",
+            "Ocupada",
+            "Reservada"});
             this.comboEstado.Location = new System.Drawing.Point(380, 18);
             this.comboEstado.Name = "comboEstado";
             this.comboEstado.Size = new System.Drawing.Size(120, 24);
             this.comboEstado.TabIndex = 2;
-            this.comboEstado.SelectedIndex = 0;
-
+            // 
             // gridMesas
+            // 
             this.gridMesas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridMesas.Location = new System.Drawing.Point(20, 130);
+            this.gridMesas.Location = new System.Drawing.Point(20, 138);
             this.gridMesas.Name = "gridMesas";
             this.gridMesas.ReadOnly = true;
+            this.gridMesas.RowHeadersWidth = 51;
             this.gridMesas.Size = new System.Drawing.Size(840, 400);
             this.gridMesas.TabIndex = 8;
             this.gridMesas.SelectionChanged += new System.EventHandler(this.GridMesas_SelectionChanged);
-
+            // 
             // btnRegistrar
+            // 
             this.btnRegistrar.Location = new System.Drawing.Point(20, 90);
             this.btnRegistrar.Name = "btnRegistrar";
             this.btnRegistrar.Size = new System.Drawing.Size(90, 33);
@@ -77,8 +103,9 @@ namespace UI
             this.btnRegistrar.Text = "Registrar";
             this.btnRegistrar.UseVisualStyleBackColor = true;
             this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
-
+            // 
             // btnModificar
+            // 
             this.btnModificar.Location = new System.Drawing.Point(120, 90);
             this.btnModificar.Name = "btnModificar";
             this.btnModificar.Size = new System.Drawing.Size(90, 33);
@@ -86,8 +113,9 @@ namespace UI
             this.btnModificar.Text = "Modificar";
             this.btnModificar.UseVisualStyleBackColor = true;
             this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-
+            // 
             // btnOcupar
+            // 
             this.btnOcupar.Location = new System.Drawing.Point(220, 90);
             this.btnOcupar.Name = "btnOcupar";
             this.btnOcupar.Size = new System.Drawing.Size(90, 33);
@@ -95,8 +123,9 @@ namespace UI
             this.btnOcupar.Text = "Ocupar";
             this.btnOcupar.UseVisualStyleBackColor = true;
             this.btnOcupar.Click += new System.EventHandler(this.BtnOcupar_Click);
-
+            // 
             // btnLiberar
+            // 
             this.btnLiberar.Location = new System.Drawing.Point(320, 90);
             this.btnLiberar.Name = "btnLiberar";
             this.btnLiberar.Size = new System.Drawing.Size(90, 33);
@@ -104,44 +133,48 @@ namespace UI
             this.btnLiberar.Text = "Liberar";
             this.btnLiberar.UseVisualStyleBackColor = true;
             this.btnLiberar.Click += new System.EventHandler(this.BtnLiberar_Click);
-
+            // 
             // btnLimpiar
+            // 
             this.btnLimpiar.Location = new System.Drawing.Point(420, 90);
             this.btnLimpiar.Name = "btnLimpiar";
             this.btnLimpiar.Size = new System.Drawing.Size(90, 33);
             this.btnLimpiar.TabIndex = 7;
             this.btnLimpiar.Text = "Limpiar";
             this.btnLimpiar.UseVisualStyleBackColor = true;
-            this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-
+            // 
             // lblNroMesa
+            // 
             this.lblNroMesa.AutoSize = true;
             this.lblNroMesa.Location = new System.Drawing.Point(20, 20);
             this.lblNroMesa.Name = "lblNroMesa";
-            this.lblNroMesa.Size = new System.Drawing.Size(77, 16);
+            this.lblNroMesa.Size = new System.Drawing.Size(66, 16);
             this.lblNroMesa.TabIndex = 9;
             this.lblNroMesa.Text = "Nro Mesa";
-
+            // 
             // lblCapacidad
+            // 
             this.lblCapacidad.AutoSize = true;
             this.lblCapacidad.Location = new System.Drawing.Point(20, 55);
             this.lblCapacidad.Name = "lblCapacidad";
-            this.lblCapacidad.Size = new System.Drawing.Size(83, 16);
+            this.lblCapacidad.Size = new System.Drawing.Size(74, 16);
             this.lblCapacidad.TabIndex = 10;
             this.lblCapacidad.Text = "Capacidad";
-
+            // 
             // lblEstado
+            // 
             this.lblEstado.AutoSize = true;
             this.lblEstado.Location = new System.Drawing.Point(330, 20);
             this.lblEstado.Name = "lblEstado";
-            this.lblEstado.Size = new System.Drawing.Size(51, 16);
+            this.lblEstado.Size = new System.Drawing.Size(50, 16);
             this.lblEstado.TabIndex = 11;
             this.lblEstado.Text = "Estado";
-
+            // 
             // FormMesas
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 600);
+            this.ClientSize = new System.Drawing.Size(888, 563);
             this.Controls.Add(this.lblEstado);
             this.Controls.Add(this.lblCapacidad);
             this.Controls.Add(this.lblNroMesa);
@@ -155,14 +188,14 @@ namespace UI
             this.Controls.Add(this.numCapacidad);
             this.Controls.Add(this.numNroMesa);
             this.Name = "FormMesas";
-            this.Text = "Gestión de Mesas";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-
+            this.Text = "Gestión de Mesas";
             ((System.ComponentModel.ISupportInitialize)(this.numNroMesa)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCapacidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridMesas)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         private System.Windows.Forms.NumericUpDown numNroMesa;

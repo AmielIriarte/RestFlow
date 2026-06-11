@@ -17,6 +17,13 @@ namespace UI
         }
 
         public bool Logueado { get; private set; }
+
+        public UsuarioBE getAdminLog()
+        {
+            var usuario = loginControl.ValidarLogin("a", "a");
+            return usuario;
+        }
+
         public UsuarioBE? UsuarioLogueado { get; private set; }
 
         private void btnIngresar_Click(object sender, EventArgs e)

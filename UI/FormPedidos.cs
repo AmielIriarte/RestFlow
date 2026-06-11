@@ -166,7 +166,7 @@ namespace UI
                 };
 
                 _controlador.CrearPedido(pedido);
-                MsgInfo("Exito", $"Pedido #{pedido.Id} creado.");
+                MsgInfo("Exito", $"Pedido Nro {pedido.Id} creado.");
                 LimpiarNuevoPedido();
                 CargarCombos();
                 CargarPedidos();
@@ -248,7 +248,7 @@ namespace UI
             _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
             lblPedidoSeleccionado.Text = _pedidoSeleccionado == null
                 ? "Pedido seleccionado: ninguno"
-                : $"Pedido seleccionado: #{_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+                : $"Pedido seleccionado: Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
         }
 
         private void RefrescarDetalle()

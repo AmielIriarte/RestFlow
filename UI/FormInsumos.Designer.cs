@@ -16,7 +16,7 @@ namespace UI
         private void InitializeComponent()
         {
             this.txtNombre = new System.Windows.Forms.TextBox();
-            this.txtUnidad = new System.Windows.Forms.TextBox();
+            this.txtUnidadMedida = new System.Windows.Forms.TextBox();
             this.numPrecio = new System.Windows.Forms.NumericUpDown();
             this.numStockActual = new System.Windows.Forms.NumericUpDown();
             this.numStockMinimo = new System.Windows.Forms.NumericUpDown();
@@ -26,7 +26,7 @@ namespace UI
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnLimpiar = new System.Windows.Forms.Button();
             this.lblNombre = new System.Windows.Forms.Label();
-            this.lblUnidad = new System.Windows.Forms.Label();
+            this.lblUnidadMedida = new System.Windows.Forms.Label();
             this.lblPrecio = new System.Windows.Forms.Label();
             this.lblStockActual = new System.Windows.Forms.Label();
             this.lblStockMinimo = new System.Windows.Forms.Label();
@@ -43,11 +43,11 @@ namespace UI
             this.txtNombre.Size = new System.Drawing.Size(200, 22);
             this.txtNombre.TabIndex = 0;
 
-            // txtUnidad
-            this.txtUnidad.Location = new System.Drawing.Point(380, 18);
-            this.txtUnidad.Name = "txtUnidad";
-            this.txtUnidad.Size = new System.Drawing.Size(100, 22);
-            this.txtUnidad.TabIndex = 1;
+            // txtUnidadMedida
+            this.txtUnidadMedida.Location = new System.Drawing.Point(380, 18);
+            this.txtUnidadMedida.Name = "txtUnidadMedida";
+            this.txtUnidadMedida.Size = new System.Drawing.Size(100, 22);
+            this.txtUnidadMedida.TabIndex = 1;
 
             // numPrecio
             this.numPrecio.Location = new System.Drawing.Point(110, 52);
@@ -124,21 +124,21 @@ namespace UI
             this.lblNombre.TabIndex = 11;
             this.lblNombre.Text = "Nombre";
 
-            // lblUnidad
-            this.lblUnidad.AutoSize = true;
-            this.lblUnidad.Location = new System.Drawing.Point(330, 20);
-            this.lblUnidad.Name = "lblUnidad";
-            this.lblUnidad.Size = new System.Drawing.Size(49, 16);
-            this.lblUnidad.TabIndex = 12;
-            this.lblUnidad.Text = "Unidad";
+            // lblUnidadMedida
+            this.lblUnidadMedida.AutoSize = true;
+            this.lblUnidadMedida.Location = new System.Drawing.Point(270, 20);
+            this.lblUnidadMedida.Name = "lblUnidadMedida";
+            this.lblUnidadMedida.Size = new System.Drawing.Size(108, 16);
+            this.lblUnidadMedida.TabIndex = 12;
+            this.lblUnidadMedida.Text = "Unidad de Medida";
 
             // lblPrecio
             this.lblPrecio.AutoSize = true;
             this.lblPrecio.Location = new System.Drawing.Point(20, 55);
             this.lblPrecio.Name = "lblPrecio";
-            this.lblPrecio.Size = new System.Drawing.Size(46, 16);
+            this.lblPrecio.Size = new System.Drawing.Size(87, 16);
             this.lblPrecio.TabIndex = 13;
-            this.lblPrecio.Text = "Precio";
+            this.lblPrecio.Text = "Precio Unitario";
 
             // lblStockActual
             this.lblStockActual.AutoSize = true;
@@ -163,7 +163,7 @@ namespace UI
             this.Controls.Add(this.lblStockMinimo);
             this.Controls.Add(this.lblStockActual);
             this.Controls.Add(this.lblPrecio);
-            this.Controls.Add(this.lblUnidad);
+            this.Controls.Add(this.lblUnidadMedida);
             this.Controls.Add(this.lblNombre);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnEliminar);
@@ -173,7 +173,7 @@ namespace UI
             this.Controls.Add(this.numStockMinimo);
             this.Controls.Add(this.numStockActual);
             this.Controls.Add(this.numPrecio);
-            this.Controls.Add(this.txtUnidad);
+            this.Controls.Add(this.txtUnidadMedida);
             this.Controls.Add(this.txtNombre);
             this.Name = "FormInsumos";
             this.Text = "Gestión de Insumos";
@@ -188,7 +188,7 @@ namespace UI
         }
 
         private System.Windows.Forms.TextBox txtNombre;
-        private System.Windows.Forms.TextBox txtUnidad;
+        private System.Windows.Forms.TextBox txtUnidadMedida;
         private System.Windows.Forms.NumericUpDown numPrecio;
         private System.Windows.Forms.NumericUpDown numStockActual;
         private System.Windows.Forms.NumericUpDown numStockMinimo;
@@ -198,7 +198,7 @@ namespace UI
         private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.Button btnLimpiar;
         private System.Windows.Forms.Label lblNombre;
-        private System.Windows.Forms.Label lblUnidad;
+        private System.Windows.Forms.Label lblUnidadMedida;
         private System.Windows.Forms.Label lblPrecio;
         private System.Windows.Forms.Label lblStockActual;
         private System.Windows.Forms.Label lblStockMinimo;

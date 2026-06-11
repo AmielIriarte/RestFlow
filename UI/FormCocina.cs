@@ -79,7 +79,7 @@ namespace UI
                 return;
             }
 
-            lblPedido.Text = $"Pedido #{_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+            lblPedido.Text = $"Pedido Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
             gridDetalle.DataSource = (_pedidoSeleccionado.Detalles ?? new List<BEDetallePedido>())
                 .Select(d => new
                 {

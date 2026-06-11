@@ -32,26 +32,33 @@ namespace UI
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mínimo", DataPropertyName = "StockMinimo", Width = 100 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad", DataPropertyName = "Unidad", Width = 80 });
+            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad", DataPropertyName = "UnidadMedida", Width = 80 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio", DataPropertyName = "PrecioUnitario", Width = 80 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Estado", Width = 100 });
         }
 
         private void CargarInsumos()
         {
-            _insumos = _insumoBLL.ObtenerTodos();
-            gridStock.DataSource = _insumos.Select(i => new
+            try
             {
-                i.Id,
-                i.Nombre,
-                i.StockActual,
-                i.StockMinimo,
-                i.Unidad,
-                PrecioUnitario = i.PrecioUnitario.ToString("N2"),
-                Estado = i.StockActual <= i.StockMinimo ? "? BAJO" : "OK"
-            }).ToList();
+                _insumos = _insumoBLL.ObtenerTodos();
+                gridStock.DataSource = _insumos.Select(i => new
+                {
+                    i.Id,
+                    i.Nombre,
+                    i.StockActual,
+                    i.StockMinimo,
+                    UnidadMedida = i.UnidadMedida,
+                    PrecioUnitario = i.PrecioUnitario.ToString("N2"),
+                    Estado = i.StockActual <= i.StockMinimo ? "? BAJO" : "OK"
+                }).ToList();
 
-            VerificaAlertas();
+                VerificaAlertas();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error al cargar", ex.Message);
+            }
         }
 
         private void VerificaAlertas()
@@ -60,7 +67,7 @@ namespace UI
             if (alertas.Any())
             {
                 var mensaje = $"? {alertas.Count} insumo(s) con stock bajo:\n\n" +
-                              string.Join("\n", alertas.Select(a => $"• {a.Nombre}: {a.StockActual} {a.Unidad}"));
+                              string.Join("\n", alertas.Select(a => $"• {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
                 MsgWarning("Stock Bajo", mensaje);
             }
         }
@@ -72,7 +79,7 @@ namespace UI
             _insumoSeleccionado = _insumos.FirstOrDefault(i => i.Id == id);
             if (_insumoSeleccionado == null) return;
 
-            lblInsumoInfo.Text = $"{_insumoSeleccionado.Nombre} - Stock: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.Unidad}";
+            lblInsumoInfo.Text = $"{_insumoSeleccionado.Nombre} - Stock: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.UnidadMedida}";
             numCantidad.Value = 1;
         }
 
@@ -92,9 +99,8 @@ namespace UI
 
             try
             {
-                _insumoSeleccionado.StockActual += cantidad;
-                _insumoBLL.Actualizar(_insumoSeleccionado);
-                MsgInfo("Éxito", $"Se ingresaron {cantidad} {_insumoSeleccionado.Unidad}(s) de {_insumoSeleccionado.Nombre}.");
+                _insumoBLL.AgregarStock(_insumoSeleccionado.Id, cantidad, _usuario.Id);
+                MsgInfo("Éxito", $"Se ingresaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }
             catch (Exception ex)
@@ -119,15 +125,14 @@ namespace UI
 
             if (_insumoSeleccionado.StockActual < cantidad)
             {
-                MsgError("Stock Insuficiente", $"Stock disponible: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.Unidad}");
+                MsgError("Stock Insuficiente", $"Stock disponible: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.UnidadMedida}");
                 return;
             }
 
             try
             {
-                _insumoSeleccionado.StockActual -= cantidad;
-                _insumoBLL.Actualizar(_insumoSeleccionado);
-                MsgInfo("Éxito", $"Se descontaron {cantidad} {_insumoSeleccionado.Unidad}(s) de {_insumoSeleccionado.Nombre}.");
+                _insumoBLL.ReducirStock(_insumoSeleccionado.Id, cantidad, _usuario.Id);
+                MsgInfo("Éxito", $"Se descontaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }
             catch (Exception ex)

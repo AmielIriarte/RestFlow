@@ -31,6 +31,10 @@ namespace UI
             CargarReservas();
         }
 
+        /// <summary>
+        /// Carga la lista de clientes en el ComboBox. Se muestra el nombre del cliente, pero internamente se maneja su ID 
+        /// para las operaciones de reserva.
+        /// </summary>
         private void CargarClientes()
         {
             var clientes = _ctrlReservas.ObtenerClientes();
@@ -39,6 +43,10 @@ namespace UI
             comboClientes.ValueMember = "Id";
         }
 
+        /// <summary>
+        /// Carga las mesas disponibles según la cantidad de personas ingresada. Solo se mostrarán las mesas que puedan 
+        /// acomodar a la cantidad de personas especificada.
+        /// </summary>
         private void CargarMesasDisponibles()
         {
             var cantidad = (int)numPersonas.Value;
@@ -48,22 +56,130 @@ namespace UI
             comboMesas.ValueMember = "Id";
         }
 
+        /// <summary>
+        /// Carga las reservas en el DataGridView. Se muestra la fecha/hora, cliente, mesa, cantidad de personas y estado de 
+        /// cada reserva.
+        /// </summary>
         private void CargarReservas()
         {
             _reservas = _ctrlReservas.ObtenerReservas();
-            var data = _reservas.Select(r => new
+            var reservasData = _reservas.Select(r => new
             {
                 r.Id,
                 r.FechaHora,
                 Cliente = r.Cliente?.Nombre,
                 Mesa = r.Mesa?.NroMesa,
                 r.CantidadPersonas,
-                r.Estado
+                r.Estado,
+                r.Observaciones,
             }).ToList();
-            gridReservas.DataSource = data;
+            gridReservas.DataSource = reservasData;
         }
 
-        private void SeleccionarReserva()
+        /// <summary>
+        /// Registra una nueva reserva con los datos ingresados en el formulario. El estado inicial de la reserva será "Pendiente".
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            var cliente = comboClientes.SelectedItem as ClienteBE;
+            var mesa = comboMesas.SelectedItem as MesaBE;
+
+            var reserva = new ReservaBE
+            {
+                FechaHora = dtpFecha.Value,
+                CantidadPersonas = (int)numPersonas.Value,
+                Observaciones = txtObservaciones.Text,
+                Cliente = cliente,
+                Mesa = mesa,
+                Recepcionista = _usuario as BERecepcionista
+            };
+
+            try
+            {
+                _ctrlReservas.RegistrarReserva(reserva);
+                CargarDatos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Modifica la reserva seleccionada. Solo se puede modificar si la reserva está en estado "Pendiente".
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            if (_reservaSeleccionada == null) return;
+
+            _reservaSeleccionada.FechaHora = dtpFecha.Value;
+            _reservaSeleccionada.CantidadPersonas = (int)numPersonas.Value;
+            _reservaSeleccionada.Observaciones = txtObservaciones.Text;
+            _reservaSeleccionada.Cliente = comboClientes.SelectedItem as ClienteBE;
+            _reservaSeleccionada.Mesa = comboMesas.SelectedItem as MesaBE;
+
+            try
+            {
+                _ctrlReservas.ModificarReserva(_reservaSeleccionada);
+                CargarDatos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Cancela la reserva seleccionada. Solo se puede cancelar si la reserva está en estado "Pendiente" o "Confirmada".
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+            if (_reservaSeleccionada == null) return;
+
+            try
+            {
+                _ctrlReservas.CancelarReserva(_reservaSeleccionada.Id);
+                CargarDatos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Confirma la reserva seleccionada. Solo se puede confirmar si la reserva está en estado "Pendiente".
+        /// Al confirmar, el estado de la reserva cambiará a "Confirmada".
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void BtnConfirmar_Click(object sender, EventArgs e)
+        {
+            if (_reservaSeleccionada == null) return;
+
+            try
+            {
+                _ctrlReservas.ConfirmarReserva(_reservaSeleccionada.Id);
+                CargarDatos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Carga los datos de la reserva seleccionada en el formulario para su visualización o edición.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void GridReservas_SelectionChanged(object sender, EventArgs e)
         {
             if (gridReservas.CurrentRow == null) return;
             var id = (int)gridReservas.CurrentRow.Cells[0].Value;
@@ -77,63 +193,10 @@ namespace UI
             comboMesas.SelectedValue = _reservaSeleccionada.Mesa?.Id ?? 0;
         }
 
-        private void RegistrarReserva()
+        private void btnSalir_Click(object sender, EventArgs e)
         {
-            var cliente = comboClientes.SelectedItem as ClienteBE;
-            var mesa = comboMesas.SelectedItem as MesaBE;
-            if (cliente == null || mesa == null)
-            {
-                MsgError("Error", "Cliente y mesa requeridos.");
-                return;
-            }
-
-            var reserva = new ReservaBE
-            {
-                FechaHora = dtpFecha.Value,
-                CantidadPersonas = (int)numPersonas.Value,
-                Observaciones = txtObservaciones.Text,
-                Cliente = cliente,
-                Mesa = mesa,
-                Recepcionista = _usuario as BERecepcionista
-            };
-
-            _ctrlReservas.RegistrarReserva(reserva);
-            CargarDatos();
+            this.Close();
         }
 
-        private void ModificarReserva()
-        {
-            if (_reservaSeleccionada == null) return;
-
-            _reservaSeleccionada.FechaHora = dtpFecha.Value;
-            _reservaSeleccionada.CantidadPersonas = (int)numPersonas.Value;
-            _reservaSeleccionada.Observaciones = txtObservaciones.Text;
-            _reservaSeleccionada.Cliente = comboClientes.SelectedItem as ClienteBE;
-            _reservaSeleccionada.Mesa = comboMesas.SelectedItem as MesaBE;
-
-            _ctrlReservas.ModificarReserva(_reservaSeleccionada);
-            CargarDatos();
-        }
-
-        private void ConfirmarReserva()
-        {
-            if (_reservaSeleccionada == null) return;
-            _ctrlReservas.ConfirmarReserva(_reservaSeleccionada.Id);
-            CargarDatos();
-        }
-
-        private void CancelarReserva()
-        {
-            if (_reservaSeleccionada == null) return;
-            _ctrlReservas.CancelarReserva(_reservaSeleccionada.Id);
-            CargarDatos();
-        }
-
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarReserva();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarReserva();
-        private void BtnCancelar_Click(object sender, EventArgs e) => CancelarReserva();
-        private void BtnConfirmar_Click(object sender, EventArgs e) => ConfirmarReserva();
-        private void BtnRefrescarMesas_Click(object sender, EventArgs e) => CargarMesasDisponibles();
-        private void GridReservas_SelectionChanged(object sender, EventArgs e) => SeleccionarReserva();
     }
 }

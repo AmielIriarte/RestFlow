@@ -1,12 +1,16 @@
-using System;
-using System.Windows.Forms;
+using BE;
 using BLL;
 using Services;
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
 
 namespace UI
 {
     internal static class Program
     {
+        private static readonly bool DEBUG = true;
+
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -24,9 +28,14 @@ namespace UI
                 var inicializador = new InicializadorSistema();
                 inicializador.InicializarSistema();
 
-                // Mostrar login
+                // Login: si estamos en DEBUG, saltea el login e ingresa como admin
                 var login = new FormLogin();
-                if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                if (DEBUG)
+                {
+                    Application.Run(new FormMenuPrincipal(login.getAdminLog()));
+                }
+                // Mostrar login
+                else if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
                 {
                     Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
                 }
@@ -41,8 +50,7 @@ namespace UI
         {
             bool enable = false;
 
-            if (!enable) return;
-
+            if (!DEBUG || !enable) return;
             TestFunc();
         }
         private static void TestFunc()
