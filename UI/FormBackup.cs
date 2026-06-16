@@ -23,14 +23,6 @@ namespace UI
         {
             try
             {
-                dgvBackups.AutoGenerateColumns = false;
-                dgvBackups.AllowUserToAddRows = false;
-                dgvBackups.AllowUserToDeleteRows = false;
-                dgvBackups.AllowUserToResizeRows = false;
-                dgvBackups.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dgvBackups.MultiSelect = false;
-                dgvBackups.ReadOnly = true;
-
                 // Limpiar columnas existentes
                 dgvBackups.Columns.Clear();
 
@@ -80,8 +72,6 @@ namespace UI
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 });
-
-                dgvBackups.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             }
             catch (Exception ex)
             {
@@ -306,7 +296,6 @@ namespace UI
             }
             catch (Exception) { }
         }
-
 
         private void btnSalir_Click(object sender, EventArgs e)
         {

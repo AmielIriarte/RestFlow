@@ -8,12 +8,12 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.DataGridView dgvArchivos;
-        private System.Windows.Forms.Label labelTotalArchivos;
-        private System.Windows.Forms.Label labelTamanioTotal;
-        private System.Windows.Forms.Label labelBackupNombre;
-        private System.Windows.Forms.Label labelFechaBackup;
+        private MaterialSkin.Controls.MaterialLabel labelTotalArchivos;
+        private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
+        private MaterialSkin.Controls.MaterialLabel labelBackupNombre;
+        private MaterialSkin.Controls.MaterialLabel labelFechaBackup;
         private System.Windows.Forms.GroupBox groupBoxInfo;
-        private System.Windows.Forms.Button btnCerrar;
+        private MaterialSkin.Controls.MaterialButton btnCerrar;
 
         protected override void Dispose(bool disposing)
         {
@@ -26,105 +26,137 @@ namespace UI
 
         private void InitializeComponent()
         {
-            dgvArchivos = new DataGridView();
-            labelTotalArchivos = new Label();
-            labelTamanioTotal = new Label();
-            labelBackupNombre = new Label();
-            labelFechaBackup = new Label();
-            groupBoxInfo = new GroupBox();
-            btnCerrar = new Button();
-            ((System.ComponentModel.ISupportInitialize)dgvArchivos).BeginInit();
-            groupBoxInfo.SuspendLayout();
-            SuspendLayout();
+            this.dgvArchivos = new System.Windows.Forms.DataGridView();
+            this.labelTotalArchivos = new MaterialSkin.Controls.MaterialLabel();
+            this.labelTamanioTotal = new MaterialSkin.Controls.MaterialLabel();
+            this.labelBackupNombre = new MaterialSkin.Controls.MaterialLabel();
+            this.labelFechaBackup = new MaterialSkin.Controls.MaterialLabel();
+            this.groupBoxInfo = new System.Windows.Forms.GroupBox();
+            this.btnCerrar = new MaterialSkin.Controls.MaterialButton();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvArchivos)).BeginInit();
+            this.groupBoxInfo.SuspendLayout();
+            this.SuspendLayout();
             // 
             // dgvArchivos
             // 
-            dgvArchivos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvArchivos.Location = new Point(14, 160);
-            dgvArchivos.Margin = new Padding(3, 4, 3, 4);
-            dgvArchivos.Name = "dgvArchivos";
-            dgvArchivos.RowHeadersWidth = 51;
-            dgvArchivos.Size = new Size(754, 400);
-            dgvArchivos.TabIndex = 0;
+            this.dgvArchivos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvArchivos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.dgvArchivos.Location = new System.Drawing.Point(14, 190);
+            this.dgvArchivos.Name = "dgvArchivos";
+            this.dgvArchivos.RowHeadersWidth = 51;
+            this.dgvArchivos.Size = new System.Drawing.Size(754, 320);
+            this.dgvArchivos.TabIndex = 0;
             // 
             // labelTotalArchivos
             // 
-            labelTotalArchivos.AutoSize = true;
-            labelTotalArchivos.Location = new Point(400, 27);
-            labelTotalArchivos.Name = "labelTotalArchivos";
-            labelTotalArchivos.Size = new Size(128, 20);
-            labelTotalArchivos.TabIndex = 2;
-            labelTotalArchivos.Text = "Total de archivos: ";
+            this.labelTotalArchivos.AutoSize = true;
+            this.labelTotalArchivos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.labelTotalArchivos.Depth = 0;
+            this.labelTotalArchivos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.labelTotalArchivos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.labelTotalArchivos.Location = new System.Drawing.Point(400, 22);
+            this.labelTotalArchivos.MouseState = MaterialSkin.MouseState.HOVER;
+            this.labelTotalArchivos.Name = "labelTotalArchivos";
+            this.labelTotalArchivos.Size = new System.Drawing.Size(131, 19);
+            this.labelTotalArchivos.TabIndex = 2;
+            this.labelTotalArchivos.Text = "Total de archivos: ";
             // 
             // labelTamanioTotal
             // 
-            labelTamanioTotal.AutoSize = true;
-            labelTamanioTotal.Location = new Point(400, 53);
-            labelTamanioTotal.Name = "labelTamanioTotal";
-            labelTamanioTotal.Size = new Size(103, 20);
-            labelTamanioTotal.TabIndex = 3;
-            labelTamanioTotal.Text = "Tamaño total: ";
+            this.labelTamanioTotal.AutoSize = true;
+            this.labelTamanioTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.labelTamanioTotal.Depth = 0;
+            this.labelTamanioTotal.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.labelTamanioTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.labelTamanioTotal.Location = new System.Drawing.Point(400, 42);
+            this.labelTamanioTotal.MouseState = MaterialSkin.MouseState.HOVER;
+            this.labelTamanioTotal.Name = "labelTamanioTotal";
+            this.labelTamanioTotal.Size = new System.Drawing.Size(105, 19);
+            this.labelTamanioTotal.TabIndex = 3;
+            this.labelTamanioTotal.Text = "TamaÃ±o total: ";
             // 
             // labelBackupNombre
             // 
-            labelBackupNombre.AutoSize = true;
-            labelBackupNombre.Location = new Point(11, 27);
-            labelBackupNombre.Name = "labelBackupNombre";
-            labelBackupNombre.Size = new Size(64, 20);
-            labelBackupNombre.TabIndex = 0;
-            labelBackupNombre.Text = "Backup: ";
+            this.labelBackupNombre.AutoSize = true;
+            this.labelBackupNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.labelBackupNombre.Depth = 0;
+            this.labelBackupNombre.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.labelBackupNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.labelBackupNombre.Location = new System.Drawing.Point(11, 22);
+            this.labelBackupNombre.MouseState = MaterialSkin.MouseState.HOVER;
+            this.labelBackupNombre.Name = "labelBackupNombre";
+            this.labelBackupNombre.Size = new System.Drawing.Size(62, 19);
+            this.labelBackupNombre.TabIndex = 0;
+            this.labelBackupNombre.Text = "Backup: ";
             // 
             // labelFechaBackup
             // 
-            labelFechaBackup.AutoSize = true;
-            labelFechaBackup.Location = new Point(11, 53);
-            labelFechaBackup.Name = "labelFechaBackup";
-            labelFechaBackup.Size = new Size(54, 20);
-            labelFechaBackup.TabIndex = 1;
-            labelFechaBackup.Text = "Fecha: ";
+            this.labelFechaBackup.AutoSize = true;
+            this.labelFechaBackup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.labelFechaBackup.Depth = 0;
+            this.labelFechaBackup.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.labelFechaBackup.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.labelFechaBackup.Location = new System.Drawing.Point(11, 42);
+            this.labelFechaBackup.MouseState = MaterialSkin.MouseState.HOVER;
+            this.labelFechaBackup.Name = "labelFechaBackup";
+            this.labelFechaBackup.Size = new System.Drawing.Size(52, 19);
+            this.labelFechaBackup.TabIndex = 1;
+            this.labelFechaBackup.Text = "Fecha: ";
             // 
             // groupBoxInfo
             // 
-            groupBoxInfo.Controls.Add(labelBackupNombre);
-            groupBoxInfo.Controls.Add(labelFechaBackup);
-            groupBoxInfo.Controls.Add(labelTotalArchivos);
-            groupBoxInfo.Controls.Add(labelTamanioTotal);
-            groupBoxInfo.Location = new Point(14, 16);
-            groupBoxInfo.Margin = new Padding(3, 4, 3, 4);
-            groupBoxInfo.Name = "groupBoxInfo";
-            groupBoxInfo.Padding = new Padding(3, 4, 3, 4);
-            groupBoxInfo.Size = new Size(754, 133);
-            groupBoxInfo.TabIndex = 1;
-            groupBoxInfo.TabStop = false;
-            groupBoxInfo.Text = "Información del Backup";
+            this.groupBoxInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.groupBoxInfo.Controls.Add(this.labelBackupNombre);
+            this.groupBoxInfo.Controls.Add(this.labelFechaBackup);
+            this.groupBoxInfo.Controls.Add(this.labelTotalArchivos);
+            this.groupBoxInfo.Controls.Add(this.labelTamanioTotal);
+            this.groupBoxInfo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBoxInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.groupBoxInfo.Location = new System.Drawing.Point(14, 75);
+            this.groupBoxInfo.Name = "groupBoxInfo";
+            this.groupBoxInfo.Size = new System.Drawing.Size(754, 106);
+            this.groupBoxInfo.TabIndex = 1;
+            this.groupBoxInfo.TabStop = false;
+            this.groupBoxInfo.Text = "InformaciÃ³n del Backup";
             // 
             // btnCerrar
             // 
-            btnCerrar.Location = new Point(682, 573);
-            btnCerrar.Margin = new Padding(3, 4, 3, 4);
-            btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(86, 31);
-            btnCerrar.TabIndex = 2;
-            btnCerrar.Text = "Cerrar";
-            btnCerrar.UseVisualStyleBackColor = true;
-            btnCerrar.Click += btnCerrar_Click;
+            this.btnCerrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnCerrar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnCerrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnCerrar.Depth = 0;
+            this.btnCerrar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnCerrar.HighEmphasis = true;
+            this.btnCerrar.Icon = null;
+            this.btnCerrar.Location = new System.Drawing.Point(682, 520);
+            this.btnCerrar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnCerrar.Name = "btnCerrar";
+            this.btnCerrar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnCerrar.Size = new System.Drawing.Size(77, 36);
+            this.btnCerrar.TabIndex = 2;
+            this.btnCerrar.Text = "Cerrar";
+            this.btnCerrar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnCerrar.UseAccentColor = false;
+            this.btnCerrar.UseVisualStyleBackColor = false;
             // 
             // FormBackupArchivos
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(782, 620);
-            Controls.Add(btnCerrar);
-            Controls.Add(dgvArchivos);
-            Controls.Add(groupBoxInfo);
-            Margin = new Padding(3, 4, 3, 4);
-            Name = "FormBackupArchivos";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Archivos del Backup";
-            ((System.ComponentModel.ISupportInitialize)dgvArchivos).EndInit();
-            groupBoxInfo.ResumeLayout(false);
-            groupBoxInfo.PerformLayout();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(782, 564);
+            this.Controls.Add(this.btnCerrar);
+            this.Controls.Add(this.dgvArchivos);
+            this.Controls.Add(this.groupBoxInfo);
+            this.Name = "FormBackupArchivos";
+            this.Padding = new System.Windows.Forms.Padding(3, 51, 3, 2);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Archivos del Backup";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvArchivos)).EndInit();
+            this.groupBoxInfo.ResumeLayout(false);
+            this.groupBoxInfo.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
     }
 }

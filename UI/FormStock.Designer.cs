@@ -16,69 +16,126 @@ namespace UI
         private void InitializeComponent()
         {
             this.gridStock = new System.Windows.Forms.DataGridView();
-            this.lblInsumoInfo = new System.Windows.Forms.Label();
+            this.lblInsumoInfo = new MaterialSkin.Controls.MaterialLabel();
             this.numCantidad = new System.Windows.Forms.NumericUpDown();
-            this.btnIngresar = new System.Windows.Forms.Button();
-            this.btnDescontar = new System.Windows.Forms.Button();
-            this.lblCantidad = new System.Windows.Forms.Label();
-
+            this.btnIngresar = new MaterialSkin.Controls.MaterialButton();
+            this.btnDescontar = new MaterialSkin.Controls.MaterialButton();
+            this.lblCantidad = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             this.SuspendLayout();
-
+            // 
             // gridStock
+            // 
             this.gridStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridStock.Location = new System.Drawing.Point(20, 100);
+            this.gridStock.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.gridStock.Location = new System.Drawing.Point(20, 154);
             this.gridStock.Name = "gridStock";
             this.gridStock.ReadOnly = true;
+            this.gridStock.RowHeadersWidth = 51;
             this.gridStock.Size = new System.Drawing.Size(840, 400);
             this.gridStock.TabIndex = 0;
             this.gridStock.SelectionChanged += new System.EventHandler(this.GridStock_SelectionChanged);
-
+            // 
             // lblInsumoInfo
+            // 
             this.lblInsumoInfo.AutoSize = true;
-            this.lblInsumoInfo.Location = new System.Drawing.Point(20, 20);
+            this.lblInsumoInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblInsumoInfo.Depth = 0;
+            this.lblInsumoInfo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblInsumoInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblInsumoInfo.Location = new System.Drawing.Point(20, 74);
+            this.lblInsumoInfo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblInsumoInfo.Name = "lblInsumoInfo";
-            this.lblInsumoInfo.Size = new System.Drawing.Size(168, 16);
+            this.lblInsumoInfo.Size = new System.Drawing.Size(156, 19);
             this.lblInsumoInfo.TabIndex = 1;
             this.lblInsumoInfo.Text = "Seleccione un insumo";
-
+            // 
             // numCantidad
-            this.numCantidad.Location = new System.Drawing.Point(110, 52);
-            this.numCantidad.Minimum = 1;
-            this.numCantidad.Maximum = 10000;
+            // 
+            this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.numCantidad.Location = new System.Drawing.Point(110, 106);
+            this.numCantidad.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numCantidad.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.numCantidad.Name = "numCantidad";
-            this.numCantidad.Size = new System.Drawing.Size(100, 22);
+            this.numCantidad.Size = new System.Drawing.Size(100, 24);
             this.numCantidad.TabIndex = 2;
-            this.numCantidad.Value = 1;
-
+            this.numCantidad.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
             // btnIngresar
-            this.btnIngresar.Location = new System.Drawing.Point(220, 50);
+            // 
+            this.btnIngresar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnIngresar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnIngresar.Depth = 0;
+            this.btnIngresar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnIngresar.HighEmphasis = true;
+            this.btnIngresar.Icon = null;
+            this.btnIngresar.Location = new System.Drawing.Point(220, 104);
+            this.btnIngresar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnIngresar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnIngresar.Name = "btnIngresar";
-            this.btnIngresar.Size = new System.Drawing.Size(100, 33);
+            this.btnIngresar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnIngresar.Size = new System.Drawing.Size(91, 36);
             this.btnIngresar.TabIndex = 3;
             this.btnIngresar.Text = "Ingresar";
-            this.btnIngresar.UseVisualStyleBackColor = true;
+            this.btnIngresar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnIngresar.UseAccentColor = false;
+            this.btnIngresar.UseVisualStyleBackColor = false;
             this.btnIngresar.Click += new System.EventHandler(this.BtnIngresar_Click);
-
+            // 
             // btnDescontar
-            this.btnDescontar.Location = new System.Drawing.Point(330, 50);
+            // 
+            this.btnDescontar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnDescontar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnDescontar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnDescontar.Depth = 0;
+            this.btnDescontar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnDescontar.HighEmphasis = true;
+            this.btnDescontar.Icon = null;
+            this.btnDescontar.Location = new System.Drawing.Point(330, 104);
+            this.btnDescontar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnDescontar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnDescontar.Name = "btnDescontar";
-            this.btnDescontar.Size = new System.Drawing.Size(100, 33);
+            this.btnDescontar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnDescontar.Size = new System.Drawing.Size(106, 36);
             this.btnDescontar.TabIndex = 4;
             this.btnDescontar.Text = "Descontar";
-            this.btnDescontar.UseVisualStyleBackColor = true;
+            this.btnDescontar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnDescontar.UseAccentColor = false;
+            this.btnDescontar.UseVisualStyleBackColor = false;
             this.btnDescontar.Click += new System.EventHandler(this.BtnDescontar_Click);
-
+            // 
             // lblCantidad
+            // 
             this.lblCantidad.AutoSize = true;
-            this.lblCantidad.Location = new System.Drawing.Point(20, 55);
+            this.lblCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblCantidad.Depth = 0;
+            this.lblCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblCantidad.Location = new System.Drawing.Point(20, 109);
+            this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
-            this.lblCantidad.Size = new System.Drawing.Size(87, 16);
+            this.lblCantidad.Size = new System.Drawing.Size(69, 19);
             this.lblCantidad.TabIndex = 5;
             this.lblCantidad.Text = "Cantidad:";
-
+            // 
             // FormStock
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 600);
@@ -89,21 +146,21 @@ namespace UI
             this.Controls.Add(this.lblInsumoInfo);
             this.Controls.Add(this.gridStock);
             this.Name = "FormStock";
-            this.Text = "Gestión de Stock";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-
+            this.Text = "GestiÃ³n de Stock";
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         private System.Windows.Forms.DataGridView gridStock;
-        private System.Windows.Forms.Label lblInsumoInfo;
+        private MaterialSkin.Controls.MaterialLabel lblInsumoInfo;
         private System.Windows.Forms.NumericUpDown numCantidad;
-        private System.Windows.Forms.Button btnIngresar;
-        private System.Windows.Forms.Button btnDescontar;
-        private System.Windows.Forms.Label lblCantidad;
+        private MaterialSkin.Controls.MaterialButton btnIngresar;
+        private MaterialSkin.Controls.MaterialButton btnDescontar;
+        private MaterialSkin.Controls.MaterialLabel lblCantidad;
     }
 }
 

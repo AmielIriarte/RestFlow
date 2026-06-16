@@ -20,9 +20,22 @@ namespace CTRL_UI
 
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
+            var roles = _usuarioLogueado.Permisos
+            .OfType<Rol>()
+            .Select(r => r.Nombre)
+            .Distinct()
+            .ToList();
+
+            var detalleRoles = roles.Count > 0
+                ? $"Roles activos: {string.Join(", ", roles)}"
+                : "Sin roles asignados";
+
             return new MenuPrincipalConfig
             {
-                MensajeBienvenida = ConstruirMensajeBienvenida(),
+                //MensajeBienvenida = ConstruirMensajeBienvenida(),
+                TextoFijoBienvenida = "Bienvenido ",
+                NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
+                DetalleRolesBienvenida = detalleRoles,
                 MostrarReservas = _usuarioLogueado.TienePermiso("ReservarMesa"),
                 MostrarClientes = _usuarioLogueado.TienePermiso("GestionarClientes"),
                 MostrarFacturacion = _usuarioLogueado.TienePermiso("GenerarFactura"),
@@ -39,11 +52,6 @@ namespace CTRL_UI
                 MostrarPermisos = _usuarioLogueado.TienePermiso("GestionarPermisos"),
                 MostrarBackups = _usuarioLogueado.TienePermiso("GestionarPermisos")
             };
-        }
-
-        private bool TieneAlguno(params string[] permisos)
-        {
-            return permisos.Any(p => _usuarioLogueado.TienePermiso(p));
         }
 
         /// <summary>
@@ -100,25 +108,28 @@ namespace CTRL_UI
             _bitacoraBLL.RegistrarLogout(_usuarioLogueado.Id, _usuarioLogueado.Nombre);
         }
 
-        private string ConstruirMensajeBienvenida()
-        {
-            var roles = _usuarioLogueado.Permisos
-                .OfType<Rol>()
-                .Select(r => r.Nombre)
-                .Distinct()
-                .ToList();
+        //private string ConstruirMensajeBienvenida()
+        //{
+        //    var roles = _usuarioLogueado.Permisos
+        //        .OfType<Rol>()
+        //        .Select(r => r.Nombre)
+        //        .Distinct()
+        //        .ToList();
 
-            var detalleRoles = roles.Count > 0
-                ? $"Roles activos: {string.Join(", ", roles)}"
-                : "Sin roles asignados";
+        //    var detalleRoles = roles.Count > 0
+        //        ? $"Roles activos: {string.Join(", ", roles)}"
+        //        : "Sin roles asignados";
 
-            return $"Bienvenido {_usuarioLogueado.Nombre}{Environment.NewLine}{detalleRoles}";
-        }
+        //    return $"Bienvenido {_usuarioLogueado.Nombre}{Environment.NewLine}{detalleRoles}";
+        //}
     }
 
     public class MenuPrincipalConfig
     {
-        public string MensajeBienvenida { get; set; } = string.Empty;
+        //public string MensajeBienvenida { get; set; } = string.Empty;
+        public string TextoFijoBienvenida { get; set; } = string.Empty;
+        public string NombreUsuarioBienvenida { get; set; } = string.Empty;
+        public string DetalleRolesBienvenida { get; set; } = string.Empty;
         public bool MostrarReservas { get; set; }
         public bool MostrarClientes { get; set; }
         public bool MostrarFacturacion { get; set; }

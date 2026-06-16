@@ -14,13 +14,17 @@ namespace UI
         private void InitializeComponent()
         {
             this.SuspendLayout();
+            // 
+            // FormOrdenesCompra
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 600);
             this.Name = "FormOrdenesCompra";
-            this.Text = "Órdenes de Compra";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Ã“rdenes de Compra";
             this.ResumeLayout(false);
+
         }
     }
 }

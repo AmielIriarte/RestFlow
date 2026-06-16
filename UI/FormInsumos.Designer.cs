@@ -21,142 +21,259 @@ namespace UI
             this.numStockActual = new System.Windows.Forms.NumericUpDown();
             this.numStockMinimo = new System.Windows.Forms.NumericUpDown();
             this.gridInsumos = new System.Windows.Forms.DataGridView();
-            this.btnRegistrar = new System.Windows.Forms.Button();
-            this.btnModificar = new System.Windows.Forms.Button();
-            this.btnEliminar = new System.Windows.Forms.Button();
-            this.btnLimpiar = new System.Windows.Forms.Button();
-            this.lblNombre = new System.Windows.Forms.Label();
-            this.lblUnidadMedida = new System.Windows.Forms.Label();
-            this.lblPrecio = new System.Windows.Forms.Label();
-            this.lblStockActual = new System.Windows.Forms.Label();
-            this.lblStockMinimo = new System.Windows.Forms.Label();
-
+            this.btnRegistrar = new MaterialSkin.Controls.MaterialButton();
+            this.btnModificar = new MaterialSkin.Controls.MaterialButton();
+            this.btnEliminar = new MaterialSkin.Controls.MaterialButton();
+            this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
+            this.lblNombre = new MaterialSkin.Controls.MaterialLabel();
+            this.lblUnidadMedida = new MaterialSkin.Controls.MaterialLabel();
+            this.lblPrecio = new MaterialSkin.Controls.MaterialLabel();
+            this.lblStockActual = new MaterialSkin.Controls.MaterialLabel();
+            this.lblStockMinimo = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockActual)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockMinimo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridInsumos)).BeginInit();
             this.SuspendLayout();
-
+            // 
             // txtNombre
-            this.txtNombre.Location = new System.Drawing.Point(110, 18);
+            // 
+            this.txtNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtNombre.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtNombre.Location = new System.Drawing.Point(110, 73);
             this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Size = new System.Drawing.Size(200, 22);
+            this.txtNombre.Size = new System.Drawing.Size(200, 24);
             this.txtNombre.TabIndex = 0;
-
+            // 
             // txtUnidadMedida
-            this.txtUnidadMedida.Location = new System.Drawing.Point(380, 18);
+            // 
+            this.txtUnidadMedida.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtUnidadMedida.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtUnidadMedida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtUnidadMedida.Location = new System.Drawing.Point(451, 73);
             this.txtUnidadMedida.Name = "txtUnidadMedida";
-            this.txtUnidadMedida.Size = new System.Drawing.Size(100, 22);
+            this.txtUnidadMedida.Size = new System.Drawing.Size(100, 24);
             this.txtUnidadMedida.TabIndex = 1;
-
+            // 
             // numPrecio
-            this.numPrecio.Location = new System.Drawing.Point(110, 52);
-            this.numPrecio.Maximum = 999999;
+            // 
+            this.numPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numPrecio.DecimalPlaces = 2;
+            this.numPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.numPrecio.Location = new System.Drawing.Point(130, 108);
+            this.numPrecio.Maximum = new decimal(new int[] {
+            999999,
+            0,
+            0,
+            0});
             this.numPrecio.Name = "numPrecio";
-            this.numPrecio.Size = new System.Drawing.Size(100, 22);
+            this.numPrecio.Size = new System.Drawing.Size(100, 24);
             this.numPrecio.TabIndex = 2;
-
+            // 
             // numStockActual
-            this.numStockActual.Location = new System.Drawing.Point(310, 52);
-            this.numStockActual.Maximum = 999999;
+            // 
+            this.numStockActual.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numStockActual.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numStockActual.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.numStockActual.Location = new System.Drawing.Point(342, 108);
+            this.numStockActual.Maximum = new decimal(new int[] {
+            999999,
+            0,
+            0,
+            0});
             this.numStockActual.Name = "numStockActual";
-            this.numStockActual.Size = new System.Drawing.Size(100, 22);
+            this.numStockActual.Size = new System.Drawing.Size(100, 24);
             this.numStockActual.TabIndex = 3;
-
+            // 
             // numStockMinimo
-            this.numStockMinimo.Location = new System.Drawing.Point(510, 52);
-            this.numStockMinimo.Maximum = 999999;
+            // 
+            this.numStockMinimo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numStockMinimo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numStockMinimo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.numStockMinimo.Location = new System.Drawing.Point(572, 108);
+            this.numStockMinimo.Maximum = new decimal(new int[] {
+            999999,
+            0,
+            0,
+            0});
             this.numStockMinimo.Name = "numStockMinimo";
-            this.numStockMinimo.Size = new System.Drawing.Size(100, 22);
+            this.numStockMinimo.Size = new System.Drawing.Size(100, 24);
             this.numStockMinimo.TabIndex = 4;
-
+            // 
             // gridInsumos
+            // 
             this.gridInsumos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridInsumos.Location = new System.Drawing.Point(20, 130);
+            this.gridInsumos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.gridInsumos.Location = new System.Drawing.Point(20, 185);
             this.gridInsumos.Name = "gridInsumos";
             this.gridInsumos.ReadOnly = true;
+            this.gridInsumos.RowHeadersWidth = 51;
             this.gridInsumos.Size = new System.Drawing.Size(840, 400);
             this.gridInsumos.TabIndex = 10;
             this.gridInsumos.SelectionChanged += new System.EventHandler(this.GridInsumos_SelectionChanged);
-
+            // 
             // btnRegistrar
-            this.btnRegistrar.Location = new System.Drawing.Point(20, 90);
+            // 
+            this.btnRegistrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnRegistrar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnRegistrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnRegistrar.Depth = 0;
+            this.btnRegistrar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnRegistrar.HighEmphasis = true;
+            this.btnRegistrar.Icon = null;
+            this.btnRegistrar.Location = new System.Drawing.Point(20, 145);
+            this.btnRegistrar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnRegistrar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnRegistrar.Name = "btnRegistrar";
-            this.btnRegistrar.Size = new System.Drawing.Size(100, 33);
+            this.btnRegistrar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnRegistrar.Size = new System.Drawing.Size(99, 36);
             this.btnRegistrar.TabIndex = 5;
             this.btnRegistrar.Text = "Registrar";
-            this.btnRegistrar.UseVisualStyleBackColor = true;
+            this.btnRegistrar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnRegistrar.UseAccentColor = false;
+            this.btnRegistrar.UseVisualStyleBackColor = false;
             this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
-
+            // 
             // btnModificar
-            this.btnModificar.Location = new System.Drawing.Point(130, 90);
+            // 
+            this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnModificar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnModificar.Depth = 0;
+            this.btnModificar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnModificar.HighEmphasis = true;
+            this.btnModificar.Icon = null;
+            this.btnModificar.Location = new System.Drawing.Point(130, 145);
+            this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnModificar.Name = "btnModificar";
-            this.btnModificar.Size = new System.Drawing.Size(100, 33);
+            this.btnModificar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnModificar.Size = new System.Drawing.Size(99, 36);
             this.btnModificar.TabIndex = 6;
             this.btnModificar.Text = "Modificar";
-            this.btnModificar.UseVisualStyleBackColor = true;
+            this.btnModificar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnModificar.UseAccentColor = false;
+            this.btnModificar.UseVisualStyleBackColor = false;
             this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-
+            // 
             // btnEliminar
-            this.btnEliminar.Location = new System.Drawing.Point(240, 90);
+            // 
+            this.btnEliminar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnEliminar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnEliminar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnEliminar.Depth = 0;
+            this.btnEliminar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnEliminar.HighEmphasis = true;
+            this.btnEliminar.Icon = null;
+            this.btnEliminar.Location = new System.Drawing.Point(240, 145);
+            this.btnEliminar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnEliminar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnEliminar.Name = "btnEliminar";
-            this.btnEliminar.Size = new System.Drawing.Size(100, 33);
+            this.btnEliminar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnEliminar.Size = new System.Drawing.Size(88, 36);
             this.btnEliminar.TabIndex = 7;
             this.btnEliminar.Text = "Eliminar";
-            this.btnEliminar.UseVisualStyleBackColor = true;
+            this.btnEliminar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnEliminar.UseAccentColor = false;
+            this.btnEliminar.UseVisualStyleBackColor = false;
             this.btnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
-
+            // 
             // btnLimpiar
-            this.btnLimpiar.Location = new System.Drawing.Point(350, 90);
+            // 
+            this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLimpiar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnLimpiar.Depth = 0;
+            this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnLimpiar.HighEmphasis = true;
+            this.btnLimpiar.Icon = null;
+            this.btnLimpiar.Location = new System.Drawing.Point(350, 145);
+            this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(100, 33);
+            this.btnLimpiar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnLimpiar.Size = new System.Drawing.Size(79, 36);
             this.btnLimpiar.TabIndex = 8;
             this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnLimpiar.UseAccentColor = false;
+            this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-
+            // 
             // lblNombre
+            // 
             this.lblNombre.AutoSize = true;
-            this.lblNombre.Location = new System.Drawing.Point(20, 20);
+            this.lblNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblNombre.Depth = 0;
+            this.lblNombre.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblNombre.Location = new System.Drawing.Point(20, 75);
+            this.lblNombre.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblNombre.Name = "lblNombre";
-            this.lblNombre.Size = new System.Drawing.Size(56, 16);
+            this.lblNombre.Size = new System.Drawing.Size(57, 19);
             this.lblNombre.TabIndex = 11;
             this.lblNombre.Text = "Nombre";
-
+            // 
             // lblUnidadMedida
+            // 
             this.lblUnidadMedida.AutoSize = true;
-            this.lblUnidadMedida.Location = new System.Drawing.Point(270, 20);
+            this.lblUnidadMedida.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblUnidadMedida.Depth = 0;
+            this.lblUnidadMedida.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblUnidadMedida.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblUnidadMedida.Location = new System.Drawing.Point(315, 75);
+            this.lblUnidadMedida.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblUnidadMedida.Name = "lblUnidadMedida";
-            this.lblUnidadMedida.Size = new System.Drawing.Size(108, 16);
+            this.lblUnidadMedida.Size = new System.Drawing.Size(129, 19);
             this.lblUnidadMedida.TabIndex = 12;
             this.lblUnidadMedida.Text = "Unidad de Medida";
-
+            // 
             // lblPrecio
+            // 
             this.lblPrecio.AutoSize = true;
-            this.lblPrecio.Location = new System.Drawing.Point(20, 55);
+            this.lblPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblPrecio.Depth = 0;
+            this.lblPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblPrecio.Location = new System.Drawing.Point(20, 111);
+            this.lblPrecio.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPrecio.Name = "lblPrecio";
-            this.lblPrecio.Size = new System.Drawing.Size(87, 16);
+            this.lblPrecio.Size = new System.Drawing.Size(104, 19);
             this.lblPrecio.TabIndex = 13;
             this.lblPrecio.Text = "Precio Unitario";
-
+            // 
             // lblStockActual
+            // 
             this.lblStockActual.AutoSize = true;
-            this.lblStockActual.Location = new System.Drawing.Point(220, 55);
+            this.lblStockActual.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblStockActual.Depth = 0;
+            this.lblStockActual.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblStockActual.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblStockActual.Location = new System.Drawing.Point(240, 111);
+            this.lblStockActual.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblStockActual.Name = "lblStockActual";
-            this.lblStockActual.Size = new System.Drawing.Size(87, 16);
+            this.lblStockActual.Size = new System.Drawing.Size(90, 19);
             this.lblStockActual.TabIndex = 14;
             this.lblStockActual.Text = "Stock Actual";
-
+            // 
             // lblStockMinimo
+            // 
             this.lblStockMinimo.AutoSize = true;
-            this.lblStockMinimo.Location = new System.Drawing.Point(420, 55);
+            this.lblStockMinimo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblStockMinimo.Depth = 0;
+            this.lblStockMinimo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblStockMinimo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblStockMinimo.Location = new System.Drawing.Point(452, 111);
+            this.lblStockMinimo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblStockMinimo.Name = "lblStockMinimo";
-            this.lblStockMinimo.Size = new System.Drawing.Size(87, 16);
+            this.lblStockMinimo.Size = new System.Drawing.Size(99, 19);
             this.lblStockMinimo.TabIndex = 15;
-            this.lblStockMinimo.Text = "Stock Mínimo";
-
+            this.lblStockMinimo.Text = "Stock MÃ­nimo";
+            // 
             // FormInsumos
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 600);
@@ -176,15 +293,15 @@ namespace UI
             this.Controls.Add(this.txtUnidadMedida);
             this.Controls.Add(this.txtNombre);
             this.Name = "FormInsumos";
-            this.Text = "Gestión de Insumos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-
+            this.Text = "GestiÃ³n de Insumos";
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockActual)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockMinimo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridInsumos)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         private System.Windows.Forms.TextBox txtNombre;
@@ -193,14 +310,14 @@ namespace UI
         private System.Windows.Forms.NumericUpDown numStockActual;
         private System.Windows.Forms.NumericUpDown numStockMinimo;
         private System.Windows.Forms.DataGridView gridInsumos;
-        private System.Windows.Forms.Button btnRegistrar;
-        private System.Windows.Forms.Button btnModificar;
-        private System.Windows.Forms.Button btnEliminar;
-        private System.Windows.Forms.Button btnLimpiar;
-        private System.Windows.Forms.Label lblNombre;
-        private System.Windows.Forms.Label lblUnidadMedida;
-        private System.Windows.Forms.Label lblPrecio;
-        private System.Windows.Forms.Label lblStockActual;
-        private System.Windows.Forms.Label lblStockMinimo;
+        private MaterialSkin.Controls.MaterialButton btnRegistrar;
+        private MaterialSkin.Controls.MaterialButton btnModificar;
+        private MaterialSkin.Controls.MaterialButton btnEliminar;
+        private MaterialSkin.Controls.MaterialButton btnLimpiar;
+        private MaterialSkin.Controls.MaterialLabel lblNombre;
+        private MaterialSkin.Controls.MaterialLabel lblUnidadMedida;
+        private MaterialSkin.Controls.MaterialLabel lblPrecio;
+        private MaterialSkin.Controls.MaterialLabel lblStockActual;
+        private MaterialSkin.Controls.MaterialLabel lblStockMinimo;
     }
 }

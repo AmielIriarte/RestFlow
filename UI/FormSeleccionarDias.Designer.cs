@@ -8,9 +8,9 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.NumericUpDown numericUpDownDias;
-        private System.Windows.Forms.Label labelDias;
-        private System.Windows.Forms.Button btnOK;
-        private System.Windows.Forms.Button btnCancelar;
+        private MaterialSkin.Controls.MaterialLabel labelDias;
+        private MaterialSkin.Controls.MaterialButton btnOK;
+        private MaterialSkin.Controls.MaterialButton btnCancelar;
 
         protected override void Dispose(bool disposing)
         {
@@ -23,83 +23,123 @@ namespace UI
 
         private void InitializeComponent()
         {
-            numericUpDownDias = new NumericUpDown();
-            labelDias = new Label();
-            btnOK = new Button();
-            btnCancelar = new Button();
-            label1 = new Label();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownDias).BeginInit();
-            SuspendLayout();
+            this.numericUpDownDias = new System.Windows.Forms.NumericUpDown();
+            this.labelDias = new MaterialSkin.Controls.MaterialLabel();
+            this.btnOK = new MaterialSkin.Controls.MaterialButton();
+            this.btnCancelar = new MaterialSkin.Controls.MaterialButton();
+            this.label1 = new MaterialSkin.Controls.MaterialLabel();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownDias)).BeginInit();
+            this.SuspendLayout();
             // 
             // numericUpDownDias
             // 
-            numericUpDownDias.Location = new Point(66, 59);
-            numericUpDownDias.Margin = new Padding(3, 4, 3, 4);
-            numericUpDownDias.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDownDias.Name = "numericUpDownDias";
-            numericUpDownDias.Size = new Size(75, 27);
-            numericUpDownDias.TabIndex = 1;
-            numericUpDownDias.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            this.numericUpDownDias.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numericUpDownDias.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numericUpDownDias.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.numericUpDownDias.Location = new System.Drawing.Point(73, 96);
+            this.numericUpDownDias.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numericUpDownDias.Name = "numericUpDownDias";
+            this.numericUpDownDias.Size = new System.Drawing.Size(75, 24);
+            this.numericUpDownDias.TabIndex = 1;
+            this.numericUpDownDias.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
             // 
             // labelDias
             // 
-            labelDias.AutoSize = true;
-            labelDias.Location = new Point(14, 27);
-            labelDias.Name = "labelDias";
-            labelDias.Size = new Size(237, 20);
-            labelDias.TabIndex = 0;
-            labelDias.Text = "Eliminar backups m·s antiguos de:";
+            this.labelDias.AutoSize = true;
+            this.labelDias.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.labelDias.Depth = 0;
+            this.labelDias.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.labelDias.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.labelDias.Location = new System.Drawing.Point(14, 71);
+            this.labelDias.MouseState = MaterialSkin.MouseState.HOVER;
+            this.labelDias.Name = "labelDias";
+            this.labelDias.Size = new System.Drawing.Size(249, 19);
+            this.labelDias.TabIndex = 0;
+            this.labelDias.Text = "Eliminar backups m√°s antiguos de:";
             // 
             // btnOK
             // 
-            btnOK.DialogResult = DialogResult.OK;
-            btnOK.Location = new Point(73, 106);
-            btnOK.Margin = new Padding(3, 4, 3, 4);
-            btnOK.Name = "btnOK";
-            btnOK.Size = new Size(86, 31);
-            btnOK.TabIndex = 2;
-            btnOK.Text = "OK";
-            btnOK.UseVisualStyleBackColor = true;
-            btnOK.Click += btnOK_Click;
+            this.btnOK.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnOK.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnOK.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnOK.Depth = 0;
+            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnOK.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnOK.HighEmphasis = true;
+            this.btnOK.Icon = null;
+            this.btnOK.Location = new System.Drawing.Point(73, 134);
+            this.btnOK.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnOK.Name = "btnOK";
+            this.btnOK.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnOK.Size = new System.Drawing.Size(64, 36);
+            this.btnOK.TabIndex = 2;
+            this.btnOK.Text = "OK";
+            this.btnOK.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnOK.UseAccentColor = false;
+            this.btnOK.UseVisualStyleBackColor = false;
             // 
             // btnCancelar
             // 
-            btnCancelar.DialogResult = DialogResult.Cancel;
-            btnCancelar.Location = new Point(165, 106);
-            btnCancelar.Margin = new Padding(3, 4, 3, 4);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(86, 31);
-            btnCancelar.TabIndex = 3;
-            btnCancelar.Text = "Cancelar";
-            btnCancelar.UseVisualStyleBackColor = true;
+            this.btnCancelar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnCancelar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnCancelar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnCancelar.Depth = 0;
+            this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnCancelar.HighEmphasis = true;
+            this.btnCancelar.Icon = null;
+            this.btnCancelar.Location = new System.Drawing.Point(165, 134);
+            this.btnCancelar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnCancelar.Size = new System.Drawing.Size(96, 36);
+            this.btnCancelar.TabIndex = 3;
+            this.btnCancelar.Text = "Cancelar";
+            this.btnCancelar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnCancelar.UseAccentColor = false;
+            this.btnCancelar.UseVisualStyleBackColor = false;
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(21, 61);
-            label1.Name = "label1";
-            label1.Size = new Size(39, 20);
-            label1.TabIndex = 4;
-            label1.Text = "dÏas:";
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.label1.Depth = 0;
+            this.label1.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.label1.Location = new System.Drawing.Point(21, 98);
+            this.label1.MouseState = MaterialSkin.MouseState.HOVER;
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(35, 19);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "d√≠as:";
             // 
             // FormSeleccionarDias
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(269, 150);
-            Controls.Add(label1);
-            Controls.Add(btnCancelar);
-            Controls.Add(btnOK);
-            Controls.Add(numericUpDownDias);
-            Controls.Add(labelDias);
-            Margin = new Padding(3, 4, 3, 4);
-            Name = "FormSeleccionarDias";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Seleccionar DÌas";
-            ((System.ComponentModel.ISupportInitialize)numericUpDownDias).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(296, 201);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.btnCancelar);
+            this.Controls.Add(this.btnOK);
+            this.Controls.Add(this.numericUpDownDias);
+            this.Controls.Add(this.labelDias);
+            this.Name = "FormSeleccionarDias";
+            this.Padding = new System.Windows.Forms.Padding(3, 51, 3, 2);
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Seleccionar D√≠as";
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownDias)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
-        private Label label1;
+        private MaterialSkin.Controls.MaterialLabel label1;
     }
 }

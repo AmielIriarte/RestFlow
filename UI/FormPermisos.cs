@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using CTRL_UI;
@@ -24,7 +23,6 @@ namespace UI
             InitializeComponent();
 
             ValidarAccesoAdmin();
-            ConfigurarEventos();
             CargarDatos();
         }
 
@@ -35,39 +33,6 @@ namespace UI
                 MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
                 this.Close();
             }
-        }
-
-        private void ConfigurarEventos()
-        {
-            // Usuarios
-            treeViewUsuarios.NodeMouseClick += (s, e) => SeleccionarUsuario(e);
-            btnModificarUsuario.Click += (s, e) => ModificarUsuario();
-            btnEliminarUsuario.Click += (s, e) => EliminarUsuario();
-            checkBoxEnriptarDesencriptar.CheckedChanged += (s, e) => MostrarOcultarContraseña();
-
-            // Roles
-            treeViewRoles.NodeMouseClick += (s, e) => SeleccionarRol(e);
-            btnAgregarRol.Click += (s, e) => AgregarRol();
-            btnModificarRol.Click += (s, e) => ModificarRol();
-            btnEliminarRol.Click += (s, e) => EliminarRol();
-
-            // Permisos
-            treeViewPermisos.NodeMouseClick += (s, e) => SeleccionarPermiso(e);
-            btnAgregarPermiso.Click += (s, e) => AgregarPermiso();
-            btnModificarPermiso.Click += (s, e) => ModificarPermiso();
-            btnEliminarPermiso.Click += (s, e) => EliminarPermiso();
-
-            // Relaciones
-            btnAgregarRolAUsuario.Click += (s, e) => AgregarRolAUsuario();
-            btnQuitarRolAUsuario.Click += (s, e) => QuitarRolAUsuario();
-            btnAgregarPermisoAUsuario.Click += (s, e) => AgregarPermisoAUsuario();
-            btnQuitarPermisoAUsuario.Click += (s, e) => QuitarPermisoAUsuario();
-            btnAsociarPermisoARol.Click += (s, e) => AsociarPermisoARol();
-            btnQuitarPermisoARol.Click += (s, e) => QuitarPermisoARol();
-
-            // Opciones
-            btnLimpiar.Click += (s, e) => LimpiarCampos();
-            btnSalir.Click += (s, e) => this.Close();
         }
 
         private void CargarDatos()
@@ -161,35 +126,6 @@ namespace UI
             }
         }
 
-        // ==================== EVENTOS TREEVIEW ====================
-
-        private void SeleccionarUsuario(TreeNodeMouseClickEventArgs e)
-        {
-            if (e.Node.Tag is UsuarioBE usuario)
-            {
-                _usuarioSeleccionado = usuario;
-                MostrarDetallesUsuario();
-            }
-        }
-
-        private void SeleccionarRol(TreeNodeMouseClickEventArgs e)
-        {
-            if (e.Node.Tag is Rol rol)
-            {
-                _rolSeleccionado = rol;
-                MostrarDetallesRol();
-            }
-        }
-
-        private void SeleccionarPermiso(TreeNodeMouseClickEventArgs e)
-        {
-            if (e.Node.Tag is PermisoSimple permiso)
-            {
-                _permisoSeleccionado = permiso;
-                textBoxIdPermiso.Text = permiso.Id.ToString();
-                textBoxNombrePermiso.Text = permiso.Nombre;
-            }
-        }
 
         // ==================== MOSTRAR DETALLES ====================
         private void MostrarDetallesUsuario()
@@ -211,36 +147,14 @@ namespace UI
             CargarPermisosPorRol();
         }
 
-        private void MostrarOcultarContraseña()
-        {
-            try
-            {
-                if (_usuarioSeleccionado == null)
-                {
-                    checkBoxEnriptarDesencriptar.Checked = false;
-                    MsgWarning("Aviso", "Selecciona un usuario primero.");
-                    return;
-                }
 
-                if (checkBoxEnriptarDesencriptar.Checked)
-                {
-                    var claveDesencriptada = _ctrlPermisos.ObtenerClaveDesencriptada(_usuarioSeleccionado.Id);
-                    textBoxClaveUsuario.Text = claveDesencriptada;
-                }
-                else
-                {
-                    textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "••••••••" : _usuarioSeleccionado.Clave;
-                }
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
-                checkBoxEnriptarDesencriptar.Checked = false;
-            }
+        // ======================== Usuarios ========================
+        private void btnAgregarUsuario_Click(object sender, EventArgs e)
+        {
+            
         }
 
-        // ==================== USUARIOS ====================
-        private void ModificarUsuario()
+        private void btnModificarUsuario_Click(object sender, EventArgs e)
         {
             try
             {
@@ -273,7 +187,7 @@ namespace UI
             }
         }
 
-        private void EliminarUsuario()
+        private void btnEliminarUsuario_Click(object sender, EventArgs e)
         {
             try
             {
@@ -301,8 +215,8 @@ namespace UI
             }
         }
 
-        // ==================== ROLES ====================
-        private void AgregarRol()
+        // ======================== Roles ========================
+        private void btnAgregarRol_Click(object sender, EventArgs e)
         {
             try
             {
@@ -323,7 +237,7 @@ namespace UI
             }
         }
 
-        private void ModificarRol()
+        private void btnModificarRol_Click(object sender, EventArgs e)
         {
             try
             {
@@ -344,7 +258,7 @@ namespace UI
             }
         }
 
-        private void EliminarRol()
+        private void btnEliminarRol_Click(object sender, EventArgs e)
         {
             try
             {
@@ -371,9 +285,51 @@ namespace UI
                 MsgError("Error", $"Error al eliminar rol: {ex.Message}");
             }
         }
+        private void btnAgregarRolAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_usuarioSeleccionado == null || _rolSeleccionado == null)
+                {
+                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    return;
+                }
 
-        // ==================== PERMISOS ====================
-        private void AgregarPermiso()
+                _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
+                MsgInfo("Éxito", $"Rol asignado correctamente.");
+                CargarDatos();
+                CargarRolesPermisosDelUsuario();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", $"Error al asignar rol: {ex.Message}");
+            }
+        }
+
+        private void btnQuitarRolAUsuario_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_usuarioSeleccionado == null || _rolSeleccionado == null)
+                {
+                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    return;
+                }
+
+                _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
+                MsgInfo("Éxito", "Rol quitado correctamente.");
+                CargarDatos();
+                CargarRolesPermisosDelUsuario();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", $"Error al quitar rol: {ex.Message}");
+            }
+        }
+
+        // ======================== Permisos ========================
+
+        private void btnAgregarPermiso_Click(object sender, EventArgs e)
         {
             try
             {
@@ -394,7 +350,7 @@ namespace UI
             }
         }
 
-        private void ModificarPermiso()
+        private void btnModificarPermiso_Click(object sender, EventArgs e)
         {
             try
             {
@@ -415,7 +371,7 @@ namespace UI
             }
         }
 
-        private void EliminarPermiso()
+        private void btnEliminarPermiso_Click(object sender, EventArgs e)
         {
             try
             {
@@ -443,51 +399,7 @@ namespace UI
             }
         }
 
-        // ==================== RELACIONES ====================
-
-        private void AgregarRolAUsuario()
-        {
-            try
-            {
-                if (_usuarioSeleccionado == null || _rolSeleccionado == null)
-                {
-                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
-                    return;
-                }
-
-                _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                MsgInfo("Éxito", $"Rol asignado correctamente.");
-                CargarDatos();
-                CargarRolesPermisosDelUsuario();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al asignar rol: {ex.Message}");
-            }
-        }
-
-        private void QuitarRolAUsuario()
-        {
-            try
-            {
-                if (_usuarioSeleccionado == null || _rolSeleccionado == null)
-                {
-                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
-                    return;
-                }
-
-                _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                MsgInfo("Éxito", "Rol quitado correctamente.");
-                CargarDatos();
-                CargarRolesPermisosDelUsuario();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al quitar rol: {ex.Message}");
-            }
-        }
-
-        private void AgregarPermisoAUsuario()
+        private void btnAgregarPermisoAUsuario_Click(object sender, EventArgs e)
         {
             try
             {
@@ -508,7 +420,7 @@ namespace UI
             }
         }
 
-        private void QuitarPermisoAUsuario()
+        private void btnQuitarPermisoAUsuario_Click(object sender, EventArgs e)
         {
             try
             {
@@ -529,7 +441,7 @@ namespace UI
             }
         }
 
-        private void AsociarPermisoARol()
+        private void btnAsociarPermisoARol_Click(object sender, EventArgs e)
         {
             try
             {
@@ -550,7 +462,7 @@ namespace UI
             }
         }
 
-        private void QuitarPermisoARol()
+        private void btnQuitarPermisoARol_Click(object sender, EventArgs e)
         {
             try
             {
@@ -571,8 +483,8 @@ namespace UI
             }
         }
 
-        // ==================== UTILIDADES ====================
 
+        // ======================== Opciones ========================
         private void LimpiarCampos()
         {
             textBoxIdUsuario.Clear();
@@ -594,6 +506,73 @@ namespace UI
             _usuarioSeleccionado = null;
             _rolSeleccionado = null;
             _permisoSeleccionado = null;
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void checkBoxEnriptarDesencriptar_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_usuarioSeleccionado == null)
+                {
+                    checkBoxEnriptarDesencriptar.Checked = false;
+                    MsgWarning("Aviso", "Selecciona un usuario primero.");
+                    return;
+                }
+
+                if (checkBoxEnriptarDesencriptar.Checked)
+                {
+                    var claveDesencriptada = _ctrlPermisos.ObtenerClaveDesencriptada(_usuarioSeleccionado.Id);
+                    textBoxClaveUsuario.Text = claveDesencriptada;
+                }
+                else
+                {
+                    textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "••••••••" : _usuarioSeleccionado.Clave;
+                }
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
+                checkBoxEnriptarDesencriptar.Checked = false;
+            }
+        }
+
+        // ======================== TreeViews ========================
+        private void treeViewUsuarios_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Node.Tag is UsuarioBE usuario)
+            {
+                _usuarioSeleccionado = usuario;
+                MostrarDetallesUsuario();
+            }
+        }
+
+        private void treeViewPermisos_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Node.Tag is PermisoSimple permiso)
+            {
+                _permisoSeleccionado = permiso;
+                textBoxIdPermiso.Text = permiso.Id.ToString();
+                textBoxNombrePermiso.Text = permiso.Nombre;
+            }
+        }
+
+        private void treeViewRoles_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Node.Tag is Rol rol)
+            {
+                _rolSeleccionado = rol;
+                MostrarDetallesRol();
+            }
         }
     }
 }

@@ -18,7 +18,7 @@ namespace UI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 600);
             this.Name = "FormAdministracion";
-            this.Text = "Administración";
+            this.Text = "Administraciï¿½n";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.ResumeLayout(false);
         }

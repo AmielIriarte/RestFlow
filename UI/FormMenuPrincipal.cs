@@ -1,98 +1,102 @@
 using System;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 using CTRL_UI;
 using BE;
+using MaterialSkin.Controls;
 
 namespace UI
 {
     public class FormMenuPrincipal : FormUtils
     {
         private readonly CtrlMenuPrincipal _controlador;
+        private readonly MenuPrincipalConfig _config;
         private readonly UsuarioBE _usuarioLogueado;
-        private readonly MenuStrip _menuStrip = new MenuStrip();
-        private readonly ToolStripMenuItem menuReservas = new ToolStripMenuItem("Reservas");
-        private readonly ToolStripMenuItem menuClientes = new ToolStripMenuItem("Clientes");
-        private readonly ToolStripMenuItem menuFacturacion = new ToolStripMenuItem("Facturación");
-        private readonly ToolStripMenuItem menuPagos = new ToolStripMenuItem("Pagos");
-        private readonly ToolStripMenuItem menuMesas = new ToolStripMenuItem("Mesas");
-        private readonly ToolStripMenuItem menuPedidos = new ToolStripMenuItem("Pedidos");
-        private readonly ToolStripMenuItem menuCocina = new ToolStripMenuItem("Cocina");
-        private readonly ToolStripMenuItem menuStock = new ToolStripMenuItem("Stock");
-        private readonly ToolStripMenuItem menuInsumos = new ToolStripMenuItem("Insumos");
-        private readonly ToolStripMenuItem menuProveedores = new ToolStripMenuItem("Proveedores");
-        private readonly ToolStripMenuItem menuOrdenesCompra = new ToolStripMenuItem("Órdenes de Compra");
-        private readonly ToolStripMenuItem menuReportes = new ToolStripMenuItem("Reportes");
-        private readonly ToolStripMenuItem menuAdministracion = new ToolStripMenuItem("Administración");
-        private readonly ToolStripMenuItem menuPermisos = new ToolStripMenuItem("Permisos");
-        private readonly ToolStripMenuItem menuBackups = new ToolStripMenuItem("Backups");
-        private readonly ToolStripMenuItem menuSalir = new ToolStripMenuItem("Salir");
-        private readonly Label lblBienvenida = new Label();
+
+        // REEMPLAZO DEL MENUSTRIP POR CONTROLES NATIVOS DE MATERIALSKIN
+        private readonly MaterialTabControl _tabControl = new MaterialTabControl();
+        private readonly MaterialTabSelector _tabSelector = new MaterialTabSelector();
+
+        // Las opciones del menú ahora son pestañas (TabPage)
+        private readonly TabPage tabInicio = new TabPage("Inicio");
+        private readonly TabPage tabReservas = new TabPage("Reservas");
+        private readonly TabPage tabClientes = new TabPage("Clientes");
+        private readonly TabPage tabFacturacion = new TabPage("Facturación");
+        private readonly TabPage tabPagos = new TabPage("Pagos");
+        private readonly TabPage tabMesas = new TabPage("Mesas");
+        private readonly TabPage tabPedidos = new TabPage("Pedidos");
+        private readonly TabPage tabCocina = new TabPage("Cocina");
+        private readonly TabPage tabStock = new TabPage("Stock");
+        private readonly TabPage tabInsumos = new TabPage("Insumos");
+        private readonly TabPage tabProveedores = new TabPage("Proveedores");
+        private readonly TabPage tabOrdenesCompra = new TabPage("Órdenes de Compra");
+        private readonly TabPage tabReportes = new TabPage("Reportes");
+        private readonly TabPage tabAdministracion = new TabPage("Administración");
+        private readonly TabPage tabPermisos = new TabPage("Permisos");
+        private readonly TabPage tabBackups = new TabPage("Backups");
+        private readonly TabPage tabLogout = new TabPage("Cerrar sesión");
+        private readonly TabPage tabSalir = new TabPage("Salir");
+
+        private readonly FlowLayoutPanel panelBienvenida = new FlowLayoutPanel();
+        private readonly MaterialLabel lblFijo = new MaterialLabel();
+        private readonly MaterialLabel lblNombre = new MaterialLabel();
+        private readonly MaterialLabel lblRoles = new MaterialLabel();
+
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
             _usuarioLogueado = usuario;
             _controlador = new CtrlMenuPrincipal(usuario);
+            _config = _controlador.ObtenerConfiguracion();
+
+            // Asignamos los textos del label de bienvenida
+            
 
             InitializeComponent();
             ConfigurarMenuSegunPermisos();
-            lblBienvenida.Text = _controlador.ObtenerConfiguracion().MensajeBienvenida;
         }
 
         private void InitializeComponent()
         {
             SuspendLayout();
 
-            MainMenuStrip = _menuStrip;
-            _menuStrip.Items.AddRange(new ToolStripItem[]
+            // 1. CONFIGURACIÓN DEL TAB CONTROL (Contenedor de pantallas)
+            _tabControl.Dock = DockStyle.Fill;
+            _tabControl.Depth = 0;
+            _tabControl.MouseState = MaterialSkin.MouseState.HOVER;
+
+            // Agregamos las pestañas en orden al contenedor
+            _tabControl.TabPages.AddRange(new TabPage[]
             {
-                menuReservas,
-                menuClientes,
-                menuFacturacion,
-                menuPagos,
-                menuMesas,
-                menuPedidos,
-                menuCocina,
-                menuStock,
-                menuInsumos,
-                menuProveedores,
-                menuOrdenesCompra,
-                menuReportes,
-                menuAdministracion,
-                menuPermisos,
-                menuBackups,
-                menuSalir
+                tabInicio, tabReservas, tabClientes, tabFacturacion, tabPagos, tabMesas,
+                tabPedidos, tabCocina, tabStock, tabInsumos, tabProveedores, tabOrdenesCompra,
+                tabReportes, tabAdministracion, tabPermisos, tabBackups, tabLogout, tabSalir
             });
 
-            menuReservas.Click += MenuReservas_Click;
-            menuClientes.Click += MenuClientes_Click;
-            menuFacturacion.Click += MenuFacturacion_Click;
-            menuPagos.Click += MenuPagos_Click;
-            menuMesas.Click += MenuMesas_Click;
-            menuPedidos.Click += MenuPedidos_Click;
-            menuCocina.Click += MenuCocina_Click;
-            menuStock.Click += MenuStock_Click;
-            menuInsumos.Click += MenuInsumos_Click;
-            menuProveedores.Click += MenuProveedores_Click;
-            menuOrdenesCompra.Click += MenuOrdenesCompra_Click;
-            menuReportes.Click += MenuReportes_Click;
-            menuAdministracion.Click += MenuAdministracion_Click;
-            menuPermisos.Click += MenuPermisos_Click;
-            menuBackups.Click += MenuBackups_Click;
-            menuSalir.Click += MenuSalir_Click;
+            // Vinculamos el cambio de pestaña para abrir los formularios correspondientes
+            _tabControl.SelectedIndexChanged += TabControl_SelectedIndexChanged;
 
-            lblBienvenida.Dock = DockStyle.Fill;
-            lblBienvenida.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
-            lblBienvenida.TextAlign = ContentAlignment.MiddleCenter;
+            // 2. CONFIGURACIÓN DEL TAB SELECTOR (La barra de menú visual superior)
+            _tabSelector.Dock = DockStyle.Top;
+            _tabSelector.Height = 48; // Altura estándar y elegante para el menú de navegación
+            _tabSelector.BaseTabControl = _tabControl; // Vinculamos visualmente el menú con el contenedor
+            _tabSelector.Depth = 0;
+            _tabSelector.MouseState = MaterialSkin.MouseState.HOVER;
 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            ConstruirLabelBienvenida();
+
+            // 4. CONFIGURACIÓN GENERAL DEL FORMULARIO BASE (Heredado de FormUtils)
+            AutoScaleDimensions = new SizeF(7F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(900, 520);
-            Controls.Add(lblBienvenida);
-            Controls.Add(_menuStrip);
+            ClientSize = new Size(1400, 850); // Ajustamos el tamaño para una visualización óptima del menú horizontal
+
+            // El orden de adición es fundamental para que el Docking no se superponga incorrectamente
+            Controls.Add(_tabControl);
+            Controls.Add(_tabSelector);
+
+            // Vinculamos el TabControl nativo a la barra superior del Formulario Material para un acabado limpio
+            DrawerTabControl = _tabControl;
+
             StartPosition = FormStartPosition.CenterScreen;
             Text = "RestFlow - Menú Principal";
 
@@ -100,69 +104,123 @@ namespace UI
             PerformLayout();
         }
 
-        private void MenuReservas_Click(object sender, EventArgs e) => new FormReservas(_usuarioLogueado).ShowDialog(this);
-        private void MenuClientes_Click(object sender, EventArgs e) => new FormClientes(_usuarioLogueado).ShowDialog(this);
-        private void MenuFacturacion_Click(object sender, EventArgs e) => new FormFacturacion(_usuarioLogueado).ShowDialog(this);
-        private void MenuPagos_Click(object sender, EventArgs e) => new FormPagos(_usuarioLogueado).ShowDialog(this);
-        private void MenuMesas_Click(object sender, EventArgs e) => new FormMesas(_usuarioLogueado).ShowDialog(this);
-        private void MenuPedidos_Click(object sender, EventArgs e) => new FormPedidos(_usuarioLogueado).ShowDialog(this);
-        private void MenuCocina_Click(object sender, EventArgs e) => new FormCocina(_usuarioLogueado).ShowDialog(this);
-        private void MenuStock_Click(object sender, EventArgs e) => new FormStock(_usuarioLogueado).ShowDialog(this);
-        private void MenuInsumos_Click(object sender, EventArgs e) => new FormInsumos(_usuarioLogueado).ShowDialog(this);
-        private void MenuProveedores_Click(object sender, EventArgs e) => new FormProveedores(_usuarioLogueado).ShowDialog(this);
-        private void MenuOrdenesCompra_Click(object sender, EventArgs e) => new FormOrdenesCompra(_usuarioLogueado).ShowDialog(this);
-        private void MenuReportes_Click(object sender, EventArgs e) => new FormReportes(_usuarioLogueado).ShowDialog(this);
-        private void MenuAdministracion_Click(object sender, EventArgs e) => new FormAdministracion(_usuarioLogueado).ShowDialog(this);
-        private void MenuPermisos_Click(object sender, EventArgs e) => new FormPermisos(_usuarioLogueado).ShowDialog(this);
-        private void MenuBackups_Click(object sender, EventArgs e) => AbrirFormBackups();
-        private void MenuSalir_Click(object sender, EventArgs e) => Close();
-
-        private void MostrarModulo(string modulo)
+        private void ConstruirLabelBienvenida()
         {
-            MsgInfo("Módulo", _controlador.ObtenerMensajeModulo(modulo));
-        }
+            lblFijo.Text = _config.TextoFijoBienvenida;
+            lblNombre.Text = _config.NombreUsuarioBienvenida;
+            lblRoles.Text = _config.DetalleRolesBienvenida;
 
-        private void AbrirFormPermisos()
-        {
-            new FormPermisos(_usuarioLogueado).ShowDialog(this);
-        }
+            // CONFIGURACIÓN DEL CONTENEDOR DE BIENVENIDA (FlowLayoutPanel)
+            panelBienvenida.Dock = DockStyle.None;
+            panelBienvenida.Anchor = AnchorStyles.None;
+            panelBienvenida.FlowDirection = FlowDirection.LeftToRight;
+            panelBienvenida.WrapContents = true;
+            panelBienvenida.AutoSize = true;
 
-        private void AbrirFormBackups()
-        {
-            // Verificar que solo el administrador puede acceder
-            if (!_usuarioLogueado.TienePermiso("GestionarPermisos"))
+            // CONFIGURACIÓN DE LOS LABELS INDEPENDIENTES
+            lblFijo.AutoSize = true;
+            lblFijo.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
+            // Nombre del Usuario (Este llevará la negrita)
+            lblNombre.AutoSize = true;
+            lblNombre.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
+            // Detalle de Roles (Forzamos un salto de línea antes de este control)
+            lblRoles.AutoSize = true;
+            lblRoles.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
+
+            panelBienvenida.Controls.Add(lblFijo);
+            panelBienvenida.Controls.Add(lblNombre);
+            panelBienvenida.SetFlowBreak(lblNombre, true); // Rompe la línea justo después del nombre para que los roles vayan abajo
+            panelBienvenida.Controls.Add(lblRoles);
+
+            // Añado el panel de bienvenida al contenedor, y este a la pestaña de inicio del menú
+            if (!tabInicio.Controls.Contains(panelBienvenida))
             {
-                MsgError("Acceso Denegado", "Solo administradores pueden acceder a la gestión de backups.");
-                return;
+                tabInicio.Controls.Add(panelBienvenida);
             }
+        }
 
-            new FormBackup().ShowDialog(this);
+        private void TabControl_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            TabPage tabSeleccionada = _tabControl.SelectedTab;
+
+            if (tabSeleccionada == tabInicio)
+                return;
+            if (tabSeleccionada == tabReservas)
+                AbrirFormularioEnTab(tabReservas, () => new FormReservas(_usuarioLogueado));
+            else if (tabSeleccionada == tabClientes)
+                AbrirFormularioEnTab(tabClientes, () => new FormClientes(_usuarioLogueado));
+            else if (tabSeleccionada == tabFacturacion)
+                AbrirFormularioEnTab(tabFacturacion, () => new FormFacturacion(_usuarioLogueado));
+            else if (tabSeleccionada == tabPagos)
+                AbrirFormularioEnTab(tabPagos, () => new FormPagos(_usuarioLogueado));
+            else if (tabSeleccionada == tabMesas)
+                AbrirFormularioEnTab(tabMesas, () => new FormMesas(_usuarioLogueado));
+            else if (tabSeleccionada == tabPedidos)
+                AbrirFormularioEnTab(tabPedidos, () => new FormPedidos(_usuarioLogueado));
+            else if (tabSeleccionada == tabCocina)
+                AbrirFormularioEnTab(tabCocina, () => new FormCocina(_usuarioLogueado));
+            else if (tabSeleccionada == tabStock)
+                AbrirFormularioEnTab(tabStock, () => new FormStock(_usuarioLogueado));
+            else if (tabSeleccionada == tabInsumos)
+                AbrirFormularioEnTab(tabInsumos, () => new FormInsumos(_usuarioLogueado));
+            else if (tabSeleccionada == tabProveedores)
+                AbrirFormularioEnTab(tabProveedores, () => new FormProveedores(_usuarioLogueado));
+            else if (tabSeleccionada == tabOrdenesCompra)
+                AbrirFormularioEnTab(tabOrdenesCompra, () => new FormOrdenesCompra(_usuarioLogueado));
+            else if (tabSeleccionada == tabReportes)
+                AbrirFormularioEnTab(tabReportes, () => new FormReportes(_usuarioLogueado));
+            else if (tabSeleccionada == tabAdministracion)
+                AbrirFormularioEnTab(tabAdministracion, () => new FormAdministracion(_usuarioLogueado));
+            else if (tabSeleccionada == tabPermisos)
+                AbrirFormularioEnTab(tabPermisos, () => new FormPermisos(_usuarioLogueado));
+            else if (tabSeleccionada == tabBackups)
+                AbrirFormularioEnTab(tabBackups, () => new FormBackup());
+            else if (tabSeleccionada == tabSalir)
+                    Close();
+            else if (tabSeleccionada == tabLogout)
+            {
+                var resultado = MessageBox.Show("Está seguro de cerrar sesión?"); //! modificar
+                //Hide(); //!!!
+                var login = new FormLogin();
+                login.Show();
+            }
+        }
+
+        private void AbrirFormularioEnTab(TabPage tab, Func<Form> crearFormulario)
+        {
+            if (tab.Controls.Count > 0)
+                return;
+
+            var formulario = crearFormulario();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+            //formulario.Padding = Padding.Empty;
+
+            tab.Controls.Add(formulario);
+
+            formulario.Show();
         }
 
         private void ConfigurarMenuSegunPermisos()
         {
-            var config = _controlador.ObtenerConfiguracion();
-
-            menuReservas.Visible = config.MostrarReservas;
-            menuClientes.Visible = config.MostrarClientes;
-            menuFacturacion.Visible = config.MostrarFacturacion;
-            menuPagos.Visible = config.MostrarPagos;
-            menuMesas.Visible = config.MostrarMesas;
-            menuPedidos.Visible = config.MostrarPedidos;
-            menuCocina.Visible = config.MostrarCocina;
-            menuStock.Visible = config.MostrarStock;
-            menuInsumos.Visible = config.MostrarInsumos;
-            menuProveedores.Visible = config.MostrarProveedores;
-            menuOrdenesCompra.Visible = config.MostrarOrdenesCompra;
-            menuReportes.Visible = config.MostrarReportes;
-            menuAdministracion.Visible = config.MostrarAdministracion;
-            menuPermisos.Visible = config.MostrarPermisos;
-            menuBackups.Visible = config.MostrarBackups;
-        }
-
-        private bool TieneAlguno(params string[] permisos)
-        {
-            return permisos.Any(p => _usuarioLogueado.TienePermiso(p));
+            // Ocultar opciones del menú removemos la pestaña del TabControl dinámicamente
+            if (!_config.MostrarReservas) _tabControl.TabPages.Remove(tabReservas);
+            if (!_config.MostrarClientes) _tabControl.TabPages.Remove(tabClientes);
+            if (!_config.MostrarFacturacion) _tabControl.TabPages.Remove(tabFacturacion);
+            if (!_config.MostrarPagos) _tabControl.TabPages.Remove(tabPagos);
+            if (!_config.MostrarMesas) _tabControl.TabPages.Remove(tabMesas);
+            if (!_config.MostrarPedidos) _tabControl.TabPages.Remove(tabPedidos);
+            if (!_config.MostrarCocina) _tabControl.TabPages.Remove(tabCocina);
+            if (!_config.MostrarStock) _tabControl.TabPages.Remove(tabStock);
+            if (!_config.MostrarInsumos) _tabControl.TabPages.Remove(tabInsumos);
+            if (!_config.MostrarProveedores) _tabControl.TabPages.Remove(tabProveedores);
+            if (!_config.MostrarOrdenesCompra) _tabControl.TabPages.Remove(tabOrdenesCompra);
+            if (!_config.MostrarReportes) _tabControl.TabPages.Remove(tabReportes);
+            if (!_config.MostrarAdministracion) _tabControl.TabPages.Remove(tabAdministracion);
+            if (!_config.MostrarPermisos) _tabControl.TabPages.Remove(tabPermisos);
+            if (!_config.MostrarBackups) _tabControl.TabPages.Remove(tabBackups);
         }
     }
 }
