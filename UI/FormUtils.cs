@@ -17,7 +17,6 @@ namespace UI
             skinManager.AddFormToManage(this);
             skinManager.Theme = RestFlowTheme.Theme;
             skinManager.ColorScheme = RestFlowTheme.ColorScheme;
-;
             ShowIcon = false;
         }
 
@@ -46,7 +45,7 @@ namespace UI
             AplicarEstilos(this.Controls);
         }
 
-        private void AplicarEstilos(Control.ControlCollection controles)
+        public static void AplicarEstilos(Control.ControlCollection controles)
         {
             foreach (Control control in controles)
             {
@@ -57,15 +56,29 @@ namespace UI
             }
         }
 
-        private void AplicarEstilo(Control control)
+        private static void AplicarEstilo(Control control)
         {
+            AplicarFuente(control);
+
             switch (control)
             {
                 case DataGridView dgv:
                     ConfigurarGrilla(dgv);
                     break;
+                case MaterialButton button:
+                    ConfigurarBoton(button);
+                    break;
+                case MaterialComboBox combo:
+                    ConfigurarCombo(combo);
+                    break;
+                case MaterialLabel label:
+                    ConfigurarLabel(label);
+                    break;
                 case MaterialCheckbox check:
                     check.Ripple = true;
+                    break;
+                case TreeView treeView:
+                    ConfigurarTreeView(treeView);
                     break;
                 case NumericUpDown numeric:
                     ConfigurarNumeric(numeric);
@@ -77,67 +90,111 @@ namespace UI
             }
         }
 
-        private void ConfigurarNumeric(NumericUpDown numeric)
+        private static void AplicarFuente(Control control)
         {
+            control.Font = ObtenerFuente(control);
+        }
+
+        private static bool EsTituloPrincipal(Control control)
+        {
+            var nombre = control.Name ?? string.Empty;
+
+            return nombre.IndexOf("Titulo", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static Font ObtenerFuente(Control control)
+        {
+            if (TieneTag(control, "WelcomeName"))
+                return RestFlowTheme.WelcomeNameFont;
+
+            if (TieneTag(control, "WelcomeText"))
+                return RestFlowTheme.WelcomeTextFont;
+
+            return EsTituloPrincipal(control)
+                ? RestFlowTheme.TitleFont
+                : RestFlowTheme.ControlFont;
+        }
+
+        private static bool TieneTag(Control control, string valor)
+        {
+            return string.Equals(control.Tag as string, valor, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void ConfigurarBoton(MaterialButton button)
+        {
+            button.Font = RestFlowTheme.ControlFont;
+            button.Density = RestFlowTheme.ButtonDensity;
+        }
+
+        private static void ConfigurarCombo(MaterialComboBox combo)
+        {
+            combo.Font = RestFlowTheme.ControlFont;
+            combo.UseTallSize = false;
+        }
+
+        private static void ConfigurarLabel(MaterialLabel label)
+        {
+            label.Font = ObtenerFuente(label);
+
+            if (TieneTag(label, "WelcomeName"))
+                label.ForeColor = RestFlowTheme.AccentTextColor;
+            else if (TieneTag(label, "WelcomeText"))
+                label.ForeColor = RestFlowTheme.MutedTextColor;
+        }
+
+        private static void ConfigurarTreeView(TreeView treeView)
+        {
+            treeView.Font = RestFlowTheme.ControlFont;
+            treeView.ForeColor = RestFlowTheme.TextColor;
+        }
+
+        private static void ConfigurarNumeric(NumericUpDown numeric)
+        {
+            numeric.Font = RestFlowTheme.ControlFont;
             numeric.BorderStyle = BorderStyle.FixedSingle;
             numeric.BackColor = RestFlowTheme.InputBackColor;
             numeric.ForeColor = RestFlowTheme.TextColor;
         }
 
-        private void ConfigurarDateTime(DateTimePicker datePicker)
+        private static void ConfigurarDateTime(DateTimePicker datePicker)
         {
+            datePicker.Font = RestFlowTheme.ControlFont;
             datePicker.CalendarForeColor = RestFlowTheme.TextColor;
             datePicker.CalendarTitleBackColor = RestFlowTheme.GridHeaderBackColor;
             datePicker.CalendarTitleForeColor = Color.White;
         }
 
-
-        protected void ConfigurarMenu(MenuStrip menuStrip)
-        {
-            menuStrip.Paint -= Menu_Paint; // Evito duplicados en memoria
-            menuStrip.Paint += Menu_Paint;
-
-            menuStrip.BackColor = RestFlowTheme.GridHeaderBackColor;
-            menuStrip.ForeColor = Color.White;
-
-            foreach (ToolStripMenuItem item in menuStrip.Items.OfType<ToolStripMenuItem>())
-                item.ForeColor = Color.White;
-        }
-
-        private void ConfigurarGrilla(DataGridView dgv)
+        private static void ConfigurarGrilla(DataGridView dgv)
         {
             dgv.DataBindingComplete -= Dgv_DataBindingComplete; // Evito duplicados en memoria
             dgv.DataBindingComplete += Dgv_DataBindingComplete;
 
             dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv.MultiSelect = false;
-            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgv.RowHeadersVisible = false;
             dgv.AllowUserToResizeRows = false;
             dgv.AllowUserToResizeColumns = false;
 
             dgv.EnableHeadersVisualStyles = false;
             dgv.BorderStyle = BorderStyle.None;
-            dgv.BackgroundColor = RestFlowTheme.SurfaceColor;
+            dgv.BackgroundColor = Color.LightGray;
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
-            dgv.ColumnHeadersHeight = 40;
+            dgv.Font = RestFlowTheme.ControlFont;
+            dgv.DefaultCellStyle.Font = RestFlowTheme.ControlFont;
+            dgv.RowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
+            dgv.AlternatingRowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
             dgv.DefaultCellStyle.ForeColor = RestFlowTheme.TextColor;
             dgv.DefaultCellStyle.SelectionBackColor = RestFlowTheme.GridSelectionBackColor;
             dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.TextColor;
-            dgv.GridColor = Color.FromArgb(230, 230, 230);
+            dgv.GridColor = Color.LightGray;
             dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
         }
 
-        private void Menu_Paint(object sender, PaintEventArgs e)
-        {
-            if (sender is MenuStrip menuStrip)
-                ConfigurarMenu(menuStrip);
-        }
-
-        private void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        private static void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             if (sender is DataGridView dgv)
                 ConfigurarGrilla(dgv);

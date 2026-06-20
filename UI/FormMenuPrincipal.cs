@@ -37,7 +37,9 @@ namespace UI
         private readonly TabPage tabLogout = new TabPage("Cerrar sesión");
         private readonly TabPage tabSalir = new TabPage("Salir");
 
-        private readonly FlowLayoutPanel panelBienvenida = new FlowLayoutPanel();
+        private readonly TableLayoutPanel panelInicio = new TableLayoutPanel();
+        private readonly TableLayoutPanel panelBienvenida = new TableLayoutPanel();
+        private readonly FlowLayoutPanel panelLineaBienvenida = new FlowLayoutPanel();
         private readonly MaterialLabel lblFijo = new MaterialLabel();
         private readonly MaterialLabel lblNombre = new MaterialLabel();
         private readonly MaterialLabel lblRoles = new MaterialLabel();
@@ -49,14 +51,12 @@ namespace UI
             _controlador = new CtrlMenuPrincipal(usuario);
             _config = _controlador.ObtenerConfiguracion();
 
-            // Asignamos los textos del label de bienvenida
-            
-
-            InitializeComponent();
+            //InitializeComponent();
+            InitializeComponentDinamico();
             ConfigurarMenuSegunPermisos();
         }
 
-        private void InitializeComponent()
+        private void InitializeComponentDinamico()
         {
             SuspendLayout();
 
@@ -78,7 +78,8 @@ namespace UI
 
             // 2. CONFIGURACIÓN DEL TAB SELECTOR (La barra de menú visual superior)
             _tabSelector.Dock = DockStyle.Top;
-            _tabSelector.Height = 48; // Altura estándar y elegante para el menú de navegación
+            _tabSelector.Height = 40; // Altura para el menú de navegación
+            _tabSelector.Width = 50; // Ancho para el menú de navegación
             _tabSelector.BaseTabControl = _tabControl; // Vinculamos visualmente el menú con el contenedor
             _tabSelector.Depth = 0;
             _tabSelector.MouseState = MaterialSkin.MouseState.HOVER;
@@ -86,9 +87,8 @@ namespace UI
             ConstruirLabelBienvenida();
 
             // 4. CONFIGURACIÓN GENERAL DEL FORMULARIO BASE (Heredado de FormUtils)
-            AutoScaleDimensions = new SizeF(7F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1400, 850); // Ajustamos el tamaño para una visualización óptima del menú horizontal
+            ClientSize = new Size(1220, 700); // Ajustamos el tamaño del menú
 
             // El orden de adición es fundamental para que el Docking no se superponga incorrectamente
             Controls.Add(_tabControl);
@@ -98,7 +98,7 @@ namespace UI
             DrawerTabControl = _tabControl;
 
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "RestFlow - Menú Principal";
+            Text = "RestFlow";
 
             ResumeLayout(false);
             PerformLayout();
@@ -106,37 +106,79 @@ namespace UI
 
         private void ConstruirLabelBienvenida()
         {
+            tabInicio.BackColor = RestFlowTheme.FormBackColor;
+
             lblFijo.Text = _config.TextoFijoBienvenida;
             lblNombre.Text = _config.NombreUsuarioBienvenida;
             lblRoles.Text = _config.DetalleRolesBienvenida;
+            lblFijo.Tag = "WelcomeText";
+            lblNombre.Tag = "WelcomeName";
+            lblRoles.Tag = "WelcomeText";
 
-            // CONFIGURACIÓN DEL CONTENEDOR DE BIENVENIDA (FlowLayoutPanel)
-            panelBienvenida.Dock = DockStyle.None;
-            panelBienvenida.Anchor = AnchorStyles.None;
-            panelBienvenida.FlowDirection = FlowDirection.LeftToRight;
-            panelBienvenida.WrapContents = true;
+            panelInicio.Dock = DockStyle.Fill;
+            panelInicio.BackColor = RestFlowTheme.FormBackColor;
+            panelInicio.Margin = Padding.Empty;
+            panelInicio.Padding = new Padding(24);
+            panelInicio.ColumnCount = 1;
+            panelInicio.RowCount = 1;
+            panelInicio.ColumnStyles.Clear();
+            panelInicio.RowStyles.Clear();
+            panelInicio.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            panelInicio.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
             panelBienvenida.AutoSize = true;
+            panelBienvenida.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            panelBienvenida.Anchor = AnchorStyles.None;
+            panelBienvenida.BackColor = RestFlowTheme.FormBackColor;
+            panelBienvenida.Margin = Padding.Empty;
+            panelBienvenida.Padding = new Padding(20, 16, 20, 16);
+            panelBienvenida.ColumnCount = 1;
+            panelBienvenida.RowCount = 2;
+            panelBienvenida.ColumnStyles.Clear();
+            panelBienvenida.RowStyles.Clear();
+            panelBienvenida.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            panelBienvenida.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            panelBienvenida.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
-            // CONFIGURACIÓN DE LOS LABELS INDEPENDIENTES
+            panelLineaBienvenida.AutoSize = true;
+            panelLineaBienvenida.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            panelLineaBienvenida.Anchor = AnchorStyles.None;
+            panelLineaBienvenida.BackColor = RestFlowTheme.FormBackColor;
+            panelLineaBienvenida.FlowDirection = FlowDirection.LeftToRight;
+            panelLineaBienvenida.Margin = Padding.Empty;
+            panelLineaBienvenida.Padding = Padding.Empty;
+            panelLineaBienvenida.WrapContents = false;
+
             lblFijo.AutoSize = true;
-            lblFijo.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
-            // Nombre del Usuario (Este llevará la negrita)
+            lblFijo.Font = RestFlowTheme.WelcomeTextFont;
+            lblFijo.ForeColor = RestFlowTheme.MutedTextColor;
+            lblFijo.Margin = new Padding(0, 0, 6, 0);
+
             lblNombre.AutoSize = true;
-            lblNombre.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
-            // Detalle de Roles (Forzamos un salto de línea antes de este control)
+            lblNombre.Font = RestFlowTheme.WelcomeNameFont;
+            lblNombre.ForeColor = RestFlowTheme.AccentTextColor;
+            lblNombre.Margin = Padding.Empty;
+
             lblRoles.AutoSize = true;
-            lblRoles.FontType = MaterialSkin.MaterialSkinManager.fontType.H5;
+            lblRoles.Font = RestFlowTheme.WelcomeTextFont;
+            lblRoles.ForeColor = RestFlowTheme.MutedTextColor;
+            lblRoles.Margin = new Padding(0, 12, 0, 0);
+            lblRoles.Anchor = AnchorStyles.None;
+            lblRoles.TextAlign = ContentAlignment.MiddleCenter;
 
-            panelBienvenida.Controls.Add(lblFijo);
-            panelBienvenida.Controls.Add(lblNombre);
-            panelBienvenida.SetFlowBreak(lblNombre, true); // Rompe la línea justo después del nombre para que los roles vayan abajo
-            panelBienvenida.Controls.Add(lblRoles);
+            panelLineaBienvenida.Controls.Clear();
+            panelLineaBienvenida.Controls.Add(lblFijo);
+            panelLineaBienvenida.Controls.Add(lblNombre);
 
-            // Añado el panel de bienvenida al contenedor, y este a la pestaña de inicio del menú
-            if (!tabInicio.Controls.Contains(panelBienvenida))
-            {
-                tabInicio.Controls.Add(panelBienvenida);
-            }
+            panelBienvenida.Controls.Clear();
+            panelBienvenida.Controls.Add(panelLineaBienvenida, 0, 0);
+            panelBienvenida.Controls.Add(lblRoles, 0, 1);
+
+            panelInicio.Controls.Clear();
+            panelInicio.Controls.Add(panelBienvenida, 0, 0);
+
+            tabInicio.Controls.Clear();
+            tabInicio.Controls.Add(panelInicio);
         }
 
         private void TabControl_SelectedIndexChanged(object sender, EventArgs e)
@@ -146,7 +188,7 @@ namespace UI
             if (tabSeleccionada == tabInicio)
                 return;
             if (tabSeleccionada == tabReservas)
-                AbrirFormularioEnTab(tabReservas, () => new FormReservas(_usuarioLogueado));
+                AbrirControlEnTab(tabReservas, () => new UserControlReservas(_usuarioLogueado));
             else if (tabSeleccionada == tabClientes)
                 AbrirFormularioEnTab(tabClientes, () => new FormClientes(_usuarioLogueado));
             else if (tabSeleccionada == tabFacturacion)
@@ -203,6 +245,32 @@ namespace UI
             formulario.Show();
         }
 
+        private void AbrirControlEnTab(TabPage tab, Func<UserControl> crearControl)
+        {
+            if (tab.Controls.Count > 0)
+                return;
+
+            tab.BackColor = RestFlowTheme.FormBackColor;
+
+            var host = new Panel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = true,
+                BackColor = RestFlowTheme.FormBackColor,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty
+            };
+
+            var control = crearControl();
+            control.Dock = DockStyle.None;
+            control.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            control.Location = Point.Empty;
+            control.Margin = Padding.Empty;
+
+            host.Controls.Add(control);
+            tab.Controls.Add(host);
+        }
+
         private void ConfigurarMenuSegunPermisos()
         {
             // Ocultar opciones del menú removemos la pestaña del TabControl dinámicamente
@@ -221,6 +289,24 @@ namespace UI
             if (!_config.MostrarAdministracion) _tabControl.TabPages.Remove(tabAdministracion);
             if (!_config.MostrarPermisos) _tabControl.TabPages.Remove(tabPermisos);
             if (!_config.MostrarBackups) _tabControl.TabPages.Remove(tabBackups);
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // FormMenuPrincipal
+            // 
+            this.ClientSize = new System.Drawing.Size(1415, 608);
+            this.ControlBox = false;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "FormMenuPrincipal";
+            this.Padding = new System.Windows.Forms.Padding(0);
+            this.ShowInTaskbar = false;
+            this.Sizable = false;
+            this.ResumeLayout(false);
+
         }
     }
 }

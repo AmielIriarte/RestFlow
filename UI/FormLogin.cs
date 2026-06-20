@@ -18,9 +18,9 @@ namespace UI
 
         public bool Logueado { get; private set; }
 
-        public UsuarioBE getAdminLog()
+        public UsuarioBE getAdminLog() // TODO : Eliminar metodo al finalizar pruebas
         {
-            var usuario = loginControl.ValidarLogin("a", "a");
+            var usuario = loginControl.ValidarLogin("Usuario1", "a");
             return usuario;
         }
 
