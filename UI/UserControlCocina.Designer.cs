@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormCocina
+    partial class UserControlCocina
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -176,7 +176,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(925, 633);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.btnCompletar);
             this.Controls.Add(this.btnListo);
             this.Controls.Add(this.btnPreparacion);
@@ -185,9 +185,8 @@ namespace UI
             this.Controls.Add(this.lblPedido);
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.lblTitulo);
-            this.Name = "FormCocina";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestion de Cocina";
+            this.Name = "UserControlCocina";
+                        this.Text = "Gestion de Cocina";
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalle)).EndInit();
             this.ResumeLayout(false);
@@ -205,3 +204,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnCompletar;
     }
 }
+
+

@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormPedidos
+    partial class UserControlPedidos
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -545,7 +545,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(985, 716);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.grpNuevoPedido);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnCompletar);
@@ -554,9 +554,8 @@ namespace UI
             this.Controls.Add(this.lblPedidoSeleccionado);
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.lblTitulo);
-            this.Name = "FormPedidos";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestion de Pedidos";
+            this.Name = "UserControlPedidos";
+                        this.Text = "Gestion de Pedidos";
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).EndInit();
             this.grpNuevoPedido.ResumeLayout(false);
             this.grpNuevoPedido.PerformLayout();
@@ -596,3 +595,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnLimpiar;
     }
 }
+
+

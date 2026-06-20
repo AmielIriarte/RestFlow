@@ -190,33 +190,33 @@ namespace UI
             if (tabSeleccionada == tabReservas)
                 AbrirControlEnTab(tabReservas, () => new UserControlReservas(_usuarioLogueado));
             else if (tabSeleccionada == tabClientes)
-                AbrirFormularioEnTab(tabClientes, () => new FormClientes(_usuarioLogueado));
+                AbrirControlEnTab(tabClientes, () => new UserControlClientes(_usuarioLogueado));
             else if (tabSeleccionada == tabFacturacion)
-                AbrirFormularioEnTab(tabFacturacion, () => new FormFacturacion(_usuarioLogueado));
+                AbrirControlEnTab(tabFacturacion, () => new UserControlFacturacion(_usuarioLogueado));
             else if (tabSeleccionada == tabPagos)
-                AbrirFormularioEnTab(tabPagos, () => new FormPagos(_usuarioLogueado));
+                AbrirControlEnTab(tabPagos, () => new UserControlPagos(_usuarioLogueado));
             else if (tabSeleccionada == tabMesas)
-                AbrirFormularioEnTab(tabMesas, () => new FormMesas(_usuarioLogueado));
+                AbrirControlEnTab(tabMesas, () => new UserControlMesas(_usuarioLogueado));
             else if (tabSeleccionada == tabPedidos)
-                AbrirFormularioEnTab(tabPedidos, () => new FormPedidos(_usuarioLogueado));
+                AbrirControlEnTab(tabPedidos, () => new UserControlPedidos(_usuarioLogueado));
             else if (tabSeleccionada == tabCocina)
-                AbrirFormularioEnTab(tabCocina, () => new FormCocina(_usuarioLogueado));
+                AbrirControlEnTab(tabCocina, () => new UserControlCocina(_usuarioLogueado));
             else if (tabSeleccionada == tabStock)
-                AbrirFormularioEnTab(tabStock, () => new FormStock(_usuarioLogueado));
+                AbrirControlEnTab(tabStock, () => new UserControlStock(_usuarioLogueado));
             else if (tabSeleccionada == tabInsumos)
-                AbrirFormularioEnTab(tabInsumos, () => new FormInsumos(_usuarioLogueado));
+                AbrirControlEnTab(tabInsumos, () => new UserControlInsumos(_usuarioLogueado));
             else if (tabSeleccionada == tabProveedores)
-                AbrirFormularioEnTab(tabProveedores, () => new FormProveedores(_usuarioLogueado));
+                AbrirControlEnTab(tabProveedores, () => new UserControlProveedores(_usuarioLogueado));
             else if (tabSeleccionada == tabOrdenesCompra)
-                AbrirFormularioEnTab(tabOrdenesCompra, () => new FormOrdenesCompra(_usuarioLogueado));
+                AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra(_usuarioLogueado));
             else if (tabSeleccionada == tabReportes)
-                AbrirFormularioEnTab(tabReportes, () => new FormReportes(_usuarioLogueado));
+                AbrirControlEnTab(tabReportes, () => new UserControlReportes(_usuarioLogueado));
             else if (tabSeleccionada == tabAdministracion)
-                AbrirFormularioEnTab(tabAdministracion, () => new FormAdministracion(_usuarioLogueado));
+                AbrirControlEnTab(tabAdministracion, () => new UserControlAdministracion(_usuarioLogueado));
             else if (tabSeleccionada == tabPermisos)
-                AbrirFormularioEnTab(tabPermisos, () => new FormPermisos(_usuarioLogueado));
+                AbrirControlEnTab(tabPermisos, () => new UserControlPermisos(_usuarioLogueado));
             else if (tabSeleccionada == tabBackups)
-                AbrirFormularioEnTab(tabBackups, () => new FormBackup());
+                AbrirControlEnTab(tabBackups, () => new UserControlBackup());
             else if (tabSeleccionada == tabSalir)
                     Close();
             else if (tabSeleccionada == tabLogout)

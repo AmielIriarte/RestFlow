@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormStock
+    partial class UserControlStock
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -138,16 +138,15 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 600);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblCantidad);
             this.Controls.Add(this.btnDescontar);
             this.Controls.Add(this.btnIngresar);
             this.Controls.Add(this.numCantidad);
             this.Controls.Add(this.lblInsumoInfo);
             this.Controls.Add(this.gridStock);
-            this.Name = "FormStock";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Stock";
+            this.Name = "UserControlStock";
+                        this.Text = "Gestión de Stock";
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             this.ResumeLayout(false);
@@ -163,4 +162,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblCantidad;
     }
 }
+
+
 

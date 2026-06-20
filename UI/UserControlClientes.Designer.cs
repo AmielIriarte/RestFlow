@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormClientes
+    partial class UserControlClientes
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -231,7 +231,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 617);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblFecha);
             this.Controls.Add(this.lblEmail);
             this.Controls.Add(this.lblTelefono);
@@ -245,9 +245,8 @@ namespace UI
             this.Controls.Add(this.txtEmail);
             this.Controls.Add(this.txtTelefono);
             this.Controls.Add(this.txtNombre);
-            this.Name = "FormClientes";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gesti�n de Clientes";
+            this.Name = "UserControlClientes";
+                        this.Text = "Gesti�n de Clientes";
             ((System.ComponentModel.ISupportInitialize)(this.gridClientes)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -269,3 +268,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblFecha;
     }
 }
+
+

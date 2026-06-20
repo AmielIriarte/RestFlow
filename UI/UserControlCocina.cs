@@ -7,13 +7,13 @@ using CTRL_UI;
 
 namespace UI
 {
-    public partial class FormCocina : FormUtils
+    public partial class UserControlCocina : RestFlowUserControl
     {
         private readonly CtrlPedidos _controlador;
         private List<PedidoBE> _pedidos = new List<PedidoBE>();
         private PedidoBE _pedidoSeleccionado;
 
-        public FormCocina(UsuarioBE usuario)
+        public UserControlCocina(UsuarioBE usuario)
         {
             _controlador = new CtrlPedidos(usuario);
 
@@ -145,3 +145,4 @@ namespace UI
         private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
     }
 }
+

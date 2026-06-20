@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormFacturacion
+    partial class UserControlFacturacion
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -386,7 +386,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(765, 600);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblDescuentoPorcentaje);
             this.Controls.Add(this.lblCantidad);
             this.Controls.Add(this.lblPrecio);
@@ -406,9 +406,8 @@ namespace UI
             this.Controls.Add(this.txtDescripcion);
             this.Controls.Add(this.lblClienteInfo);
             this.Controls.Add(this.comboCliente);
-            this.Name = "FormFacturacion";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Facturación";
+            this.Name = "UserControlFacturacion";
+                        this.Text = "Gestión de Facturación";
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridItems)).EndInit();
             this.ResumeLayout(false);
@@ -441,3 +440,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblDescuentoPorcentaje;
     }
 }
+
+

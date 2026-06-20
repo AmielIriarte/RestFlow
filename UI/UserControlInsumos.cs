@@ -7,15 +7,20 @@ using BLL;
 
 namespace UI
 {
-    public partial class FormInsumos : FormUtils
+    public partial class UserControlInsumos : RestFlowUserControl
     {
+        public UserControlInsumos()
+        {
+            InitializeComponent();
+        }
+
         private readonly UsuarioBE _usuario;
         private readonly InsumoBLL _insumoBLL;
 
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
 
-        public FormInsumos(UsuarioBE usuario)
+        public UserControlInsumos(UsuarioBE usuario)
         {
             _usuario = usuario;
             _insumoBLL = new InsumoBLL();
@@ -33,7 +38,7 @@ namespace UI
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad de Medida", DataPropertyName = "UnidadMedida", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio Unitario", DataPropertyName = "PrecioUnitario", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mínimo", DataPropertyName = "StockMinimo", Width = 100 });
+            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mï¿½nimo", DataPropertyName = "StockMinimo", Width = 100 });
         }
 
         private void CargarInsumos()
@@ -77,19 +82,19 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validación", "Nombre del insumo requerido.");
+                MsgError("Validaciï¿½n", "Nombre del insumo requerido.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtUnidadMedida.Text))
             {
-                MsgError("Validación", "Unidad de medida requerida.");
+                MsgError("Validaciï¿½n", "Unidad de medida requerida.");
                 return;
             }
 
             if (numPrecio.Value <= 0)
             {
-                MsgError("Validación", "Precio debe ser mayor a 0.");
+                MsgError("Validaciï¿½n", "Precio debe ser mayor a 0.");
                 return;
             }
 
@@ -106,7 +111,7 @@ namespace UI
                 };
 
                 _insumoBLL.CrearInsumo(insumo, _usuario.Id);
-                MsgInfo("Éxito", "Insumo registrado exitosamente.");
+                MsgInfo("ï¿½xito", "Insumo registrado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
             }
@@ -120,13 +125,13 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selección", "Seleccione un insumo para modificar.");
+                MsgError("Selecciï¿½n", "Seleccione un insumo para modificar.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validación", "Nombre del insumo requerido.");
+                MsgError("Validaciï¿½n", "Nombre del insumo requerido.");
                 return;
             }
 
@@ -138,7 +143,7 @@ namespace UI
                 _insumoSeleccionado.StockMinimo = (int)numStockMinimo.Value;
 
                 //_insumoMPP.Actualizar(_insumoSeleccionado);
-                MsgInfo("Éxito", "Insumo modificado exitosamente.");
+                MsgInfo("ï¿½xito", "Insumo modificado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
             }
@@ -152,20 +157,20 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selección", "Seleccione un insumo para eliminar.");
+                MsgError("Selecciï¿½n", "Seleccione un insumo para eliminar.");
                 return;
             }
 
             var resultado = MessageBox.Show(
-                $"¿Está seguro de que desea eliminar '{_insumoSeleccionado.Nombre}'?",
-                "Confirmación de Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                $"ï¿½Estï¿½ seguro de que desea eliminar '{_insumoSeleccionado.Nombre}'?",
+                "Confirmaciï¿½n de Eliminaciï¿½n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 try
                 {
                     //_insumoBLLEliminarInsumo(_insumoSeleccionado.Id, _usuario.Id);
-                    MsgInfo("Éxito", "Insumo eliminado exitosamente.");
+                    MsgInfo("ï¿½xito", "Insumo eliminado exitosamente.");
                     LimpiarCampos();
                     CargarInsumos();
                 }
@@ -183,4 +188,5 @@ namespace UI
         private void GridInsumos_SelectionChanged(object sender, EventArgs e) => SeleccionarInsumo();
     }
 }
+
 

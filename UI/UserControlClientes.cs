@@ -7,15 +7,20 @@ using BLL;
 
 namespace UI
 {
-    public partial class FormClientes : FormUtils
+    public partial class UserControlClientes : RestFlowUserControl
     {
+        public UserControlClientes()
+        {
+            InitializeComponent();
+        }
+
         private readonly UsuarioBE _usuario;
         private readonly ClienteBLL _clienteBLL;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
         private ClienteBE _clienteSeleccionado;
 
-        public FormClientes(UsuarioBE usuario)
+        public UserControlClientes(UsuarioBE usuario)
         {
             _usuario = usuario;
             _clienteBLL = new ClienteBLL();
@@ -30,7 +35,7 @@ namespace UI
             gridClientes.AutoGenerateColumns = false;
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Teléfono", DataPropertyName = "Telefono", Width = 120 });
+            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Telï¿½fono", DataPropertyName = "Telefono", Width = 120 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Email", DataPropertyName = "Email", Width = 180 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "F. Nacimiento", DataPropertyName = "FechaNacimiento", Width = 130 });
         }
@@ -74,13 +79,13 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validación", "Nombre requerido.");
+                MsgError("Validaciï¿½n", "Nombre requerido.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
-                MsgError("Validación", "Teléfono requerido.");
+                MsgError("Validaciï¿½n", "Telï¿½fono requerido.");
                 return;
             }
 
@@ -96,7 +101,7 @@ namespace UI
                 };
 
                 _clienteBLL.Crear(cliente, _usuario.Id);
-                MsgInfo("Éxito", "Cliente registrado exitosamente.");
+                MsgInfo("ï¿½xito", "Cliente registrado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
             }
@@ -110,13 +115,13 @@ namespace UI
         {
             if (_clienteSeleccionado == null)
             {
-                MsgError("Selección", "Seleccione un cliente para modificar.");
+                MsgError("Selecciï¿½n", "Seleccione un cliente para modificar.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validación", "Nombre requerido.");
+                MsgError("Validaciï¿½n", "Nombre requerido.");
                 return;
             }
 
@@ -128,7 +133,7 @@ namespace UI
                 _clienteSeleccionado.FechaNacimiento = dtpFechaNacimiento.Value;
 
                 _clienteBLL.Actualizar(_clienteSeleccionado, _usuario.Id);
-                MsgInfo("Éxito", "Cliente modificado exitosamente.");
+                MsgInfo("ï¿½xito", "Cliente modificado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
             }
@@ -142,20 +147,20 @@ namespace UI
         {
             if (_clienteSeleccionado == null)
             {
-                MsgError("Selección", "Seleccione un cliente para eliminar.");
+                MsgError("Selecciï¿½n", "Seleccione un cliente para eliminar.");
                 return;
             }
 
             var resultado = MessageBox.Show(
-                $"¿Está seguro de que desea eliminar a {_clienteSeleccionado.Nombre}?",
-                "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                $"ï¿½Estï¿½ seguro de que desea eliminar a {_clienteSeleccionado.Nombre}?",
+                "Confirmaciï¿½n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 try
                 {
                     _clienteBLL.Eliminar(_clienteSeleccionado.Id, _usuario.Id);
-                    MsgInfo("Éxito", "Cliente eliminado exitosamente.");
+                    MsgInfo("ï¿½xito", "Cliente eliminado exitosamente.");
                     LimpiarCampos();
                     CargarClientes();
                 }
@@ -173,4 +178,5 @@ namespace UI
         private void GridClientes_SelectionChanged(object sender, EventArgs e) => SeleccionarCliente();
     }
 }
+
 

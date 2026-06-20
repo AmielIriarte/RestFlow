@@ -7,14 +7,19 @@ using CTRL_UI;
 
 namespace UI
 {
-    public partial class FormMesas : FormUtils
+    public partial class UserControlMesas : RestFlowUserControl
     {
+        public UserControlMesas()
+        {
+            InitializeComponent();
+        }
+
         private readonly CtrlMesas _controlador;
 
         private List<MesaBE> _mesas = new List<MesaBE>();
         private MesaBE _mesaSeleccionada;
 
-        public FormMesas(UsuarioBE usuario)
+        public UserControlMesas(UsuarioBE usuario)
         {
             _controlador = new CtrlMesas(usuario);
 
@@ -133,7 +138,7 @@ namespace UI
         }
 
         /// <summary>
-        /// Al seleccionar una fila, se carga la info de la mesa en los campos para su modificación o para ocupar/liberar la misma.
+        /// Al seleccionar una fila, se carga la info de la mesa en los campos para su modificaciï¿½n o para ocupar/liberar la misma.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -153,3 +158,4 @@ namespace UI
         }
     }
 }
+

@@ -7,7 +7,7 @@ using CTRL_UI;
 
 namespace UI
 {
-    public partial class FormFacturacion : FormUtils
+    public partial class UserControlFacturacion : RestFlowUserControl
     {
         private readonly UsuarioBE _usuario;
         private readonly ClienteBLL _clienteBLL;
@@ -19,7 +19,7 @@ namespace UI
         private decimal _descuento = 0;
         private decimal _total = 0;
 
-        public FormFacturacion(UsuarioBE usuario)
+        public UserControlFacturacion(UsuarioBE usuario)
         {
             _usuario = usuario;
             _clienteBLL = new ClienteBLL();
@@ -163,3 +163,4 @@ namespace UI
         private void ComboCliente_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarCliente();
     }
 }
+

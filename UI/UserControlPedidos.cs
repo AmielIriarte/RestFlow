@@ -8,7 +8,7 @@ using CTRL_UI;
 
 namespace UI
 {
-    public partial class FormPedidos : FormUtils
+    public partial class UserControlPedidos : RestFlowUserControl
     {
         private readonly UsuarioBE _usuario;
         private readonly CtrlPedidos _controlador;
@@ -19,7 +19,7 @@ namespace UI
         private readonly List<BEDetallePedido> _detalles = new List<BEDetallePedido>();
         private PedidoBE _pedidoSeleccionado;
 
-        public FormPedidos(UsuarioBE usuario)
+        public UserControlPedidos(UsuarioBE usuario)
         {
             _usuario = usuario;
             _controlador = new CtrlPedidos(usuario);
@@ -329,3 +329,4 @@ namespace UI
         private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
     }
 }
+

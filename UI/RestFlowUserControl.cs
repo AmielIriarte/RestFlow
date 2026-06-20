@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -8,11 +9,26 @@ namespace UI
 {
     public class RestFlowUserControl : UserControl
     {
+        protected bool EnModoDisenio => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
             BackColor = RestFlowTheme.FormBackColor;
             FormUtils.AplicarEstilos(Controls);
+            OcultarBotonesSalir(Controls);
+        }
+
+        protected void CerrarVista()
+        {
+            if (Parent == null)
+            {
+                Visible = false;
+                return;
+            }
+
+            Parent.Controls.Remove(this);
+            Dispose();
         }
 
         protected void MsgError(string titulo, string msj)
@@ -23,6 +39,23 @@ namespace UI
         protected void MsgInfo(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        protected void MsgWarning(string titulo, string msj)
+        {
+            MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void OcultarBotonesSalir(Control.ControlCollection controles)
+        {
+            foreach (Control control in controles)
+            {
+                if (string.Equals(control.Name, "btnSalir", StringComparison.OrdinalIgnoreCase))
+                    control.Visible = false;
+
+                if (control.HasChildren)
+                    OcultarBotonesSalir(control.Controls);
+            }
         }
 
         private void AplicarEstilos(Control.ControlCollection controles)

@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
-    partial class FormPermisos
+    partial class UserControlPermisos
     {
         /// <summary>
         /// Required designer variable.
@@ -996,7 +996,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1212, 805);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.groupBox13);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox11);
@@ -1010,7 +1010,7 @@ namespace UI
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.Name = "FormPermisos";
+            this.Name = "UserControlPermisos";
             this.Text = "FormPermisos";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -1087,3 +1087,4 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnModificarPermiso;
     }
 }
+

@@ -8,14 +8,14 @@ using CTRL_UI;
 
 namespace UI
 {
-    public partial class FormPagos : FormUtils
+    public partial class UserControlPagos : RestFlowUserControl
     {
         private readonly CtrlFacturas _controlador;
 
         private List<FacturaBE> _facturas = new List<FacturaBE>();
         private FacturaBE _facturaSeleccionada;
 
-        public FormPagos(UsuarioBE usuario)
+        public UserControlPagos(UsuarioBE usuario)
         {
             _controlador = new CtrlFacturas(usuario);
 
@@ -191,3 +191,4 @@ namespace UI
         private void GridFacturas_SelectionChanged(object sender, EventArgs e) => SeleccionarFactura();
     }
 }
+

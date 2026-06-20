@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormInsumos
+    partial class UserControlInsumos
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -276,7 +276,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 600);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblStockMinimo);
             this.Controls.Add(this.lblStockActual);
             this.Controls.Add(this.lblPrecio);
@@ -292,9 +292,8 @@ namespace UI
             this.Controls.Add(this.numPrecio);
             this.Controls.Add(this.txtUnidadMedida);
             this.Controls.Add(this.txtNombre);
-            this.Name = "FormInsumos";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Insumos";
+            this.Name = "UserControlInsumos";
+                        this.Text = "Gestión de Insumos";
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockActual)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numStockMinimo)).EndInit();
@@ -321,3 +320,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblStockMinimo;
     }
 }
+
+

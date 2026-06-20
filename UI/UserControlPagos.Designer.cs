@@ -1,6 +1,6 @@
 namespace UI
 {
-    partial class FormPagos
+    partial class UserControlPagos
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -178,10 +178,9 @@ namespace UI
             // 
             // FormPagos
             // 
-            this.AcceptButton = this.btnValidar;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+                        this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(890, 578);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnValidar);
             this.Controls.Add(this.txtMonto);
@@ -191,9 +190,8 @@ namespace UI
             this.Controls.Add(this.lblFacturaInfo);
             this.Controls.Add(this.gridFacturas);
             this.Controls.Add(this.lblTitulo);
-            this.Name = "FormPagos";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestion de Pagos";
+            this.Name = "UserControlPagos";
+                        this.Text = "Gestion de Pagos";
             ((System.ComponentModel.ISupportInitialize)(this.gridFacturas)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -211,3 +209,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnLimpiar;
     }
 }
+
+

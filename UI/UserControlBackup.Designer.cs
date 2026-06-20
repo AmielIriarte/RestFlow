@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace UI
 {
-    partial class FormBackup
+    partial class UserControlBackup
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.DataGridView dgvBackups;
@@ -361,16 +361,15 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1123, 666);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.labelInfoSeleccionado);
             this.Controls.Add(this.groupBoxInformacion);
             this.Controls.Add(this.groupBoxOpciones);
             this.Controls.Add(this.groupBoxNuevoBackup);
             this.Controls.Add(this.dgvBackups);
-            this.Name = "FormBackup";
+            this.Name = "UserControlBackup";
             this.Padding = new System.Windows.Forms.Padding(3, 51, 3, 2);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Backups";
+                        this.Text = "Gestión de Backups";
             ((System.ComponentModel.ISupportInitialize)(this.dgvBackups)).EndInit();
             this.groupBoxNuevoBackup.ResumeLayout(false);
             this.groupBoxNuevoBackup.PerformLayout();
@@ -384,3 +383,5 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnSalir;
     }
 }
+
+

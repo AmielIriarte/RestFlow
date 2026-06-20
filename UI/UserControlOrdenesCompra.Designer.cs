@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormReportes
+    partial class UserControlOrdenesCompra
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -15,16 +15,17 @@ namespace UI
         {
             this.SuspendLayout();
             // 
-            // FormReportes
+            // FormOrdenesCompra
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 600);
-            this.Name = "FormReportes";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Reportes";
+            this.Size = new System.Drawing.Size(1400, 802);
+            this.Name = "UserControlOrdenesCompra";
+                        this.Text = "Órdenes de Compra";
             this.ResumeLayout(false);
 
         }
     }
 }
+
+

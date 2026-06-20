@@ -1,8 +1,8 @@
 namespace UI
 {
-    partial class FormMesas
+    partial class UserControlMesas
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -271,7 +271,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(888, 563);
+            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblEstado);
             this.Controls.Add(this.lblCapacidad);
             this.Controls.Add(this.lblNroMesa);
@@ -284,9 +284,8 @@ namespace UI
             this.Controls.Add(this.comboEstado);
             this.Controls.Add(this.numCapacidad);
             this.Controls.Add(this.numNroMesa);
-            this.Name = "FormMesas";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Gestión de Mesas";
+            this.Name = "UserControlMesas";
+                        this.Text = "Gestión de Mesas";
             ((System.ComponentModel.ISupportInitialize)(this.numNroMesa)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCapacidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridMesas)).EndInit();
@@ -309,4 +308,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblEstado;
     }
 }
+
+
 

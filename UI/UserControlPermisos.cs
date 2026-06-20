@@ -7,8 +7,13 @@ using Services;
 
 namespace UI
 {
-    public partial class FormPermisos : FormUtils
+    public partial class UserControlPermisos : RestFlowUserControl
     {
+        public UserControlPermisos()
+        {
+            InitializeComponent();
+        }
+
         private readonly CtrlPermisos _ctrlPermisos;
         private readonly UsuarioBE _usuarioAdmin;
 
@@ -16,23 +21,28 @@ namespace UI
         private Rol _rolSeleccionado;
         private PermisoSimple _permisoSeleccionado;
 
-        public FormPermisos(UsuarioBE usuarioAdmin)
+        public UserControlPermisos(UsuarioBE usuarioAdmin)
         {
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
             InitializeComponent();
 
-            ValidarAccesoAdmin();
+            if (!ValidarAccesoAdmin())
+                return;
+
             CargarDatos();
         }
 
-        private void ValidarAccesoAdmin()
+        private bool ValidarAccesoAdmin()
         {
             if (!_usuarioAdmin.TienePermiso("GestionarPermisos"))
             {
                 MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
-                this.Close();
+                CerrarVista();
+                return false;
             }
+
+            return true;
         }
 
         private void CargarDatos()
@@ -133,7 +143,7 @@ namespace UI
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
             textBox1.Text = _usuarioSeleccionado.Telefono;
-            textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "••••••••" : _usuarioSeleccionado.Clave;
+            textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" : _usuarioSeleccionado.Clave;
             checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
             checkBoxEnriptarDesencriptar.Checked = false;
 
@@ -168,8 +178,8 @@ namespace UI
                 _usuarioSeleccionado.Telefono = textBox1.Text;
                 _usuarioSeleccionado.Activo = !checkBoxDeshabilitar.Checked;
 
-                // Si la contraseña cambió
-                if (!checkBoxEnriptarDesencriptar.Checked && textBoxClaveUsuario.Text != "••••••••")
+                // Si la contraseï¿½a cambiï¿½
+                if (!checkBoxEnriptarDesencriptar.Checked && textBoxClaveUsuario.Text != "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")
                 {
                     _usuarioSeleccionado.Clave = textBoxClaveUsuario.Text;
                     _usuarioSeleccionado.ClaveEncriptada = false;
@@ -177,7 +187,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarUsuario(_usuarioSeleccionado);
-                MsgInfo("Éxito", "Usuario modificado correctamente.");
+                MsgInfo("ï¿½xito", "Usuario modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -198,13 +208,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"¿Desactivas el usuario '{_usuarioSeleccionado.Nombre}'?\nEsta es una baja lógica.",
+                    $"ï¿½Desactivas el usuario '{_usuarioSeleccionado.Nombre}'?\nEsta es una baja lï¿½gica.",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.DesactivarUsuario(_usuarioSeleccionado.Id);
-                    MsgInfo("Éxito", "Usuario desactivado correctamente.");
+                    MsgInfo("ï¿½xito", "Usuario desactivado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -222,12 +232,12 @@ namespace UI
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    MsgError("Validación", "El nombre del rol no puede estar vacío.");
+                    MsgError("Validaciï¿½n", "El nombre del rol no puede estar vacï¿½o.");
                     return;
                 }
 
                 _ctrlPermisos.CrearRol(textBoxNombreRol.Text);
-                MsgInfo("Éxito", "Rol creado correctamente.");
+                MsgInfo("ï¿½xito", "Rol creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -248,7 +258,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarRol(_rolSeleccionado.Id, textBoxNombreRol.Text);
-                MsgInfo("Éxito", "Rol modificado correctamente.");
+                MsgInfo("ï¿½xito", "Rol modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -269,13 +279,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"¿Eliminas el rol '{_rolSeleccionado.Nombre}'?",
+                    $"ï¿½Eliminas el rol '{_rolSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarRol(_rolSeleccionado.Id);
-                    MsgInfo("Éxito", "Rol eliminado correctamente.");
+                    MsgInfo("ï¿½xito", "Rol eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -296,7 +306,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                MsgInfo("Éxito", $"Rol asignado correctamente.");
+                MsgInfo("ï¿½xito", $"Rol asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -317,7 +327,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
-                MsgInfo("Éxito", "Rol quitado correctamente.");
+                MsgInfo("ï¿½xito", "Rol quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -335,12 +345,12 @@ namespace UI
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
                 {
-                    MsgError("Validación", "El nombre del permiso no puede estar vacío.");
+                    MsgError("Validaciï¿½n", "El nombre del permiso no puede estar vacï¿½o.");
                     return;
                 }
 
                 _ctrlPermisos.CrearPermiso(textBoxNombrePermiso.Text);
-                MsgInfo("Éxito", "Permiso creado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -361,7 +371,7 @@ namespace UI
                 }
 
                 _permisoSeleccionado.Nombre = textBoxNombrePermiso.Text;
-                MsgInfo("Éxito", "Permiso modificado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -382,13 +392,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"¿Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
+                    $"ï¿½Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarPermiso(_permisoSeleccionado.Id);
-                    MsgInfo("Éxito", "Permiso eliminado correctamente.");
+                    MsgInfo("ï¿½xito", "Permiso eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -410,7 +420,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
-                MsgInfo("Éxito", "Permiso asignado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -431,7 +441,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
-                MsgInfo("Éxito", "Permiso quitado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -452,7 +462,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado);
-                MsgInfo("Éxito", "Permiso asociado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso asociado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
@@ -473,7 +483,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado);
-                MsgInfo("Éxito", "Permiso quitado correctamente.");
+                MsgInfo("ï¿½xito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
@@ -515,7 +525,7 @@ namespace UI
 
         private void btnSalir_Click(object sender, EventArgs e)
         {
-            this.Close();
+            CerrarVista();
         }
 
         private void checkBoxEnriptarDesencriptar_CheckedChanged(object sender, EventArgs e)
@@ -536,12 +546,12 @@ namespace UI
                 }
                 else
                 {
-                    textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "••••••••" : _usuarioSeleccionado.Clave;
+                    textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" : _usuarioSeleccionado.Clave;
                 }
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
+                MsgError("Error", $"Error al mostrar contraseï¿½a: {ex.Message}");
                 checkBoxEnriptarDesencriptar.Checked = false;
             }
         }
@@ -576,3 +586,4 @@ namespace UI
         }
     }
 }
+
