@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
-using BLL;
+using CTRL_UI;
 
 namespace UI
 {
@@ -14,16 +14,14 @@ namespace UI
             InitializeComponent();
         }
 
-        private readonly UsuarioBE _usuario;
-        private readonly ClienteBLL _clienteBLL;
+        private readonly CtrlClientes _controlador;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
         private ClienteBE _clienteSeleccionado;
 
         public UserControlClientes(UsuarioBE usuario)
         {
-            _usuario = usuario;
-            _clienteBLL = new ClienteBLL();
+            _controlador = new CtrlClientes(usuario);
 
             InitializeComponent();
             ConfigurarGrid();
@@ -42,7 +40,7 @@ namespace UI
 
         private void CargarClientes()
         {
-            _clientes = _clienteBLL.ObtenerTodos();
+            _clientes = _controlador.ObtenerTodos();
             gridClientes.DataSource = _clientes.Select(c => new
             {
                 c.Id,
@@ -100,7 +98,7 @@ namespace UI
                     FechaNacimiento = dtpFechaNacimiento.Value
                 };
 
-                _clienteBLL.Crear(cliente, _usuario.Id);
+                _controlador.Crear(cliente);
                 MsgInfo("�xito", "Cliente registrado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
@@ -132,7 +130,7 @@ namespace UI
                 _clienteSeleccionado.Email = txtEmail.Text;
                 _clienteSeleccionado.FechaNacimiento = dtpFechaNacimiento.Value;
 
-                _clienteBLL.Actualizar(_clienteSeleccionado, _usuario.Id);
+                _controlador.Actualizar(_clienteSeleccionado);
                 MsgInfo("�xito", "Cliente modificado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
@@ -159,7 +157,7 @@ namespace UI
             {
                 try
                 {
-                    _clienteBLL.Eliminar(_clienteSeleccionado.Id, _usuario.Id);
+                    _controlador.Eliminar(_clienteSeleccionado.Id);
                     MsgInfo("�xito", "Cliente eliminado exitosamente.");
                     LimpiarCampos();
                     CargarClientes();

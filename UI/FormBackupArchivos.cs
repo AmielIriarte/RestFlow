@@ -1,5 +1,4 @@
 using CTRL_UI;
-using Services;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -9,10 +8,10 @@ namespace UI
     public partial class FormBackupArchivos : FormUtils
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
-        private List<BackupFileInfo> _archivos;
-        private BackupInfo _backupInfo;
+        private List<BackupArchivoDTO> _archivos;
+        private BackupVistaDTO _backupInfo;
 
-        public FormBackupArchivos(List<BackupFileInfo> archivos, BackupInfo backupInfo)
+        public FormBackupArchivos(List<BackupArchivoDTO> archivos, BackupVistaDTO backupInfo)
         {
             InitializeComponent();
             _archivos = archivos;
@@ -45,7 +44,7 @@ namespace UI
                 dgvArchivos.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "TamanioFormateado",
-                    HeaderText = "Tamaño",
+                    HeaderText = "Tamaï¿½o",
                     DataPropertyName = "TamanioFormateado",
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
@@ -54,7 +53,7 @@ namespace UI
                 dgvArchivos.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "FechaModificacion",
-                    HeaderText = "Fecha de Modificación",
+                    HeaderText = "Fecha de Modificaciï¿½n",
                     DataPropertyName = "FechaModificacion",
                     Width = 160,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -73,7 +72,7 @@ namespace UI
             {
                 dgvArchivos.DataSource = _archivos;
 
-                // Actualizar información
+                // Actualizar informaciï¿½n
                 labelTotalArchivos.Text = $"Total de archivos: {_archivos.Count}";
                 labelBackupNombre.Text = $"Backup: {_backupInfo.Nombre}";
                 labelFechaBackup.Text = $"Fecha: {_backupInfo.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
@@ -84,7 +83,7 @@ namespace UI
                     tamanioTotal += archivo.Tamanio;
                 }
 
-                labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
+                labelTamanioTotal.Text = $"Tamaï¿½o total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
             }
             catch (Exception ex)
             {
@@ -98,3 +97,4 @@ namespace UI
         }
     }
 }
+

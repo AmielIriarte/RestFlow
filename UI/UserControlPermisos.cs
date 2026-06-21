@@ -3,7 +3,6 @@ using System.Linq;
 using System.Windows.Forms;
 using CTRL_UI;
 using BE;
-using Services;
 
 namespace UI
 {
@@ -18,8 +17,8 @@ namespace UI
         private readonly UsuarioBE _usuarioAdmin;
 
         private UsuarioBE _usuarioSeleccionado;
-        private Rol _rolSeleccionado;
-        private PermisoSimple _permisoSeleccionado;
+        private PermisoNodoDTO _rolSeleccionado;
+        private PermisoNodoDTO _permisoSeleccionado;
 
         public UserControlPermisos(UsuarioBE usuarioAdmin)
         {
@@ -77,7 +76,7 @@ namespace UI
         private void CargarTreeViewRoles()
         {
             treeViewRoles.Nodes.Clear();
-            var roles = _ctrlPermisos.ObtenerTodosRoles();
+            var roles = _ctrlPermisos.ObtenerRoles();
 
             foreach (var rol in roles.OrderBy(r => r.Nombre))
             {
@@ -89,7 +88,7 @@ namespace UI
         private void CargarTreeViewPermisos()
         {
             treeViewPermisos.Nodes.Clear();
-            var permisos = _ctrlPermisos.ObtenerTodosPermisos();
+            var permisos = _ctrlPermisos.ObtenerPermisos();
 
             foreach (var permiso in permisos.OrderBy(p => p.Nombre))
             {
@@ -103,11 +102,8 @@ namespace UI
             treeViewPermisosPorRol.Nodes.Clear();
             if (_rolSeleccionado == null) return;
 
-            foreach (var permiso in _rolSeleccionado.ObtenerPermisos().OrderBy(p => p.Nombre))
-            {
-                var nodo = treeViewPermisosPorRol.Nodes.Add($"{permiso.Nombre} (ID:{permiso.Id})");
-                nodo.Tag = permiso;
-            }
+            foreach (var permiso in _ctrlPermisos.ObtenerPermisosPorRol(_rolSeleccionado.Id))
+                AgregarNodoPermiso(treeViewPermisosPorRol.Nodes, permiso);
         }
 
         private void CargarRolesPermisosDelUsuario()
@@ -115,25 +111,18 @@ namespace UI
             treeViewRolesPermisosUsuario.Nodes.Clear();
             if (_usuarioSeleccionado == null) return;
 
-            foreach (var permiso in _usuarioSeleccionado.Permisos.OrderBy(p => p.Nombre))
-            {
-                if (permiso is Rol rol)
-                {
-                    var nodoRol = treeViewRolesPermisosUsuario.Nodes.Add($"Rol: {rol.Nombre} (ID:{rol.Id})");
-                    nodoRol.Tag = rol;
+            foreach (var permiso in _ctrlPermisos.ObtenerRolesPermisosDelUsuario(_usuarioSeleccionado.Id))
+                AgregarNodoPermiso(treeViewRolesPermisosUsuario.Nodes, permiso);
+        }
 
-                    foreach (var permisoSimple in rol.ObtenerPermisos().OrderBy(p => p.Nombre))
-                    {
-                        var nodoPermiso = nodoRol.Nodes.Add($"{permisoSimple.Nombre} (ID:{permisoSimple.Id})");
-                        nodoPermiso.Tag = permisoSimple;
-                    }
-                }
-                else if (permiso is PermisoSimple permisoSimple)
-                {
-                    var nodo = treeViewRolesPermisosUsuario.Nodes.Add($"{permisoSimple.Nombre} (ID:{permisoSimple.Id})");
-                    nodo.Tag = permisoSimple;
-                }
-            }
+        private void AgregarNodoPermiso(TreeNodeCollection nodos, PermisoNodoDTO permiso)
+        {
+            var prefijo = permiso.EsRol ? "Rol: " : string.Empty;
+            var nodo = nodos.Add($"{prefijo}{permiso.Nombre} (ID:{permiso.Id})");
+            nodo.Tag = permiso;
+
+            foreach (var hijo in permiso.Hijos)
+                AgregarNodoPermiso(nodo.Nodes, hijo);
         }
 
 
@@ -305,7 +294,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
+                _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
                 MsgInfo("�xito", $"Rol asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
@@ -326,7 +315,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado);
+                _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
                 MsgInfo("�xito", "Rol quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
@@ -370,7 +359,7 @@ namespace UI
                     return;
                 }
 
-                _permisoSeleccionado.Nombre = textBoxNombrePermiso.Text;
+                _ctrlPermisos.ActualizarPermiso(_permisoSeleccionado.Id, textBoxNombrePermiso.Text);
                 MsgInfo("�xito", "Permiso modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
@@ -419,7 +408,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
+                _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
                 MsgInfo("�xito", "Permiso asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
@@ -440,7 +429,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado);
+                _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
                 MsgInfo("�xito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
@@ -461,7 +450,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado);
+                _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
                 MsgInfo("�xito", "Permiso asociado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
@@ -482,7 +471,7 @@ namespace UI
                     return;
                 }
 
-                _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado);
+                _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
                 MsgInfo("�xito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
@@ -568,7 +557,7 @@ namespace UI
 
         private void treeViewPermisos_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Node.Tag is PermisoSimple permiso)
+            if (e.Node.Tag is PermisoNodoDTO permiso)
             {
                 _permisoSeleccionado = permiso;
                 textBoxIdPermiso.Text = permiso.Id.ToString();
@@ -578,7 +567,7 @@ namespace UI
 
         private void treeViewRoles_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Node.Tag is Rol rol)
+            if (e.Node.Tag is PermisoNodoDTO rol)
             {
                 _rolSeleccionado = rol;
                 MostrarDetallesRol();

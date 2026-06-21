@@ -8,19 +8,21 @@ using Services;
 namespace BLL
 {
     /// <summary>
-    /// Capa de lógica de negocio para gestión de backups.
-    /// Coordina la creación, restauración y gestión de backups del sistema.
+    /// Capa de lï¿½gica de negocio para gestiï¿½n de backups.
+    /// Coordina la creaciï¿½n, restauraciï¿½n y gestiï¿½n de backups del sistema.
     /// </summary>
     public class BackupBLL
     {
         private readonly BackupMPP _backupMPP;
         private readonly BitacoraBLL _bitacoraBLL;
+        private readonly BackupManager _backupManager;
         private readonly string _backupBaseDir;
 
         public BackupBLL()
         {
             _backupMPP = new BackupMPP();
             _bitacoraBLL = new BitacoraBLL();
+            _backupManager = new BackupManager();
 
             var rutaBase = AppDomain.CurrentDomain.BaseDirectory;
             _backupBaseDir = Path.Combine(rutaBase, "data", "backups");
@@ -54,13 +56,13 @@ namespace BLL
                     archivosCopiados++;
                 }
 
-                // Calcular tamaño
+                // Calcular tamaï¿½o
                 var tamanioBytes = CalcularTamanoDirectorio(backupDir);
 
                 // Registrar backup
                 _backupMPP.RegistrarBackup(backupDir, usuarioId, tamanioBytes, descripcion);
 
-                // Registrar en bitácora
+                // Registrar en bitï¿½cora
                 _bitacoraBLL.RegistrarBackup(usuarioId, backupDir);
 
                 return backupDir;
@@ -96,7 +98,7 @@ namespace BLL
                     File.Copy(archivo, destino, true);
                 }
 
-                // Registrar en bitácora
+                // Registrar en bitï¿½cora
                 _bitacoraBLL.RegistrarRestore(usuarioId, backup.Ruta);
             }
             catch (Exception ex)
@@ -113,8 +115,38 @@ namespace BLL
             return _backupMPP.ObtenerTodos();
         }
 
+        public BackupInfo CrearBackupNuevo(string descripcion = "")
+        {
+            return _backupManager.CrearBackup(descripcion);
+        }
+
+        public List<BackupInfo> ObtenerListaBackups()
+        {
+            return _backupManager.ObtenerBackups();
+        }
+
+        public void RestaurarBackupSeleccionado(string nombreBackup)
+        {
+            _backupManager.RestaurarBackup(nombreBackup);
+        }
+
+        public void EliminarBackupSeleccionado(string nombreBackup)
+        {
+            _backupManager.EliminarBackup(nombreBackup);
+        }
+
+        public List<BackupFileInfo> ObtenerArchivosDelBackup(string nombreBackup)
+        {
+            return _backupManager.ObtenerArchivosDelBackup(nombreBackup);
+        }
+
+        public int LimpiarBackupsAntiguos(int diasRetencion)
+        {
+            return _backupManager.LimpiarBackupsAntiguos(diasRetencion);
+        }
+
         /// <summary>
-        /// Obtiene backups de un usuario específico.
+        /// Obtiene backups de un usuario especï¿½fico.
         /// </summary>
         public List<BackupBE> ObtenerBackupsDelUsuario(int usuarioId)
         {
@@ -162,7 +194,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Calcula el tamaño total de un directorio en bytes.
+        /// Calcula el tamaï¿½o total de un directorio en bytes.
         /// </summary>
         private long CalcularTamanoDirectorio(string ruta)
         {

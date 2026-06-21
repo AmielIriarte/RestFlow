@@ -26,7 +26,7 @@ namespace Mapper
 
         public UsuarioBE ObtenerPorId(int id) => _repo.GetById(id);
 
-        public UsuarioBE? BuscarPorNombreYClave(string nombre, string clave)
+        public UsuarioBE BuscarPorNombreYClave(string nombre, string clave)
         {
             return ObtenerTodos().FirstOrDefault(u =>
                 string.Equals(u.Nombre, nombre, StringComparison.OrdinalIgnoreCase) &&

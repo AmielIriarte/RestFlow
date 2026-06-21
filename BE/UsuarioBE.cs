@@ -1,4 +1,3 @@
-﻿using System;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -114,7 +113,7 @@ namespace BE
 
         public void AgregarPermiso(PermisoComponent permiso)
         {
-            if (!Permisos.Contains(permiso))
+            if (!Permisos.Any(x => x.Id == permiso.Id && x.GetType() == permiso.GetType()))
             {
                 Permisos.Add(permiso);
             }
@@ -122,7 +121,7 @@ namespace BE
 
         public void EliminarPermiso(PermisoComponent permiso)
         {
-            Permisos.RemoveAll(x => x.Id == permiso.Id);
+            Permisos.RemoveAll(x => x.Id == permiso.Id && x.GetType() == permiso.GetType());
         }
     }
 
@@ -179,3 +178,4 @@ namespace BE
         public BEAdministrador(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
     }
 }
+

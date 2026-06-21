@@ -66,11 +66,14 @@ namespace Services
         }
         public override void AgregarPermiso(PermisoComponent p)
         {
-            Permisos.Add(p);
+            if (!Permisos.Any(x => x.Id == p.Id && x.GetType() == p.GetType()))
+            {
+                Permisos.Add(p);
+            }
         }
         public override void EliminarPermiso(PermisoComponent p)
         {
-            Permisos.RemoveAll(x => x.Id == p.Id);
+            Permisos.RemoveAll(x => x.Id == p.Id && x.GetType() == p.GetType());
         }
         public override List<PermisoComponent> ObtenerPermisos()
         {

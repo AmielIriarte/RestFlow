@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
-using BLL;
+using CTRL_UI;
 
 namespace UI
 {
@@ -14,16 +14,14 @@ namespace UI
             InitializeComponent();
         }
 
-        private readonly UsuarioBE _usuario;
-        private readonly InsumoBLL _insumoBLL;
+        private readonly CtrlStock _controlador;
 
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
 
         public UserControlInsumos(UsuarioBE usuario)
         {
-            _usuario = usuario;
-            _insumoBLL = new InsumoBLL();
+            _controlador = new CtrlStock(usuario);
 
             InitializeComponent();
             ConfigurarGrid();
@@ -45,7 +43,7 @@ namespace UI
         {
             try
             {
-                _insumos = _insumoBLL.ObtenerTodos();
+                _insumos = _controlador.ObtenerTodos();
                 gridInsumos.DataSource = _insumos;
             }
             catch (Exception ex)
@@ -110,7 +108,7 @@ namespace UI
                     Estado = "Activo"
                 };
 
-                _insumoBLL.CrearInsumo(insumo, _usuario.Id);
+                _controlador.CrearInsumo(insumo);
                 MsgInfo("�xito", "Insumo registrado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
@@ -142,7 +140,7 @@ namespace UI
                 _insumoSeleccionado.PrecioUnitario = (float)numPrecio.Value;
                 _insumoSeleccionado.StockMinimo = (int)numStockMinimo.Value;
 
-                //_insumoMPP.Actualizar(_insumoSeleccionado);
+                _controlador.ActualizarInsumo(_insumoSeleccionado);
                 MsgInfo("�xito", "Insumo modificado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
@@ -169,7 +167,7 @@ namespace UI
             {
                 try
                 {
-                    //_insumoBLLEliminarInsumo(_insumoSeleccionado.Id, _usuario.Id);
+                    _controlador.EliminarInsumo(_insumoSeleccionado.Id);
                     MsgInfo("�xito", "Insumo eliminado exitosamente.");
                     LimpiarCampos();
                     CargarInsumos();

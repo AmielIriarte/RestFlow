@@ -27,7 +27,7 @@
         public string Tipo { get; set; }
         public float Precio { get; set; }
         public int TiempoPreparacion { get; set; }
-        public BEDescuento? Descuento { get; set; }
+        public BEDescuento Descuento { get; set; }
     }
 
     public class BEDescuento

@@ -2,15 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using BE;
-using BLL;
 using CTRL_UI;
 
 namespace UI
 {
     public partial class UserControlFacturacion : RestFlowUserControl
     {
-        private readonly UsuarioBE _usuario;
-        private readonly ClienteBLL _clienteBLL;
         private readonly CtrlFacturas _ctrlFacturas;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
@@ -21,8 +18,6 @@ namespace UI
 
         public UserControlFacturacion(UsuarioBE usuario)
         {
-            _usuario = usuario;
-            _clienteBLL = new ClienteBLL();
             _ctrlFacturas = new CtrlFacturas(usuario);
 
             InitializeComponent();
@@ -32,7 +27,7 @@ namespace UI
 
         private void CargarClientes()
         {
-            _clientes = _clienteBLL.ObtenerTodos();
+            _clientes = _ctrlFacturas.ObtenerClientes();
             comboCliente.DataSource = _clientes;
             comboCliente.DisplayMember = "Nombre";
             comboCliente.ValueMember = "Id";

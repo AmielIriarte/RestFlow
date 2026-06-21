@@ -31,6 +31,16 @@ namespace CTRL_UI
             return _insumoBLL.ObtenerTodos();
         }
 
+        public void ActualizarInsumo(InsumoBE insumo)
+        {
+            _insumoBLL.ActualizarInsumo(insumo, _usuarioAdmin.Id);
+        }
+
+        public void EliminarInsumo(int insumoId)
+        {
+            _insumoBLL.EliminarInsumo(insumoId, _usuarioAdmin.Id);
+        }
+
         public List<InsumoBE> ObtenerBajoStock(int minimo = 10)
         {
             return _insumoBLL.ObtenerBajoStock(minimo);

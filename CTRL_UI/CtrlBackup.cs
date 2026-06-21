@@ -1,3 +1,4 @@
+using BLL;
 using Services;
 using System;
 using System.Collections.Generic;
@@ -10,36 +11,38 @@ namespace CTRL_UI
     /// </summary>
     public class CtrlBackup
     {
-        private readonly BackupManager _backupManager;
+        private readonly BackupBLL _backupBLL;
 
         public CtrlBackup()
         {
-            _backupManager = new BackupManager();
+            _backupBLL = new BackupBLL();
         }
 
         /// <summary>
         /// Crea un nuevo backup
         /// </summary>
-        public BackupInfo CrearBackupNuevo(string descripcion = "")
+        public BackupVistaDTO CrearBackupNuevo(string descripcion = "")
         {
             if (string.IsNullOrWhiteSpace(descripcion))
             {
-                descripcion = "Backup sin descripción";
+                descripcion = "Backup sin descripciï¿½n";
             }
 
-            return _backupManager.CrearBackup(descripcion);
+            return MapearBackup(_backupBLL.CrearBackupNuevo(descripcion));
         }
 
         /// <summary>
         /// Obtiene lista de todos los backups
         /// </summary>
-        public List<BackupInfo> ObtenerListaBackups()
+        public List<BackupVistaDTO> ObtenerListaBackups()
         {
-            return _backupManager.ObtenerBackups();
+            return _backupBLL.ObtenerListaBackups()
+                .Select(MapearBackup)
+                .ToList();
         }
 
         /// <summary>
-        /// Restaura un backup específico
+        /// Restaura un backup especï¿½fico
         /// </summary>
         public void RestaurarBackupSeleccionado(string nombreBackup)
         {
@@ -48,11 +51,11 @@ namespace CTRL_UI
                 throw new ArgumentException("Debe seleccionar un backup para restaurar");
             }
 
-            _backupManager.RestaurarBackup(nombreBackup);
+            _backupBLL.RestaurarBackupSeleccionado(nombreBackup);
         }
 
         /// <summary>
-        /// Elimina un backup específico
+        /// Elimina un backup especï¿½fico
         /// </summary>
         public void EliminarBackupSeleccionado(string nombreBackup)
         {
@@ -61,20 +64,22 @@ namespace CTRL_UI
                 throw new ArgumentException("Debe seleccionar un backup para eliminar");
             }
 
-            _backupManager.EliminarBackup(nombreBackup);
+            _backupBLL.EliminarBackupSeleccionado(nombreBackup);
         }
 
         /// <summary>
         /// Obtiene los archivos de un backup
         /// </summary>
-        public List<BackupFileInfo> ObtenerArchivosDelBackup(string nombreBackup)
+        public List<BackupArchivoDTO> ObtenerArchivosDelBackup(string nombreBackup)
         {
             if (string.IsNullOrWhiteSpace(nombreBackup))
             {
                 throw new ArgumentException("Debe seleccionar un backup");
             }
 
-            return _backupManager.ObtenerArchivosDelBackup(nombreBackup);
+            return _backupBLL.ObtenerArchivosDelBackup(nombreBackup)
+                .Select(MapearArchivo)
+                .ToList();
         }
 
         /// <summary>
@@ -84,14 +89,14 @@ namespace CTRL_UI
         {
             if (diasRetencion < 1)
             {
-                throw new ArgumentException("Días de retención debe ser al menos 1");
+                throw new ArgumentException("Dï¿½as de retenciï¿½n debe ser al menos 1");
             }
 
-            return _backupManager.LimpiarBackupsAntiguos(diasRetencion);
+            return _backupBLL.LimpiarBackupsAntiguos(diasRetencion);
         }
 
         /// <summary>
-        /// Formatea tamaño en bytes a formato legible
+        /// Formatea tamaï¿½o en bytes a formato legible
         /// </summary>
         public string FormatearTamanio(long bytes)
         {
@@ -106,6 +111,31 @@ namespace CTRL_UI
             }
 
             return $"{len:0.##} {sizes[order]}";
+        }
+
+        private BackupVistaDTO MapearBackup(BackupInfo backup)
+        {
+            return new BackupVistaDTO
+            {
+                Id = backup.Id,
+                Nombre = backup.Nombre,
+                FechaCreacion = backup.FechaCreacion,
+                Descripcion = backup.Descripcion,
+                CantidadArchivos = backup.CantidadArchivos,
+                TamanioTotal = backup.TamanioTotal,
+                TamanioTotalFormateado = backup.TamanioTotalFormateado
+            };
+        }
+
+        private BackupArchivoDTO MapearArchivo(BackupFileInfo archivo)
+        {
+            return new BackupArchivoDTO
+            {
+                Nombre = archivo.Nombre,
+                Tamanio = archivo.Tamanio,
+                FechaModificacion = archivo.FechaModificacion,
+                TamanioFormateado = archivo.TamanioFormateado
+            };
         }
     }
 }

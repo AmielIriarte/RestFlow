@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using CTRL_UI;
 using BE;
+using CTRL_UI;
 using MaterialSkin.Controls;
 
 namespace UI
@@ -13,11 +14,15 @@ namespace UI
         private readonly MenuPrincipalConfig _config;
         private readonly UsuarioBE _usuarioLogueado;
 
-        // REEMPLAZO DEL MENUSTRIP POR CONTROLES NATIVOS DE MATERIALSKIN
         private readonly MaterialTabControl _tabControl = new MaterialTabControl();
-        private readonly MaterialTabSelector _tabSelector = new MaterialTabSelector();
+        private readonly FlowLayoutPanel panelMenuLateral = new FlowLayoutPanel();
+        private readonly Panel panelContenido = new Panel();
+        private readonly Panel panelPantallaBlanca = new Panel();
+        private readonly Dictionary<TabPage, Button> _botonesMenu = new Dictionary<TabPage, Button>();
 
-        // Las opciones del menú ahora son pestañas (TabPage)
+        private Control _vistaActual;
+        private TabPage _tabSeleccionada;
+
         private readonly TabPage tabInicio = new TabPage("Inicio");
         private readonly TabPage tabReservas = new TabPage("Reservas");
         private readonly TabPage tabClientes = new TabPage("Clientes");
@@ -44,6 +49,8 @@ namespace UI
         private readonly MaterialLabel lblNombre = new MaterialLabel();
         private readonly MaterialLabel lblRoles = new MaterialLabel();
 
+        private const int AltoBotonMenu = 34;
+        private const int AnchoMenu = 164;
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
@@ -51,51 +58,52 @@ namespace UI
             _controlador = new CtrlMenuPrincipal(usuario);
             _config = _controlador.ObtenerConfiguracion();
 
-            //InitializeComponent();
             InitializeComponentDinamico();
             ConfigurarMenuSegunPermisos();
+            ConstruirMenuLateral();
+            SeleccionarTab(tabInicio);
         }
 
         private void InitializeComponentDinamico()
         {
             SuspendLayout();
 
-            // 1. CONFIGURACIÓN DEL TAB CONTROL (Contenedor de pantallas)
-            _tabControl.Dock = DockStyle.Fill;
-            _tabControl.Depth = 0;
-            _tabControl.MouseState = MaterialSkin.MouseState.HOVER;
-
-            // Agregamos las pestañas en orden al contenedor
-            _tabControl.TabPages.AddRange(new TabPage[]
+            _tabControl.TabPages.AddRange(new[]
             {
                 tabInicio, tabReservas, tabClientes, tabFacturacion, tabPagos, tabMesas,
                 tabPedidos, tabCocina, tabStock, tabInsumos, tabProveedores, tabOrdenesCompra,
                 tabReportes, tabAdministracion, tabPermisos, tabBackups, tabLogout, tabSalir
             });
 
-            // Vinculamos el cambio de pestaña para abrir los formularios correspondientes
-            _tabControl.SelectedIndexChanged += TabControl_SelectedIndexChanged;
+            panelMenuLateral.Dock = DockStyle.Left;
+            panelMenuLateral.Width = AnchoMenu;
+            panelMenuLateral.BackColor = Color.White;
+            panelMenuLateral.FlowDirection = FlowDirection.TopDown;
+            panelMenuLateral.WrapContents = false;
+            panelMenuLateral.AutoScroll = true;
+            panelMenuLateral.Padding = new Padding(6, 10, 6, 6);
+            panelMenuLateral.Margin = Padding.Empty;
 
-            // 2. CONFIGURACIÓN DEL TAB SELECTOR (La barra de menú visual superior)
-            _tabSelector.Dock = DockStyle.Top;
-            _tabSelector.Height = 40; // Altura para el menú de navegación
-            _tabSelector.Width = 50; // Ancho para el menú de navegación
-            _tabSelector.BaseTabControl = _tabControl; // Vinculamos visualmente el menú con el contenedor
-            _tabSelector.Depth = 0;
-            _tabSelector.MouseState = MaterialSkin.MouseState.HOVER;
+            panelContenido.Dock = DockStyle.Fill;
+            panelContenido.BackColor = RestFlowTheme.FormBackColor;
+            panelContenido.Margin = Padding.Empty;
+            panelContenido.Padding = Padding.Empty;
+
+            panelPantallaBlanca.Dock = DockStyle.Fill;
+            panelPantallaBlanca.BackColor = Color.White;
+            panelPantallaBlanca.Margin = Padding.Empty;
+            panelPantallaBlanca.Padding = Padding.Empty;
+            panelPantallaBlanca.Visible = false;
+            panelPantallaBlanca.Enabled = false;
+            panelContenido.Controls.Add(panelPantallaBlanca);
 
             ConstruirLabelBienvenida();
 
-            // 4. CONFIGURACIÓN GENERAL DEL FORMULARIO BASE (Heredado de FormUtils)
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1220, 700); // Ajustamos el tamaño del menú
+            ClientSize = new Size(1220, 700);
 
-            // El orden de adición es fundamental para que el Docking no se superponga incorrectamente
-            Controls.Add(_tabControl);
-            Controls.Add(_tabSelector);
-
-            // Vinculamos el TabControl nativo a la barra superior del Formulario Material para un acabado limpio
-            DrawerTabControl = _tabControl;
+            Controls.Add(panelContenido);
+            Controls.Add(panelMenuLateral);
 
             StartPosition = FormStartPosition.CenterScreen;
             Text = "RestFlow";
@@ -106,8 +114,6 @@ namespace UI
 
         private void ConstruirLabelBienvenida()
         {
-            tabInicio.BackColor = RestFlowTheme.FormBackColor;
-
             lblFijo.Text = _config.TextoFijoBienvenida;
             lblNombre.Text = _config.NombreUsuarioBienvenida;
             lblRoles.Text = _config.DetalleRolesBienvenida;
@@ -176,17 +182,62 @@ namespace UI
 
             panelInicio.Controls.Clear();
             panelInicio.Controls.Add(panelBienvenida, 0, 0);
-
-            tabInicio.Controls.Clear();
-            tabInicio.Controls.Add(panelInicio);
         }
 
-        private void TabControl_SelectedIndexChanged(object sender, EventArgs e)
+        private void ConstruirMenuLateral()
         {
-            TabPage tabSeleccionada = _tabControl.SelectedTab;
+            panelMenuLateral.SuspendLayout();
+            panelMenuLateral.Controls.Clear();
+            _botonesMenu.Clear();
+
+            foreach (TabPage tab in _tabControl.TabPages)
+            {
+                var boton = CrearBotonMenu(tab);
+                _botonesMenu.Add(tab, boton);
+                panelMenuLateral.Controls.Add(boton);
+            }
+
+            panelMenuLateral.ResumeLayout(true);
+        }
+
+        private Button CrearBotonMenu(TabPage tab)
+        {
+            var boton = new Button
+            {
+                Text = tab.Text,
+                Tag = tab,
+                Width = AnchoMenu - 16,
+                Height = AltoBotonMenu,
+                Margin = new Padding(2, 1, 2, 1),
+                Padding = new Padding(10, 0, 4, 0),
+                FlatStyle = FlatStyle.Flat,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = RestFlowTheme.ControlFont,
+                BackColor = Color.White,
+                ForeColor = RestFlowTheme.TextColor,
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
+            };
+
+            boton.FlatAppearance.BorderSize = 0;
+            boton.FlatAppearance.MouseOverBackColor = RestFlowTheme.GridSelectionBackColor;
+            boton.FlatAppearance.MouseDownBackColor = RestFlowTheme.GridSelectionBackColor;
+            boton.Click += (s, e) => SeleccionarTab(tab);
+
+            return boton;
+        }
+
+        private void SeleccionarTab(TabPage tabSeleccionada)
+        {
+            _tabSeleccionada = tabSeleccionada;
+            ActualizarEstadoMenu();
 
             if (tabSeleccionada == tabInicio)
+            {
+                MostrarControl(panelInicio);
                 return;
+            }
+
             if (tabSeleccionada == tabReservas)
                 AbrirControlEnTab(tabReservas, () => new UserControlReservas(_usuarioLogueado));
             else if (tabSeleccionada == tabClientes)
@@ -218,62 +269,79 @@ namespace UI
             else if (tabSeleccionada == tabBackups)
                 AbrirControlEnTab(tabBackups, () => new UserControlBackup());
             else if (tabSeleccionada == tabSalir)
-                    Close();
+                Close();
             else if (tabSeleccionada == tabLogout)
             {
-                var resultado = MessageBox.Show("Está seguro de cerrar sesión?"); //! modificar
-                //Hide(); //!!!
-                var login = new FormLogin();
-                login.Show();
+                var resultado = MessageBox.Show("Está seguro de cerrar sesión?");
+                if (resultado == DialogResult.OK)
+                    new FormLogin().Show();
             }
         }
 
-        private void AbrirFormularioEnTab(TabPage tab, Func<Form> crearFormulario)
+        private void ActualizarEstadoMenu()
         {
-            if (tab.Controls.Count > 0)
-                return;
-
-            var formulario = crearFormulario();
-
-            formulario.TopLevel = false;
-            formulario.FormBorderStyle = FormBorderStyle.None;
-            formulario.Dock = DockStyle.Fill;
-            //formulario.Padding = Padding.Empty;
-
-            tab.Controls.Add(formulario);
-
-            formulario.Show();
+            foreach (var item in _botonesMenu)
+            {
+                bool seleccionado = item.Key == _tabSeleccionada;
+                item.Value.BackColor = seleccionado ? RestFlowTheme.GridSelectionBackColor : Color.White;
+                item.Value.ForeColor = RestFlowTheme.TextColor;
+                item.Value.Font = seleccionado ? RestFlowTheme.ControlFontBold : RestFlowTheme.ControlFont;
+            }
         }
 
         private void AbrirControlEnTab(TabPage tab, Func<UserControl> crearControl)
         {
-            if (tab.Controls.Count > 0)
+            var control = crearControl();
+            control.Dock = DockStyle.Fill;
+            control.Margin = Padding.Empty;
+            control.BackColor = RestFlowTheme.FormBackColor;
+
+            MostrarControl(control);
+        }
+
+        private void MostrarControl(Control control)
+        {
+            if (control == null || _vistaActual == control)
                 return;
 
-            tab.BackColor = RestFlowTheme.FormBackColor;
+            MostrarPantallaBlanca();
+            panelContenido.SuspendLayout();
 
-            var host = new Panel
+            if (_vistaActual != null && _vistaActual != panelInicio)
             {
-                Dock = DockStyle.Fill,
-                AutoScroll = true,
-                BackColor = RestFlowTheme.FormBackColor,
-                Padding = Padding.Empty,
-                Margin = Padding.Empty
-            };
+                panelContenido.Controls.Remove(_vistaActual);
+                _vistaActual.Dispose();
+            }
+            else if (_vistaActual == panelInicio)
+            {
+                panelContenido.Controls.Remove(panelInicio);
+            }
 
-            var control = crearControl();
-            control.Dock = DockStyle.None;
-            control.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            control.Location = Point.Empty;
-            control.Margin = Padding.Empty;
+            control.Dock = DockStyle.Fill;
+            control.BackColor = RestFlowTheme.FormBackColor;
+            control.Visible = true;
 
-            host.Controls.Add(control);
-            tab.Controls.Add(host);
+            panelContenido.Controls.Add(control);
+            control.BringToFront();
+            _vistaActual = control;
+
+            panelPantallaBlanca.Visible = false;
+            panelContenido.ResumeLayout(true);
+        }
+
+        private void MostrarPantallaBlanca()
+        {
+            if (!panelContenido.IsHandleCreated)
+                return;
+
+            panelPantallaBlanca.Visible = true;
+            panelPantallaBlanca.BringToFront();
+            panelPantallaBlanca.Refresh();
+            Application.DoEvents();
         }
 
         private void ConfigurarMenuSegunPermisos()
         {
-            // Ocultar opciones del menú removemos la pestaña del TabControl dinámicamente
             if (!_config.MostrarReservas) _tabControl.TabPages.Remove(tabReservas);
             if (!_config.MostrarClientes) _tabControl.TabPages.Remove(tabClientes);
             if (!_config.MostrarFacturacion) _tabControl.TabPages.Remove(tabFacturacion);
@@ -293,20 +361,16 @@ namespace UI
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            // 
-            // FormMenuPrincipal
-            // 
-            this.ClientSize = new System.Drawing.Size(1415, 608);
-            this.ControlBox = false;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "FormMenuPrincipal";
-            this.Padding = new System.Windows.Forms.Padding(0);
-            this.ShowInTaskbar = false;
-            this.Sizable = false;
-            this.ResumeLayout(false);
-
+            SuspendLayout();
+            ClientSize = new Size(1415, 608);
+            ControlBox = false;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "FormMenuPrincipal";
+            Padding = Padding.Empty;
+            ShowInTaskbar = false;
+            Sizable = false;
+            ResumeLayout(false);
         }
     }
 }

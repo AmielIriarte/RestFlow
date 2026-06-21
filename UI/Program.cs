@@ -1,8 +1,5 @@
-using BE;
-using BLL;
-using Services;
+using CTRL_UI;
 using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace UI
@@ -19,14 +16,12 @@ namespace UI
         {
             try
             {
-                Test();
-
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
                 // Inicializar el sistema (crear usuario admin si no existe)
-                var inicializador = new InicializadorSistema();
-                inicializador.InicializarSistema();
+                var ctrlSistema = new CtrlSistema();
+                ctrlSistema.InicializarSistema();
 
                 // Login: si estamos en DEBUG, saltea el login e ingresa como admin
                 var login = new FormLogin();
@@ -42,21 +37,10 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error al iniciar la aplicaciï¿½n: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private static void Test()
-        {
-            bool enable = false;
-
-            if (!DEBUG || !enable) return;
-            TestFunc();
-        }
-        private static void TestFunc()
-        {
-            var pass = Encriptacion.Encriptar("Amiel1234");
-            var des = Encriptacion.Desencriptar(pass);
-        }
     }
 }
+

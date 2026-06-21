@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
-using BLL;
+using CTRL_UI;
 
 namespace UI
 {
@@ -14,16 +14,14 @@ namespace UI
             InitializeComponent();
         }
 
-        private readonly UsuarioBE _usuario;
-        private readonly InsumoBLL _insumoBLL;
+        private readonly CtrlStock _controlador;
 
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
 
         public UserControlStock(UsuarioBE usuario)
         {
-            _usuario = usuario;
-            _insumoBLL = new InsumoBLL();
+            _controlador = new CtrlStock(usuario);
 
             InitializeComponent();
             ConfigurarGrid();
@@ -46,7 +44,7 @@ namespace UI
         {
             try
             {
-                _insumos = _insumoBLL.ObtenerTodos();
+                _insumos = _controlador.ObtenerTodos();
                 gridStock.DataSource = _insumos.Select(i => new
                 {
                     i.Id,
@@ -104,7 +102,7 @@ namespace UI
 
             try
             {
-                _insumoBLL.AgregarStock(_insumoSeleccionado.Id, cantidad, _usuario.Id);
+                _controlador.AgregarStock(_insumoSeleccionado.Id, cantidad);
                 MsgInfo("�xito", $"Se ingresaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }
@@ -136,7 +134,7 @@ namespace UI
 
             try
             {
-                _insumoBLL.ReducirStock(_insumoSeleccionado.Id, cantidad, _usuario.Id);
+                _controlador.ReducirStock(_insumoSeleccionado.Id, cantidad);
                 MsgInfo("�xito", $"Se descontaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }

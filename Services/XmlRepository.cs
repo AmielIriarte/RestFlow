@@ -1,4 +1,3 @@
-using System.Xml.Serialization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +7,7 @@ using System.Xml.Serialization;
 namespace Services
 {
     /// <summary>
-    /// Repositorio genérico para manejar persistencia en XML con operaciones CRUD
+    /// Repositorio genï¿½rico para manejar persistencia en XML con operaciones CRUD
     /// </summary>
     public class XmlRepository<T> where T : class, IIdentificable, new()
     {
@@ -54,7 +53,7 @@ namespace Services
         /// <summary>
         /// Obtiene un elemento por ID
         /// </summary>
-        public T? GetById(int id)
+        public T GetById(int id)
         {
             return GetAll().FirstOrDefault(x => x.Id == id);
         }
@@ -68,7 +67,7 @@ namespace Services
 
             var lista = GetAll();
 
-            // Asignar ID automáticamente si es 0
+            // Asignar ID automï¿½ticamente si es 0
             if (objeto.Id == 0)
             {
                 objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
@@ -89,7 +88,7 @@ namespace Services
             var indice = lista.FindIndex(x => x.Id == objeto.Id);
 
             if (indice == -1)
-                throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
+                throw new Exception($"No se encontrï¿½ {_rutaNombre} con ID {objeto.Id}");
 
             lista[indice] = objeto;
             SaveAll(lista);
@@ -104,7 +103,7 @@ namespace Services
             var elemento = lista.FirstOrDefault(x => x.Id == id);
 
             if (elemento == null)
-                throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
+                throw new Exception($"No se encontrï¿½ {_rutaNombre} con ID {id}");
 
             lista.RemoveAll(x => x.Id == elemento.Id);
             SaveAll(lista);
@@ -139,7 +138,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Cuenta cuántos elementos hay
+        /// Cuenta cuï¿½ntos elementos hay
         /// </summary>
         public int Count()
         {
@@ -147,3 +146,4 @@ namespace Services
         }
     }
 }
+

@@ -1,5 +1,4 @@
 using System;
-using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,7 +6,7 @@ using System.Text;
 namespace Services
 {
     /// <summary>
-    /// Gestor de encriptación reversible para contraseñas y datos sensibles.
+    /// Gestor de encriptaciï¿½n reversible para contraseï¿½as y datos sensibles.
     /// Utiliza UTF-16 (Unicode).
     /// </summary>
     public static class Encriptacion
@@ -60,3 +59,4 @@ namespace Services
         }
     }
 }
+

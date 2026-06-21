@@ -39,6 +39,27 @@ namespace BLL
             return _insumoMPP.ObtenerTodos();
         }
 
+        public void ActualizarInsumo(InsumoBE insumo, int usuarioId)
+        {
+            if (insumo == null)
+                throw new InvalidOperationException("Insumo inválido.");
+
+            if (string.IsNullOrWhiteSpace(insumo.Nombre))
+                throw new InvalidOperationException("El nombre del insumo es requerido.");
+
+            if (insumo.PrecioUnitario <= 0)
+                throw new InvalidOperationException("El precio debe ser mayor a 0.");
+
+            _insumoMPP.Actualizar(insumo);
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Insumo", insumo.Nombre);
+        }
+
+        public void EliminarInsumo(int insumoId, int usuarioId)
+        {
+            _insumoMPP.Eliminar(insumoId);
+            _bitacoraBLL.RegistrarBaja(usuarioId, "Insumo", $"Id {insumoId}");
+        }
+
         public List<InsumoBE> ObtenerBajoStock(int minimo = 10)
         {
             return _insumoMPP.ObtenerTodos()

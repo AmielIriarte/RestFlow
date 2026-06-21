@@ -8,11 +8,13 @@ namespace CTRL_UI
     public class CtrlFacturas
     {
         private readonly FacturaBLL _facturaBLL;
+        private readonly ClienteBLL _clienteBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlFacturas(UsuarioBE usuarioAdmin)
         {
             _facturaBLL = new FacturaBLL();
+            _clienteBLL = new ClienteBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
@@ -29,6 +31,11 @@ namespace CTRL_UI
         public List<FacturaBE> ObtenerTodas()
         {
             return _facturaBLL.ObtenerTodas();
+        }
+
+        public List<ClienteBE> ObtenerClientes()
+        {
+            return _clienteBLL.ObtenerTodos();
         }
 
         public List<FacturaBE> ObtenerActivas()

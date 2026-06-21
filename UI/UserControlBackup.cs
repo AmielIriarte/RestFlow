@@ -1,5 +1,4 @@
 using CTRL_UI;
-using Services;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -9,7 +8,7 @@ namespace UI
     public partial class UserControlBackup : RestFlowUserControl
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
-        private List<BackupInfo> _listaBackups = new List<BackupInfo>();
+        private List<BackupVistaDTO> _listaBackups = new List<BackupVistaDTO>();
 
         public UserControlBackup()
         {
@@ -166,7 +165,7 @@ namespace UI
                     return;
                 }
 
-                BackupInfo backupSeleccionado = (BackupInfo)dgvBackups.SelectedRows[0].DataBoundItem;
+                BackupVistaDTO backupSeleccionado = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
 
                 DialogResult resultado = MessageBox.Show(
                     $"�Est� seguro de que desea restaurar el backup del {backupSeleccionado.FechaCreacion:dd/MM/yyyy HH:mm:ss}?\n\n" +
@@ -200,7 +199,7 @@ namespace UI
                     return;
                 }
 
-                BackupInfo backupSeleccionado = (BackupInfo)dgvBackups.SelectedRows[0].DataBoundItem;
+                BackupVistaDTO backupSeleccionado = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
 
                 DialogResult resultado = MessageBox.Show(
                     $"�Est� seguro de que desea eliminar el backup '{backupSeleccionado.Nombre}'?",
@@ -247,7 +246,7 @@ namespace UI
                     return;
                 }
 
-                BackupInfo backupSeleccionado = (BackupInfo)dgvBackups.SelectedRows[0].DataBoundItem;
+                BackupVistaDTO backupSeleccionado = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
                 var archivos = _ctrlBackup.ObtenerArchivosDelBackup(backupSeleccionado.Nombre);
 
                 // Crear formulario para mostrar archivos
@@ -289,7 +288,7 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count > 0)
                 {
-                    BackupInfo backup = (BackupInfo)dgvBackups.SelectedRows[0].DataBoundItem;
+                    BackupVistaDTO backup = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
                     labelInfoSeleccionado.Text = $"Seleccionado: {backup.Nombre}";
                 }
                 else

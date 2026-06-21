@@ -24,7 +24,7 @@ namespace UI
             return usuario;
         }
 
-        public UsuarioBE? UsuarioLogueado { get; private set; }
+        public UsuarioBE UsuarioLogueado { get; private set; }
 
         private void btnIngresar_Click(object sender, EventArgs e)
         {
