@@ -74,38 +74,22 @@ namespace Mapper
 
         private static Rol CrearRolRecepcionista()
         {
-            var rol = new Rol("Recepcionista") { Id = 100 };
-            rol.AgregarPermiso(new PermisoSimple("ReservarMesa") { Id = 1 });
-            rol.AgregarPermiso(new PermisoSimple("GestionarClientes") { Id = 2 });
-            return rol;
+            return PermisosSistema.CrearRolRecepcionista();
         }
 
         private static Rol CrearRolMozo()
         {
-            var rol = new Rol("Mozo") { Id = 200 };
-            rol.AgregarPermiso(new PermisoSimple("TomarPedido") { Id = 3 });
-            rol.AgregarPermiso(new PermisoSimple("VerMesas") { Id = 4 });
-            return rol;
+            return PermisosSistema.CrearRolMozo();
         }
 
         private static Rol CrearRolCocinero()
         {
-            var rol = new Rol("Cocinero") { Id = 300 };
-            rol.AgregarPermiso(new PermisoSimple("PrepararPedido") { Id = 5 });
-            rol.AgregarPermiso(new PermisoSimple("GestionarInsumos") { Id = 6 });
-            return rol;
+            return PermisosSistema.CrearRolCocinero();
         }
 
         private static Rol CrearRolAdministrador()
         {
-            var rol = new Rol("Administrador") { Id = 400 };
-            rol.AgregarPermiso(CrearRolRecepcionista());
-            rol.AgregarPermiso(CrearRolMozo());
-            rol.AgregarPermiso(CrearRolCocinero());
-            rol.AgregarPermiso(new PermisoSimple("GenerarFactura") { Id = 7 });
-            rol.AgregarPermiso(new PermisoSimple("GenerarReporteFinanciero") { Id = 8 });
-            rol.AgregarPermiso(new PermisoSimple("GestionarPermisos") { Id = 9 });
-            return rol;
+            return PermisosSistema.CrearRolAdministrador();
         }
     }
 }

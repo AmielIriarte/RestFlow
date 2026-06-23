@@ -20,6 +20,12 @@ namespace CTRL_UI
 
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
+            var puedeReservarMesa = TienePermiso(PermisosSistema.ReservarMesa);
+            var puedeVerMesas = puedeReservarMesa || TienePermiso(PermisosSistema.VerMesas);
+            var puedeGestionarStock = TienePermiso(PermisosSistema.GestionarStock);
+            var puedeGestionarInsumos = puedeGestionarStock || TienePermiso(PermisosSistema.GestionarInsumos);
+            var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionarPermisos);
+
             var roles = _usuarioLogueado.Permisos
             .OfType<Rol>()
             .Select(r => r.Nombre)
@@ -36,76 +42,81 @@ namespace CTRL_UI
                 TextoFijoBienvenida = "Bienvenido ",
                 NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
                 DetalleRolesBienvenida = detalleRoles,
-                MostrarReservas = _usuarioLogueado.TienePermiso("ReservarMesa"),
-                MostrarClientes = _usuarioLogueado.TienePermiso("GestionarClientes"),
-                MostrarFacturacion = _usuarioLogueado.TienePermiso("GenerarFactura"),
-                MostrarPagos = _usuarioLogueado.TienePermiso("GenerarFactura"),
-                MostrarMesas = _usuarioLogueado.TienePermiso("ReservarMesa"),
-                MostrarPedidos = _usuarioLogueado.TienePermiso("TomarPedido"),
-                MostrarCocina = _usuarioLogueado.TienePermiso("PrepararPedido"),
-                MostrarStock = _usuarioLogueado.TienePermiso("GestionarStock"),
-                MostrarInsumos = _usuarioLogueado.TienePermiso("GestionarStock"),
-                MostrarProveedores = _usuarioLogueado.TienePermiso("GestionarProveedores"),
-                MostrarOrdenesCompra = _usuarioLogueado.TienePermiso("GestionarProveedores"),
-                MostrarReportes = _usuarioLogueado.TienePermiso("GenerarDashboard"),
-                MostrarAdministracion = _usuarioLogueado.TienePermiso("GestionarPermisos"),
-                MostrarPermisos = _usuarioLogueado.TienePermiso("GestionarPermisos"),
-                MostrarBackups = _usuarioLogueado.TienePermiso("GestionarPermisos")
+                MostrarReservas = puedeReservarMesa,
+                MostrarClientes = TienePermiso(PermisosSistema.GestionarClientes),
+                MostrarFacturacion = TienePermiso(PermisosSistema.GenerarFactura),
+                MostrarPagos = TienePermiso(PermisosSistema.GenerarFactura),
+                MostrarMesas = puedeVerMesas,
+                MostrarPedidos = TienePermiso(PermisosSistema.TomarPedido),
+                MostrarCocina = TienePermiso(PermisosSistema.PrepararPedido),
+                MostrarStock = puedeGestionarInsumos,
+                MostrarInsumos = puedeGestionarInsumos,
+                MostrarProveedores = TienePermiso(PermisosSistema.GestionarProveedores),
+                MostrarOrdenesCompra = TienePermiso(PermisosSistema.GestionarProveedores),
+                MostrarReportes = TienePermiso(PermisosSistema.GenerarDashboard),
+                MostrarAdministracion = puedeGestionarPermisos,
+                MostrarPermisos = puedeGestionarPermisos,
+                MostrarBackups = puedeGestionarPermisos || TienePermiso(PermisosSistema.RealizarBackup)
             };
         }
 
         /// <summary>
-        /// Obtiene lista dinámica de menús según permisos del usuario.
+        /// Obtiene lista dinï¿½mica de menï¿½s segï¿½n permisos del usuario.
         /// </summary>
         public List<MenuItem> ObtenerMenusDinamicos()
         {
             var menus = new List<MenuItem>();
 
-            if (_usuarioLogueado.TienePermiso("ReservarMesa"))
-                menus.Add(new MenuItem { Nombre = "Reservas", Permiso = "ReservarMesa" });
+            if (TienePermiso(PermisosSistema.ReservarMesa))
+                menus.Add(new MenuItem { Nombre = "Reservas", Permiso = PermisosSistema.ReservarMesa });
 
-            if (_usuarioLogueado.TienePermiso("TomarPedido"))
-                menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = "TomarPedido" });
+            if (TienePermiso(PermisosSistema.TomarPedido))
+                menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = PermisosSistema.TomarPedido });
 
-            if (_usuarioLogueado.TienePermiso("GenerarFactura"))
-                menus.Add(new MenuItem { Nombre = "Facturación", Permiso = "GenerarFactura" });
+            if (TienePermiso(PermisosSistema.GenerarFactura))
+                menus.Add(new MenuItem { Nombre = "Facturacion", Permiso = PermisosSistema.GenerarFactura });
 
-            if (_usuarioLogueado.TienePermiso("PrepararPedido"))
-                menus.Add(new MenuItem { Nombre = "Cocina", Permiso = "PrepararPedido" });
+            if (TienePermiso(PermisosSistema.PrepararPedido))
+                menus.Add(new MenuItem { Nombre = "Cocina", Permiso = PermisosSistema.PrepararPedido });
 
-            if (_usuarioLogueado.TienePermiso("GestionarStock"))
-                menus.Add(new MenuItem { Nombre = "Stock", Permiso = "GestionarStock" });
+            if (TienePermiso(PermisosSistema.GestionarStock) || TienePermiso(PermisosSistema.GestionarInsumos))
+                menus.Add(new MenuItem { Nombre = "Stock", Permiso = PermisosSistema.GestionarStock });
 
-            if (_usuarioLogueado.TienePermiso("GestionarProveedores"))
-                menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = "GestionarProveedores" });
+            if (TienePermiso(PermisosSistema.GestionarProveedores))
+                menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = PermisosSistema.GestionarProveedores });
 
-            if (_usuarioLogueado.TienePermiso("GenerarDashboard"))
-                menus.Add(new MenuItem { Nombre = "Dashboard", Permiso = "GenerarDashboard" });
+            if (TienePermiso(PermisosSistema.GenerarDashboard))
+                menus.Add(new MenuItem { Nombre = "Dashboard", Permiso = PermisosSistema.GenerarDashboard });
 
-            if (_usuarioLogueado.TienePermiso("VerBitacora"))
-                menus.Add(new MenuItem { Nombre = "Bitácora", Permiso = "VerBitacora" });
+            if (TienePermiso(PermisosSistema.VerBitacora))
+                menus.Add(new MenuItem { Nombre = "Bitacora", Permiso = PermisosSistema.VerBitacora });
 
-            if (_usuarioLogueado.TienePermiso("RealizarBackup"))
-                menus.Add(new MenuItem { Nombre = "Backup", Permiso = "RealizarBackup" });
+            if (TienePermiso(PermisosSistema.RealizarBackup))
+                menus.Add(new MenuItem { Nombre = "Backup", Permiso = PermisosSistema.RealizarBackup });
 
-            if (_usuarioLogueado.TienePermiso("GestionarPermisos"))
-                menus.Add(new MenuItem { Nombre = "Permisos", Permiso = "GestionarPermisos" });
+            if (TienePermiso(PermisosSistema.GestionarPermisos))
+                menus.Add(new MenuItem { Nombre = "Permisos", Permiso = PermisosSistema.GestionarPermisos });
 
             return menus.OrderBy(m => m.Nombre).ToList();
         }
 
-        public string ObtenerMensajeModulo(string modulo) // TODO : Reemplazar por implementación real
+        public string ObtenerMensajeModulo(string modulo) // TODO : Reemplazar por implementaciï¿½n real
         {
             return $"Acceso habilitado a {modulo}.";
         }
 
         /// <summary>
-        /// Registra el logout del usuario en la bitácora.
-        /// Se debe llamar antes de cerrar sesión.
+        /// Registra el logout del usuario en la bitï¿½cora.
+        /// Se debe llamar antes de cerrar sesiï¿½n.
         /// </summary>
         public void RegistrarLogout()
         {
             _bitacoraBLL.RegistrarLogout(_usuarioLogueado.Id, _usuarioLogueado.Nombre);
+        }
+
+        private bool TienePermiso(string permiso)
+        {
+            return _usuarioLogueado.TienePermiso(permiso);
         }
 
         //private string ConstruirMensajeBienvenida()

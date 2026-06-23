@@ -101,12 +101,12 @@ namespace UI
             // textBoxIdUsuario
             // 
             this.textBoxIdUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxIdUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxIdUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxIdUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxIdUsuario.Location = new System.Drawing.Point(97, 22);
             this.textBoxIdUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxIdUsuario.Name = "textBoxIdUsuario";
-            this.textBoxIdUsuario.Size = new System.Drawing.Size(55, 24);
+            this.textBoxIdUsuario.Size = new System.Drawing.Size(55, 23);
             this.textBoxIdUsuario.TabIndex = 0;
             // 
             // label1
@@ -140,12 +140,12 @@ namespace UI
             // textBoxNombreUsuario
             // 
             this.textBoxNombreUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxNombreUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxNombreUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxNombreUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxNombreUsuario.Location = new System.Drawing.Point(97, 50);
             this.textBoxNombreUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxNombreUsuario.Name = "textBoxNombreUsuario";
-            this.textBoxNombreUsuario.Size = new System.Drawing.Size(162, 24);
+            this.textBoxNombreUsuario.Size = new System.Drawing.Size(162, 23);
             this.textBoxNombreUsuario.TabIndex = 2;
             // 
             // label3
@@ -165,12 +165,12 @@ namespace UI
             // textBoxClaveUsuario
             // 
             this.textBoxClaveUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxClaveUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxClaveUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxClaveUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxClaveUsuario.Location = new System.Drawing.Point(97, 79);
             this.textBoxClaveUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxClaveUsuario.Name = "textBoxClaveUsuario";
-            this.textBoxClaveUsuario.Size = new System.Drawing.Size(162, 24);
+            this.textBoxClaveUsuario.Size = new System.Drawing.Size(162, 23);
             this.textBoxClaveUsuario.TabIndex = 4;
             // 
             // groupBox1
@@ -189,9 +189,9 @@ namespace UI
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.textBoxNombreUsuario);
-            this.groupBox1.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox1.Location = new System.Drawing.Point(31, 74);
+            this.groupBox1.Location = new System.Drawing.Point(26, 11);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -203,12 +203,12 @@ namespace UI
             // textBox1
             // 
             this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBox1.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBox1.Location = new System.Drawing.Point(97, 107);
             this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(162, 24);
+            this.textBox1.Size = new System.Drawing.Size(162, 23);
             this.textBox1.TabIndex = 15;
             // 
             // label7
@@ -341,9 +341,9 @@ namespace UI
             this.groupBox2.Controls.Add(this.label5);
             this.groupBox2.Controls.Add(this.label6);
             this.groupBox2.Controls.Add(this.textBoxNombreRol);
-            this.groupBox2.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox2.Location = new System.Drawing.Point(443, 76);
+            this.groupBox2.Location = new System.Drawing.Point(438, 13);
             this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -424,12 +424,12 @@ namespace UI
             // textBoxIdRol
             // 
             this.textBoxIdRol.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxIdRol.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxIdRol.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxIdRol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxIdRol.Location = new System.Drawing.Point(81, 22);
             this.textBoxIdRol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxIdRol.Name = "textBoxIdRol";
-            this.textBoxIdRol.Size = new System.Drawing.Size(65, 24);
+            this.textBoxIdRol.Size = new System.Drawing.Size(65, 23);
             this.textBoxIdRol.TabIndex = 0;
             // 
             // label5
@@ -463,12 +463,12 @@ namespace UI
             // textBoxNombreRol
             // 
             this.textBoxNombreRol.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxNombreRol.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxNombreRol.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxNombreRol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxNombreRol.Location = new System.Drawing.Point(81, 50);
             this.textBoxNombreRol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxNombreRol.Name = "textBoxNombreRol";
-            this.textBoxNombreRol.Size = new System.Drawing.Size(196, 24);
+            this.textBoxNombreRol.Size = new System.Drawing.Size(196, 23);
             this.textBoxNombreRol.TabIndex = 2;
             // 
             // groupBox3
@@ -481,9 +481,9 @@ namespace UI
             this.groupBox3.Controls.Add(this.label4);
             this.groupBox3.Controls.Add(this.label8);
             this.groupBox3.Controls.Add(this.textBoxNombrePermiso);
-            this.groupBox3.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox3.Location = new System.Drawing.Point(781, 76);
+            this.groupBox3.Location = new System.Drawing.Point(776, 13);
             this.groupBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -564,12 +564,12 @@ namespace UI
             // textBoxIdPermiso
             // 
             this.textBoxIdPermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxIdPermiso.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxIdPermiso.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxIdPermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxIdPermiso.Location = new System.Drawing.Point(82, 14);
             this.textBoxIdPermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxIdPermiso.Name = "textBoxIdPermiso";
-            this.textBoxIdPermiso.Size = new System.Drawing.Size(65, 24);
+            this.textBoxIdPermiso.Size = new System.Drawing.Size(65, 23);
             this.textBoxIdPermiso.TabIndex = 0;
             // 
             // label4
@@ -603,18 +603,18 @@ namespace UI
             // textBoxNombrePermiso
             // 
             this.textBoxNombrePermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxNombrePermiso.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxNombrePermiso.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxNombrePermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxNombrePermiso.Location = new System.Drawing.Point(82, 40);
             this.textBoxNombrePermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxNombrePermiso.Name = "textBoxNombrePermiso";
-            this.textBoxNombrePermiso.Size = new System.Drawing.Size(212, 24);
+            this.textBoxNombrePermiso.Size = new System.Drawing.Size(212, 23);
             this.textBoxNombrePermiso.TabIndex = 2;
             // 
             // treeViewUsuarios
             // 
             this.treeViewUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.treeViewUsuarios.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.treeViewUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.treeViewUsuarios.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.treeViewUsuarios.Location = new System.Drawing.Point(6, 21);
             this.treeViewUsuarios.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -627,9 +627,9 @@ namespace UI
             // 
             this.groupBox4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox4.Controls.Add(this.treeViewUsuarios);
-            this.groupBox4.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox4.Location = new System.Drawing.Point(13, 361);
+            this.groupBox4.Location = new System.Drawing.Point(8, 298);
             this.groupBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -642,9 +642,9 @@ namespace UI
             // 
             this.groupBox5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox5.Controls.Add(this.treeViewRoles);
-            this.groupBox5.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox5.Location = new System.Drawing.Point(458, 361);
+            this.groupBox5.Location = new System.Drawing.Point(453, 298);
             this.groupBox5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -656,12 +656,12 @@ namespace UI
             // treeViewRoles
             // 
             this.treeViewRoles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.treeViewRoles.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.treeViewRoles.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.treeViewRoles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.treeViewRoles.Location = new System.Drawing.Point(6, 21);
             this.treeViewRoles.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.treeViewRoles.Name = "treeViewRoles";
-            this.treeViewRoles.Size = new System.Drawing.Size(198, 403);
+            this.treeViewRoles.Size = new System.Drawing.Size(190, 403);
             this.treeViewRoles.TabIndex = 13;
             this.treeViewRoles.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.treeViewRoles_NodeMouseClick);
             // 
@@ -669,9 +669,9 @@ namespace UI
             // 
             this.groupBox6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox6.Controls.Add(this.treeViewPermisos);
-            this.groupBox6.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox6.Location = new System.Drawing.Point(187, 360);
+            this.groupBox6.Location = new System.Drawing.Point(182, 297);
             this.groupBox6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -683,7 +683,7 @@ namespace UI
             // treeViewPermisos
             // 
             this.treeViewPermisos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.treeViewPermisos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.treeViewPermisos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.treeViewPermisos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.treeViewPermisos.Location = new System.Drawing.Point(6, 21);
             this.treeViewPermisos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -696,13 +696,13 @@ namespace UI
             // 
             this.groupBox7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox7.Controls.Add(this.treeViewPermisosPorRol);
-            this.groupBox7.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox7.Location = new System.Drawing.Point(684, 361);
+            this.groupBox7.Location = new System.Drawing.Point(670, 298);
             this.groupBox7.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox7.Name = "groupBox7";
             this.groupBox7.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox7.Size = new System.Drawing.Size(230, 427);
+            this.groupBox7.Size = new System.Drawing.Size(225, 427);
             this.groupBox7.TabIndex = 15;
             this.groupBox7.TabStop = false;
             this.groupBox7.Text = "Permisos por Rol";
@@ -710,25 +710,25 @@ namespace UI
             // treeViewPermisosPorRol
             // 
             this.treeViewPermisosPorRol.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.treeViewPermisosPorRol.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.treeViewPermisosPorRol.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.treeViewPermisosPorRol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.treeViewPermisosPorRol.Location = new System.Drawing.Point(6, 21);
             this.treeViewPermisosPorRol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.treeViewPermisosPorRol.Name = "treeViewPermisosPorRol";
-            this.treeViewPermisosPorRol.Size = new System.Drawing.Size(217, 403);
+            this.treeViewPermisosPorRol.Size = new System.Drawing.Size(210, 403);
             this.treeViewPermisosPorRol.TabIndex = 13;
             // 
             // groupBox8
             // 
             this.groupBox8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox8.Controls.Add(this.treeViewRolesPermisosUsuario);
-            this.groupBox8.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox8.Location = new System.Drawing.Point(920, 361);
+            this.groupBox8.Location = new System.Drawing.Point(901, 298);
             this.groupBox8.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox8.Size = new System.Drawing.Size(280, 427);
+            this.groupBox8.Size = new System.Drawing.Size(260, 427);
             this.groupBox8.TabIndex = 15;
             this.groupBox8.TabStop = false;
             this.groupBox8.Text = "Roles/Permisos de Usuario";
@@ -736,12 +736,12 @@ namespace UI
             // treeViewRolesPermisosUsuario
             // 
             this.treeViewRolesPermisosUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.treeViewRolesPermisosUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.treeViewRolesPermisosUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.treeViewRolesPermisosUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.treeViewRolesPermisosUsuario.Location = new System.Drawing.Point(6, 21);
             this.treeViewRolesPermisosUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.treeViewRolesPermisosUsuario.Name = "treeViewRolesPermisosUsuario";
-            this.treeViewRolesPermisosUsuario.Size = new System.Drawing.Size(268, 403);
+            this.treeViewRolesPermisosUsuario.Size = new System.Drawing.Size(238, 403);
             this.treeViewRolesPermisosUsuario.TabIndex = 13;
             // 
             // groupBox9
@@ -749,9 +749,9 @@ namespace UI
             this.groupBox9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox9.Controls.Add(this.btnQuitarRolAUsuario);
             this.groupBox9.Controls.Add(this.btnAgregarRolAUsuario);
-            this.groupBox9.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox9.Location = new System.Drawing.Point(443, 225);
+            this.groupBox9.Location = new System.Drawing.Point(438, 162);
             this.groupBox9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -811,9 +811,9 @@ namespace UI
             this.groupBox10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox10.Controls.Add(this.btnQuitarPermisoAUsuario);
             this.groupBox10.Controls.Add(this.btnAgregarPermisoAUsuario);
-            this.groupBox10.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox10.Location = new System.Drawing.Point(593, 225);
+            this.groupBox10.Location = new System.Drawing.Point(588, 162);
             this.groupBox10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -873,9 +873,9 @@ namespace UI
             this.groupBox11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox11.Controls.Add(this.btnQuitarPermisoARol);
             this.groupBox11.Controls.Add(this.btnAsociarPermisoARol);
-            this.groupBox11.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox11.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox11.Location = new System.Drawing.Point(781, 224);
+            this.groupBox11.Location = new System.Drawing.Point(776, 161);
             this.groupBox11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -935,9 +935,9 @@ namespace UI
             this.groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox13.Controls.Add(this.btnSalir);
             this.groupBox13.Controls.Add(this.btnLimpiar);
-            this.groupBox13.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox13.Location = new System.Drawing.Point(998, 223);
+            this.groupBox13.Location = new System.Drawing.Point(993, 160);
             this.groupBox13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox13.Name = "groupBox13";
             this.groupBox13.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -992,11 +992,10 @@ namespace UI
             this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
-            // FormPermisos
+            // UserControlPermisos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.groupBox13);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox11);
@@ -1011,7 +1010,7 @@ namespace UI
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "UserControlPermisos";
-            this.Text = "FormPermisos";
+            this.Size = new System.Drawing.Size(1195, 590);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);

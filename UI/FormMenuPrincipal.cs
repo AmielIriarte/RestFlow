@@ -99,14 +99,13 @@ namespace UI
 
             ConstruirLabelBienvenida();
 
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1220, 700);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(1220, 700);
 
-            Controls.Add(panelContenido);
-            Controls.Add(panelMenuLateral);
+            this.Controls.Add(panelContenido);
+            this.Controls.Add(panelMenuLateral);
 
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "RestFlow";
+            this.StartPosition = FormStartPosition.CenterScreen;
 
             ResumeLayout(false);
             PerformLayout();
@@ -234,6 +233,7 @@ namespace UI
 
             if (tabSeleccionada == tabInicio)
             {
+                this.Text = "RestFlow - Inicio";
                 MostrarControl(panelInicio);
                 return;
             }
@@ -295,7 +295,7 @@ namespace UI
             control.Dock = DockStyle.Fill;
             control.Margin = Padding.Empty;
             control.BackColor = RestFlowTheme.FormBackColor;
-
+            this.Text = "RestFlow - " + tab.Text;
             MostrarControl(control);
         }
 

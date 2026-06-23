@@ -35,6 +35,7 @@ namespace UI
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 100 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPagado", HeaderText = "Pagado", DataPropertyName = "Pagado", Width = 100 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSaldo", HeaderText = "Saldo", DataPropertyName = "Saldo", Width = 100 });
+            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 95 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 130 });
         }
 
@@ -61,6 +62,7 @@ namespace UI
                 Total = f.Total.ToString("N2"),
                 Pagado = _controlador.CalcularTotalPagado(f).ToString("N2"),
                 Saldo = _controlador.CalcularSaldoPendiente(f).ToString("N2"),
+                Estado = _controlador.ObtenerEstadoPago(f),
                 Fecha = f.Fecha.ToString("dd/MM/yyyy HH:mm")
             }).ToList();
 
@@ -85,7 +87,8 @@ namespace UI
                 return;
 
             var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
-            lblFacturaInfo.Text = $"Factura: {_facturaSeleccionada.Numero} | Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"} | Saldo: ${saldo:N2}";
+            var pagado = _controlador.CalcularTotalPagado(_facturaSeleccionada);
+            lblFacturaInfo.Text = $"Factura: {_facturaSeleccionada.Numero} | Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"} | Pagado: ${pagado:N2} | Saldo: ${saldo:N2}";
 
             if (comboMetodoPago.Items.Count > 0 && comboMetodoPago.SelectedIndex < 0)
                 comboMetodoPago.SelectedIndex = 0;
@@ -107,21 +110,17 @@ namespace UI
                 return;
             }
 
-            var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
-            if (monto < saldo)
-            {
-                MsgError("Validacion", $"El monto debe ser al menos ${saldo:N2}.");
-                return;
-            }
-
             try
             {
+                var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
                 var metodoPago = CrearMetodoPagoSeleccionado();
                 var cambio = monto - saldo;
                 var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPago, monto);
+                var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
+                var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
 
                 EmitirRecibo(pago, monto, cambio);
-                MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}");
+                MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
 
                 LimpiarCampos();
                 CargarFacturas();

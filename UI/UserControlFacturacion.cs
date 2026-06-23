@@ -131,7 +131,7 @@ namespace UI
                 };
 
                 _ctrlFacturas.GenerarFactura(factura);
-                MsgInfo("Exito", $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}");
+                MsgInfo("Exito", $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}\nDisponible para cobrar en Pagos.");
                 LimpiarFormulario();
             }
             catch (Exception ex)

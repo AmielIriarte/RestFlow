@@ -58,6 +58,11 @@ namespace CTRL_UI
             return _facturaBLL.CalcularSaldoPendiente(factura);
         }
 
+        public string ObtenerEstadoPago(FacturaBE factura)
+        {
+            return _facturaBLL.ObtenerEstadoPago(factura);
+        }
+
         public PagoBE RegistrarPago(int facturaId, MetodoPagoBE metodoPago, decimal montoRecibido)
         {
             return _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);

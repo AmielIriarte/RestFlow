@@ -1,11 +1,18 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Serialization;
 using Services;
 
 namespace BE
 {
     public class FacturaBE : IIdentificable
     {
+        public const string EstadoPendiente = "Pendiente";
+        public const string EstadoParcial = "Parcial";
+        public const string EstadoPagada = "Pagada";
+        public const string EstadoCancelada = "Cancelada";
+
         public FacturaBE() { }
 
         public FacturaBE(object[] pO)
@@ -35,6 +42,23 @@ namespace BE
         public decimal Subtotal { get; set; }
         public decimal DescuentoAplicado { get; set; }
         public decimal Total { get; set; }
+        public string Estado { get; set; } = EstadoPendiente;
         public List<PagoBE> Pagos { get; set; } = [];
+
+        [XmlIgnore]
+        public decimal TotalPagado => Pagos?.Sum(p => p.Monto) ?? 0;
+
+        [XmlIgnore]
+        public decimal SaldoPendiente
+        {
+            get
+            {
+                var saldo = Total - TotalPagado;
+                return saldo < 0 ? 0 : saldo;
+            }
+        }
+
+        [XmlIgnore]
+        public bool EstaCancelada => Estado == EstadoCancelada;
     }
 }

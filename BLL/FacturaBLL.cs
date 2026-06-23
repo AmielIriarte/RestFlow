@@ -19,10 +19,22 @@ namespace BLL
 
         public void GenerarFactura(FacturaBE factura, int usuarioId)
         {
+            if (factura == null)
+                throw new InvalidOperationException("Factura invalida.");
+
+            if (factura.Cliente == null || factura.Cliente.Id <= 0)
+                throw new InvalidOperationException("Seleccione un cliente.");
+
             if (factura.Total <= 0)
                 throw new InvalidOperationException("El monto debe ser mayor a 0.");
 
-            factura.Fecha = DateTime.Now;
+            if (string.IsNullOrWhiteSpace(factura.Numero))
+                factura.Numero = $"F-{DateTime.Now:yyyyMMddHHmmss}";
+
+            factura.Fecha = factura.Fecha == default ? DateTime.Now : factura.Fecha;
+            factura.Pagos ??= new List<PagoBE>();
+            ActualizarEstadoPago(factura);
+
             _facturaMPP.Crear(factura);
             _bitacoraBLL.RegistrarAlta(usuarioId, "Factura", $"Factura {factura.Numero} generada - Monto: ${factura.Total}");
         }
@@ -39,13 +51,15 @@ namespace BLL
 
         public List<FacturaBE> ObtenerActivas()
         {
-            return _facturaMPP.ObtenerTodos().ToList();
+            return _facturaMPP.ObtenerTodos()
+                .Where(f => !EsCancelada(f))
+                .ToList();
         }
 
         public List<FacturaBE> ObtenerPendientesDePago()
         {
             return _facturaMPP.ObtenerTodos()
-                .Where(f => CalcularSaldoPendiente(f) > 0)
+                .Where(f => !EsCancelada(f) && CalcularSaldoPendiente(f) > 0)
                 .ToList();
         }
 
@@ -72,37 +86,42 @@ namespace BLL
             if (factura == null)
                 throw new InvalidOperationException("Factura no encontrada.");
 
-            if (metodoPago == null)
-                throw new InvalidOperationException("Seleccione un metodo de pago.");
+            if (EsCancelada(factura))
+                throw new InvalidOperationException("La factura esta cancelada.");
 
             var saldoPendiente = CalcularSaldoPendiente(factura);
             if (saldoPendiente <= 0)
                 throw new InvalidOperationException("La factura ya se encuentra pagada.");
 
-            if (montoRecibido < saldoPendiente)
-                throw new InvalidOperationException($"El monto recibido debe ser al menos ${saldoPendiente:N2}.");
+            if (metodoPago == null)
+                throw new InvalidOperationException("Seleccione un metodo de pago.");
+
+            if (montoRecibido <= 0)
+                throw new InvalidOperationException("El monto recibido debe ser mayor a 0.");
 
             if (factura.Pagos == null)
                 factura.Pagos = new List<PagoBE>();
 
             var fechaPago = DateTime.Now;
             var pagoId = factura.Pagos.Any() ? factura.Pagos.Max(p => p.Id) + 1 : 1;
+            var montoAplicado = montoRecibido > saldoPendiente ? saldoPendiente : montoRecibido;
             var pago = new PagoBE
             {
                 Id = pagoId,
-                Monto = saldoPendiente,
+                Monto = montoAplicado,
                 Fecha = fechaPago,
                 MetodoPago = metodoPago,
                 Comprobante = new PagoBE.BEComprobantePago
                 {
                     Id = pagoId,
                     FechaEmision = fechaPago,
-                    Monto = saldoPendiente,
+                    Monto = montoAplicado,
                     Detalle = $"Pago de factura {factura.Numero}"
                 }
             };
 
             factura.Pagos.Add(pago);
+            ActualizarEstadoPago(factura);
             _facturaMPP.Actualizar(factura);
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Pago registrado para factura {factura.Numero} - Monto: ${pago.Monto:N2}");
 
@@ -115,6 +134,10 @@ namespace BLL
             if (factura == null)
                 throw new InvalidOperationException("Factura no encontrada.");
 
+            if (CalcularSaldoPendiente(factura) > 0)
+                throw new InvalidOperationException("La factura todavia tiene saldo pendiente.");
+
+            factura.Estado = FacturaBE.EstadoPagada;
             _facturaMPP.Actualizar(factura);
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} pagada");
         }
@@ -125,6 +148,7 @@ namespace BLL
             if (factura == null)
                 throw new InvalidOperationException("Factura no encontrada.");
 
+            factura.Estado = FacturaBE.EstadoCancelada;
             _facturaMPP.Actualizar(factura);
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} cancelada");
         }
@@ -132,7 +156,35 @@ namespace BLL
         public decimal CalcularTotalPendiente()
         {
             return _facturaMPP.ObtenerTodos()
+                .Where(f => !EsCancelada(f))
                 .Sum(f => CalcularSaldoPendiente(f));
+        }
+
+        public string ObtenerEstadoPago(FacturaBE factura)
+        {
+            if (factura == null)
+                return FacturaBE.EstadoPendiente;
+
+            if (EsCancelada(factura))
+                return FacturaBE.EstadoCancelada;
+
+            var pagado = CalcularTotalPagado(factura);
+            if (pagado <= 0)
+                return FacturaBE.EstadoPendiente;
+
+            return CalcularSaldoPendiente(factura) <= 0
+                ? FacturaBE.EstadoPagada
+                : FacturaBE.EstadoParcial;
+        }
+
+        private void ActualizarEstadoPago(FacturaBE factura)
+        {
+            factura.Estado = ObtenerEstadoPago(factura);
+        }
+
+        private static bool EsCancelada(FacturaBE factura)
+        {
+            return factura?.Estado == FacturaBE.EstadoCancelada;
         }
     }
 }

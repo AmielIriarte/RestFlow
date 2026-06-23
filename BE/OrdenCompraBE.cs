@@ -1,10 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Xml.Serialization;
+using Services;
 
 namespace BE
 {
-    public class OrdenCompraBE
+    public class OrdenCompraBE : IIdentificable
     {
+        public const int EstadoPendiente = 0;
+        public const int EstadoRecibida = 1;
+        public const int EstadoCancelada = 2;
+
         public OrdenCompraBE() { }
         public OrdenCompraBE(object[] pO)
         {
@@ -27,6 +33,17 @@ namespace BE
         public BEAdministrador Administrador { get; set; }
         public BEProveedor Proveedor { get; set; }
         public List<BEDetalleOrdenCompra> Detalles { get; set; } = [];
+
+        [XmlIgnore]
+        public string EstadoDescripcion
+        {
+            get
+            {
+                if (Estado == EstadoRecibida) return "Recibida";
+                if (Estado == EstadoCancelada) return "Cancelada";
+                return "Pendiente";
+            }
+        }
     }
 
     public class BEDetalleOrdenCompra
@@ -34,6 +51,7 @@ namespace BE
         public int Id { get; set; }
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }
+        [XmlIgnore]
         public OrdenCompraBE OrdenCompra { get; set; }
         public InsumoBE Insumo { get; set; }
 
@@ -51,3 +69,4 @@ namespace BE
         }
     }
 }
+
