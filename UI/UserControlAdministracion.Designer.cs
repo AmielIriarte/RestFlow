@@ -75,12 +75,14 @@ namespace UI
             // 
             // txtPermisos
             // 
+            this.txtPermisos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtPermisos.Location = new System.Drawing.Point(28, 180);
             this.txtPermisos.Multiline = true;
             this.txtPermisos.Name = "txtPermisos";
             this.txtPermisos.ReadOnly = true;
             this.txtPermisos.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtPermisos.Size = new System.Drawing.Size(760, 110);
+            this.txtPermisos.Size = new System.Drawing.Size(1330, 110);
             this.txtPermisos.TabIndex = 4;
             // 
             // lblUsuarios
@@ -162,12 +164,13 @@ namespace UI
             // 
             // btnActualizar
             // 
+            this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnActualizar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnActualizar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnActualizar.Depth = 0;
             this.btnActualizar.HighEmphasis = true;
             this.btnActualizar.Icon = null;
-            this.btnActualizar.Location = new System.Drawing.Point(684, 72);
+            this.btnActualizar.Location = new System.Drawing.Point(1254, 72);
             this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnActualizar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnActualizar.Name = "btnActualizar";

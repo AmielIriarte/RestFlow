@@ -111,6 +111,7 @@ namespace UI
             this.btnIngresar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnIngresar.UseAccentColor = false;
             this.btnIngresar.UseVisualStyleBackColor = false;
+            this.btnIngresar.Click += new System.EventHandler(this.btnIngresar_Click);
             // 
             // FormLogin
             // 

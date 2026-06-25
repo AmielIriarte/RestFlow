@@ -22,6 +22,7 @@ namespace UI
 
         private Control _vistaActual;
         private TabPage _tabSeleccionada;
+        private bool _logoutRegistrado;
 
         private readonly TabPage tabInicio = new TabPage("Inicio");
         private readonly TabPage tabReservas = new TabPage("Reservas");
@@ -30,12 +31,15 @@ namespace UI
         private readonly TabPage tabPagos = new TabPage("Pagos");
         private readonly TabPage tabMesas = new TabPage("Mesas");
         private readonly TabPage tabPedidos = new TabPage("Pedidos");
+        private readonly TabPage tabMenu = new TabPage("Menú");
         private readonly TabPage tabCocina = new TabPage("Cocina");
         private readonly TabPage tabStock = new TabPage("Stock");
         private readonly TabPage tabInsumos = new TabPage("Insumos");
+        private readonly TabPage tabRecetas = new TabPage("Recetas");
         private readonly TabPage tabProveedores = new TabPage("Proveedores");
         private readonly TabPage tabOrdenesCompra = new TabPage("Órdenes de Compra");
         private readonly TabPage tabReportes = new TabPage("Reportes");
+        private readonly TabPage tabBitacora = new TabPage("Bitácora");
         private readonly TabPage tabAdministracion = new TabPage("Administración");
         private readonly TabPage tabPermisos = new TabPage("Permisos");
         private readonly TabPage tabBackups = new TabPage("Backups");
@@ -51,6 +55,9 @@ namespace UI
 
         private const int AltoBotonMenu = 34;
         private const int AnchoMenu = 164;
+        private const int WmSysCommand = 0x0112;
+        private const int ScMinimize = 0xF020;
+        private const int ScRestore = 0xF120;
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
@@ -64,6 +71,46 @@ namespace UI
             SeleccionarTab(tabInicio);
         }
 
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            BloquearPantallaCompleta();
+        }
+
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+
+            if (WindowState != FormWindowState.Maximized)
+                BloquearPantallaCompleta();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            RegistrarLogoutSeguro();
+            base.OnFormClosing(e);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WmSysCommand)
+            {
+                var comando = m.WParam.ToInt32() & 0xFFF0;
+                if (comando == ScMinimize || comando == ScRestore)
+                    return;
+            }
+
+            base.WndProc(ref m);
+        }
+
+        private void BloquearPantallaCompleta()
+        {
+            WindowState = FormWindowState.Maximized;
+            MinimizeBox = false;
+            MaximizeBox = false;
+            Sizable = false;
+        }
+
         private void InitializeComponentDinamico()
         {
             SuspendLayout();
@@ -71,8 +118,8 @@ namespace UI
             _tabControl.TabPages.AddRange(new[]
             {
                 tabInicio, tabReservas, tabClientes, tabFacturacion, tabPagos, tabMesas,
-                tabPedidos, tabCocina, tabStock, tabInsumos, tabProveedores, tabOrdenesCompra,
-                tabReportes, tabAdministracion, tabPermisos, tabBackups, tabLogout, tabSalir
+                tabPedidos, tabMenu, tabCocina, tabStock, tabInsumos, tabRecetas, tabProveedores, tabOrdenesCompra,
+                tabReportes, tabBitacora, tabAdministracion, tabPermisos, tabBackups, tabLogout, tabSalir
             });
 
             panelMenuLateral.Dock = DockStyle.Left;
@@ -101,6 +148,8 @@ namespace UI
 
             this.AutoScaleMode = AutoScaleMode.Font;
             this.ClientSize = new Size(1220, 700);
+            this.MinimumSize = new Size(1220, 700);
+            this.WindowState = FormWindowState.Maximized;
 
             this.Controls.Add(panelContenido);
             this.Controls.Add(panelMenuLateral);
@@ -250,18 +299,24 @@ namespace UI
                 AbrirControlEnTab(tabMesas, () => new UserControlMesas(_usuarioLogueado));
             else if (tabSeleccionada == tabPedidos)
                 AbrirControlEnTab(tabPedidos, () => new UserControlPedidos(_usuarioLogueado));
+            else if (tabSeleccionada == tabMenu)
+                AbrirControlEnTab(tabMenu, () => new UserControlItemsMenu(_usuarioLogueado));
             else if (tabSeleccionada == tabCocina)
                 AbrirControlEnTab(tabCocina, () => new UserControlCocina(_usuarioLogueado));
             else if (tabSeleccionada == tabStock)
                 AbrirControlEnTab(tabStock, () => new UserControlStock(_usuarioLogueado));
             else if (tabSeleccionada == tabInsumos)
                 AbrirControlEnTab(tabInsumos, () => new UserControlInsumos(_usuarioLogueado));
+            else if (tabSeleccionada == tabRecetas)
+                AbrirControlEnTab(tabRecetas, () => new UserControlRecetas(_usuarioLogueado));
             else if (tabSeleccionada == tabProveedores)
                 AbrirControlEnTab(tabProveedores, () => new UserControlProveedores(_usuarioLogueado));
             else if (tabSeleccionada == tabOrdenesCompra)
                 AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra(_usuarioLogueado));
             else if (tabSeleccionada == tabReportes)
                 AbrirControlEnTab(tabReportes, () => new UserControlReportes(_usuarioLogueado));
+            else if (tabSeleccionada == tabBitacora)
+                AbrirControlEnTab(tabBitacora, () => new UserControlBitacora(_usuarioLogueado));
             else if (tabSeleccionada == tabAdministracion)
                 AbrirControlEnTab(tabAdministracion, () => new UserControlAdministracion(_usuarioLogueado));
             else if (tabSeleccionada == tabPermisos)
@@ -269,12 +324,53 @@ namespace UI
             else if (tabSeleccionada == tabBackups)
                 AbrirControlEnTab(tabBackups, () => new UserControlBackup());
             else if (tabSeleccionada == tabSalir)
+            {
+                RegistrarLogoutSeguro();
                 Close();
+            }
             else if (tabSeleccionada == tabLogout)
             {
-                var resultado = MessageBox.Show("Está seguro de cerrar sesión?");
+                var resultado = MessageBox.Show("¿Está seguro de cerrar sesión?", "Cerrar sesión", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
                 if (resultado == DialogResult.OK)
-                    new FormLogin().Show();
+                    CerrarSesion();
+                else
+                    SeleccionarTab(tabInicio);
+            }
+        }
+
+        private void CerrarSesion()
+        {
+            RegistrarLogoutSeguro();
+            Hide();
+
+            using (var login = new FormLogin())
+            {
+                if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                {
+                    var menu = new FormMenuPrincipal(login.UsuarioLogueado);
+                    menu.FormClosed += (s, e) => Close();
+                    menu.Show();
+                    return;
+                }
+            }
+
+            Close();
+        }
+
+        private void RegistrarLogoutSeguro()
+        {
+            if (_logoutRegistrado)
+                return;
+
+            _logoutRegistrado = true;
+
+            try
+            {
+                _controlador.RegistrarLogout();
+            }
+            catch
+            {
+                // No bloquea el cierre de sesion si la bitacora no esta disponible.
             }
         }
 
@@ -348,12 +444,15 @@ namespace UI
             if (!_config.MostrarPagos) _tabControl.TabPages.Remove(tabPagos);
             if (!_config.MostrarMesas) _tabControl.TabPages.Remove(tabMesas);
             if (!_config.MostrarPedidos) _tabControl.TabPages.Remove(tabPedidos);
+            if (!_config.MostrarMenu) _tabControl.TabPages.Remove(tabMenu);
             if (!_config.MostrarCocina) _tabControl.TabPages.Remove(tabCocina);
             if (!_config.MostrarStock) _tabControl.TabPages.Remove(tabStock);
             if (!_config.MostrarInsumos) _tabControl.TabPages.Remove(tabInsumos);
+            if (!_config.MostrarRecetas) _tabControl.TabPages.Remove(tabRecetas);
             if (!_config.MostrarProveedores) _tabControl.TabPages.Remove(tabProveedores);
             if (!_config.MostrarOrdenesCompra) _tabControl.TabPages.Remove(tabOrdenesCompra);
             if (!_config.MostrarReportes) _tabControl.TabPages.Remove(tabReportes);
+            if (!_config.MostrarBitacora) _tabControl.TabPages.Remove(tabBitacora);
             if (!_config.MostrarAdministracion) _tabControl.TabPages.Remove(tabAdministracion);
             if (!_config.MostrarPermisos) _tabControl.TabPages.Remove(tabPermisos);
             if (!_config.MostrarBackups) _tabControl.TabPages.Remove(tabBackups);
@@ -368,8 +467,9 @@ namespace UI
             MinimizeBox = false;
             Name = "FormMenuPrincipal";
             Padding = Padding.Empty;
-            ShowInTaskbar = false;
+            ShowInTaskbar = true;
             Sizable = false;
+            WindowState = FormWindowState.Maximized;
             ResumeLayout(false);
         }
     }

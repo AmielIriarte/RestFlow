@@ -6,8 +6,6 @@ namespace UI
 {
     internal static class Program
     {
-        private static readonly bool DEBUG = true;
-
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -23,16 +21,10 @@ namespace UI
                 var ctrlSistema = new CtrlSistema();
                 ctrlSistema.InicializarSistema();
 
-                // Login: si estamos en DEBUG, saltea el login e ingresa como admin
-                var login = new FormLogin();
-                if (DEBUG)
+                using (var login = new FormLogin())
                 {
-                    Application.Run(new FormMenuPrincipal(login.getAdminLog()));
-                }
-                // Mostrar login
-                else if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
-                {
-                    Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
+                    if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                        Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
                 }
             }
             catch (Exception ex)

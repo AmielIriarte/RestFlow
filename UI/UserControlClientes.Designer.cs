@@ -73,13 +73,16 @@ namespace UI
             // 
             // gridClientes
             // 
+            this.gridClientes.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridClientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridClientes.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridClientes.Location = new System.Drawing.Point(20, 188);
             this.gridClientes.Name = "gridClientes";
             this.gridClientes.ReadOnly = true;
             this.gridClientes.RowHeadersWidth = 51;
-            this.gridClientes.Size = new System.Drawing.Size(840, 400);
+            this.gridClientes.Size = new System.Drawing.Size(1340, 560);
             this.gridClientes.TabIndex = 8;
             this.gridClientes.SelectionChanged += new System.EventHandler(this.GridClientes_SelectionChanged);
             // 

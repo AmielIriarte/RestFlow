@@ -52,12 +52,15 @@ namespace UI
             // 
             // gridProveedores
             // 
+            this.gridProveedores.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridProveedores.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridProveedores.Location = new System.Drawing.Point(20, 188);
             this.gridProveedores.Name = "gridProveedores";
             this.gridProveedores.ReadOnly = true;
             this.gridProveedores.RowHeadersWidth = 51;
-            this.gridProveedores.Size = new System.Drawing.Size(900, 420);
+            this.gridProveedores.Size = new System.Drawing.Size(1340, 560);
             this.gridProveedores.TabIndex = 7;
             this.gridProveedores.SelectionChanged += new System.EventHandler(this.GridProveedores_SelectionChanged);
             // 

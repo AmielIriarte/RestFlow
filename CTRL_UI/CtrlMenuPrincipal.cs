@@ -24,6 +24,8 @@ namespace CTRL_UI
             var puedeVerMesas = puedeReservarMesa || TienePermiso(PermisosSistema.VerMesas);
             var puedeGestionarStock = TienePermiso(PermisosSistema.GestionarStock);
             var puedeGestionarInsumos = puedeGestionarStock || TienePermiso(PermisosSistema.GestionarInsumos);
+            var puedeGestionarRecetas = puedeGestionarInsumos || TienePermiso(PermisosSistema.GestionarRecetas);
+            var puedeGestionarMenu = puedeGestionarRecetas || TienePermiso(PermisosSistema.GestionarMenu);
             var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionarPermisos);
 
             var roles = _usuarioLogueado.Permisos
@@ -48,12 +50,15 @@ namespace CTRL_UI
                 MostrarPagos = TienePermiso(PermisosSistema.GenerarFactura),
                 MostrarMesas = puedeVerMesas,
                 MostrarPedidos = TienePermiso(PermisosSistema.TomarPedido),
+                MostrarMenu = puedeGestionarMenu,
                 MostrarCocina = TienePermiso(PermisosSistema.PrepararPedido),
                 MostrarStock = puedeGestionarInsumos,
                 MostrarInsumos = puedeGestionarInsumos,
+                MostrarRecetas = puedeGestionarRecetas,
                 MostrarProveedores = TienePermiso(PermisosSistema.GestionarProveedores),
                 MostrarOrdenesCompra = TienePermiso(PermisosSistema.GestionarProveedores),
                 MostrarReportes = TienePermiso(PermisosSistema.GenerarDashboard),
+                MostrarBitacora = TienePermiso(PermisosSistema.VerBitacora),
                 MostrarAdministracion = puedeGestionarPermisos,
                 MostrarPermisos = puedeGestionarPermisos,
                 MostrarBackups = puedeGestionarPermisos || TienePermiso(PermisosSistema.RealizarBackup)
@@ -73,6 +78,9 @@ namespace CTRL_UI
             if (TienePermiso(PermisosSistema.TomarPedido))
                 menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = PermisosSistema.TomarPedido });
 
+            if (TienePermiso(PermisosSistema.GestionarMenu))
+                menus.Add(new MenuItem { Nombre = "Menu", Permiso = PermisosSistema.GestionarMenu });
+
             if (TienePermiso(PermisosSistema.GenerarFactura))
                 menus.Add(new MenuItem { Nombre = "Facturacion", Permiso = PermisosSistema.GenerarFactura });
 
@@ -81,6 +89,9 @@ namespace CTRL_UI
 
             if (TienePermiso(PermisosSistema.GestionarStock) || TienePermiso(PermisosSistema.GestionarInsumos))
                 menus.Add(new MenuItem { Nombre = "Stock", Permiso = PermisosSistema.GestionarStock });
+
+            if (TienePermiso(PermisosSistema.GestionarRecetas))
+                menus.Add(new MenuItem { Nombre = "Recetas", Permiso = PermisosSistema.GestionarRecetas });
 
             if (TienePermiso(PermisosSistema.GestionarProveedores))
                 menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = PermisosSistema.GestionarProveedores });
@@ -98,11 +109,6 @@ namespace CTRL_UI
                 menus.Add(new MenuItem { Nombre = "Permisos", Permiso = PermisosSistema.GestionarPermisos });
 
             return menus.OrderBy(m => m.Nombre).ToList();
-        }
-
-        public string ObtenerMensajeModulo(string modulo) // TODO : Reemplazar por implementaci�n real
-        {
-            return $"Acceso habilitado a {modulo}.";
         }
 
         /// <summary>
@@ -147,12 +153,15 @@ namespace CTRL_UI
         public bool MostrarPagos { get; set; }
         public bool MostrarMesas { get; set; }
         public bool MostrarPedidos { get; set; }
+        public bool MostrarMenu { get; set; }
         public bool MostrarCocina { get; set; }
         public bool MostrarStock { get; set; }
         public bool MostrarInsumos { get; set; }
+        public bool MostrarRecetas { get; set; }
         public bool MostrarProveedores { get; set; }
         public bool MostrarOrdenesCompra { get; set; }
         public bool MostrarReportes { get; set; }
+        public bool MostrarBitacora { get; set; }
         public bool MostrarAdministracion { get; set; }
         public bool MostrarPermisos { get; set; }
         public bool MostrarBackups { get; set; }

@@ -17,6 +17,15 @@ namespace UI
             BackColor = RestFlowTheme.FormBackColor;
             FormUtils.AplicarEstilos(Controls);
             OcultarBotonesSalir(Controls);
+            AplicarLayoutResponsivo();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+
+            if (IsHandleCreated && !EnModoDisenio)
+                AplicarLayoutResponsivo();
         }
 
         protected void CerrarVista()
@@ -56,6 +65,96 @@ namespace UI
                 if (control.HasChildren)
                     OcultarBotonesSalir(control.Controls);
             }
+        }
+
+        private void AplicarLayoutResponsivo()
+        {
+            if (EnModoDisenio)
+                return;
+
+            SuspendLayout();
+            AjustarControlesAlAncho(Controls);
+            ResumeLayout(false);
+        }
+
+        private void AjustarControlesAlAncho(Control.ControlCollection controles)
+        {
+            foreach (Control control in controles)
+            {
+                AjustarControlAlAncho(control);
+
+                if (control.HasChildren)
+                    AjustarControlesAlAncho(control.Controls);
+            }
+        }
+
+        private void AjustarControlAlAncho(Control control)
+        {
+            if (control.Parent == null)
+                return;
+
+            var margenDerecho = control.Parent.ClientSize.Width - control.Right;
+            var margenInferior = control.Parent.ClientSize.Height - control.Bottom;
+            var puedeExpandir = margenDerecho > 24 && !TieneControlALaDerecha(control);
+            var puedeExpandirVertical = margenInferior > 32 && !TieneControlDebajo(control);
+
+            if (control is DataGridView)
+            {
+                control.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+
+                if (puedeExpandir)
+                    control.Width = Math.Max(control.Width, control.Parent.ClientSize.Width - control.Left - 24);
+
+                if (puedeExpandirVertical && control.Height >= 140)
+                    control.Height = Math.Max(control.Height, control.Parent.ClientSize.Height - control.Top - 28);
+
+                return;
+            }
+
+            if (control is GroupBox || control is Panel)
+            {
+                control.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+                if (control.Height >= 220)
+                    control.Anchor |= AnchorStyles.Bottom;
+
+                if (puedeExpandir)
+                    control.Width = Math.Max(control.Width, control.Parent.ClientSize.Width - control.Left - 24);
+            }
+        }
+
+        private static bool TieneControlALaDerecha(Control control)
+        {
+            foreach (Control otro in control.Parent.Controls)
+            {
+                if (otro == control || !otro.Visible)
+                    continue;
+
+                var comparteBandaVertical = otro.Top < control.Bottom && otro.Bottom > control.Top;
+                var estaALaDerecha = otro.Left >= control.Right - 8;
+
+                if (comparteBandaVertical && estaALaDerecha)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool TieneControlDebajo(Control control)
+        {
+            foreach (Control otro in control.Parent.Controls)
+            {
+                if (otro == control || !otro.Visible)
+                    continue;
+
+                var comparteBandaHorizontal = otro.Left < control.Right && otro.Right > control.Left;
+                var estaDebajo = otro.Top >= control.Bottom - 8;
+
+                if (comparteBandaHorizontal && estaDebajo)
+                    return true;
+            }
+
+            return false;
         }
 
         private void AplicarEstilos(Control.ControlCollection controles)

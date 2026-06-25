@@ -104,13 +104,16 @@ namespace UI
             // 
             // gridInsumos
             // 
+            this.gridInsumos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridInsumos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridInsumos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridInsumos.Location = new System.Drawing.Point(20, 185);
             this.gridInsumos.Name = "gridInsumos";
             this.gridInsumos.ReadOnly = true;
             this.gridInsumos.RowHeadersWidth = 51;
-            this.gridInsumos.Size = new System.Drawing.Size(840, 400);
+            this.gridInsumos.Size = new System.Drawing.Size(1340, 560);
             this.gridInsumos.TabIndex = 10;
             this.gridInsumos.SelectionChanged += new System.EventHandler(this.GridInsumos_SelectionChanged);
             // 

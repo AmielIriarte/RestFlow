@@ -22,6 +22,7 @@ namespace UI
             this.lblStock = new MaterialSkin.Controls.MaterialLabel();
             this.lblCompras = new MaterialSkin.Controls.MaterialLabel();
             this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
+            this.btnExportar = new MaterialSkin.Controls.MaterialButton();
             this.gridFacturacion = new System.Windows.Forms.DataGridView();
             this.gridPedidos = new System.Windows.Forms.DataGridView();
             this.gridStock = new System.Windows.Forms.DataGridView();
@@ -145,6 +146,26 @@ namespace UI
             this.btnActualizar.UseVisualStyleBackColor = true;
             this.btnActualizar.Click += new System.EventHandler(this.BtnActualizar_Click);
             // 
+            // btnExportar
+            // 
+            this.btnExportar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnExportar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnExportar.Depth = 0;
+            this.btnExportar.HighEmphasis = true;
+            this.btnExportar.Icon = null;
+            this.btnExportar.Location = new System.Drawing.Point(884, 64);
+            this.btnExportar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnExportar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnExportar.Name = "btnExportar";
+            this.btnExportar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnExportar.Size = new System.Drawing.Size(91, 36);
+            this.btnExportar.TabIndex = 17;
+            this.btnExportar.Text = "Exportar";
+            this.btnExportar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnExportar.UseAccentColor = false;
+            this.btnExportar.UseVisualStyleBackColor = true;
+            this.btnExportar.Click += new System.EventHandler(this.BtnExportar_Click);
+            // 
             // gridFacturacion
             // 
             this.gridFacturacion.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -241,6 +262,7 @@ namespace UI
             this.Controls.Add(this.gridStock);
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.gridFacturacion);
+            this.Controls.Add(this.btnExportar);
             this.Controls.Add(this.btnActualizar);
             this.Controls.Add(this.lblCompras);
             this.Controls.Add(this.lblStock);
@@ -269,6 +291,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblStock;
         private MaterialSkin.Controls.MaterialLabel lblCompras;
         private MaterialSkin.Controls.MaterialButton btnActualizar;
+        private MaterialSkin.Controls.MaterialButton btnExportar;
         private System.Windows.Forms.DataGridView gridFacturacion;
         private System.Windows.Forms.DataGridView gridPedidos;
         private System.Windows.Forms.DataGridView gridStock;
