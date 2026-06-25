@@ -18,12 +18,13 @@ namespace Services
             if (desarrollo == "true")
             {
                 string rootDirectory = Path.Combine(currentDirectory, "..", "..", "..", "..");
-                return Path.GetFullPath(rootDirectory);
+                string fullRootDirectory = Path.GetFullPath(rootDirectory);
+
+                if (File.Exists(Path.Combine(fullRootDirectory, "RestFlow.sln")))
+                    return fullRootDirectory;
             }
-            else
-            {
-                return currentDirectory;
-            }
+
+            return currentDirectory;
         }
 
         public static string getDataDirectory()

@@ -35,16 +35,16 @@ namespace Services
             (52, VerBitacora),
             (53, RealizarBackup),
             (54, RealizarRestore),
-            (55, GestionarRecetas),
-            (56, GestionarMenu)
+            (57, GestionarRecetas),
+            (58, GestionarMenu)
         };
 
         public static readonly IReadOnlyList<(int Id, string Nombre)> PermisosCompatibilidad = new List<(int, string)>
         {
-            (4, VerMesas),
-            (6, GestionarInsumos),
-            (8, GenerarReporteFinanciero),
-            (40, GestionarPermisos)
+            (38, GenerarReporteFinanciero),
+            (40, GestionarPermisos),
+            (55, VerMesas),
+            (56, GestionarInsumos)
         };
 
         public static IEnumerable<(int Id, string Nombre)> ObtenerPermisosBase()
