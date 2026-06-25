@@ -243,17 +243,43 @@ namespace CTRL_UI
         private List<DashboardPuntoDTO> ObtenerProductosVendidos(DateTime desde, DateTime hasta)
         {
             return ObtenerFacturasEnRango(desde, hasta)
-                .Where(f => f.Pedido?.Detalles != null)
-                .SelectMany(f => f.Pedido.Detalles)
-                .Where(d => d.Item != null)
-                .GroupBy(d => d.Item.Nombre)
+                .SelectMany(ObtenerDetallesVendidos)
+                .Where(d => !string.IsNullOrWhiteSpace(d.Etiqueta))
+                .GroupBy(d => d.Etiqueta)
                 .Select(g => new DashboardPuntoDTO
                 {
                     Etiqueta = g.Key,
-                    Valor = (decimal)g.Sum(d => d.PrecioTotal),
+                    Valor = g.Sum(d => d.Valor),
                     Cantidad = g.Sum(d => d.Cantidad)
                 })
                 .ToList();
+        }
+
+        private static IEnumerable<DashboardPuntoDTO> ObtenerDetallesVendidos(FacturaBE factura)
+        {
+            if (factura.Detalles?.Any() == true)
+            {
+                return factura.Detalles.Select(d => new DashboardPuntoDTO
+                {
+                    Etiqueta = d.Descripcion,
+                    Valor = d.Subtotal,
+                    Cantidad = d.Cantidad
+                });
+            }
+
+            if (factura.Pedido?.Detalles?.Any() == true)
+            {
+                return factura.Pedido.Detalles
+                    .Where(d => d.Item != null)
+                    .Select(d => new DashboardPuntoDTO
+                    {
+                        Etiqueta = d.Item.Nombre,
+                        Valor = (decimal)d.PrecioTotal,
+                        Cantidad = d.Cantidad
+                    });
+            }
+
+            return Enumerable.Empty<DashboardPuntoDTO>();
         }
 
         private List<FacturaBE> ObtenerFacturasEnRango(DateTime desde, DateTime hasta)

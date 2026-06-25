@@ -71,6 +71,7 @@ namespace BLL
             AsegurarRol(PermisosSistema.CrearRolRecepcionista());
             AsegurarRol(PermisosSistema.CrearRolMozo());
             AsegurarRol(PermisosSistema.CrearRolCocinero());
+            AsegurarRol(PermisosSistema.CrearRolGerente());
             AsegurarRol(PermisosSistema.CrearRolAdministrador());
         }
 

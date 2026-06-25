@@ -235,22 +235,79 @@ namespace UI
                 var factura = new FacturaBE
                 {
                     Id = 0,
-                    Numero = $"F-{DateTime.Now:yyyyMMddHHmmss}",
                     Fecha = DateTime.Now,
                     Cliente = _clienteSeleccionado,
                     Pedido = _pedidoSeleccionado?.Id > 0 ? _pedidoSeleccionado : null,
                     Subtotal = _subtotal,
                     DescuentoAplicado = _descuento,
-                    Total = _total
+                    Total = _total,
+                    Detalles = ConstruirDetallesFactura()
                 };
 
                 _ctrlFacturas.GenerarFactura(factura);
-                MsgInfo("Exito", $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}\nDisponible para cobrar en Pagos.");
+                var pdfGenerado = false;
+                try
+                {
+                    pdfGenerado = GuardarPdfFactura(factura);
+                }
+                catch (Exception pdfEx)
+                {
+                    MsgError("PDF", pdfEx.Message);
+                }
+
+                var mensaje = $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}\nDisponible para cobrar en Pagos.";
+                if (pdfGenerado)
+                    mensaje += "\nPDF generado correctamente.";
+
+                MsgInfo("Exito", mensaje);
                 LimpiarFormulario();
             }
             catch (Exception ex)
             {
                 MsgError("Error", ex.Message);
+            }
+        }
+
+        private List<BEDetalleFactura> ConstruirDetallesFactura()
+        {
+            var detalles = new List<BEDetalleFactura>();
+
+            foreach (DataGridViewRow row in gridItems.Rows)
+            {
+                if (row.IsNewRow)
+                    continue;
+
+                var descripcion = row.Cells[0].Value?.ToString();
+                decimal.TryParse(row.Cells[1].Value?.ToString(), out var precioUnitario);
+                int.TryParse(row.Cells[2].Value?.ToString(), out var cantidad);
+                decimal.TryParse(row.Cells[3].Value?.ToString(), out var subtotal);
+
+                detalles.Add(new BEDetalleFactura
+                {
+                    Id = detalles.Count + 1,
+                    Descripcion = descripcion,
+                    Cantidad = cantidad,
+                    PrecioUnitario = precioUnitario,
+                    Subtotal = subtotal
+                });
+            }
+
+            return detalles;
+        }
+
+        private bool GuardarPdfFactura(FacturaBE factura)
+        {
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Guardar factura PDF";
+                dialog.Filter = "PDF (*.pdf)|*.pdf";
+                dialog.FileName = $"{factura.Numero}.pdf";
+
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return false;
+
+                _ctrlFacturas.GenerarPdf(factura.Id, dialog.FileName);
+                return true;
             }
         }
 

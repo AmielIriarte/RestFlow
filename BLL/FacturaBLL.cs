@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using Mapper;
+using Services;
 
 namespace BLL
 {
@@ -36,8 +37,10 @@ namespace BLL
             if (factura.Total <= 0)
                 throw new InvalidOperationException("El monto debe ser mayor a 0.");
 
+            NormalizarDetallesFactura(factura);
+
             if (string.IsNullOrWhiteSpace(factura.Numero))
-                factura.Numero = $"F-{DateTime.Now:yyyyMMddHHmmss}";
+                factura.Numero = GenerarNumeroFactura();
 
             factura.Fecha = factura.Fecha == default ? DateTime.Now : factura.Fecha;
             factura.Pagos ??= new List<PagoBE>();
@@ -55,6 +58,16 @@ namespace BLL
         public List<FacturaBE> ObtenerTodas()
         {
             return _facturaMPP.ObtenerTodos();
+        }
+
+        public void GenerarPdfFactura(int facturaId, string ruta, int usuarioId)
+        {
+            var factura = _facturaMPP.ObtenerPorId(facturaId);
+            if (factura == null)
+                throw new InvalidOperationException("Factura no encontrada.");
+
+            SimplePdfDocument.Save(ruta, $"Factura {factura.Numero}", ConstruirLineasPdf(factura));
+            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"PDF generado para factura {factura.Numero}");
         }
 
         public List<PedidoBE> ObtenerPedidosFacturables()
@@ -208,6 +221,119 @@ namespace BLL
         {
             return _facturaMPP.ObtenerTodos()
                 .Any(f => !EsCancelada(f) && f.Pedido?.Id == pedidoId);
+        }
+
+        private string GenerarNumeroFactura()
+        {
+            var ultimoNumero = _facturaMPP.ObtenerTodos()
+                .Select(f => ExtraerNumeroSecuencial(f.Numero))
+                .DefaultIfEmpty(0)
+                .Max();
+
+            return $"F-{ultimoNumero + 1:000000}";
+        }
+
+        private static int ExtraerNumeroSecuencial(string numero)
+        {
+            if (string.IsNullOrWhiteSpace(numero))
+                return 0;
+
+            var digitosFinales = new string(numero
+                .Reverse()
+                .TakeWhile(char.IsDigit)
+                .Reverse()
+                .ToArray());
+
+            return int.TryParse(digitosFinales, out var valor) ? valor : 0;
+        }
+
+        private static void NormalizarDetallesFactura(FacturaBE factura)
+        {
+            factura.Detalles ??= new List<BEDetalleFactura>();
+
+            if (!factura.Detalles.Any() && factura.Pedido?.Detalles?.Any() == true)
+                factura.Detalles = MapearDetallesPedido(factura.Pedido.Detalles);
+
+            for (var i = 0; i < factura.Detalles.Count; i++)
+            {
+                var detalle = factura.Detalles[i];
+                detalle.Id = detalle.Id <= 0 ? i + 1 : detalle.Id;
+                detalle.Descripcion = string.IsNullOrWhiteSpace(detalle.Descripcion) ? "Item" : detalle.Descripcion.Trim();
+                detalle.Cantidad = detalle.Cantidad <= 0 ? 1 : detalle.Cantidad;
+
+                if (detalle.Subtotal <= 0 && detalle.PrecioUnitario > 0)
+                    detalle.Subtotal = detalle.PrecioUnitario * detalle.Cantidad;
+
+                if (detalle.PrecioUnitario <= 0 && detalle.Subtotal > 0)
+                    detalle.PrecioUnitario = detalle.Subtotal / detalle.Cantidad;
+            }
+        }
+
+        private static List<BEDetalleFactura> MapearDetallesPedido(IEnumerable<BEDetallePedido> detalles)
+        {
+            return detalles
+                .Where(d => d != null)
+                .Select((detalle, index) =>
+                {
+                    var subtotal = (decimal)detalle.PrecioTotal;
+                    var cantidad = detalle.Cantidad <= 0 ? 1 : detalle.Cantidad;
+
+                    return new BEDetalleFactura
+                    {
+                        Id = index + 1,
+                        Descripcion = detalle.Item?.Nombre ?? "Item",
+                        Cantidad = cantidad,
+                        PrecioUnitario = subtotal / cantidad,
+                        Subtotal = subtotal
+                    };
+                })
+                .ToList();
+        }
+
+        private static List<BEDetalleFactura> ObtenerDetallesFactura(FacturaBE factura)
+        {
+            if (factura.Detalles?.Any() == true)
+                return factura.Detalles;
+
+            return factura.Pedido?.Detalles?.Any() == true
+                ? MapearDetallesPedido(factura.Pedido.Detalles)
+                : new List<BEDetalleFactura>();
+        }
+
+        private List<string> ConstruirLineasPdf(FacturaBE factura)
+        {
+            var lineas = new List<string>
+            {
+                "RestFlow",
+                $"Numero: {factura.Numero}",
+                $"Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}",
+                $"Cliente: {factura.Cliente?.Nombre ?? "Consumidor final"}",
+                $"Pedido: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
+                $"Estado: {ObtenerEstadoPago(factura)}",
+                string.Empty,
+                "Detalle",
+                "Descripcion | Cantidad | Precio unitario | Subtotal"
+            };
+
+            foreach (var detalle in ObtenerDetallesFactura(factura))
+                lineas.Add($"{detalle.Descripcion} | {detalle.Cantidad} | ${detalle.PrecioUnitario:N2} | ${detalle.Subtotal:N2}");
+
+            lineas.Add(string.Empty);
+            lineas.Add($"Subtotal: ${factura.Subtotal:N2}");
+            lineas.Add($"Descuento: ${factura.DescuentoAplicado:N2}");
+            lineas.Add($"Total: ${factura.Total:N2}");
+            lineas.Add($"Pagado: ${CalcularTotalPagado(factura):N2}");
+            lineas.Add($"Saldo: ${CalcularSaldoPendiente(factura):N2}");
+
+            if (factura.Pagos?.Any() == true)
+            {
+                lineas.Add(string.Empty);
+                lineas.Add("Pagos");
+                foreach (var pago in factura.Pagos)
+                    lineas.Add($"{pago.Fecha:dd/MM/yyyy HH:mm} | {pago.MetodoPago?.Nombre ?? "Metodo"} | ${pago.Monto:N2}");
+            }
+
+            return lineas;
         }
 
         private static bool EsCancelada(FacturaBE factura)

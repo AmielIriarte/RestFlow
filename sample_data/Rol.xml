@@ -425,6 +425,10 @@
         <Nombre>GenerarReporteStock</Nombre>
       </Permiso>
       <Permiso>
+        <Id>51</Id>
+        <Nombre>GenerarDashboard</Nombre>
+      </Permiso>
+      <Permiso>
         <Id>38</Id>
         <Nombre>GenerarReporteFinanciero</Nombre>
       </Permiso>

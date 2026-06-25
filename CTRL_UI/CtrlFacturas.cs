@@ -35,6 +35,11 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerTodas();
         }
 
+        public void GenerarPdf(int facturaId, string ruta)
+        {
+            _facturaBLL.GenerarPdfFactura(facturaId, ruta, _usuarioAdmin.Id);
+        }
+
         public List<ClienteBE> ObtenerClientes()
         {
             return _clienteBLL.ObtenerTodos();

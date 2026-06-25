@@ -86,12 +86,21 @@ namespace Services
             return rol;
         }
 
+        public static Rol CrearRolGerente()
+        {
+            var rol = new Rol("Gerente") { Id = 600 };
+            rol.AgregarPermiso(CrearPermiso(GenerarDashboard));
+            rol.AgregarPermiso(CrearPermiso(GenerarReporteFinanciero));
+            return rol;
+        }
+
         public static Rol CrearRolAdministrador()
         {
             var rol = new Rol("Administrador") { Id = 400 };
             rol.AgregarPermiso(CrearRolRecepcionista());
             rol.AgregarPermiso(CrearRolMozo());
             rol.AgregarPermiso(CrearRolCocinero());
+            rol.AgregarPermiso(CrearRolGerente());
 
             foreach (var permiso in ObtenerPermisosBase())
                 rol.AgregarPermiso(new PermisoSimple(permiso.Nombre) { Id = permiso.Id });

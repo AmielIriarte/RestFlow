@@ -23,6 +23,15 @@
     <DescuentoAplicado>1500</DescuentoAplicado>
     <Total>24000</Total>
     <Estado>Pagada</Estado>
+    <Detalles>
+      <BEDetalleFactura>
+        <Id>1</Id>
+        <Descripcion>Menu ejecutivo</Descripcion>
+        <Cantidad>3</Cantidad>
+        <PrecioUnitario>8500</PrecioUnitario>
+        <Subtotal>25500</Subtotal>
+      </BEDetalleFactura>
+    </Detalles>
     <Pagos>
       <PagoBE>
         <Id>1</Id>
@@ -66,6 +75,22 @@
     <DescuentoAplicado>0</DescuentoAplicado>
     <Total>31200</Total>
     <Estado>Parcial</Estado>
+    <Detalles>
+      <BEDetalleFactura>
+        <Id>1</Id>
+        <Descripcion>Milanesa con papas</Descripcion>
+        <Cantidad>3</Cantidad>
+        <PrecioUnitario>6800</PrecioUnitario>
+        <Subtotal>20400</Subtotal>
+      </BEDetalleFactura>
+      <BEDetalleFactura>
+        <Id>2</Id>
+        <Descripcion>Bebida</Descripcion>
+        <Cantidad>6</Cantidad>
+        <PrecioUnitario>1800</PrecioUnitario>
+        <Subtotal>10800</Subtotal>
+      </BEDetalleFactura>
+    </Detalles>
     <Pagos>
       <PagoBE>
         <Id>1</Id>
@@ -109,6 +134,15 @@
     <DescuentoAplicado>900</DescuentoAplicado>
     <Total>17500</Total>
     <Estado>Pendiente</Estado>
+    <Detalles>
+      <BEDetalleFactura>
+        <Id>1</Id>
+        <Descripcion>Pizza muzzarella</Descripcion>
+        <Cantidad>2</Cantidad>
+        <PrecioUnitario>9200</PrecioUnitario>
+        <Subtotal>18400</Subtotal>
+      </BEDetalleFactura>
+    </Detalles>
     <Pagos />
   </FacturaBE>
 </FacturaBEs>
