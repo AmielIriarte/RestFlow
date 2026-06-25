@@ -43,6 +43,8 @@ namespace UI
             // 
             // gridFacturas
             // 
+            this.gridFacturas.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridFacturas.AllowUserToAddRows = false;
             this.gridFacturas.AllowUserToDeleteRows = false;
             this.gridFacturas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -53,7 +55,7 @@ namespace UI
             this.gridFacturas.ReadOnly = true;
             this.gridFacturas.RowHeadersWidth = 51;
             this.gridFacturas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridFacturas.Size = new System.Drawing.Size(840, 310);
+            this.gridFacturas.Size = new System.Drawing.Size(1340, 310);
             this.gridFacturas.TabIndex = 1;
             this.gridFacturas.SelectionChanged += new System.EventHandler(this.GridFacturas_SelectionChanged);
             // 

@@ -25,7 +25,7 @@ namespace BLL
         public List<MesaBE> ObtenerDisponibles(int capacidadMinima)
         {
             return _mesaMPP.ObtenerTodos()
-                .Where(m => m.Estado != "Ocupada" && m.Estado != "Reservada" && m.Capacidad >= capacidadMinima)
+                .Where(m => m.Estado != MesaBE.EstadoOcupada && m.Estado != MesaBE.EstadoReservada && m.Capacidad >= capacidadMinima)
                 .ToList();
         }
 
@@ -42,7 +42,7 @@ namespace BLL
                 throw new InvalidOperationException("Ya existe una mesa con ese numero.");
 
             if (string.IsNullOrWhiteSpace(mesa.Estado))
-                mesa.Estado = "Libre";
+                mesa.Estado = MesaBE.EstadoLibre;
 
             _mesaMPP.Crear(mesa);
             _bitacoraBLL.RegistrarAlta(usuarioId, "Mesa", $"Mesa {mesa.NroMesa} creada");

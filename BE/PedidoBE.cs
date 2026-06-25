@@ -7,6 +7,12 @@ namespace BE
 {
     public class PedidoBE : IIdentificable
     {
+        public const string EstadoPendiente = "Pendiente";
+        public const string EstadoEnPreparacion = "En Preparacion";
+        public const string EstadoListo = "Listo";
+        public const string EstadoCompletado = "Completado";
+        public const string EstadoCancelado = "Cancelado";
+
         public PedidoBE() { }
         public PedidoBE(object[] pO)
         {

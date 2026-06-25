@@ -10,11 +10,13 @@ namespace BLL
     {
         private readonly FacturaMPP _facturaMPP;
         private readonly BitacoraBLL _bitacoraBLL;
+        private readonly PedidoBLL _pedidoBLL;
 
         public FacturaBLL()
         {
             _facturaMPP = new FacturaMPP();
             _bitacoraBLL = new BitacoraBLL();
+            _pedidoBLL = new PedidoBLL();
         }
 
         public void GenerarFactura(FacturaBE factura, int usuarioId)
@@ -22,8 +24,14 @@ namespace BLL
             if (factura == null)
                 throw new InvalidOperationException("Factura invalida.");
 
+            if (factura.Pedido?.Cliente != null && factura.Cliente == null)
+                factura.Cliente = factura.Pedido.Cliente;
+
             if (factura.Cliente == null || factura.Cliente.Id <= 0)
                 throw new InvalidOperationException("Seleccione un cliente.");
+
+            if (factura.Pedido?.Id > 0 && YaExisteFacturaParaPedido(factura.Pedido.Id))
+                throw new InvalidOperationException("El pedido seleccionado ya fue facturado.");
 
             if (factura.Total <= 0)
                 throw new InvalidOperationException("El monto debe ser mayor a 0.");
@@ -47,6 +55,20 @@ namespace BLL
         public List<FacturaBE> ObtenerTodas()
         {
             return _facturaMPP.ObtenerTodos();
+        }
+
+        public List<PedidoBE> ObtenerPedidosFacturables()
+        {
+            var pedidosFacturados = new HashSet<int>(_facturaMPP.ObtenerTodos()
+                .Where(f => !EsCancelada(f) && f.Pedido?.Id > 0)
+                .Select(f => f.Pedido.Id));
+
+            return _pedidoBLL.ObtenerTodos()
+                .Where(p => p.Estado != PedidoBE.EstadoCancelado
+                    && p.Detalles?.Any() == true
+                    && !pedidosFacturados.Contains(p.Id))
+                .OrderByDescending(p => p.FechaHora)
+                .ToList();
         }
 
         public List<FacturaBE> ObtenerActivas()
@@ -180,6 +202,12 @@ namespace BLL
         private void ActualizarEstadoPago(FacturaBE factura)
         {
             factura.Estado = ObtenerEstadoPago(factura);
+        }
+
+        private bool YaExisteFacturaParaPedido(int pedidoId)
+        {
+            return _facturaMPP.ObtenerTodos()
+                .Any(f => !EsCancelada(f) && f.Pedido?.Id == pedidoId);
         }
 
         private static bool EsCancelada(FacturaBE factura)

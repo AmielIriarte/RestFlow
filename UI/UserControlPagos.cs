@@ -32,6 +32,7 @@ namespace UI
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNumero", HeaderText = "Numero", DataPropertyName = "Numero", Width = 120 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCliente", HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 180 });
+            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPedido", HeaderText = "Pedido", DataPropertyName = "Pedido", Width = 80 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 100 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPagado", HeaderText = "Pagado", DataPropertyName = "Pagado", Width = 100 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSaldo", HeaderText = "Saldo", DataPropertyName = "Saldo", Width = 100 });
@@ -41,12 +42,7 @@ namespace UI
 
         private void CargarMetodosPago()
         {
-            comboMetodoPago.DataSource = new List<MetodoPagoBE>
-            {
-                new BEPagoEfectivo(1, "Efectivo", "Pago en efectivo"),
-                new BEPagoTarjeta(2, "Tarjeta", "Pago con tarjeta"),
-                new BEPagoTransferencia(3, "Transferencia", "Pago por transferencia")
-            };
+            comboMetodoPago.DataSource = _controlador.ObtenerMetodosPago();
             comboMetodoPago.DisplayMember = "Nombre";
             comboMetodoPago.ValueMember = "Id";
         }
@@ -59,6 +55,7 @@ namespace UI
                 f.Id,
                 f.Numero,
                 Cliente = f.Cliente?.Nombre ?? "N/A",
+                Pedido = f.Pedido?.Id > 0 ? f.Pedido.Id.ToString() : "Manual",
                 Total = f.Total.ToString("N2"),
                 Pagado = _controlador.CalcularTotalPagado(f).ToString("N2"),
                 Saldo = _controlador.CalcularSaldoPendiente(f).ToString("N2"),
@@ -113,9 +110,9 @@ namespace UI
             try
             {
                 var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
-                var metodoPago = CrearMetodoPagoSeleccionado();
+                var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
                 var cambio = monto - saldo;
-                var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPago, monto);
+                var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
                 var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
                 var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
 
@@ -137,22 +134,13 @@ namespace UI
                 || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
         }
 
-        private MetodoPagoBE CrearMetodoPagoSeleccionado()
+        private int ObtenerMetodoPagoSeleccionadoId()
         {
             var metodo = comboMetodoPago.SelectedItem as MetodoPagoBE;
             if (metodo == null)
                 throw new InvalidOperationException("Seleccione un metodo de pago.");
 
-            if (metodo is BEPagoEfectivo)
-                return new BEPagoEfectivo(metodo.Id, metodo.Nombre, metodo.Descripcion);
-
-            if (metodo is BEPagoTarjeta)
-                return new BEPagoTarjeta(metodo.Id, metodo.Nombre, metodo.Descripcion);
-
-            if (metodo is BEPagoTransferencia)
-                return new BEPagoTransferencia(metodo.Id, metodo.Nombre, metodo.Descripcion);
-
-            throw new InvalidOperationException("Metodo de pago no soportado.");
+            return metodo.Id;
         }
 
         private void EmitirRecibo(PagoBE pago, decimal montoRecibido, decimal cambio)

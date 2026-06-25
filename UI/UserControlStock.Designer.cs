@@ -20,6 +20,7 @@ namespace UI
             this.numCantidad = new System.Windows.Forms.NumericUpDown();
             this.btnIngresar = new MaterialSkin.Controls.MaterialButton();
             this.btnDescontar = new MaterialSkin.Controls.MaterialButton();
+            this.btnChequearStock = new MaterialSkin.Controls.MaterialButton();
             this.lblCantidad = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
@@ -27,13 +28,16 @@ namespace UI
             // 
             // gridStock
             // 
+            this.gridStock.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridStock.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridStock.Location = new System.Drawing.Point(20, 154);
             this.gridStock.Name = "gridStock";
             this.gridStock.ReadOnly = true;
             this.gridStock.RowHeadersWidth = 51;
-            this.gridStock.Size = new System.Drawing.Size(840, 400);
+            this.gridStock.Size = new System.Drawing.Size(1340, 600);
             this.gridStock.TabIndex = 0;
             this.gridStock.SelectionChanged += new System.EventHandler(this.GridStock_SelectionChanged);
             // 
@@ -120,6 +124,28 @@ namespace UI
             this.btnDescontar.UseVisualStyleBackColor = false;
             this.btnDescontar.Click += new System.EventHandler(this.BtnDescontar_Click);
             // 
+            // btnChequearStock
+            // 
+            this.btnChequearStock.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnChequearStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnChequearStock.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnChequearStock.Depth = 0;
+            this.btnChequearStock.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnChequearStock.HighEmphasis = true;
+            this.btnChequearStock.Icon = null;
+            this.btnChequearStock.Location = new System.Drawing.Point(456, 104);
+            this.btnChequearStock.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnChequearStock.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnChequearStock.Name = "btnChequearStock";
+            this.btnChequearStock.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnChequearStock.Size = new System.Drawing.Size(142, 36);
+            this.btnChequearStock.TabIndex = 6;
+            this.btnChequearStock.Text = "Chequear Stock";
+            this.btnChequearStock.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnChequearStock.UseAccentColor = false;
+            this.btnChequearStock.UseVisualStyleBackColor = false;
+            this.btnChequearStock.Click += new System.EventHandler(this.BtnChequearStock_Click);
+            // 
             // lblCantidad
             // 
             this.lblCantidad.AutoSize = true;
@@ -131,7 +157,7 @@ namespace UI
             this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(69, 19);
-            this.lblCantidad.TabIndex = 5;
+            this.lblCantidad.TabIndex = 7;
             this.lblCantidad.Text = "Cantidad:";
             // 
             // FormStock
@@ -140,6 +166,7 @@ namespace UI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblCantidad);
+            this.Controls.Add(this.btnChequearStock);
             this.Controls.Add(this.btnDescontar);
             this.Controls.Add(this.btnIngresar);
             this.Controls.Add(this.numCantidad);
@@ -159,6 +186,7 @@ namespace UI
         private System.Windows.Forms.NumericUpDown numCantidad;
         private MaterialSkin.Controls.MaterialButton btnIngresar;
         private MaterialSkin.Controls.MaterialButton btnDescontar;
+        private MaterialSkin.Controls.MaterialButton btnChequearStock;
         private MaterialSkin.Controls.MaterialLabel lblCantidad;
     }
 }

@@ -296,7 +296,7 @@ namespace UI
             this.Controls.Add(this.comboMesas);
             this.Controls.Add(this.comboClientes);
             this.Name = "UserControlReservas";
-            this.Size = new System.Drawing.Size(1195, 590);
+            this.Size = new System.Drawing.Size(1400, 802);
             ((System.ComponentModel.ISupportInitialize)(this.numPersonas)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridReservas)).EndInit();
             this.ResumeLayout(false);

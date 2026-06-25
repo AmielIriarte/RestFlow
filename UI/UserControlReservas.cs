@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using BE;
 using CTRL_UI;
 
 namespace UI
 {
-    public partial class UserControlReservas : UserControl
+    public partial class UserControlReservas : RestFlowUserControl
     {
         private UsuarioBE _usuario;
         private CtrlReservas _ctrlReservas;
@@ -29,13 +28,6 @@ namespace UI
 
             InitializeComponent();
             CargarDatos();
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            BackColor = RestFlowTheme.FormBackColor;
-            FormUtils.AplicarEstilos(Controls);
         }
 
         private void CargarDatos()
@@ -181,16 +173,6 @@ namespace UI
         private void BtnSalir_Click(object sender, EventArgs e)
         {
             CerrarSolicitado?.Invoke(this, EventArgs.Empty);
-        }
-
-        private void MsgError(string titulo, string msj)
-        {
-            MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-
-        private void MsgInfo(string titulo, string msj)
-        {
-            MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

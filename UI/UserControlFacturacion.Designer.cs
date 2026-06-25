@@ -15,6 +15,8 @@ namespace UI
 
         private void InitializeComponent()
         {
+            this.comboPedido = new MaterialSkin.Controls.MaterialComboBox();
+            this.lblPedido = new MaterialSkin.Controls.MaterialLabel();
             this.comboCliente = new MaterialSkin.Controls.MaterialComboBox();
             this.lblClienteInfo = new MaterialSkin.Controls.MaterialLabel();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
@@ -41,6 +43,43 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridItems)).BeginInit();
             this.SuspendLayout();
+            // 
+            // comboPedido
+            // 
+            this.comboPedido.AutoResize = false;
+            this.comboPedido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.comboPedido.Depth = 0;
+            this.comboPedido.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
+            this.comboPedido.DropDownHeight = 174;
+            this.comboPedido.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboPedido.DropDownWidth = 360;
+            this.comboPedido.Font = new System.Drawing.Font("Roboto Medium", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+            this.comboPedido.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.comboPedido.FormattingEnabled = true;
+            this.comboPedido.IntegralHeight = false;
+            this.comboPedido.ItemHeight = 43;
+            this.comboPedido.Location = new System.Drawing.Point(110, 24);
+            this.comboPedido.MaxDropDownItems = 4;
+            this.comboPedido.MouseState = MaterialSkin.MouseState.OUT;
+            this.comboPedido.Name = "comboPedido";
+            this.comboPedido.Size = new System.Drawing.Size(360, 49);
+            this.comboPedido.StartIndex = 0;
+            this.comboPedido.TabIndex = 20;
+            this.comboPedido.SelectedIndexChanged += new System.EventHandler(this.ComboPedido_SelectedIndexChanged);
+            // 
+            // lblPedido
+            // 
+            this.lblPedido.AutoSize = true;
+            this.lblPedido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.lblPedido.Depth = 0;
+            this.lblPedido.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblPedido.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.lblPedido.Location = new System.Drawing.Point(20, 26);
+            this.lblPedido.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblPedido.Name = "lblPedido";
+            this.lblPedido.Size = new System.Drawing.Size(50, 19);
+            this.lblPedido.TabIndex = 19;
+            this.lblPedido.Text = "Pedido";
             // 
             // comboCliente
             // 
@@ -388,6 +427,8 @@ namespace UI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
             this.Controls.Add(this.lblDescuentoPorcentaje);
+            this.Controls.Add(this.lblPedido);
+            this.Controls.Add(this.comboPedido);
             this.Controls.Add(this.lblCantidad);
             this.Controls.Add(this.lblPrecio);
             this.Controls.Add(this.lblDescripcion);
@@ -415,6 +456,8 @@ namespace UI
 
         }
 
+        private MaterialSkin.Controls.MaterialComboBox comboPedido;
+        private MaterialSkin.Controls.MaterialLabel lblPedido;
         private MaterialSkin.Controls.MaterialComboBox comboCliente;
         private MaterialSkin.Controls.MaterialLabel lblClienteInfo;
         private System.Windows.Forms.TextBox txtDescripcion;

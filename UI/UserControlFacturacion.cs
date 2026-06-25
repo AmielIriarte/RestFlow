@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
@@ -11,10 +12,13 @@ namespace UI
         private readonly CtrlFacturas _ctrlFacturas;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
+        private List<PedidoBE> _pedidosFacturables = new List<PedidoBE>();
         private ClienteBE _clienteSeleccionado;
+        private PedidoBE _pedidoSeleccionado;
         private decimal _subtotal = 0;
         private decimal _descuento = 0;
         private decimal _total = 0;
+        private bool _cargandoCombos;
 
         public UserControlFacturacion(UsuarioBE usuario)
         {
@@ -22,7 +26,37 @@ namespace UI
 
             InitializeComponent();
             gridItems.AllowUserToAddRows = false;
+            AjustarLayoutResponsive();
             CargarClientes();
+            CargarPedidosFacturables();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayoutResponsive();
+        }
+
+        private void AjustarLayoutResponsive()
+        {
+            if (EnModoDisenio || gridItems == null)
+                return;
+
+            var panelTotalesX = Math.Max(760, Width - 300);
+            var anchoGrilla = Math.Max(600, panelTotalesX - gridItems.Left - 24);
+            var altoGrilla = Math.Max(350, Height - gridItems.Top - 36);
+
+            gridItems.Width = anchoGrilla;
+            gridItems.Height = altoGrilla;
+
+            lblDescuentoPorcentaje.Left = panelTotalesX;
+            txtDescuentoPorcentaje.Left = panelTotalesX;
+            btnDescuento.Left = panelTotalesX;
+            lblSubtotal.Left = panelTotalesX;
+            lblDescuento.Left = panelTotalesX;
+            lblTotal.Left = panelTotalesX;
+            btnGenerar.Left = panelTotalesX;
+            btnLimpiar.Left = panelTotalesX;
         }
 
         private void CargarClientes()
@@ -33,6 +67,26 @@ namespace UI
             comboCliente.ValueMember = "Id";
         }
 
+        private void CargarPedidosFacturables()
+        {
+            _cargandoCombos = true;
+            _pedidosFacturables = _ctrlFacturas.ObtenerPedidosFacturables();
+
+            var opciones = new List<PedidoFacturaOpcion>
+            {
+                new PedidoFacturaOpcion(null)
+            };
+
+            opciones.AddRange(_pedidosFacturables.Select(p => new PedidoFacturaOpcion(p)));
+
+            comboPedido.DataSource = null;
+            comboPedido.DataSource = opciones;
+            comboPedido.DisplayMember = "Descripcion";
+            _cargandoCombos = false;
+
+            HabilitarEdicionManual(true);
+        }
+
         private void SeleccionarCliente()
         {
             _clienteSeleccionado = comboCliente.SelectedItem as ClienteBE;
@@ -40,6 +94,65 @@ namespace UI
             {
                 lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
             }
+        }
+
+        private void SeleccionarPedido()
+        {
+            if (_cargandoCombos)
+                return;
+
+            var opcion = comboPedido.SelectedItem as PedidoFacturaOpcion;
+            _pedidoSeleccionado = opcion?.Pedido;
+
+            if (_pedidoSeleccionado == null || _pedidoSeleccionado.Id == 0)
+            {
+                LimpiarItemsFactura();
+                HabilitarEdicionManual(true);
+                return;
+            }
+
+            CargarPedidoEnFactura(_pedidoSeleccionado);
+            HabilitarEdicionManual(false);
+        }
+
+        private void CargarPedidoEnFactura(PedidoBE pedido)
+        {
+            LimpiarItemsFactura();
+            SeleccionarClienteDelPedido(pedido);
+
+            foreach (var detalle in pedido.Detalles ?? new List<BEDetallePedido>())
+            {
+                var precioUnitario = detalle.Cantidad == 0 ? 0 : (decimal)detalle.PrecioTotal / detalle.Cantidad;
+                var subtotalItem = (decimal)detalle.PrecioTotal;
+                _subtotal += subtotalItem;
+
+                gridItems.Rows.Add(
+                    detalle.Item?.Nombre ?? "N/A",
+                    precioUnitario.ToString("N2"),
+                    detalle.Cantidad,
+                    subtotalItem.ToString("N2"));
+            }
+
+            txtDescuentoPorcentaje.Text = "0";
+            ActualizarTotal();
+        }
+
+        private void SeleccionarClienteDelPedido(PedidoBE pedido)
+        {
+            if (pedido.Cliente == null)
+                return;
+
+            foreach (var item in comboCliente.Items)
+            {
+                if (item is ClienteBE cliente && cliente.Id == pedido.Cliente.Id)
+                {
+                    comboCliente.SelectedItem = cliente;
+                    return;
+                }
+            }
+
+            _clienteSeleccionado = pedido.Cliente;
+            lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
         }
 
         private void AgregarItem()
@@ -125,6 +238,7 @@ namespace UI
                     Numero = $"F-{DateTime.Now:yyyyMMddHHmmss}",
                     Fecha = DateTime.Now,
                     Cliente = _clienteSeleccionado,
+                    Pedido = _pedidoSeleccionado?.Id > 0 ? _pedidoSeleccionado : null,
                     Subtotal = _subtotal,
                     DescuentoAplicado = _descuento,
                     Total = _total
@@ -142,13 +256,34 @@ namespace UI
 
         private void LimpiarFormulario()
         {
+            _pedidoSeleccionado = null;
             _subtotal = 0;
             _descuento = 0;
             _total = 0;
             gridItems.Rows.Clear();
             txtDescuentoPorcentaje.Clear();
+            LimpiarItem();
             ActualizarTotal();
             CargarClientes();
+            CargarPedidosFacturables();
+        }
+
+        private void LimpiarItemsFactura()
+        {
+            _subtotal = 0;
+            _descuento = 0;
+            _total = 0;
+            gridItems.Rows.Clear();
+            txtDescuentoPorcentaje.Text = "0";
+            ActualizarTotal();
+        }
+
+        private void HabilitarEdicionManual(bool habilitado)
+        {
+            txtDescripcion.Enabled = habilitado;
+            txtPrecio.Enabled = habilitado;
+            numCantidad.Enabled = habilitado;
+            btnAgregar.Enabled = habilitado;
         }
 
         private void BtnAgregar_Click(object sender, EventArgs e) => AgregarItem();
@@ -156,6 +291,30 @@ namespace UI
         private void BtnGenerar_Click(object sender, EventArgs e) => GenerarFactura();
         private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarFormulario();
         private void ComboCliente_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarCliente();
+        private void ComboPedido_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarPedido();
+
+        private class PedidoFacturaOpcion
+        {
+            public PedidoFacturaOpcion(PedidoBE pedido)
+            {
+                Pedido = pedido;
+            }
+
+            public PedidoBE Pedido { get; }
+
+            public string Descripcion
+            {
+                get
+                {
+                    if (Pedido == null || Pedido.Id == 0)
+                        return "Manual / sin pedido";
+
+                    var cliente = Pedido.Cliente?.Nombre ?? "N/A";
+                    var total = Pedido.Detalles?.Sum(d => d.PrecioTotal) ?? 0;
+                    return $"Pedido {Pedido.Id} - {cliente} - ${total:N2} - {Pedido.Estado}";
+                }
+            }
+        }
     }
 }
 

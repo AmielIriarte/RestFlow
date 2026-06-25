@@ -10,6 +10,7 @@ namespace CTRL_UI
         private readonly PedidoBLL _pedidoBLL;
         private readonly MesaBLL _mesaBLL;
         private readonly ClienteBLL _clienteBLL;
+        private readonly ItemMenuBLL _itemMenuBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlPedidos(UsuarioBE usuarioAdmin)
@@ -17,6 +18,7 @@ namespace CTRL_UI
             _pedidoBLL = new PedidoBLL();
             _mesaBLL = new MesaBLL();
             _clienteBLL = new ClienteBLL();
+            _itemMenuBLL = new ItemMenuBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
@@ -48,6 +50,11 @@ namespace CTRL_UI
         public List<ClienteBE> ObtenerClientes()
         {
             return _clienteBLL.ObtenerTodos();
+        }
+
+        public List<ItemMenuBE> ObtenerItemsMenu()
+        {
+            return _itemMenuBLL.ObtenerTodos();
         }
 
         public void CambiarEstado(int pedidoId, string nuevoEstado)

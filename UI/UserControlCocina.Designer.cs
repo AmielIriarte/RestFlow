@@ -41,6 +41,8 @@ namespace UI
             // 
             // gridPedidos
             // 
+            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPedidos.AllowUserToAddRows = false;
             this.gridPedidos.AllowUserToDeleteRows = false;
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -51,7 +53,7 @@ namespace UI
             this.gridPedidos.ReadOnly = true;
             this.gridPedidos.RowHeadersWidth = 51;
             this.gridPedidos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridPedidos.Size = new System.Drawing.Size(720, 250);
+            this.gridPedidos.Size = new System.Drawing.Size(1340, 250);
             this.gridPedidos.TabIndex = 1;
             this.gridPedidos.SelectionChanged += new System.EventHandler(this.GridPedidos_SelectionChanged);
             // 
@@ -71,6 +73,9 @@ namespace UI
             // 
             // gridDetalle
             // 
+            this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.AllowUserToAddRows = false;
             this.gridDetalle.AllowUserToDeleteRows = false;
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -81,11 +86,12 @@ namespace UI
             this.gridDetalle.ReadOnly = true;
             this.gridDetalle.RowHeadersWidth = 51;
             this.gridDetalle.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridDetalle.Size = new System.Drawing.Size(720, 180);
+            this.gridDetalle.Size = new System.Drawing.Size(1340, 330);
             this.gridDetalle.TabIndex = 3;
             // 
             // btnActualizar
             // 
+            this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnActualizar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnActualizar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnActualizar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -93,7 +99,7 @@ namespace UI
             this.btnActualizar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnActualizar.HighEmphasis = true;
             this.btnActualizar.Icon = null;
-            this.btnActualizar.Location = new System.Drawing.Point(765, 120);
+            this.btnActualizar.Location = new System.Drawing.Point(825, 68);
             this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnActualizar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnActualizar.Name = "btnActualizar";
@@ -108,6 +114,7 @@ namespace UI
             // 
             // btnPreparacion
             // 
+            this.btnPreparacion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPreparacion.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnPreparacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnPreparacion.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -115,7 +122,7 @@ namespace UI
             this.btnPreparacion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnPreparacion.HighEmphasis = true;
             this.btnPreparacion.Icon = null;
-            this.btnPreparacion.Location = new System.Drawing.Point(765, 175);
+            this.btnPreparacion.Location = new System.Drawing.Point(950, 68);
             this.btnPreparacion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnPreparacion.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnPreparacion.Name = "btnPreparacion";
@@ -130,6 +137,7 @@ namespace UI
             // 
             // btnListo
             // 
+            this.btnListo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnListo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnListo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnListo.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -137,7 +145,7 @@ namespace UI
             this.btnListo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnListo.HighEmphasis = true;
             this.btnListo.Icon = null;
-            this.btnListo.Location = new System.Drawing.Point(765, 230);
+            this.btnListo.Location = new System.Drawing.Point(1060, 68);
             this.btnListo.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnListo.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnListo.Name = "btnListo";
@@ -152,6 +160,7 @@ namespace UI
             // 
             // btnCompletar
             // 
+            this.btnCompletar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCompletar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnCompletar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnCompletar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -159,7 +168,7 @@ namespace UI
             this.btnCompletar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnCompletar.HighEmphasis = true;
             this.btnCompletar.Icon = null;
-            this.btnCompletar.Location = new System.Drawing.Point(765, 285);
+            this.btnCompletar.Location = new System.Drawing.Point(1215, 68);
             this.btnCompletar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCompletar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCompletar.Name = "btnCompletar";

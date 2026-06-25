@@ -7,7 +7,7 @@ using Mapper;
 namespace BLL
 {
     /// <summary>
-    /// La clase ReservaBLL se encarga de gestionar la lógica de negocio relacionada con las reservas en el sistema.
+    /// La clase ReservaBLL se encarga de gestionar la lï¿½gica de negocio relacionada con las reservas en el sistema.
     /// </summary>
     public class ReservaBLL
     {
@@ -27,32 +27,30 @@ namespace BLL
             return _reservaMPP.ObtenerTodos();
         }
 
-        private void ValidarFechaReserva(ReservaBE reserva) // TODO : Quitar?
+        private void ValidarFechaReserva(ReservaBE reserva)
         {
             DateTime diaActual = DateTime.Now;
             if (reserva.FechaHora <= diaActual) throw new InvalidOperationException("La fecha de la reserva debe ser futura.");
-
-            // Si ya existe una reserva con esa mesa, en el mismo día y hora, no se puede registrar la reserva
             var reservasExistentes = _reservaMPP.ObtenerTodos()
-                .Where(r => r.Mesa.Id == reserva.Mesa.Id && r.FechaHora.Date == reserva.FechaHora.Date)
+                .Where(r => r.Id != reserva.Id)
+                .Where(r => !string.Equals(r.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase))
+                .Where(r => r.Mesa != null && r.Mesa.Id == reserva.Mesa.Id && r.FechaHora.Date == reserva.FechaHora.Date)
                 .ToList();
-
-            // Voy recorriendo las reservas y valido la diferencia de horas entre cada reserva existente y la nueva reserva. Si es menor a 1 hora, no se puede registrar la reserva
             foreach (var r in reservasExistentes)
             {
                 if (Math.Abs((r.FechaHora - reserva.FechaHora).TotalHours) < 1)
                 {
-                    throw new InvalidOperationException("La mesa ya está reservada para esa fecha y hora.");
+                    throw new InvalidOperationException("La mesa ya estï¿½ reservada para esa fecha y hora.");
                 }
             }
         }
 
         private void ValidarReserva(ReservaBE reserva)
         {
-            if (reserva == null) throw new InvalidOperationException("Reserva inválida.");
+            if (reserva == null) throw new InvalidOperationException("Reserva invï¿½lida.");
             if (reserva.Cliente == null) throw new InvalidOperationException("Cliente requerido.");
             if (reserva.Mesa == null) throw new InvalidOperationException("Mesa requerida.");
-            if (reserva.CantidadPersonas <= 0) throw new InvalidOperationException("Cantidad inválida.");
+            if (reserva.CantidadPersonas <= 0) throw new InvalidOperationException("Cantidad invï¿½lida.");
             ValidarFechaReserva(reserva);
         }
 
@@ -60,9 +58,9 @@ namespace BLL
         {
             ValidarReserva(reserva);
 
-            reserva.Estado = "Pendiente";
+            reserva.Estado = ReservaBE.EstadoPendiente;
             _reservaMPP.Crear(reserva);
-            _mesaBLL.ActualizarEstado(reserva.Mesa.Id, "Reservada");
+            _mesaBLL.ActualizarEstado(reserva.Mesa.Id, MesaBE.EstadoReservada);
             _bitacoraBLL.RegistrarAlta(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} creada");
         }
 
@@ -78,7 +76,7 @@ namespace BLL
         {
             var reserva = _reservaMPP.ObtenerPorId(reservaId);
             if (reserva == null) throw new InvalidOperationException("Reserva no encontrada.");
-            reserva.Estado = "Confirmada";
+            reserva.Estado = ReservaBE.EstadoConfirmada;
             _reservaMPP.Actualizar(reserva);
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} confirmada");
         }
@@ -87,11 +85,11 @@ namespace BLL
         {
             var reserva = _reservaMPP.ObtenerPorId(reservaId);
             if (reserva == null) throw new InvalidOperationException("Reserva no encontrada.");
-            reserva.Estado = "Cancelada";
+            reserva.Estado = ReservaBE.EstadoCancelada;
             _reservaMPP.Actualizar(reserva);
             if (reserva.Mesa != null)
             {
-                _mesaBLL.ActualizarEstado(reserva.Mesa.Id, "Libre");
+                _mesaBLL.ActualizarEstado(reserva.Mesa.Id, MesaBE.EstadoLibre);
             }
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} cancelada");
         }

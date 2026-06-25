@@ -39,6 +39,7 @@ namespace BE
         public string Numero { get; set; }
         public DateTime Fecha { get; set; }
         public ClienteBE Cliente { get; set; }
+        public PedidoBE Pedido { get; set; }
         public decimal Subtotal { get; set; }
         public decimal DescuentoAplicado { get; set; }
         public decimal Total { get; set; }

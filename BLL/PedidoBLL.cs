@@ -11,12 +11,16 @@ namespace BLL
         private readonly PedidoMPP _pedidoMPP;
         private readonly BitacoraBLL _bitacoraBLL;
         private readonly MesaBLL _mesaBLL;
+        private readonly InsumoBLL _insumoBLL;
+        private readonly RecetaBLL _recetaBLL;
 
         public PedidoBLL()
         {
             _pedidoMPP = new PedidoMPP();
             _bitacoraBLL = new BitacoraBLL();
             _mesaBLL = new MesaBLL();
+            _insumoBLL = new InsumoBLL();
+            _recetaBLL = new RecetaBLL();
         }
 
         public void CrearPedido(PedidoBE pedido, int usuarioId)
@@ -25,11 +29,11 @@ namespace BLL
             PrepararDetalles(pedido);
 
             pedido.FechaHora = DateTime.Now;
-            pedido.Estado = "Pendiente";
+            pedido.Estado = PedidoBE.EstadoPendiente;
             _pedidoMPP.Crear(pedido);
 
             if (pedido.Mesa?.Id > 0)
-                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Ocupada");
+                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoOcupada);
 
             _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido Nro {pedido.Id} creado");
         }
@@ -47,7 +51,7 @@ namespace BLL
         public List<PedidoBE> ObtenerActivos()
         {
             return _pedidoMPP.ObtenerTodos()
-                .Where(p => p.Estado != "Completado" && p.Estado != "Cancelado")
+                .Where(p => p.Estado != PedidoBE.EstadoCompletado && p.Estado != PedidoBE.EstadoCancelado)
                 .ToList();
         }
 
@@ -57,11 +61,15 @@ namespace BLL
             if (pedido == null)
                 throw new InvalidOperationException("Pedido no encontrado.");
 
+            var completaPedido = nuevoEstado == PedidoBE.EstadoCompletado && pedido.Estado != PedidoBE.EstadoCompletado;
+            if (completaPedido)
+                DescontarStockPorPedido(pedido, usuarioId);
+
             pedido.Estado = nuevoEstado;
             _pedidoMPP.Actualizar(pedido);
 
-            if ((nuevoEstado == "Completado" || nuevoEstado == "Cancelado") && pedido.Mesa?.Id > 0)
-                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, "Libre");
+            if ((nuevoEstado == PedidoBE.EstadoCompletado || nuevoEstado == PedidoBE.EstadoCancelado) && pedido.Mesa?.Id > 0)
+                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoLibre);
 
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido Nro {pedidoId} cambio a {nuevoEstado}");
         }
@@ -76,12 +84,12 @@ namespace BLL
 
         public void CancelarPedido(int pedidoId, int usuarioId)
         {
-            ActualizarEstado(pedidoId, "Cancelado", usuarioId);
+            ActualizarEstado(pedidoId, PedidoBE.EstadoCancelado, usuarioId);
         }
 
         public void CompletarPedido(int pedidoId, int usuarioId)
         {
-            ActualizarEstado(pedidoId, "Completado", usuarioId);
+            ActualizarEstado(pedidoId, PedidoBE.EstadoCompletado, usuarioId);
         }
 
         private static void ValidarPedido(PedidoBE pedido)
@@ -109,6 +117,132 @@ namespace BLL
                 detalle.TiempoEstimadoTotal = detalle.Item.TiempoPreparacion * detalle.Cantidad;
                 detalle.Pedido = null;
             }
+        }
+
+        private void DescontarStockPorPedido(PedidoBE pedido, int usuarioId)
+        {
+            var insumos = _insumoBLL.ObtenerTodos();
+            if (insumos.Count == 0 || pedido.Detalles == null)
+                return;
+
+            var consumos = CalcularConsumosPorReceta(pedido, insumos, out var detallesSinReceta);
+            consumos.AddRange(CalcularConsumosEstimados(detallesSinReceta, insumos));
+
+            consumos = consumos
+                .GroupBy(c => c.Insumo.Id)
+                .Select(g => new ConsumoInsumo(g.First().Insumo, g.Sum(c => c.Cantidad)))
+                .Where(c => c.Cantidad > 0)
+                .ToList();
+
+            foreach (var consumo in consumos)
+            {
+                if (consumo.Insumo.StockActual < consumo.Cantidad)
+                    throw new InvalidOperationException($"Stock insuficiente de {consumo.Insumo.Nombre}. Disponible: {consumo.Insumo.StockActual} {consumo.Insumo.UnidadMedida}.");
+            }
+
+            foreach (var consumo in consumos)
+                _insumoBLL.ReducirStock(consumo.Insumo.Id, consumo.Cantidad, usuarioId);
+
+            if (consumos.Count > 0)
+            {
+                var detalle = string.Join(", ", consumos.Select(c => $"{c.Cantidad} {c.Insumo.UnidadMedida} de {c.Insumo.Nombre}"));
+                _bitacoraBLL.RegistrarModificacion(usuarioId, "Stock", $"Pedido Nro {pedido.Id}: {detalle}");
+            }
+        }
+
+        private List<ConsumoInsumo> CalcularConsumosPorReceta(PedidoBE pedido, List<InsumoBE> insumos, out List<BEDetallePedido> detallesSinReceta)
+        {
+            var consumos = new List<ConsumoInsumo>();
+            detallesSinReceta = new List<BEDetallePedido>();
+
+            foreach (var detalle in pedido.Detalles ?? new List<BEDetallePedido>())
+            {
+                var receta = _recetaBLL.ObtenerPorItem(detalle.Item);
+                if (receta?.Detalles == null || receta.Detalles.Count == 0)
+                {
+                    detallesSinReceta.Add(detalle);
+                    continue;
+                }
+
+                var cantidadPedido = Math.Max(1, detalle.Cantidad);
+                foreach (var detalleReceta in receta.Detalles)
+                {
+                    var insumo = BuscarInsumoActual(insumos, detalleReceta.Insumo);
+                    if (insumo != null)
+                        consumos.Add(new ConsumoInsumo(insumo, detalleReceta.Cantidad * cantidadPedido));
+                }
+            }
+
+            return consumos;
+        }
+
+        private static InsumoBE BuscarInsumoActual(List<InsumoBE> insumos, InsumoBE insumoReceta)
+        {
+            if (insumoReceta == null)
+                return null;
+
+            return insumos.FirstOrDefault(i => i.Id == insumoReceta.Id)
+                ?? insumos.FirstOrDefault(i => string.Equals(i.Nombre, insumoReceta.Nombre, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static List<ConsumoInsumo> CalcularConsumosEstimados(IEnumerable<BEDetallePedido> detalles, List<InsumoBE> insumos)
+        {
+            var consumos = new List<ConsumoInsumo>();
+
+            foreach (var detalle in detalles ?? new List<BEDetallePedido>())
+            {
+                var item = detalle.Item?.Nombre ?? string.Empty;
+                var cantidad = Math.Max(1, detalle.Cantidad);
+
+                if (Contiene(item, "pizza"))
+                {
+                    AgregarConsumo(consumos, insumos, "Harina", cantidad);
+                    AgregarConsumo(consumos, insumos, "Tomate", cantidad);
+                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
+                    continue;
+                }
+
+                if (Contiene(item, "milanesa") || Contiene(item, "carne") || Contiene(item, "menu"))
+                    AgregarConsumo(consumos, insumos, "Carne", cantidad);
+
+                if (Contiene(item, "tomate") || Contiene(item, "ensalada"))
+                    AgregarConsumo(consumos, insumos, "Tomate", cantidad);
+
+                if (Contiene(item, "queso"))
+                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
+
+                if (Contiene(item, "pasta") || Contiene(item, "raviol") || Contiene(item, "tallar"))
+                {
+                    AgregarConsumo(consumos, insumos, "Harina", cantidad);
+                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
+                }
+            }
+
+            return consumos;
+        }
+
+        private static void AgregarConsumo(List<ConsumoInsumo> consumos, List<InsumoBE> insumos, string nombreInsumo, int cantidad)
+        {
+            var insumo = insumos.FirstOrDefault(i => Contiene(i.Nombre, nombreInsumo));
+            if (insumo != null)
+                consumos.Add(new ConsumoInsumo(insumo, cantidad));
+        }
+
+        private static bool Contiene(string texto, string valor)
+        {
+            return (texto ?? string.Empty).IndexOf(valor, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private class ConsumoInsumo
+        {
+            public ConsumoInsumo(InsumoBE insumo, int cantidad)
+            {
+                Insumo = insumo;
+                Cantidad = cantidad;
+            }
+
+            public InsumoBE Insumo { get; }
+            public int Cantidad { get; }
         }
     }
 }

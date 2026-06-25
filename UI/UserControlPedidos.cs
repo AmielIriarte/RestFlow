@@ -15,6 +15,7 @@ namespace UI
 
         private List<MesaBE> _mesas = new List<MesaBE>();
         private List<ClienteBE> _clientes = new List<ClienteBE>();
+        private List<ItemMenuBE> _itemsMenu = new List<ItemMenuBE>();
         private List<PedidoBE> _pedidos = new List<PedidoBE>();
         private readonly List<BEDetallePedido> _detalles = new List<BEDetallePedido>();
         private PedidoBE _pedidoSeleccionado;
@@ -71,6 +72,15 @@ namespace UI
             comboCliente.DataSource = _clientes;
             comboCliente.DisplayMember = "Nombre";
             comboCliente.ValueMember = "Id";
+
+            _itemsMenu = _controlador.ObtenerItemsMenu();
+            if (!_itemsMenu.Any())
+                _itemsMenu.Add(new ItemMenuBE { Id = 0, Nombre = "Sin items cargados", Precio = 0, TiempoPreparacion = 10, Tipo = "N/A" });
+
+            comboItem.DataSource = _itemsMenu;
+            comboItem.DisplayMember = "Nombre";
+            comboItem.ValueMember = "Id";
+            SeleccionarItemMenu();
         }
 
         private void ComboMesa_Format(object sender, ListControlConvertEventArgs e)
@@ -95,9 +105,9 @@ namespace UI
 
         private void AgregarItem()
         {
-            if (string.IsNullOrWhiteSpace(txtItem.Text))
+            if (comboItem.SelectedItem is not ItemMenuBE itemSeleccionado || itemSeleccionado.Id == 0)
             {
-                MsgError("Validacion", "Ingrese el item.");
+                MsgError("Validacion", "Seleccione un item del menu.");
                 return;
             }
 
@@ -111,10 +121,10 @@ namespace UI
             var tiempo = (int)numTiempo.Value;
             var item = new ItemMenuBE
             {
-                Id = _detalles.Count + 1,
-                Nombre = txtItem.Text.Trim(),
-                Descripcion = txtItem.Text.Trim(),
-                Tipo = "Manual",
+                Id = itemSeleccionado.Id,
+                Nombre = itemSeleccionado.Nombre,
+                Descripcion = itemSeleccionado.Descripcion,
+                Tipo = itemSeleccionado.Tipo,
                 Precio = (float)precio,
                 TiempoPreparacion = tiempo
             };
@@ -128,10 +138,8 @@ namespace UI
                 TiempoEstimadoTotal = tiempo * cantidad
             });
 
-            txtItem.Clear();
-            txtPrecio.Clear();
+            SeleccionarItemMenu();
             numCantidad.Value = 1;
-            numTiempo.Value = 10;
             RefrescarDetalle();
         }
 
@@ -269,10 +277,8 @@ namespace UI
         private void LimpiarNuevoPedido()
         {
             _detalles.Clear();
-            txtItem.Clear();
-            txtPrecio.Clear();
+            SeleccionarItemMenu();
             numCantidad.Value = 1;
-            numTiempo.Value = 10;
             RefrescarDetalle();
         }
 
@@ -318,15 +324,30 @@ namespace UI
                 || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
         }
 
+        private void SeleccionarItemMenu()
+        {
+            if (comboItem.SelectedItem is not ItemMenuBE item)
+            {
+                txtPrecio.Clear();
+                numTiempo.Value = 10;
+                return;
+            }
+
+            txtPrecio.Text = item.Precio.ToString("N2");
+            var tiempo = item.TiempoPreparacion <= 0 ? 10 : item.TiempoPreparacion;
+            numTiempo.Value = Math.Max(numTiempo.Minimum, Math.Min(numTiempo.Maximum, tiempo));
+        }
+
         private void BtnAgregarItem_Click(object sender, EventArgs e) => AgregarItem();
         private void BtnQuitarItem_Click(object sender, EventArgs e) => QuitarItem();
         private void BtnCrearPedido_Click(object sender, EventArgs e) => CrearPedido();
-        private void BtnEnPreparacion_Click(object sender, EventArgs e) => CambiarEstado("En Preparacion");
-        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado("Listo");
+        private void BtnEnPreparacion_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoEnPreparacion);
+        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoListo);
         private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
         private void BtnCancelar_Click(object sender, EventArgs e) => CancelarPedido();
         private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarNuevoPedido();
         private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
+        private void ComboItem_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarItemMenu();
     }
 }
 

@@ -35,7 +35,7 @@ namespace UI
             this.lblCantidad = new MaterialSkin.Controls.MaterialLabel();
             this.txtPrecio = new System.Windows.Forms.TextBox();
             this.lblPrecio = new MaterialSkin.Controls.MaterialLabel();
-            this.txtItem = new System.Windows.Forms.TextBox();
+            this.comboItem = new System.Windows.Forms.ComboBox();
             this.lblItem = new MaterialSkin.Controls.MaterialLabel();
             this.comboCliente = new MaterialSkin.Controls.MaterialComboBox();
             this.lblCliente = new MaterialSkin.Controls.MaterialLabel();
@@ -64,6 +64,8 @@ namespace UI
             // 
             // gridPedidos
             // 
+            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPedidos.AllowUserToAddRows = false;
             this.gridPedidos.AllowUserToDeleteRows = false;
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -74,7 +76,7 @@ namespace UI
             this.gridPedidos.ReadOnly = true;
             this.gridPedidos.RowHeadersWidth = 51;
             this.gridPedidos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridPedidos.Size = new System.Drawing.Size(940, 220);
+            this.gridPedidos.Size = new System.Drawing.Size(1340, 220);
             this.gridPedidos.TabIndex = 1;
             this.gridPedidos.SelectionChanged += new System.EventHandler(this.GridPedidos_SelectionChanged);
             // 
@@ -108,7 +110,7 @@ namespace UI
             this.btnEnPreparacion.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnEnPreparacion.Size = new System.Drawing.Size(143, 36);
             this.btnEnPreparacion.TabIndex = 3;
-            this.btnEnPreparacion.Text = "En preparacion";
+            this.btnEnPreparacion.Text = "En Preparacion";
             this.btnEnPreparacion.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnEnPreparacion.UseAccentColor = false;
             this.btnEnPreparacion.UseVisualStyleBackColor = false;
@@ -182,6 +184,8 @@ namespace UI
             // 
             // grpNuevoPedido
             // 
+            this.grpNuevoPedido.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpNuevoPedido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.grpNuevoPedido.Controls.Add(this.btnLimpiar);
             this.grpNuevoPedido.Controls.Add(this.lblTotal);
@@ -195,7 +199,7 @@ namespace UI
             this.grpNuevoPedido.Controls.Add(this.lblCantidad);
             this.grpNuevoPedido.Controls.Add(this.txtPrecio);
             this.grpNuevoPedido.Controls.Add(this.lblPrecio);
-            this.grpNuevoPedido.Controls.Add(this.txtItem);
+            this.grpNuevoPedido.Controls.Add(this.comboItem);
             this.grpNuevoPedido.Controls.Add(this.lblItem);
             this.grpNuevoPedido.Controls.Add(this.comboCliente);
             this.grpNuevoPedido.Controls.Add(this.lblCliente);
@@ -205,7 +209,7 @@ namespace UI
             this.grpNuevoPedido.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.grpNuevoPedido.Location = new System.Drawing.Point(20, 389);
             this.grpNuevoPedido.Name = "grpNuevoPedido";
-            this.grpNuevoPedido.Size = new System.Drawing.Size(940, 330);
+            this.grpNuevoPedido.Size = new System.Drawing.Size(1340, 330);
             this.grpNuevoPedido.TabIndex = 7;
             this.grpNuevoPedido.TabStop = false;
             this.grpNuevoPedido.Text = "Nuevo pedido";
@@ -292,6 +296,8 @@ namespace UI
             // 
             // gridDetalle
             // 
+            this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.AllowUserToAddRows = false;
             this.gridDetalle.AllowUserToDeleteRows = false;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -318,7 +324,7 @@ namespace UI
             this.gridDetalle.ReadOnly = true;
             this.gridDetalle.RowHeadersWidth = 51;
             this.gridDetalle.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridDetalle.Size = new System.Drawing.Size(895, 145);
+            this.gridDetalle.Size = new System.Drawing.Size(1310, 145);
             this.gridDetalle.TabIndex = 13;
             // 
             // btnAgregarItem
@@ -445,15 +451,17 @@ namespace UI
             this.lblPrecio.TabIndex = 6;
             this.lblPrecio.Text = "Precio";
             // 
-            // txtItem
+            // comboItem
             // 
-            this.txtItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.txtItem.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.txtItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtItem.Location = new System.Drawing.Point(15, 78);
-            this.txtItem.Name = "txtItem";
-            this.txtItem.Size = new System.Drawing.Size(430, 24);
-            this.txtItem.TabIndex = 5;
+            this.comboItem.BackColor = System.Drawing.Color.White;
+            this.comboItem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboItem.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.comboItem.FormattingEnabled = true;
+            this.comboItem.Location = new System.Drawing.Point(15, 77);
+            this.comboItem.Name = "comboItem";
+            this.comboItem.Size = new System.Drawing.Size(430, 25);
+            this.comboItem.TabIndex = 5;
+            this.comboItem.SelectedIndexChanged += new System.EventHandler(this.ComboItem_SelectedIndexChanged);
             // 
             // lblItem
             // 
@@ -579,7 +587,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblMesa;
         private MaterialSkin.Controls.MaterialComboBox comboCliente;
         private MaterialSkin.Controls.MaterialLabel lblCliente;
-        private System.Windows.Forms.TextBox txtItem;
+        private System.Windows.Forms.ComboBox comboItem;
         private MaterialSkin.Controls.MaterialLabel lblItem;
         private System.Windows.Forms.TextBox txtPrecio;
         private MaterialSkin.Controls.MaterialLabel lblPrecio;

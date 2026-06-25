@@ -12,6 +12,7 @@ namespace UI
         public UserControlMesas()
         {
             InitializeComponent();
+            ConfigurarEstados();
         }
 
         private readonly CtrlMesas _controlador;
@@ -24,8 +25,21 @@ namespace UI
             _controlador = new CtrlMesas(usuario);
 
             InitializeComponent();
+            ConfigurarEstados();
             ConfigurarGrid();
             CargarMesas();
+        }
+
+        private void ConfigurarEstados()
+        {
+            comboEstado.Items.Clear();
+            comboEstado.Items.AddRange(new object[]
+            {
+                MesaBE.EstadoLibre,
+                MesaBE.EstadoOcupada,
+                MesaBE.EstadoReservada
+            });
+            comboEstado.SelectedIndex = 0;
         }
 
         private void ConfigurarGrid()
@@ -68,7 +82,7 @@ namespace UI
                     Id = 0,
                     NroMesa = (int)numNroMesa.Value,
                     Capacidad = (int)numCapacidad.Value,
-                    Estado = comboEstado.SelectedItem?.ToString() ?? "Libre"
+                    Estado = comboEstado.SelectedItem?.ToString() ?? MesaBE.EstadoLibre
                 };
 
                 _controlador.CrearMesa(mesa);
@@ -93,7 +107,7 @@ namespace UI
             {
                 _mesaSeleccionada.NroMesa = (int)numNroMesa.Value;
                 _mesaSeleccionada.Capacidad = (int)numCapacidad.Value;
-                _mesaSeleccionada.Estado = comboEstado.SelectedItem?.ToString() ?? "Libre";
+                _mesaSeleccionada.Estado = comboEstado.SelectedItem?.ToString() ?? MesaBE.EstadoLibre;
 
                 _controlador.ActualizarMesa(_mesaSeleccionada);
                 MsgInfo("Exito", "Mesa modificada.");
@@ -113,7 +127,7 @@ namespace UI
                 return;
             }
 
-            if (_mesaSeleccionada.Estado == "Ocupada")
+            if (_mesaSeleccionada.Estado == MesaBE.EstadoOcupada)
             {
                 MsgError("Error", "La mesa ya esta ocupada.");
                 return;
@@ -156,6 +170,8 @@ namespace UI
             numCapacidad.Value = _mesaSeleccionada.Capacidad;
             comboEstado.SelectedItem = _mesaSeleccionada.Estado;
         }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
     }
 }
 

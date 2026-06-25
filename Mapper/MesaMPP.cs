@@ -21,7 +21,7 @@ namespace Mapper
         {
             _repository.Update(mesa);
         }
-        public void Eliminar(int id) // TODO : Ver si se usa
+        public void Eliminar(int id)
         {
             _repository.Delete(id);
         }

@@ -91,10 +91,6 @@ namespace UI
             this.comboEstado.FormattingEnabled = true;
             this.comboEstado.IntegralHeight = false;
             this.comboEstado.ItemHeight = 29;
-            this.comboEstado.Items.AddRange(new object[] {
-            "Libre",
-            "Ocupada",
-            "Reservada"});
             this.comboEstado.Location = new System.Drawing.Point(380, 74);
             this.comboEstado.MaxDropDownItems = 4;
             this.comboEstado.MouseState = MaterialSkin.MouseState.OUT;
@@ -106,13 +102,16 @@ namespace UI
             // 
             // gridMesas
             // 
+            this.gridMesas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridMesas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridMesas.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridMesas.Location = new System.Drawing.Point(20, 194);
             this.gridMesas.Name = "gridMesas";
             this.gridMesas.ReadOnly = true;
             this.gridMesas.RowHeadersWidth = 51;
-            this.gridMesas.Size = new System.Drawing.Size(840, 400);
+            this.gridMesas.Size = new System.Drawing.Size(1340, 560);
             this.gridMesas.TabIndex = 8;
             this.gridMesas.SelectionChanged += new System.EventHandler(this.GridMesas_SelectionChanged);
             // 
@@ -224,6 +223,7 @@ namespace UI
             this.btnLimpiar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = false;
+            this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
             // 
             // lblNroMesa
             // 

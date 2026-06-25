@@ -43,7 +43,7 @@ namespace UI
         private void CargarPedidos()
         {
             _pedidos = _controlador.ObtenerActivos()
-                .Where(p => p.Estado == "Pendiente" || p.Estado == "En Preparacion" || p.Estado == "Listo")
+                .Where(p => p.Estado == PedidoBE.EstadoPendiente || p.Estado == PedidoBE.EstadoEnPreparacion || p.Estado == PedidoBE.EstadoListo)
                 .OrderBy(p => p.FechaHora)
                 .ToList();
 
@@ -139,8 +139,8 @@ namespace UI
         }
 
         private void BtnActualizar_Click(object sender, EventArgs e) => CargarPedidos();
-        private void BtnPreparacion_Click(object sender, EventArgs e) => CambiarEstado("En Preparacion");
-        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado("Listo");
+        private void BtnPreparacion_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoEnPreparacion);
+        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoListo);
         private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
         private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
     }

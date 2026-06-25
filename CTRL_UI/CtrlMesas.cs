@@ -43,12 +43,12 @@ namespace CTRL_UI
 
         public void OcuparMesa(int mesaId)
         {
-            _mesaBLL.ActualizarEstado(mesaId, "Ocupada", _usuarioAdmin.Id);
+            _mesaBLL.ActualizarEstado(mesaId, MesaBE.EstadoOcupada, _usuarioAdmin.Id);
         }
 
         public void LiberarMesa(int mesaId)
         {
-            _mesaBLL.ActualizarEstado(mesaId, "Libre", _usuarioAdmin.Id);
+            _mesaBLL.ActualizarEstado(mesaId, MesaBE.EstadoLibre, _usuarioAdmin.Id);
         }
     }
 }

@@ -34,7 +34,7 @@ namespace UI
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock M�nimo", DataPropertyName = "StockMinimo", Width = 100 });
+            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Minimo", DataPropertyName = "StockMinimo", Width = 100 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad", DataPropertyName = "UnidadMedida", Width = 80 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio", DataPropertyName = "PrecioUnitario", Width = 80 });
             gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Estado", Width = 100 });
@@ -53,10 +53,8 @@ namespace UI
                     i.StockMinimo,
                     UnidadMedida = i.UnidadMedida,
                     PrecioUnitario = i.PrecioUnitario.ToString("N2"),
-                    Estado = i.StockActual <= i.StockMinimo ? "? BAJO" : "OK"
+                    Estado = i.StockActual <= i.StockMinimo ? "BAJO" : "OK"
                 }).ToList();
-
-                VerificaAlertas();
             }
             catch (Exception ex)
             {
@@ -69,10 +67,13 @@ namespace UI
             var alertas = _insumos.Where(i => i.StockActual <= i.StockMinimo).ToList();
             if (alertas.Any())
             {
-                var mensaje = $"? {alertas.Count} insumo(s) con stock bajo:\n\n" +
-                              string.Join("\n", alertas.Select(a => $"� {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
+                var mensaje = $"{alertas.Count} insumo(s) con stock bajo:\n\n" +
+                              string.Join("\n", alertas.Select(a => $"- {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
                 MsgWarning("Stock Bajo", mensaje);
+                return;
             }
+
+            MsgInfo("Stock OK", "No hay insumos por debajo del stock mínimo.");
         }
 
         private void SeleccionarInsumo()
@@ -90,20 +91,20 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un insumo.");
+                MsgError("Seleccion", "Seleccione un insumo.");
                 return;
             }
 
             if (!int.TryParse(numCantidad.Text, out int cantidad) || cantidad <= 0)
             {
-                MsgError("Validaci�n", "Cantidad inv�lida.");
+                MsgError("Validacion", "Cantidad invalida.");
                 return;
             }
 
             try
             {
                 _controlador.AgregarStock(_insumoSeleccionado.Id, cantidad);
-                MsgInfo("�xito", $"Se ingresaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
+                MsgInfo("Exito", $"Se ingresaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }
             catch (Exception ex)
@@ -116,13 +117,13 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un insumo.");
+                MsgError("Seleccion", "Seleccione un insumo.");
                 return;
             }
 
             if (!int.TryParse(numCantidad.Text, out int cantidad) || cantidad <= 0)
             {
-                MsgError("Validaci�n", "Cantidad inv�lida.");
+                MsgError("Validacion", "Cantidad invalida.");
                 return;
             }
 
@@ -135,7 +136,7 @@ namespace UI
             try
             {
                 _controlador.ReducirStock(_insumoSeleccionado.Id, cantidad);
-                MsgInfo("�xito", $"Se descontaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
+                MsgInfo("Exito", $"Se descontaron {cantidad} {_insumoSeleccionado.UnidadMedida}(s) de {_insumoSeleccionado.Nombre}.");
                 CargarInsumos();
             }
             catch (Exception ex)
@@ -146,6 +147,7 @@ namespace UI
 
         private void BtnIngresar_Click(object sender, EventArgs e) => IngresarStock();
         private void BtnDescontar_Click(object sender, EventArgs e) => DescontarStock();
+        private void BtnChequearStock_Click(object sender, EventArgs e) => VerificaAlertas();
         private void GridStock_SelectionChanged(object sender, EventArgs e) => SeleccionarInsumo();
     }
 }

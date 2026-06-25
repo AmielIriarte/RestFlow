@@ -28,10 +28,48 @@ namespace UI
             _controlador = new CtrlOrdenesCompra(usuario);
 
             InitializeComponent();
+            AjustarLayoutResponsive();
             ConfigurarGrids();
             CargarCombos();
             CargarOrdenes();
             RefrescarDetalleNuevo();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            AjustarLayoutResponsive();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayoutResponsive();
+        }
+
+        private void AjustarLayoutResponsive()
+        {
+            if (EnModoDisenio || gridDetalle == null || gridOrdenes == null || gridDetalleOrden == null)
+                return;
+
+            SuspendLayout();
+
+            var anchoDisponible = Math.Max(960, Width);
+            gridDetalle.Width = Math.Max(710, anchoDisponible - gridDetalle.Left - 40);
+
+            var anchoDetalleOrden = Math.Max(360, (anchoDisponible - 80) / 3);
+            gridOrdenes.Width = Math.Max(620, anchoDisponible - anchoDetalleOrden - 80);
+            gridDetalleOrden.Left = gridOrdenes.Right + 20;
+            gridDetalleOrden.Width = Math.Max(320, anchoDisponible - gridDetalleOrden.Left - 40);
+
+            var altoInferior = Math.Max(220, Height - gridOrdenes.Top - 36);
+            gridOrdenes.Height = altoInferior;
+            gridDetalleOrden.Height = altoInferior;
+
+            lblOrdenSeleccionada.Left = gridDetalleOrden.Left;
+            lblTotal.Left = Math.Max(560, gridDetalle.Right - lblTotal.Width - 40);
+
+            ResumeLayout(false);
         }
 
         private void ConfigurarGrids()

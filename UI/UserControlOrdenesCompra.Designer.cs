@@ -104,33 +104,39 @@ namespace UI
             // 
             // gridDetalle
             // 
+            this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridDetalle.Location = new System.Drawing.Point(20, 196);
             this.gridDetalle.Name = "gridDetalle";
             this.gridDetalle.ReadOnly = true;
             this.gridDetalle.RowHeadersWidth = 51;
-            this.gridDetalle.Size = new System.Drawing.Size(710, 180);
+            this.gridDetalle.Size = new System.Drawing.Size(1340, 180);
             this.gridDetalle.TabIndex = 9;
             // 
             // gridOrdenes
             // 
+            this.gridOrdenes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.gridOrdenes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridOrdenes.Location = new System.Drawing.Point(20, 442);
             this.gridOrdenes.Name = "gridOrdenes";
             this.gridOrdenes.ReadOnly = true;
             this.gridOrdenes.RowHeadersWidth = 51;
-            this.gridOrdenes.Size = new System.Drawing.Size(710, 250);
+            this.gridOrdenes.Size = new System.Drawing.Size(860, 300);
             this.gridOrdenes.TabIndex = 13;
             this.gridOrdenes.SelectionChanged += new System.EventHandler(this.GridOrdenes_SelectionChanged);
             // 
             // gridDetalleOrden
             // 
+            this.gridDetalleOrden.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalleOrden.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridDetalleOrden.Location = new System.Drawing.Point(760, 442);
+            this.gridDetalleOrden.Location = new System.Drawing.Point(910, 442);
             this.gridDetalleOrden.Name = "gridDetalleOrden";
             this.gridDetalleOrden.ReadOnly = true;
             this.gridDetalleOrden.RowHeadersWidth = 51;
-            this.gridDetalleOrden.Size = new System.Drawing.Size(420, 250);
+            this.gridDetalleOrden.Size = new System.Drawing.Size(450, 300);
             this.gridDetalleOrden.TabIndex = 15;
             // 
             // btnAgregarDetalle
@@ -301,7 +307,7 @@ namespace UI
             // 
             this.lblTotal.AutoSize = true;
             this.lblTotal.Depth = 0;
-            this.lblTotal.Location = new System.Drawing.Point(560, 396);
+            this.lblTotal.Location = new System.Drawing.Point(1120, 396);
             this.lblTotal.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(83, 19);
@@ -312,7 +318,7 @@ namespace UI
             // 
             this.lblOrdenSeleccionada.AutoSize = true;
             this.lblOrdenSeleccionada.Depth = 0;
-            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(760, 410);
+            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(910, 410);
             this.lblOrdenSeleccionada.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblOrdenSeleccionada.Name = "lblOrdenSeleccionada";
             this.lblOrdenSeleccionada.Size = new System.Drawing.Size(211, 19);

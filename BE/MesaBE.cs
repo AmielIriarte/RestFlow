@@ -4,6 +4,10 @@ namespace BE
 {
     public class MesaBE : IIdentificable
     {
+        public const string EstadoLibre = "Libre";
+        public const string EstadoOcupada = "Ocupada";
+        public const string EstadoReservada = "Reservada";
+
         public MesaBE() { }
         public MesaBE(object[] pO)
         {

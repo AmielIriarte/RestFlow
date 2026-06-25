@@ -9,12 +9,14 @@ namespace CTRL_UI
     {
         private readonly FacturaBLL _facturaBLL;
         private readonly ClienteBLL _clienteBLL;
+        private readonly MetodoPagoBLL _metodoPagoBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlFacturas(UsuarioBE usuarioAdmin)
         {
             _facturaBLL = new FacturaBLL();
             _clienteBLL = new ClienteBLL();
+            _metodoPagoBLL = new MetodoPagoBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
@@ -38,6 +40,11 @@ namespace CTRL_UI
             return _clienteBLL.ObtenerTodos();
         }
 
+        public List<PedidoBE> ObtenerPedidosFacturables()
+        {
+            return _facturaBLL.ObtenerPedidosFacturables();
+        }
+
         public List<FacturaBE> ObtenerActivas()
         {
             return _facturaBLL.ObtenerActivas();
@@ -46,6 +53,11 @@ namespace CTRL_UI
         public List<FacturaBE> ObtenerPendientesDePago()
         {
             return _facturaBLL.ObtenerPendientesDePago();
+        }
+
+        public List<MetodoPagoBE> ObtenerMetodosPago()
+        {
+            return _metodoPagoBLL.ObtenerTodos();
         }
 
         public decimal CalcularTotalPagado(FacturaBE factura)
@@ -63,8 +75,9 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerEstadoPago(factura);
         }
 
-        public PagoBE RegistrarPago(int facturaId, MetodoPagoBE metodoPago, decimal montoRecibido)
+        public PagoBE RegistrarPago(int facturaId, int metodoPagoId, decimal montoRecibido)
         {
+            var metodoPago = _metodoPagoBLL.ObtenerPorId(metodoPagoId);
             return _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
         }
 
