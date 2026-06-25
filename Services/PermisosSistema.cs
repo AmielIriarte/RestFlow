@@ -9,8 +9,10 @@ namespace Services
         public const string GestionarClientes = "GestionarClientes";
         public const string TomarPedido = "TomarPedido";
         public const string VerMesas = "VerMesas";
+        public const string GestionarMenu = "GestionarMenu";
         public const string PrepararPedido = "PrepararPedido";
         public const string GestionarInsumos = "GestionarInsumos";
+        public const string GestionarRecetas = "GestionarRecetas";
         public const string GestionarStock = "GestionarStock";
         public const string GenerarFactura = "GenerarFactura";
         public const string GenerarReporteFinanciero = "GenerarReporteFinanciero";
@@ -32,7 +34,9 @@ namespace Services
             (51, GenerarDashboard),
             (52, VerBitacora),
             (53, RealizarBackup),
-            (54, RealizarRestore)
+            (54, RealizarRestore),
+            (55, GestionarRecetas),
+            (56, GestionarMenu)
         };
 
         public static readonly IReadOnlyList<(int Id, string Nombre)> PermisosCompatibilidad = new List<(int, string)>

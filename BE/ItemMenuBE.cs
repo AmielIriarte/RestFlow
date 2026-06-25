@@ -1,8 +1,11 @@
-﻿namespace BE
+using Services;
+
+namespace BE
 {
-    public class ItemMenuBE
+    public class ItemMenuBE : IIdentificable
     {
         public ItemMenuBE() { }
+
         public ItemMenuBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
@@ -12,6 +15,7 @@
             Precio = float.Parse(pO[4].ToString());
             TiempoPreparacion = int.Parse(pO[5].ToString());
         }
+
         public ItemMenuBE(int pId, string pNombre, string pDesc, string pTipo, float pPrecio, int pTiempo)
         {
             Id = pId;
@@ -21,6 +25,7 @@
             Precio = pPrecio;
             TiempoPreparacion = pTiempo;
         }
+
         public int Id { get; set; }
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
@@ -28,23 +33,28 @@
         public float Precio { get; set; }
         public int TiempoPreparacion { get; set; }
         public BEDescuento Descuento { get; set; }
+
+        public override string ToString() => Nombre;
     }
 
     public class BEDescuento
     {
         public BEDescuento() { }
+
         public BEDescuento(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Condicion = bool.Parse(pO[1].ToString());
             Valor = float.Parse(pO[2].ToString());
         }
+
         public BEDescuento(int pId, bool pCondicion, float pValor)
         {
             Id = pId;
             Condicion = pCondicion;
             Valor = pValor;
         }
+
         public int Id { get; set; }
         public bool Condicion { get; set; }
         public float Valor { get; set; }
