@@ -281,6 +281,29 @@ namespace UI
             }
         }
 
+        private void btnRestaurarDatosPrueba_Click(object sender, EventArgs e)
+        {
+            var resultado = MessageBox.Show(
+                "Se reemplazarán los XML actuales por los datos de sample_data. Se intentará crear un backup automático antes de restaurar.\n\n¿Desea continuar?",
+                "Restaurar datos de prueba",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (resultado != DialogResult.Yes)
+                return;
+
+            try
+            {
+                _ctrlBackup.RestaurarDatosDePrueba();
+                MsgInfo("Éxito", "Datos de prueba restaurados correctamente.");
+                CargarBackups();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", $"Error al restaurar datos de prueba: {ex.Message}");
+            }
+        }
+
         // ==================== SELECCI�N EN DATAGRIDVIEW ====================
         private void DgvBackups_SelectionChanged(object sender, EventArgs e)
         {

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OrdenCompraBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OrdenCompraBE>
+    <Id>1</Id>
+    <Fecha>2026-06-22T20:23:07.0115322-03:00</Fecha>
+    <Estado>0</Estado>
+    <Administrador>
+      <Id>1</Id>
+      <Nombre>Usuario1</Nombre>
+      <Telefono>111-111</Telefono>
+      <Clave>a</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+    </Administrador>
+    <Proveedor>
+      <Id>1</Id>
+      <Nombre>Proveedor Demo Secos</Nombre>
+      <Telefono>5555-1000</Telefono>
+      <Email>secos@restflow.local</Email>
+      <OrdenesCompra />
+    </Proveedor>
+    <Detalles>
+      <BEDetalleOrdenCompra>
+        <Id>1</Id>
+        <Cantidad>20</Cantidad>
+        <PrecioTotal>19000</PrecioTotal>
+        <Insumo>
+          <Id>1</Id>
+          <Nombre>Harina 0000</Nombre>
+          <UnidadMedida>kg</UnidadMedida>
+          <PrecioUnitario>950</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>10</StockMinimo>
+          <Estado>Bajo stock</Estado>
+        </Insumo>
+      </BEDetalleOrdenCompra>
+    </Detalles>
+  </OrdenCompraBE>
+  <OrdenCompraBE>
+    <Id>2</Id>
+    <Fecha>2026-06-21T20:23:07.0534967-03:00</Fecha>
+    <Estado>1</Estado>
+    <Administrador>
+      <Id>1</Id>
+      <Nombre>Usuario1</Nombre>
+      <Telefono>111-111</Telefono>
+      <Clave>a</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+    </Administrador>
+    <Proveedor>
+      <Id>2</Id>
+      <Nombre>Proveedor Demo Frescos</Nombre>
+      <Telefono>5555-2000</Telefono>
+      <Email>frescos@restflow.local</Email>
+      <OrdenesCompra />
+    </Proveedor>
+    <Detalles>
+      <BEDetalleOrdenCompra>
+        <Id>1</Id>
+        <Cantidad>15</Cantidad>
+        <PrecioTotal>18000</PrecioTotal>
+        <Insumo>
+          <Id>2</Id>
+          <Nombre>Tomate perita</Nombre>
+          <UnidadMedida>kg</UnidadMedida>
+          <PrecioUnitario>1200</PrecioUnitario>
+          <StockActual>18</StockActual>
+          <StockMinimo>8</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </BEDetalleOrdenCompra>
+    </Detalles>
+  </OrdenCompraBE>
+  <OrdenCompraBE>
+    <Id>3</Id>
+    <Fecha>2026-06-22T20:23:07.0534967-03:00</Fecha>
+    <Estado>0</Estado>
+    <Administrador>
+      <Id>1</Id>
+      <Nombre>Usuario1</Nombre>
+      <Telefono>111-111</Telefono>
+      <Clave>a</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+    </Administrador>
+    <Proveedor>
+      <Id>2</Id>
+      <Nombre>Proveedor Demo Frescos</Nombre>
+      <Telefono>5555-2000</Telefono>
+      <Email>frescos@restflow.local</Email>
+      <OrdenesCompra />
+    </Proveedor>
+    <Detalles>
+      <BEDetalleOrdenCompra>
+        <Id>1</Id>
+        <Cantidad>8</Cantidad>
+        <PrecioTotal>27200</PrecioTotal>
+        <Insumo>
+          <Id>3</Id>
+          <Nombre>Queso muzzarella</Nombre>
+          <UnidadMedida>kg</UnidadMedida>
+          <PrecioUnitario>3400</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>6</StockMinimo>
+          <Estado>Bajo stock</Estado>
+        </Insumo>
+      </BEDetalleOrdenCompra>
+    </Detalles>
+  </OrdenCompraBE>
+</OrdenCompraBEs>

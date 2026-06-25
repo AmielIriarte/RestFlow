@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BitacoraBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BitacoraBE>
+    <Id>1</Id>
+    <FechaHora>2026-05-25T21:13:07.518298-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>2</Id>
+    <FechaHora>2026-05-25T21:31:59.3913238-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>3</Id>
+    <FechaHora>2026-05-27T18:58:38.7464524-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>4</Id>
+    <FechaHora>2026-05-27T19:36:03.9008622-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>5</Id>
+    <FechaHora>2026-05-27T19:37:01.2418764-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+</BitacoraBEs>

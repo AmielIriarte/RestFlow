@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BEProveedors xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BEProveedor>
+    <Id>1</Id>
+    <Nombre>Proveedor Demo Secos</Nombre>
+    <Telefono>5555-1000</Telefono>
+    <Email>secos@restflow.local</Email>
+    <OrdenesCompra />
+  </BEProveedor>
+  <BEProveedor>
+    <Id>2</Id>
+    <Nombre>Proveedor Demo Frescos</Nombre>
+    <Telefono>5555-2000</Telefono>
+    <Email>frescos@restflow.local</Email>
+    <OrdenesCompra />
+  </BEProveedor>
+</BEProveedors>

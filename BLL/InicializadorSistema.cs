@@ -19,6 +19,9 @@ namespace BLL
         private readonly FacturaMPP _facturaMPP;
         private readonly ProveedorMPP _proveedorMPP;
         private readonly OrdenCompraMPP _ordenCompraMPP;
+        private readonly RecetaMPP _recetaMPP;
+        private readonly ItemMenuMPP _itemMenuMPP;
+        private readonly MetodoPagoBLL _metodoPagoBLL;
 
         public InicializadorSistema()
         {
@@ -32,6 +35,9 @@ namespace BLL
             _facturaMPP = new FacturaMPP();
             _proveedorMPP = new ProveedorMPP();
             _ordenCompraMPP = new OrdenCompraMPP();
+            _recetaMPP = new RecetaMPP();
+            _itemMenuMPP = new ItemMenuMPP();
+            _metodoPagoBLL = new MetodoPagoBLL();
         }
 
         public void InicializarSistema()
@@ -40,7 +46,6 @@ namespace BLL
             {
                 AsegurarPermisosYRoles();
                 AsegurarUsuarios();
-                AsegurarDatosPrueba();
             }
             catch (Exception ex)
             {
@@ -103,21 +108,56 @@ namespace BLL
         {
             var usuarios = _usuarioMPP.ObtenerTodos();
 
-            if (!usuarios.Any(u => string.Equals(u.Nombre, "Usuario1", StringComparison.OrdinalIgnoreCase)))
+            var admin = usuarios.FirstOrDefault(u => string.Equals(u.Nombre, "admin", StringComparison.OrdinalIgnoreCase));
+            if (admin == null)
             {
-                var usuarioAdmin = new UsuarioBE(0, "Usuario1", "111-111", "a")
+                admin = new UsuarioBE(0, "admin", "000-000", "admin")
                 {
                     Activo = true,
                     ClaveEncriptada = false,
                     Permisos = new List<PermisoComponent> { PermisosSistema.CrearRolAdministrador() }
                 };
 
-                _usuarioMPP.Crear(usuarioAdmin);
-                usuarios.Add(usuarioAdmin);
-                _bitacoraMPP.RegistrarEvento("SISTEMA", "Usuario admin demo creado.", usuarioAdmin.Id);
+                admin.EncriptarClave();
+                _usuarioMPP.Crear(admin);
+                usuarios.Add(admin);
+                _bitacoraMPP.RegistrarEvento("SISTEMA", "Usuario admin inicial creado.", admin.Id);
+            }
+            else
+            {
+                var cambioAdmin = false;
+                admin.Permisos ??= new List<PermisoComponent>();
+
+                if (!admin.Activo)
+                {
+                    admin.Activo = true;
+                    cambioAdmin = true;
+                }
+
+                if (string.IsNullOrWhiteSpace(admin.Clave))
+                {
+                    admin.Clave = "admin";
+                    admin.ClaveEncriptada = false;
+                    cambioAdmin = true;
+                }
+
+                if (!admin.ClaveEncriptada)
+                {
+                    admin.EncriptarClave();
+                    cambioAdmin = true;
+                }
+
+                if (!admin.Permisos.OfType<Rol>().Any(r => r.Nombre == "Administrador"))
+                {
+                    admin.AgregarPermiso(PermisosSistema.CrearRolAdministrador());
+                    cambioAdmin = true;
+                }
+
+                if (cambioAdmin)
+                    _usuarioMPP.Actualizar(admin);
             }
 
-            foreach (var usuario in usuarios.Where(u => u.Permisos.OfType<Rol>().Any(r => r.Nombre == "Administrador")))
+            foreach (var usuario in usuarios.Where(u => u.Permisos?.OfType<Rol>().Any(r => r.Nombre == "Administrador") == true))
             {
                 var cambio = false;
                 foreach (var rolAdmin in usuario.Permisos.OfType<Rol>().Where(r => r.Nombre == "Administrador"))
@@ -143,21 +183,40 @@ namespace BLL
             var clienteMesa = ObtenerOCrearCliente("Cliente Demo Mesa", "2233-4455", "mesa@restflow.local", new DateTime(1992, 8, 23));
             var clienteDelivery = ObtenerOCrearCliente("Cliente Demo Delivery", "3344-5566", "delivery@restflow.local", new DateTime(1996, 11, 5));
 
-            var mesa1 = ObtenerOCrearMesa(1, 2, "Libre");
-            var mesa4 = ObtenerOCrearMesa(4, 4, "Libre");
-            var mesa6 = ObtenerOCrearMesa(6, 6, "Reservada");
+            var mesa1 = ObtenerOCrearMesa(1, 2, MesaBE.EstadoLibre);
+            var mesa4 = ObtenerOCrearMesa(4, 4, MesaBE.EstadoLibre);
+            var mesa6 = ObtenerOCrearMesa(6, 6, MesaBE.EstadoReservada);
 
             var harina = ObtenerOCrearInsumo("Harina 0000", "kg", 950, 6, 10, "Bajo stock");
             var tomate = ObtenerOCrearInsumo("Tomate perita", "kg", 1200, 18, 8, "Disponible");
             var queso = ObtenerOCrearInsumo("Queso muzzarella", "kg", 3400, 5, 6, "Bajo stock");
             var carne = ObtenerOCrearInsumo("Carne vacuna", "kg", 6200, 14, 8, "Disponible");
 
+            var pizza = ObtenerOCrearItemMenu("Pizza muzzarella", "Pizza clásica con salsa de tomate y muzzarella.", "Principal", 9200, 18);
+            var milanesa = ObtenerOCrearItemMenu("Milanesa con papas", "Milanesa tradicional con guarnición.", "Principal", 6800, 25);
+            var menuEjecutivo = ObtenerOCrearItemMenu("Menu ejecutivo", "Plato ejecutivo del día.", "Principal", 8500, 20);
+
+            AsegurarRecetaDemo(
+                pizza,
+                CrearDetalleReceta(1, harina, 1),
+                CrearDetalleReceta(2, tomate, 1),
+                CrearDetalleReceta(3, queso, 1));
+
+            AsegurarRecetaDemo(
+                milanesa,
+                CrearDetalleReceta(1, carne, 1));
+
+            AsegurarRecetaDemo(
+                menuEjecutivo,
+                CrearDetalleReceta(1, carne, 1),
+                CrearDetalleReceta(2, tomate, 1));
+
             var proveedorSecos = ObtenerOCrearProveedor("Proveedor Demo Secos", "5555-1000", "secos@restflow.local");
             var proveedorFrescos = ObtenerOCrearProveedor("Proveedor Demo Frescos", "5555-2000", "frescos@restflow.local");
 
-            AsegurarPedidoDemo("Pendiente", clienteMesa, mesa4, "Milanesa con papas", 2, 6800, 25);
-            AsegurarPedidoDemo("Completado", clienteCorporativo, mesa1, "Menu ejecutivo", 3, 8500, 20);
-            AsegurarPedidoDemo("En preparacion", clienteDelivery, mesa6, "Pizza muzzarella", 1, 9200, 18);
+            AsegurarPedidoDemo(PedidoBE.EstadoPendiente, clienteMesa, mesa4, milanesa, 2);
+            AsegurarPedidoDemo(PedidoBE.EstadoCompletado, clienteCorporativo, mesa1, menuEjecutivo, 3);
+            AsegurarPedidoDemo(PedidoBE.EstadoEnPreparacion, clienteDelivery, mesa6, pizza, 1);
 
             AsegurarOrdenCompraDemo(proveedorSecos, OrdenCompraBE.EstadoPendiente, harina, 20, 19000);
             AsegurarOrdenCompraDemo(proveedorFrescos, OrdenCompraBE.EstadoRecibida, tomate, 15, 18000);
@@ -168,14 +227,14 @@ namespace BLL
                 clienteCorporativo,
                 25500,
                 1500,
-                new List<PagoBE> { CrearPago(1, 24000, new BEPagoEfectivo(1, "Efectivo", "Pago en efectivo"), DateTime.Now.AddDays(-2)) });
+                new List<PagoBE> { CrearPago(1, 24000, _metodoPagoBLL.ObtenerPorId(1), DateTime.Now.AddDays(-2)) });
 
             AsegurarFacturaDemo(
                 "F-DEMO-0002",
                 clienteMesa,
                 31200,
                 0,
-                new List<PagoBE> { CrearPago(1, 12000, new BEPagoTransferencia(3, "Transferencia", "Pago por transferencia"), DateTime.Now.AddDays(-1)) });
+                new List<PagoBE> { CrearPago(1, 12000, _metodoPagoBLL.ObtenerPorId(3), DateTime.Now.AddDays(-1)) });
 
             AsegurarFacturaDemo(
                 "F-DEMO-0003",
@@ -233,20 +292,90 @@ namespace BLL
             return proveedor;
         }
 
-        private void AsegurarPedidoDemo(string estado, ClienteBE cliente, MesaBE mesa, string itemNombre, int cantidad, float precio, int minutos)
+        private ItemMenuBE ObtenerOCrearItemMenu(string nombre, string descripcion, string tipo, float precio, int tiempoPreparacion)
+        {
+            var existente = _itemMenuMPP.ObtenerTodos()
+                .FirstOrDefault(i => string.Equals(i.Nombre, nombre, StringComparison.OrdinalIgnoreCase));
+
+            if (existente != null)
+                return existente;
+
+            var item = new ItemMenuBE(0, nombre, descripcion, tipo, precio, tiempoPreparacion);
+            _itemMenuMPP.Crear(item);
+            return item;
+        }
+
+        private void AsegurarRecetaDemo(ItemMenuBE item, params DetalleRecetaBE[] detalles)
+        {
+            var receta = _recetaMPP.ObtenerTodos()
+                .FirstOrDefault(r => (r.ItemMenu?.Id > 0 && r.ItemMenu.Id == item.Id)
+                    || string.Equals(r.NombreItem, item.Nombre, StringComparison.OrdinalIgnoreCase));
+
+            if (receta == null)
+            {
+                _recetaMPP.Crear(new RecetaBE
+                {
+                    ItemMenu = item,
+                    NombreItem = item.Nombre,
+                    Detalles = detalles.ToList()
+                });
+                return;
+            }
+
+            var cambio = false;
+            receta.Detalles ??= new List<DetalleRecetaBE>();
+
+            if (receta.ItemMenu?.Id != item.Id)
+            {
+                receta.ItemMenu = item;
+                receta.NombreItem = item.Nombre;
+                cambio = true;
+            }
+
+            foreach (var detalle in detalles)
+            {
+                var existente = receta.Detalles.FirstOrDefault(d => d.Insumo?.Id == detalle.Insumo?.Id);
+                if (existente == null)
+                {
+                    receta.Detalles.Add(detalle);
+                    cambio = true;
+                    continue;
+                }
+
+                if (existente.Cantidad != detalle.Cantidad)
+                {
+                    existente.Cantidad = detalle.Cantidad;
+                    cambio = true;
+                }
+            }
+
+            if (cambio)
+                _recetaMPP.Actualizar(receta);
+        }
+
+        private static DetalleRecetaBE CrearDetalleReceta(int id, InsumoBE insumo, int cantidad)
+        {
+            return new DetalleRecetaBE
+            {
+                Id = id,
+                Insumo = insumo,
+                Cantidad = cantidad
+            };
+        }
+
+        private void AsegurarPedidoDemo(string estado, ClienteBE cliente, MesaBE mesa, ItemMenuBE item, int cantidad)
         {
             var pedidos = _pedidoMPP.ObtenerTodos();
             if (pedidos.Any(p => p.Estado == estado && p.Cliente?.Nombre == cliente.Nombre && p.Mesa?.NroMesa == mesa.NroMesa))
                 return;
 
-            var item = new ItemMenuBE(0, itemNombre, "Item demo", "Principal", precio, minutos);
             var detalle = new BEDetallePedido
             {
                 Id = 1,
                 Cantidad = cantidad,
                 Item = item,
-                PrecioTotal = precio * cantidad,
-                TiempoEstimadoTotal = minutos * cantidad
+                PrecioTotal = item.Precio * cantidad,
+                TiempoEstimadoTotal = item.TiempoPreparacion * cantidad
             };
 
             var pedido = new PedidoBE

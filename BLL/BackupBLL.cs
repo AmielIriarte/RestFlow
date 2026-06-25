@@ -130,6 +130,49 @@ namespace BLL
             _backupManager.RestaurarBackup(nombreBackup);
         }
 
+        public void RestaurarDatosDePrueba()
+        {
+            var rootDir = DirectoryManager.getRootDirectory();
+            var sampleDir = Path.Combine(rootDir, "sample_data");
+            var dataDir = DirectoryManager.getDataDirectory();
+
+            if (!Directory.Exists(sampleDir))
+                throw new InvalidOperationException("No existe la carpeta sample_data.");
+
+            Directory.CreateDirectory(dataDir);
+
+            try
+            {
+                if (Directory.GetFiles(dataDir, "*.xml").Length > 0)
+                    _backupManager.CrearBackup("Backup automático antes de restaurar datos de prueba");
+            }
+            catch
+            {
+                // Si no se puede respaldar, la restauración de sample_data puede continuar.
+            }
+
+            foreach (var archivo in Directory.GetFiles(sampleDir, "*.xml"))
+            {
+                var destino = Path.Combine(dataDir, Path.GetFileName(archivo));
+                File.Copy(archivo, destino, true);
+            }
+
+            var sampleBackups = Path.Combine(sampleDir, "backups");
+            if (Directory.Exists(sampleBackups))
+            {
+                var dataBackups = DirectoryManager.getBackupsDirectory();
+                Directory.CreateDirectory(dataBackups);
+
+                foreach (var carpetaBackup in Directory.GetDirectories(sampleBackups))
+                {
+                    var destinoBackup = Path.Combine(dataBackups, Path.GetFileName(carpetaBackup));
+                    CopiarDirectorio(carpetaBackup, destinoBackup);
+                }
+            }
+
+            new InicializadorSistema().InicializarSistema();
+        }
+
         public void EliminarBackupSeleccionado(string nombreBackup)
         {
             _backupManager.EliminarBackup(nombreBackup);
@@ -218,6 +261,23 @@ namespace BLL
             catch
             {
                 return 0;
+            }
+        }
+
+        private static void CopiarDirectorio(string origen, string destino)
+        {
+            Directory.CreateDirectory(destino);
+
+            foreach (var archivo in Directory.GetFiles(origen))
+            {
+                var destinoArchivo = Path.Combine(destino, Path.GetFileName(archivo));
+                File.Copy(archivo, destinoArchivo, true);
+            }
+
+            foreach (var subDirectorio in Directory.GetDirectories(origen))
+            {
+                var destinoSubDirectorio = Path.Combine(destino, Path.GetFileName(subDirectorio));
+                CopiarDirectorio(subDirectorio, destinoSubDirectorio);
             }
         }
     }

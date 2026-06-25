@@ -15,6 +15,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnRecargar;
         private MaterialSkin.Controls.MaterialButton btnVerArchivos;
         private MaterialSkin.Controls.MaterialButton btnLimpiarAntiguos;
+        private MaterialSkin.Controls.MaterialButton btnRestaurarDatosPrueba;
         private MaterialSkin.Controls.MaterialLabel labelDescripcion;
         private MaterialSkin.Controls.MaterialLabel labelTotalBackups;
         private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
@@ -43,6 +44,7 @@ namespace UI
             this.btnRecargar = new MaterialSkin.Controls.MaterialButton();
             this.btnVerArchivos = new MaterialSkin.Controls.MaterialButton();
             this.btnLimpiarAntiguos = new MaterialSkin.Controls.MaterialButton();
+            this.btnRestaurarDatosPrueba = new MaterialSkin.Controls.MaterialButton();
             this.labelDescripcion = new MaterialSkin.Controls.MaterialLabel();
             this.labelTotalBackups = new MaterialSkin.Controls.MaterialLabel();
             this.labelTamanioTotal = new MaterialSkin.Controls.MaterialLabel();
@@ -60,12 +62,15 @@ namespace UI
             // 
             // dgvBackups
             // 
+            this.dgvBackups.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvBackups.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBackups.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.dgvBackups.Location = new System.Drawing.Point(18, 305);
             this.dgvBackups.Name = "dgvBackups";
             this.dgvBackups.RowHeadersWidth = 51;
-            this.dgvBackups.Size = new System.Drawing.Size(1086, 374);
+            this.dgvBackups.Size = new System.Drawing.Size(1340, 470);
             this.dgvBackups.TabIndex = 0;
             // 
             // textBoxDescripcion
@@ -216,6 +221,29 @@ namespace UI
             this.btnLimpiarAntiguos.UseVisualStyleBackColor = false;
             this.btnLimpiarAntiguos.Click += new System.EventHandler(this.btnLimpiarAntiguos_Click);
             // 
+            // btnRestaurarDatosPrueba
+            // 
+            this.btnRestaurarDatosPrueba.AutoSize = false;
+            this.btnRestaurarDatosPrueba.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnRestaurarDatosPrueba.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.btnRestaurarDatosPrueba.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnRestaurarDatosPrueba.Depth = 0;
+            this.btnRestaurarDatosPrueba.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnRestaurarDatosPrueba.HighEmphasis = true;
+            this.btnRestaurarDatosPrueba.Icon = null;
+            this.btnRestaurarDatosPrueba.Location = new System.Drawing.Point(613, 35);
+            this.btnRestaurarDatosPrueba.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnRestaurarDatosPrueba.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnRestaurarDatosPrueba.Name = "btnRestaurarDatosPrueba";
+            this.btnRestaurarDatosPrueba.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnRestaurarDatosPrueba.Size = new System.Drawing.Size(142, 36);
+            this.btnRestaurarDatosPrueba.TabIndex = 6;
+            this.btnRestaurarDatosPrueba.Text = "Datos prueba";
+            this.btnRestaurarDatosPrueba.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnRestaurarDatosPrueba.UseAccentColor = false;
+            this.btnRestaurarDatosPrueba.UseVisualStyleBackColor = false;
+            this.btnRestaurarDatosPrueba.Click += new System.EventHandler(this.btnRestaurarDatosPrueba_Click);
+            // 
             // labelDescripcion
             // 
             this.labelDescripcion.AutoSize = true;
@@ -303,6 +331,8 @@ namespace UI
             // 
             // groupBoxOpciones
             // 
+            this.groupBoxOpciones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxOpciones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.groupBoxOpciones.Controls.Add(this.btnSalir);
             this.groupBoxOpciones.Controls.Add(this.btnRestaurar);
@@ -310,11 +340,12 @@ namespace UI
             this.groupBoxOpciones.Controls.Add(this.btnRecargar);
             this.groupBoxOpciones.Controls.Add(this.btnVerArchivos);
             this.groupBoxOpciones.Controls.Add(this.btnLimpiarAntiguos);
+            this.groupBoxOpciones.Controls.Add(this.btnRestaurarDatosPrueba);
             this.groupBoxOpciones.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBoxOpciones.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.groupBoxOpciones.Location = new System.Drawing.Point(475, 72);
             this.groupBoxOpciones.Name = "groupBoxOpciones";
-            this.groupBoxOpciones.Size = new System.Drawing.Size(629, 134);
+            this.groupBoxOpciones.Size = new System.Drawing.Size(883, 134);
             this.groupBoxOpciones.TabIndex = 2;
             this.groupBoxOpciones.TabStop = false;
             this.groupBoxOpciones.Text = "Opciones";
@@ -344,6 +375,8 @@ namespace UI
             // 
             // groupBoxInformacion
             // 
+            this.groupBoxInformacion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxInformacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.groupBoxInformacion.Controls.Add(this.labelTotalBackups);
             this.groupBoxInformacion.Controls.Add(this.labelTamanioTotal);
@@ -352,7 +385,7 @@ namespace UI
             this.groupBoxInformacion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.groupBoxInformacion.Location = new System.Drawing.Point(18, 219);
             this.groupBoxInformacion.Name = "groupBoxInformacion";
-            this.groupBoxInformacion.Size = new System.Drawing.Size(1086, 53);
+            this.groupBoxInformacion.Size = new System.Drawing.Size(1340, 53);
             this.groupBoxInformacion.TabIndex = 3;
             this.groupBoxInformacion.TabStop = false;
             this.groupBoxInformacion.Text = "Información";

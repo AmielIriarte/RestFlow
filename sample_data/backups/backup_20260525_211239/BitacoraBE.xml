@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BitacoraBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BitacoraBE>
+    <Id>1</Id>
+    <FechaHora>2026-05-15T20:58:54.4426412-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>2</Id>
+    <FechaHora>2026-05-15T20:59:20.6533794-03:00</FechaHora>
+    <Detalle>Usuario creado: test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>ALTA</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>3</Id>
+    <FechaHora>2026-05-15T20:59:50.3756536-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>4</Id>
+    <FechaHora>2026-05-15T20:59:52.8196843-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>5</Id>
+    <FechaHora>2026-05-15T20:59:53.1282916-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>6</Id>
+    <FechaHora>2026-05-15T20:59:53.4029441-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>7</Id>
+    <FechaHora>2026-05-15T20:59:53.685474-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>8</Id>
+    <FechaHora>2026-05-15T20:59:54.3745111-03:00</FechaHora>
+    <Detalle>Usuario modificado: Desencriptación de contraseña para test</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>MODIFICACION</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>9</Id>
+    <FechaHora>2026-05-16T16:23:56.6391089-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>10</Id>
+    <FechaHora>2026-05-23T23:53:38.4062152-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>11</Id>
+    <FechaHora>2026-05-24T00:04:54.7834669-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>12</Id>
+    <FechaHora>2026-05-24T23:40:26.8729942-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>13</Id>
+    <FechaHora>2026-05-25T19:36:51.2520489-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>14</Id>
+    <FechaHora>2026-05-25T19:39:02.4764072-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>15</Id>
+    <FechaHora>2026-05-25T19:52:05.5343443-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>16</Id>
+    <FechaHora>2026-05-25T19:57:16.9096189-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>17</Id>
+    <FechaHora>2026-05-25T20:14:00.1243474-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>18</Id>
+    <FechaHora>2026-05-25T20:18:32.778224-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>19</Id>
+    <FechaHora>2026-05-25T20:25:33.5589538-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>20</Id>
+    <FechaHora>2026-05-25T20:35:47.5208913-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>21</Id>
+    <FechaHora>2026-05-25T20:41:23.8077092-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>22</Id>
+    <FechaHora>2026-05-25T20:44:05.8137265-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+  <BitacoraBE>
+    <Id>23</Id>
+    <FechaHora>2026-05-25T21:10:12.5135869-03:00</FechaHora>
+    <Detalle>Usuario 'Pedro' inició sesión</Detalle>
+    <UsuarioId>1</UsuarioId>
+    <Accion>LOGIN</Accion>
+  </BitacoraBE>
+</BitacoraBEs>

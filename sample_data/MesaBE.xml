@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MesaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MesaBE>
+    <Id>1</Id>
+    <NroMesa>1</NroMesa>
+    <Capacidad>2</Capacidad>
+    <Estado>Libre</Estado>
+  </MesaBE>
+  <MesaBE>
+    <Id>2</Id>
+    <NroMesa>2</NroMesa>
+    <Capacidad>2</Capacidad>
+    <Estado>Ocupada</Estado>
+  </MesaBE>
+  <MesaBE>
+    <Id>3</Id>
+    <NroMesa>4</NroMesa>
+    <Capacidad>4</Capacidad>
+    <Estado>Libre</Estado>
+  </MesaBE>
+  <MesaBE>
+    <Id>4</Id>
+    <NroMesa>6</NroMesa>
+    <Capacidad>6</Capacidad>
+    <Estado>Reservada</Estado>
+  </MesaBE>
+</MesaBEs>

@@ -32,7 +32,8 @@ namespace BLL
             try
             {
                 var usuarios = _usuarioMPP.ObtenerTodos();
-                var usuario = usuarios.FirstOrDefault(u => u.Nombre == nombreUsuario && u.Activo);
+                var usuario = usuarios.FirstOrDefault(u =>
+                    string.Equals(u.Nombre, nombreUsuario, StringComparison.OrdinalIgnoreCase) && u.Activo);
 
                 if (usuario == null)
                     return null;

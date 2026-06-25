@@ -1,0 +1,8 @@
+Backup creado: 27/05/2026 19:37:30
+Descripción: backup rol con errores
+Archivos respaldados: 4
+Archivos:
+  - BitacoraBE.xml (1292 bytes)
+  - PermisoSimple.xml (0 bytes)
+  - Rol.xml (0 bytes)
+  - UsuarioBE.xml (4801 bytes)

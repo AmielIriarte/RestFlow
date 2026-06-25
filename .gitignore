@@ -3,8 +3,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
-# Folders
-data/
+# Runtime data
+data/*
+!data/.gitkeep
+data/backups/
 
 # User-specific files
 *.rsuser
@@ -364,3 +366,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Versioned demo data
+!sample_data/
+!sample_data/**

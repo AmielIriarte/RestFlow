@@ -54,6 +54,11 @@ namespace CTRL_UI
             _backupBLL.RestaurarBackupSeleccionado(nombreBackup);
         }
 
+        public void RestaurarDatosDePrueba()
+        {
+            _backupBLL.RestaurarDatosDePrueba();
+        }
+
         /// <summary>
         /// Elimina un backup espec�fico
         /// </summary>
