@@ -23,8 +23,9 @@ namespace UI
         private readonly Chart chartVentas = new Chart();
         private readonly Chart chartClientes = new Chart();
         private readonly Chart chartProductosMas = new Chart();
-        private readonly Chart chartProductosMenos = new Chart();
         private readonly Chart chartProveedores = new Chart();
+        private readonly Chart chartFacturasEstado = new Chart();
+        private readonly Chart chartClientesHorario = new Chart();
         private readonly MaterialLabel lblRango = new MaterialLabel();
         private readonly MaterialLabel lblDesde = new MaterialLabel();
         private readonly MaterialLabel lblHasta = new MaterialLabel();
@@ -129,14 +130,16 @@ namespace UI
             ConfigurarChart(chartVentas, "Ventas valorizadas", SeriesChartType.Column);
             ConfigurarChart(chartClientes, "Clientes que mas compraron", SeriesChartType.Pie);
             ConfigurarChart(chartProductosMas, "Productos mas vendidos", SeriesChartType.Bar);
-            ConfigurarChart(chartProductosMenos, "Productos menos vendidos", SeriesChartType.Bar);
             ConfigurarChart(chartProveedores, "Compras por proveedor", SeriesChartType.Column);
+            ConfigurarChart(chartFacturasEstado, "Facturas por estado", SeriesChartType.Pie);
+            ConfigurarChart(chartClientesHorario, "Clientes por horario", SeriesChartType.Column);
 
             tabDashboard.Controls.Add(chartVentas);
             tabDashboard.Controls.Add(chartClientes);
             tabDashboard.Controls.Add(chartProductosMas);
-            tabDashboard.Controls.Add(chartProductosMenos);
             tabDashboard.Controls.Add(chartProveedores);
+            tabDashboard.Controls.Add(chartFacturasEstado);
+            tabDashboard.Controls.Add(chartClientesHorario);
         }
 
         private void ConfigurarChart(Chart chart, string titulo, SeriesChartType tipo)
@@ -191,16 +194,21 @@ namespace UI
             const int margen = 12;
             const int separacion = 16;
             var anchoColumna = Math.Max(420, (tabDashboard.ClientSize.Width - (margen * 2) - separacion) / 2);
-            var altoChart = Math.Max(180, (tabDashboard.ClientSize.Height - 52) / 2);
+            var altoChart = Math.Max(200, Math.Min(260, (tabDashboard.ClientSize.Height - 72) / 2));
+            var altoGrande = Math.Max(250, altoChart + 40);
             var segundaColumnaX = margen + anchoColumna + separacion;
             var segundaFilaY = margen + altoChart + separacion;
             var terceraFilaY = segundaFilaY + altoChart + separacion;
+            var cuartaFilaY = terceraFilaY + altoGrande + separacion;
+            var anchoCompleto = anchoColumna * 2 + separacion;
 
             chartVentas.SetBounds(margen, margen, anchoColumna, altoChart);
             chartClientes.SetBounds(segundaColumnaX, margen, anchoColumna, altoChart);
-            chartProductosMas.SetBounds(margen, segundaFilaY, anchoColumna, altoChart);
-            chartProductosMenos.SetBounds(segundaColumnaX, segundaFilaY, anchoColumna, altoChart);
-            chartProveedores.SetBounds(margen, terceraFilaY, anchoColumna * 2 + separacion, altoChart);
+            chartProveedores.SetBounds(margen, segundaFilaY, anchoColumna, altoChart);
+            chartFacturasEstado.SetBounds(segundaColumnaX, segundaFilaY, anchoColumna, altoChart);
+            chartProductosMas.SetBounds(margen, terceraFilaY, anchoCompleto, altoGrande);
+            chartClientesHorario.SetBounds(margen, cuartaFilaY, anchoCompleto, altoChart);
+            tabDashboard.AutoScrollMinSize = new Size(0, cuartaFilaY + altoChart + margen);
         }
 
         private void AjustarDetalle()
@@ -286,8 +294,9 @@ namespace UI
             CargarSerie(chartVentas, "Ventas", SeriesChartType.Column, _controlador.ObtenerVentasPorFecha(desde, hasta), p => p.Valor);
             CargarSerie(chartClientes, "Clientes", SeriesChartType.Pie, _controlador.ObtenerClientesTop(desde, hasta), p => p.Valor);
             CargarSerie(chartProductosMas, "Cantidad", SeriesChartType.Bar, _controlador.ObtenerProductosMasVendidos(desde, hasta), p => p.Cantidad);
-            CargarSerie(chartProductosMenos, "Cantidad", SeriesChartType.Bar, _controlador.ObtenerProductosMenosVendidos(desde, hasta), p => p.Cantidad);
             CargarSerie(chartProveedores, "Compras", SeriesChartType.Column, _controlador.ObtenerProveedoresTop(desde, hasta), p => p.Valor);
+            CargarSerie(chartFacturasEstado, "Facturas", SeriesChartType.Pie, _controlador.ObtenerFacturasPorEstado(desde, hasta), p => p.Cantidad);
+            CargarSerie(chartClientesHorario, "Clientes", SeriesChartType.Column, _controlador.ObtenerClientesPorHorario(desde, hasta), p => p.Cantidad);
         }
 
         private void CargarSerie(Chart chart, string nombreSerie, SeriesChartType tipo, List<DashboardPuntoDTO> puntos, Func<DashboardPuntoDTO, decimal> obtenerValor)

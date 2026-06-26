@@ -302,38 +302,79 @@ namespace BLL
 
         private List<string> ConstruirLineasPdf(FacturaBE factura)
         {
+            var detalles = ObtenerDetallesFactura(factura);
             var lineas = new List<string>
             {
-                "RestFlow",
-                $"Numero: {factura.Numero}",
-                $"Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}",
-                $"Cliente: {factura.Cliente?.Nombre ?? "Consumidor final"}",
-                $"Pedido: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
-                $"Estado: {ObtenerEstadoPago(factura)}",
-                string.Empty,
-                "Detalle",
-                "Descripcion | Cantidad | Precio unitario | Subtotal"
+                "RESTFLOW",
+                "Sistema de gestion gastronomica",
+                SeparadorPdf(),
+                $"FACTURA: {factura.Numero}     FECHA: {factura.Fecha:dd/MM/yyyy HH:mm}     ESTADO: {ObtenerEstadoPago(factura)}",
+                $"PEDIDO: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
+                SeparadorPdf(),
+                "DATOS DEL CLIENTE",
+                $"Nombre: {factura.Cliente?.Nombre ?? "Consumidor final"}",
+                $"Telefono: {factura.Cliente?.Telefono ?? "-"}",
+                $"Email: {factura.Cliente?.Email ?? "-"}",
+                SeparadorPdf(),
+                "DETALLE DE CONSUMO",
+                $"{"Descripcion",-30} {"Cant.",5} {"P.Unit.",12} {"Subtotal",12}",
+                SeparadorPdf()
             };
 
-            foreach (var detalle in ObtenerDetallesFactura(factura))
-                lineas.Add($"{detalle.Descripcion} | {detalle.Cantidad} | ${detalle.PrecioUnitario:N2} | ${detalle.Subtotal:N2}");
+            if (detalles.Count == 0)
+            {
+                lineas.Add("Sin detalle cargado.");
+            }
+            else
+            {
+                foreach (var detalle in detalles)
+                    lineas.Add($"{AcortarPdf(detalle.Descripcion, 30),-30} {detalle.Cantidad,5} {FormatearImporte(detalle.PrecioUnitario),12} {FormatearImporte(detalle.Subtotal),12}");
+            }
 
-            lineas.Add(string.Empty);
-            lineas.Add($"Subtotal: ${factura.Subtotal:N2}");
-            lineas.Add($"Descuento: ${factura.DescuentoAplicado:N2}");
-            lineas.Add($"Total: ${factura.Total:N2}");
-            lineas.Add($"Pagado: ${CalcularTotalPagado(factura):N2}");
-            lineas.Add($"Saldo: ${CalcularSaldoPendiente(factura):N2}");
+            lineas.AddRange(new[]
+            {
+                SeparadorPdf(),
+                $"{"Subtotal:",-50}{FormatearImporte(factura.Subtotal),12}",
+                $"{"Descuento:",-50}{FormatearImporte(factura.DescuentoAplicado),12}",
+                $"{"TOTAL:",-50}{FormatearImporte(factura.Total),12}",
+                $"{"Pagado:",-50}{FormatearImporte(CalcularTotalPagado(factura)),12}",
+                $"{"Saldo:",-50}{FormatearImporte(CalcularSaldoPendiente(factura)),12}",
+                string.Empty,
+                "Comprobante generado por RestFlow."
+            });
 
             if (factura.Pagos?.Any() == true)
             {
                 lineas.Add(string.Empty);
-                lineas.Add("Pagos");
+                lineas.Add("PAGOS REGISTRADOS");
+                lineas.Add($"{"Fecha",-18} {"Metodo",-22} {"Monto",12}");
+                lineas.Add(SeparadorPdf());
                 foreach (var pago in factura.Pagos)
-                    lineas.Add($"{pago.Fecha:dd/MM/yyyy HH:mm} | {pago.MetodoPago?.Nombre ?? "Metodo"} | ${pago.Monto:N2}");
+                    lineas.Add($"{pago.Fecha:dd/MM/yyyy HH:mm} {AcortarPdf(pago.MetodoPago?.Nombre ?? "Metodo", 22),-22} {FormatearImporte(pago.Monto),12}");
             }
 
             return lineas;
+        }
+
+        private static string SeparadorPdf()
+        {
+            return new string('-', 74);
+        }
+
+        private static string FormatearImporte(decimal importe)
+        {
+            return $"${importe:N2}";
+        }
+
+        private static string AcortarPdf(string valor, int largoMaximo)
+        {
+            if (string.IsNullOrWhiteSpace(valor))
+                return "-";
+
+            valor = valor.Trim();
+            return valor.Length <= largoMaximo
+                ? valor
+                : valor.Substring(0, largoMaximo - 3) + "...";
         }
 
         private static bool EsCancelada(FacturaBE factura)

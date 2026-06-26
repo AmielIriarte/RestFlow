@@ -240,6 +240,47 @@ namespace CTRL_UI
                 .ToList();
         }
 
+        public List<DashboardPuntoDTO> ObtenerFacturasPorEstado(DateTime desde, DateTime hasta)
+        {
+            return ObtenerFacturasEnRango(desde, hasta)
+                .GroupBy(f => _facturaBLL.ObtenerEstadoPago(f))
+                .Select(g => new DashboardPuntoDTO
+                {
+                    Etiqueta = g.Key,
+                    Valor = g.Sum(f => f.Total),
+                    Cantidad = g.Count()
+                })
+                .OrderByDescending(p => p.Cantidad)
+                .ToList();
+        }
+
+        public List<DashboardPuntoDTO> ObtenerClientesPorHorario(DateTime desde, DateTime hasta)
+        {
+            return ObtenerPedidosEnRango(desde, hasta)
+                .Where(p => p.Estado != PedidoBE.EstadoCancelado)
+                .GroupBy(p => p.FechaHora.Hour)
+                .OrderBy(g => g.Key)
+                .Select(g =>
+                {
+                    var cantidadClientes = g
+                        .Select(ObtenerClaveCliente)
+                        .Where(c => !string.IsNullOrWhiteSpace(c))
+                        .Distinct()
+                        .Count();
+
+                    if (cantidadClientes == 0)
+                        cantidadClientes = g.Count();
+
+                    return new DashboardPuntoDTO
+                    {
+                        Etiqueta = $"{g.Key:00}:00",
+                        Cantidad = cantidadClientes,
+                        Valor = cantidadClientes
+                    };
+                })
+                .ToList();
+        }
+
         private List<DashboardPuntoDTO> ObtenerProductosVendidos(DateTime desde, DateTime hasta)
         {
             return ObtenerFacturasEnRango(desde, hasta)
@@ -280,6 +321,16 @@ namespace CTRL_UI
             }
 
             return Enumerable.Empty<DashboardPuntoDTO>();
+        }
+
+        private static string ObtenerClaveCliente(PedidoBE pedido)
+        {
+            if (pedido?.Cliente == null)
+                return string.Empty;
+
+            return pedido.Cliente.Id > 0
+                ? pedido.Cliente.Id.ToString()
+                : pedido.Cliente.Nombre;
         }
 
         private List<FacturaBE> ObtenerFacturasEnRango(DateTime desde, DateTime hasta)

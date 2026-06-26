@@ -171,10 +171,10 @@ namespace UI
 
             dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv.MultiSelect = false;
-            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgv.RowHeadersVisible = false;
             dgv.AllowUserToResizeRows = false;
-            dgv.AllowUserToResizeColumns = false;
+            dgv.AllowUserToResizeColumns = true;
 
             dgv.EnableHeadersVisualStyles = false;
             dgv.BorderStyle = BorderStyle.None;
@@ -192,6 +192,14 @@ namespace UI
             dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.TextColor;
             dgv.GridColor = Color.LightGray;
             dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
+
+            foreach (DataGridViewColumn columna in dgv.Columns)
+            {
+                var anchoActual = columna.Width;
+                columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                columna.Resizable = DataGridViewTriState.True;
+                columna.Width = Math.Max(60, anchoActual);
+            }
         }
 
         private static void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
