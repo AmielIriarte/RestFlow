@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BE;
 using BLL;
 
@@ -60,6 +61,30 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerPendientesDePago();
         }
 
+        public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta)
+        {
+            var inicio = desde.Date;
+            var fin = hasta.Date.AddDays(1).AddTicks(-1);
+
+            return _facturaBLL.ObtenerTodas()
+                .SelectMany(f => (f.Pagos ?? new List<PagoBE>()).Select(p => new PagoHistorialDTO
+                {
+                    PagoId = p.Id,
+                    FacturaId = f.Id,
+                    Factura = f.Numero,
+                    Cliente = f.Cliente?.Nombre ?? "Consumidor final",
+                    Metodo = p.MetodoPago?.Nombre ?? "Sin especificar",
+                    Monto = p.Monto,
+                    FechaPago = p.Fecha,
+                    FechaFactura = f.Fecha,
+                    EstadoFactura = _facturaBLL.ObtenerEstadoPago(f),
+                    Comprobante = p.Comprobante?.Detalle ?? string.Empty
+                }))
+                .Where(p => p.FechaPago >= inicio && p.FechaPago <= fin)
+                .OrderByDescending(p => p.FechaPago)
+                .ToList();
+        }
+
         public List<MetodoPagoBE> ObtenerMetodosPago()
         {
             return _metodoPagoBLL.ObtenerTodos();
@@ -100,5 +125,19 @@ namespace CTRL_UI
         {
             return _facturaBLL.CalcularTotalPendiente();
         }
+    }
+
+    public class PagoHistorialDTO
+    {
+        public int PagoId { get; set; }
+        public int FacturaId { get; set; }
+        public string Factura { get; set; }
+        public string Cliente { get; set; }
+        public string Metodo { get; set; }
+        public decimal Monto { get; set; }
+        public DateTime FechaPago { get; set; }
+        public DateTime FechaFactura { get; set; }
+        public string EstadoFactura { get; set; }
+        public string Comprobante { get; set; }
     }
 }

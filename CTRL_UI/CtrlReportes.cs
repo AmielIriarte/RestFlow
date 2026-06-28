@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using BLL;
 using BE;
@@ -28,10 +29,16 @@ namespace CTRL_UI
 
         public ReporteResumenDTO ObtenerResumen(DateTime desde, DateTime hasta)
         {
-            var facturas = ObtenerFacturasEnRango(desde, hasta);
-            var pedidos = ObtenerPedidosEnRango(desde, hasta);
+            return ObtenerResumen(CrearFiltro(desde, hasta));
+        }
+
+        public ReporteResumenDTO ObtenerResumen(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var facturas = ObtenerFacturasFiltradas(filtro);
+            var pedidos = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta);
             var insumos = _insumoBLL.ObtenerTodos();
-            var ordenes = ObtenerOrdenesEnRango(desde, hasta);
+            var ordenes = ObtenerOrdenesEnRango(filtro.Desde, filtro.Hasta);
 
             return new ReporteResumenDTO
             {
@@ -56,18 +63,27 @@ namespace CTRL_UI
 
         public List<ReporteFilaDTO> ObtenerFacturacion(DateTime desde, DateTime hasta)
         {
-            return ObtenerFacturasEnRango(desde, hasta)
-                .OrderByDescending(f => f.Fecha)
+            return ObtenerFacturacion(CrearFiltro(desde, hasta));
+        }
+
+        public List<ReporteFilaDTO> ObtenerFacturacion(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var facturas = OrdenarFacturas(ObtenerFacturasFiltradas(filtro), filtro.Orden);
+
+            return facturas
                 .Select(f => new ReporteFilaDTO
                 {
                     Columna1 = f.Numero,
                     Columna2 = f.Cliente?.Nombre ?? "N/A",
                     Columna3 = f.Pedido?.Id > 0 ? f.Pedido.Id.ToString() : "Manual",
-                    Columna4 = f.Total.ToString("N2"),
-                    Columna5 = _facturaBLL.CalcularTotalPagado(f).ToString("N2"),
-                    Columna6 = _facturaBLL.CalcularSaldoPendiente(f).ToString("N2"),
-                    Columna7 = _facturaBLL.ObtenerEstadoPago(f),
-                    Columna8 = f.Fecha.ToString("dd/MM/yyyy HH:mm")
+                    Columna4 = f.Subtotal.ToString("N2"),
+                    Columna5 = f.DescuentoAplicado.ToString("N2"),
+                    Columna6 = f.Total.ToString("N2"),
+                    Columna7 = _facturaBLL.CalcularTotalPagado(f).ToString("N2"),
+                    Columna8 = _facturaBLL.CalcularSaldoPendiente(f).ToString("N2"),
+                    Columna9 = _facturaBLL.ObtenerEstadoPago(f),
+                    Columna10 = f.Fecha.ToString("dd/MM/yyyy HH:mm")
                 })
                 .ToList();
         }
@@ -79,16 +95,26 @@ namespace CTRL_UI
 
         public List<ReporteFilaDTO> ObtenerPedidosPorEstado(DateTime desde, DateTime hasta)
         {
-            return ObtenerPedidosEnRango(desde, hasta)
+            return ObtenerPedidosPorEstado(CrearFiltro(desde, hasta));
+        }
+
+        public List<ReporteFilaDTO> ObtenerPedidosPorEstado(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var filas = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
                 .GroupBy(p => p.Estado ?? "Sin estado")
                 .Select(g => new ReporteFilaDTO
                 {
                     Columna1 = g.Key,
                     Columna2 = g.Count().ToString(),
-                    Columna3 = g.Sum(p => p.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToString("N2")
+                    Columna3 = g.Sum(p => p.Detalles?.Sum(d => d.Cantidad) ?? 0).ToString(),
+                    Columna4 = g.Sum(p => p.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToString("N2"),
+                    Columna5 = g.Any() ? g.Average(p => p.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToString("N2") : "0,00",
+                    Columna6 = g.Max(p => p.FechaHora).ToString("dd/MM/yyyy HH:mm")
                 })
-                .OrderBy(r => r.Columna1)
                 .ToList();
+
+            return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna4));
         }
 
         public List<ReporteFilaDTO> ObtenerStockBajo()
@@ -107,6 +133,26 @@ namespace CTRL_UI
                 .ToList();
         }
 
+        public List<ReporteFilaDTO> ObtenerStockDetalle(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var filas = _insumoBLL.ObtenerTodos()
+                .Select(i => new ReporteFilaDTO
+                {
+                    Columna1 = i.Nombre,
+                    Columna2 = i.StockActual.ToString(),
+                    Columna3 = i.StockMinimo.ToString(),
+                    Columna4 = (i.StockActual - i.StockMinimo).ToString(),
+                    Columna5 = i.UnidadMedida,
+                    Columna6 = i.PrecioUnitario.ToString("N2"),
+                    Columna7 = (i.StockActual * i.PrecioUnitario).ToString("N2"),
+                    Columna8 = i.Estado
+                })
+                .ToList();
+
+            return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna7));
+        }
+
         public List<ReporteFilaDTO> ObtenerCompras()
         {
             return ObtenerCompras(DateTime.MinValue, DateTime.MaxValue);
@@ -114,17 +160,149 @@ namespace CTRL_UI
 
         public List<ReporteFilaDTO> ObtenerCompras(DateTime desde, DateTime hasta)
         {
-            return ObtenerOrdenesEnRango(desde, hasta)
-                .OrderByDescending(o => o.Fecha)
+            return ObtenerCompras(CrearFiltro(desde, hasta));
+        }
+
+        public List<ReporteFilaDTO> ObtenerCompras(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var ordenes = ObtenerOrdenesEnRango(filtro.Desde, filtro.Hasta);
+
+            ordenes = OrdenarOrdenes(ordenes, filtro.Orden);
+
+            return ordenes
                 .Select(o => new ReporteFilaDTO
                 {
                     Columna1 = o.Id.ToString(),
                     Columna2 = o.Proveedor?.Nombre ?? "N/A",
                     Columna3 = o.EstadoDescripcion,
                     Columna4 = (o.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToString("N2"),
-                    Columna5 = o.Fecha.ToString("dd/MM/yyyy HH:mm")
+                    Columna5 = (o.Detalles?.Sum(d => d.Cantidad) ?? 0).ToString(),
+                    Columna6 = (o.Detalles?.Count ?? 0).ToString(),
+                    Columna7 = o.Fecha.ToString("dd/MM/yyyy HH:mm")
                 })
                 .ToList();
+        }
+
+        public List<ReporteFilaDTO> ObtenerProductosVendidosDetalle(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var productos = OrdenarPuntos(ObtenerProductosVendidos(filtro), filtro.Orden, true).ToList();
+            var totalVentas = productos.Sum(p => p.Valor);
+
+            return AplicarLimite(productos, filtro.Limite)
+                .Select(p => new ReporteFilaDTO
+                {
+                    Columna1 = p.Etiqueta,
+                    Columna2 = p.Cantidad.ToString(),
+                    Columna3 = p.Valor.ToString("N2"),
+                    Columna4 = (p.Cantidad > 0 ? p.Valor / p.Cantidad : 0).ToString("N2"),
+                    Columna5 = (totalVentas > 0 ? p.Valor * 100 / totalVentas : 0).ToString("N2") + "%"
+                })
+                .ToList();
+        }
+
+        public List<ReporteFilaDTO> ObtenerClientesDetalle(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var clientes = ObtenerFacturasFiltradas(filtro)
+                .GroupBy(f => f.Cliente?.Nombre ?? "Consumidor final")
+                .Select(g => new
+                {
+                    Nombre = g.Key,
+                    Facturas = g.Count(),
+                    Total = g.Sum(f => f.Total),
+                    Cobrado = g.Sum(f => _facturaBLL.CalcularTotalPagado(f)),
+                    Pendiente = g.Sum(f => _facturaBLL.CalcularSaldoPendiente(f)),
+                    UltimaCompra = g.Max(f => f.Fecha),
+                    Contacto = g.Select(f => f.Cliente?.Email).FirstOrDefault(e => !string.IsNullOrWhiteSpace(e)) ?? "N/A"
+                });
+
+            switch (filtro.Orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    clientes = clientes.OrderBy(c => c.Total);
+                    break;
+                case ReporteOrden.AlfabeticoAZ:
+                    clientes = clientes.OrderBy(c => c.Nombre);
+                    break;
+                case ReporteOrden.AlfabeticoZA:
+                    clientes = clientes.OrderByDescending(c => c.Nombre);
+                    break;
+                default:
+                    clientes = clientes.OrderByDescending(c => c.Total);
+                    break;
+            }
+
+            return clientes
+                .Take(filtro.Limite)
+                .Select(c => new ReporteFilaDTO
+                {
+                    Columna1 = c.Nombre,
+                    Columna2 = c.Facturas.ToString(),
+                    Columna3 = c.Total.ToString("N2"),
+                    Columna4 = c.Cobrado.ToString("N2"),
+                    Columna5 = c.Pendiente.ToString("N2"),
+                    Columna6 = (c.Facturas > 0 ? c.Total / c.Facturas : 0).ToString("N2"),
+                    Columna7 = c.UltimaCompra.ToString("dd/MM/yyyy HH:mm"),
+                    Columna8 = c.Contacto
+                })
+                .ToList();
+        }
+
+        public List<ReporteFilaDTO> ObtenerPagosPorMetodo(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var pagos = _facturaBLL.ObtenerActivas()
+                .Where(f => CoincideEstado(f, filtro.EstadoFactura))
+                .SelectMany(f => f.Pagos ?? new List<PagoBE>())
+                .Where(p => EstaEnRango(p.Fecha, filtro.Desde, filtro.Hasta))
+                .Where(p => CoincideMetodo(p, filtro.MetodoPago))
+                .ToList();
+            var total = pagos.Sum(p => p.Monto);
+            var filas = pagos
+                .GroupBy(p => p.MetodoPago?.Nombre ?? "Sin especificar")
+                .Select(g => new ReporteFilaDTO
+                {
+                    Columna1 = g.Key,
+                    Columna2 = g.Count().ToString(),
+                    Columna3 = g.Sum(p => p.Monto).ToString("N2"),
+                    Columna4 = g.Average(p => p.Monto).ToString("N2"),
+                    Columna5 = (total > 0 ? g.Sum(p => p.Monto) * 100 / total : 0).ToString("N2") + "%",
+                    Columna6 = g.Max(p => p.Fecha).ToString("dd/MM/yyyy HH:mm")
+                })
+                .ToList();
+
+            return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna3));
+        }
+
+        public List<ReporteFilaDTO> ObtenerActividadHoraria(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var filas = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
+                .Where(p => p.Estado != PedidoBE.EstadoCancelado)
+                .GroupBy(p => p.FechaHora.Hour)
+                .Select(g =>
+                {
+                    var clientes = g.Select(ObtenerClaveCliente)
+                        .Where(c => !string.IsNullOrWhiteSpace(c))
+                        .Distinct()
+                        .Count();
+                    var total = g.Sum(p => p.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
+
+                    return new ReporteFilaDTO
+                    {
+                        Columna1 = $"{g.Key:00}:00 - {g.Key:00}:59",
+                        Columna2 = clientes.ToString(),
+                        Columna3 = g.Count().ToString(),
+                        Columna4 = g.Sum(p => p.Detalles?.Sum(d => d.Cantidad) ?? 0).ToString(),
+                        Columna5 = total.ToString("N2"),
+                        Columna6 = (g.Any() ? total / g.Count() : 0).ToString("N2")
+                    };
+                })
+                .ToList();
+
+            return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna5));
         }
 
         public void ExportarCsv(string ruta)
@@ -134,10 +312,18 @@ namespace CTRL_UI
 
         public void ExportarCsv(string ruta, DateTime desde, DateTime hasta)
         {
-            var resumen = ObtenerResumen(desde, hasta);
+            ExportarCsv(ruta, CrearFiltro(desde, hasta));
+        }
+
+        public void ExportarCsv(string ruta, ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var resumen = ObtenerResumen(filtro);
             var filas = new List<string[]>
             {
                 new[] { "Resumen" },
+                new[] { "Desde", filtro.Desde.ToString("dd/MM/yyyy"), "Hasta", filtro.Hasta.ToString("dd/MM/yyyy") },
+                new[] { "Estado", filtro.EstadoFactura, "Medio de pago", filtro.MetodoPago },
                 new[] { "Indicador", "Valor" },
                 new[] { "Total facturado", resumen.TotalFacturado.ToString("N2") },
                 new[] { "Total cobrado", resumen.TotalCobrado.ToString("N2") },
@@ -152,67 +338,93 @@ namespace CTRL_UI
                 new[] { "Ordenes recibidas", resumen.OrdenesRecibidas.ToString() },
                 new string[0],
                 new[] { "Facturacion" },
-                new[] { "Factura", "Cliente", "Pedido", "Total", "Cobrado", "Pendiente", "Estado", "Fecha" }
+                new[] { "Factura", "Cliente", "Pedido", "Subtotal", "Descuento", "Total", "Cobrado", "Pendiente", "Estado", "Fecha" }
             };
 
-            filas.AddRange(ObtenerFacturacion(desde, hasta).Select(r => new[]
+            filas.AddRange(ObtenerFacturacion(filtro).Select(r => new[]
             {
-                r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7, r.Columna8
+                r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7, r.Columna8, r.Columna9, r.Columna10
             }));
 
             filas.Add(new string[0]);
             filas.Add(new[] { "Pedidos por estado" });
-            filas.Add(new[] { "Estado", "Cantidad", "Total" });
-            filas.AddRange(ObtenerPedidosPorEstado(desde, hasta).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3 }));
+            filas.Add(new[] { "Estado", "Pedidos", "Items", "Total", "Ticket promedio", "Ultimo" });
+            filas.AddRange(ObtenerPedidosPorEstado(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6 }));
 
             filas.Add(new string[0]);
-            filas.Add(new[] { "Stock bajo" });
-            filas.Add(new[] { "Insumo", "Actual", "Minimo", "Unidad", "Estado" });
-            filas.AddRange(ObtenerStockBajo().Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5 }));
+            filas.Add(new[] { "Estado del stock" });
+            filas.Add(new[] { "Insumo", "Actual", "Minimo", "Diferencia", "Unidad", "Costo unitario", "Valorizado", "Estado" });
+            filas.AddRange(ObtenerStockDetalle(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7, r.Columna8 }));
 
             filas.Add(new string[0]);
             filas.Add(new[] { "Ordenes de compra" });
-            filas.Add(new[] { "Orden", "Proveedor", "Estado", "Total", "Fecha" });
-            filas.AddRange(ObtenerCompras(desde, hasta).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5 }));
+            filas.Add(new[] { "Orden", "Proveedor", "Estado", "Total", "Unidades", "Insumos", "Fecha" });
+            filas.AddRange(ObtenerCompras(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7 }));
+
+            AgregarSeccion(filas, "Productos vendidos", new[] { "Producto", "Unidades", "Ingresos", "Precio promedio", "% ventas" }, ObtenerProductosVendidosDetalle(filtro));
+            AgregarSeccion(filas, "Clientes", new[] { "Cliente", "Facturas", "Comprado", "Cobrado", "Pendiente", "Ticket promedio", "Ultima compra", "Contacto" }, ObtenerClientesDetalle(filtro));
+            AgregarSeccion(filas, "Cobros por medio", new[] { "Medio", "Operaciones", "Cobrado", "Promedio", "% cobros", "Ultimo pago" }, ObtenerPagosPorMetodo(filtro));
+            AgregarSeccion(filas, "Actividad horaria", new[] { "Horario", "Clientes", "Pedidos", "Items", "Ventas", "Ticket promedio" }, ObtenerActividadHoraria(filtro));
 
             CsvExportador.Guardar(ruta, filas);
         }
 
         public List<DashboardPuntoDTO> ObtenerVentasPorFecha(DateTime desde, DateTime hasta)
         {
-            return ObtenerFacturasEnRango(desde, hasta)
+            return ObtenerVentasPorFecha(CrearFiltro(desde, hasta));
+        }
+
+        public List<DashboardPuntoDTO> ObtenerVentasPorFecha(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var puntos = ObtenerFacturasFiltradas(filtro)
                 .GroupBy(f => f.Fecha.Date)
-                .OrderBy(g => g.Key)
                 .Select(g => new DashboardPuntoDTO
                 {
                     Etiqueta = g.Key.ToString("dd/MM"),
                     Valor = g.Sum(f => f.Total),
-                    Cantidad = g.Count()
-                })
-                .ToList();
+                    Cantidad = g.Count(),
+                    Fecha = g.Key
+                });
+
+            return OrdenarPuntos(puntos, filtro.Orden).ToList();
         }
 
         public List<DashboardPuntoDTO> ObtenerClientesTop(DateTime desde, DateTime hasta, int limite = 10)
         {
-            return ObtenerFacturasEnRango(desde, hasta)
+            var filtro = CrearFiltro(desde, hasta);
+            filtro.Limite = limite;
+            return ObtenerClientesTop(filtro);
+        }
+
+        public List<DashboardPuntoDTO> ObtenerClientesTop(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var puntos = ObtenerFacturasFiltradas(filtro)
                 .GroupBy(f => f.Cliente?.Nombre ?? "Consumidor final")
                 .Select(g => new DashboardPuntoDTO
                 {
                     Etiqueta = g.Key,
                     Valor = g.Sum(f => f.Total),
                     Cantidad = g.Count()
-                })
-                .OrderByDescending(p => p.Valor)
-                .Take(limite)
-                .ToList();
+                });
+
+            return AplicarLimite(OrdenarPuntos(puntos, filtro.Orden), filtro.Limite).ToList();
         }
 
         public List<DashboardPuntoDTO> ObtenerProductosMasVendidos(DateTime desde, DateTime hasta, int limite = 10)
         {
-            return ObtenerProductosVendidos(desde, hasta)
-                .OrderByDescending(p => p.Cantidad)
-                .ThenByDescending(p => p.Valor)
-                .Take(limite)
+            var filtro = CrearFiltro(desde, hasta);
+            filtro.Limite = limite;
+            return ObtenerProductosMasVendidos(filtro);
+        }
+
+        public List<DashboardPuntoDTO> ObtenerProductosMasVendidos(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            return AplicarLimite(
+                    OrdenarPuntos(ObtenerProductosVendidos(filtro), filtro.Orden, true),
+                    filtro.Limite)
                 .ToList();
         }
 
@@ -227,39 +439,55 @@ namespace CTRL_UI
 
         public List<DashboardPuntoDTO> ObtenerProveedoresTop(DateTime desde, DateTime hasta, int limite = 10)
         {
-            return ObtenerOrdenesEnRango(desde, hasta)
+            var filtro = CrearFiltro(desde, hasta);
+            filtro.Limite = limite;
+            return ObtenerProveedoresTop(filtro);
+        }
+
+        public List<DashboardPuntoDTO> ObtenerProveedoresTop(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var puntos = ObtenerOrdenesEnRango(filtro.Desde, filtro.Hasta)
                 .GroupBy(o => o.Proveedor?.Nombre ?? "Sin proveedor")
                 .Select(g => new DashboardPuntoDTO
                 {
                     Etiqueta = g.Key,
                     Valor = g.Sum(o => (decimal)(o.Detalles?.Sum(d => d.PrecioTotal) ?? 0)),
                     Cantidad = g.Count()
-                })
-                .OrderByDescending(p => p.Valor)
-                .Take(limite)
-                .ToList();
+                });
+
+            return AplicarLimite(OrdenarPuntos(puntos, filtro.Orden), filtro.Limite).ToList();
         }
 
         public List<DashboardPuntoDTO> ObtenerFacturasPorEstado(DateTime desde, DateTime hasta)
         {
-            return ObtenerFacturasEnRango(desde, hasta)
+            return ObtenerFacturasPorEstado(CrearFiltro(desde, hasta));
+        }
+
+        public List<DashboardPuntoDTO> ObtenerFacturasPorEstado(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            return OrdenarPuntos(ObtenerFacturasFiltradas(filtro)
                 .GroupBy(f => _facturaBLL.ObtenerEstadoPago(f))
                 .Select(g => new DashboardPuntoDTO
                 {
                     Etiqueta = g.Key,
                     Valor = g.Sum(f => f.Total),
                     Cantidad = g.Count()
-                })
-                .OrderByDescending(p => p.Cantidad)
-                .ToList();
+                }), filtro.Orden).ToList();
         }
 
         public List<DashboardPuntoDTO> ObtenerClientesPorHorario(DateTime desde, DateTime hasta)
         {
-            return ObtenerPedidosEnRango(desde, hasta)
+            return ObtenerClientesPorHorario(CrearFiltro(desde, hasta));
+        }
+
+        public List<DashboardPuntoDTO> ObtenerClientesPorHorario(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var puntos = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
                 .Where(p => p.Estado != PedidoBE.EstadoCancelado)
                 .GroupBy(p => p.FechaHora.Hour)
-                .OrderBy(g => g.Key)
                 .Select(g =>
                 {
                     var cantidadClientes = g
@@ -275,15 +503,32 @@ namespace CTRL_UI
                     {
                         Etiqueta = $"{g.Key:00}:00",
                         Cantidad = cantidadClientes,
-                        Valor = cantidadClientes
+                        Valor = cantidadClientes,
+                        Orden = g.Key
                     };
-                })
-                .ToList();
+                });
+
+            return OrdenarPuntos(puntos, filtro.Orden).ToList();
         }
 
         private List<DashboardPuntoDTO> ObtenerProductosVendidos(DateTime desde, DateTime hasta)
         {
             return ObtenerFacturasEnRango(desde, hasta)
+                .SelectMany(ObtenerDetallesVendidos)
+                .Where(d => !string.IsNullOrWhiteSpace(d.Etiqueta))
+                .GroupBy(d => d.Etiqueta)
+                .Select(g => new DashboardPuntoDTO
+                {
+                    Etiqueta = g.Key,
+                    Valor = g.Sum(d => d.Valor),
+                    Cantidad = g.Sum(d => d.Cantidad)
+                })
+                .ToList();
+        }
+
+        private List<DashboardPuntoDTO> ObtenerProductosVendidos(ReporteFiltroDTO filtro)
+        {
+            return ObtenerFacturasFiltradas(filtro)
                 .SelectMany(ObtenerDetallesVendidos)
                 .Where(d => !string.IsNullOrWhiteSpace(d.Etiqueta))
                 .GroupBy(d => d.Etiqueta)
@@ -331,6 +576,165 @@ namespace CTRL_UI
             return pedido.Cliente.Id > 0
                 ? pedido.Cliente.Id.ToString()
                 : pedido.Cliente.Nombre;
+        }
+
+        private List<FacturaBE> ObtenerFacturasFiltradas(ReporteFiltroDTO filtro)
+        {
+            return _facturaBLL.ObtenerActivas()
+                .Where(f => EstaEnRango(f.Fecha, filtro.Desde, filtro.Hasta))
+                .Where(f => CoincideEstado(f, filtro.EstadoFactura))
+                .Where(f => string.Equals(filtro.MetodoPago, "Todos", StringComparison.OrdinalIgnoreCase)
+                    || (f.Pagos?.Any(p => CoincideMetodo(p, filtro.MetodoPago)) ?? false))
+                .ToList();
+        }
+
+        private bool CoincideEstado(FacturaBE factura, string estado)
+        {
+            return string.IsNullOrWhiteSpace(estado)
+                || string.Equals(estado, "Todos", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(_facturaBLL.ObtenerEstadoPago(factura), estado, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool CoincideMetodo(PagoBE pago, string metodo)
+        {
+            return string.IsNullOrWhiteSpace(metodo)
+                || string.Equals(metodo, "Todos", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(pago?.MetodoPago?.Nombre, metodo, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static List<FacturaBE> OrdenarFacturas(IEnumerable<FacturaBE> facturas, ReporteOrden orden)
+        {
+            switch (orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    return facturas.OrderBy(f => f.Total).ToList();
+                case ReporteOrden.AlfabeticoAZ:
+                    return facturas.OrderBy(f => f.Cliente?.Nombre ?? string.Empty).ToList();
+                case ReporteOrden.AlfabeticoZA:
+                    return facturas.OrderByDescending(f => f.Cliente?.Nombre ?? string.Empty).ToList();
+                default:
+                    return facturas.OrderByDescending(f => f.Total).ToList();
+            }
+        }
+
+        private static List<OrdenCompraBE> OrdenarOrdenes(IEnumerable<OrdenCompraBE> ordenes, ReporteOrden orden)
+        {
+            switch (orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    return ordenes.OrderBy(o => o.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToList();
+                case ReporteOrden.AlfabeticoAZ:
+                    return ordenes.OrderBy(o => o.Proveedor?.Nombre ?? string.Empty).ToList();
+                case ReporteOrden.AlfabeticoZA:
+                    return ordenes.OrderByDescending(o => o.Proveedor?.Nombre ?? string.Empty).ToList();
+                default:
+                    return ordenes.OrderByDescending(o => o.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToList();
+            }
+        }
+
+        private static IEnumerable<DashboardPuntoDTO> OrdenarPuntos(
+            IEnumerable<DashboardPuntoDTO> puntos,
+            ReporteOrden orden,
+            bool porCantidad = false)
+        {
+            switch (orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    return porCantidad
+                        ? puntos.OrderBy(p => p.Cantidad).ThenBy(p => p.Valor)
+                        : puntos.OrderBy(p => p.Valor).ThenBy(p => p.Cantidad);
+                case ReporteOrden.AlfabeticoAZ:
+                    return puntos.OrderBy(p => p.Etiqueta);
+                case ReporteOrden.AlfabeticoZA:
+                    return puntos.OrderByDescending(p => p.Etiqueta);
+                default:
+                    return porCantidad
+                        ? puntos.OrderByDescending(p => p.Cantidad).ThenByDescending(p => p.Valor)
+                        : puntos.OrderByDescending(p => p.Valor).ThenByDescending(p => p.Cantidad);
+            }
+        }
+
+        private static List<ReporteFilaDTO> OrdenarFilas(
+            IEnumerable<ReporteFilaDTO> filas,
+            ReporteOrden orden,
+            Func<ReporteFilaDTO, decimal> valor)
+        {
+            switch (orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    return filas.OrderBy(valor).ToList();
+                case ReporteOrden.AlfabeticoAZ:
+                    return filas.OrderBy(f => f.Columna1).ToList();
+                case ReporteOrden.AlfabeticoZA:
+                    return filas.OrderByDescending(f => f.Columna1).ToList();
+                default:
+                    return filas.OrderByDescending(valor).ToList();
+            }
+        }
+
+        private static IEnumerable<DashboardPuntoDTO> AplicarLimite(IEnumerable<DashboardPuntoDTO> puntos, int limite)
+        {
+            return limite == int.MaxValue ? puntos : puntos.Take(limite);
+        }
+
+        private static void AgregarSeccion(
+            ICollection<string[]> destino,
+            string titulo,
+            string[] encabezados,
+            IEnumerable<ReporteFilaDTO> filas)
+        {
+            destino.Add(new string[0]);
+            destino.Add(new[] { titulo });
+            destino.Add(encabezados);
+
+            foreach (var fila in filas)
+            {
+                destino.Add(new[]
+                {
+                    fila.Columna1, fila.Columna2, fila.Columna3, fila.Columna4, fila.Columna5,
+                    fila.Columna6, fila.Columna7, fila.Columna8, fila.Columna9, fila.Columna10
+                }.Take(encabezados.Length).ToArray());
+            }
+        }
+
+        private static decimal ParseDecimal(string valor)
+        {
+            if (decimal.TryParse(valor, NumberStyles.Number, CultureInfo.CurrentCulture, out var numero))
+                return numero;
+
+            return decimal.TryParse(valor, NumberStyles.Number, CultureInfo.InvariantCulture, out numero)
+                ? numero
+                : 0;
+        }
+
+        private static ReporteFiltroDTO CrearFiltro(DateTime desde, DateTime hasta)
+        {
+            return new ReporteFiltroDTO
+            {
+                Desde = desde,
+                Hasta = hasta,
+                EstadoFactura = "Todos",
+                MetodoPago = "Todos",
+                Orden = ReporteOrden.MayorAMenor,
+                Limite = int.MaxValue
+            };
+        }
+
+        private static ReporteFiltroDTO NormalizarFiltro(ReporteFiltroDTO filtro)
+        {
+            filtro = filtro ?? CrearFiltro(DateTime.MinValue, DateTime.MaxValue);
+
+            if (filtro.Desde > filtro.Hasta)
+            {
+                var auxiliar = filtro.Desde;
+                filtro.Desde = filtro.Hasta;
+                filtro.Hasta = auxiliar;
+            }
+
+            filtro.EstadoFactura = string.IsNullOrWhiteSpace(filtro.EstadoFactura) ? "Todos" : filtro.EstadoFactura;
+            filtro.MetodoPago = string.IsNullOrWhiteSpace(filtro.MetodoPago) ? "Todos" : filtro.MetodoPago;
+            filtro.Limite = filtro.Limite <= 0 ? int.MaxValue : filtro.Limite;
+            return filtro;
         }
 
         private List<FacturaBE> ObtenerFacturasEnRango(DateTime desde, DateTime hasta)
@@ -388,6 +792,8 @@ namespace CTRL_UI
         public string Columna6 { get; set; }
         public string Columna7 { get; set; }
         public string Columna8 { get; set; }
+        public string Columna9 { get; set; }
+        public string Columna10 { get; set; }
     }
 
     public class DashboardPuntoDTO
@@ -395,5 +801,25 @@ namespace CTRL_UI
         public string Etiqueta { get; set; }
         public decimal Valor { get; set; }
         public int Cantidad { get; set; }
+        public DateTime Fecha { get; set; }
+        public int Orden { get; set; }
+    }
+
+    public class ReporteFiltroDTO
+    {
+        public DateTime Desde { get; set; }
+        public DateTime Hasta { get; set; }
+        public string EstadoFactura { get; set; }
+        public string MetodoPago { get; set; }
+        public ReporteOrden Orden { get; set; }
+        public int Limite { get; set; } = 10;
+    }
+
+    public enum ReporteOrden
+    {
+        MayorAMenor,
+        MenorAMayor,
+        AlfabeticoAZ,
+        AlfabeticoZA
     }
 }

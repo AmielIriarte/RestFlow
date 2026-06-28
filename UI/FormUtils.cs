@@ -172,6 +172,7 @@ namespace UI
             dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv.MultiSelect = false;
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            dgv.ScrollBars = ScrollBars.Both;
             dgv.RowHeadersVisible = false;
             dgv.AllowUserToResizeRows = false;
             dgv.AllowUserToResizeColumns = true;
@@ -195,10 +196,26 @@ namespace UI
 
             foreach (DataGridViewColumn columna in dgv.Columns)
             {
-                var anchoActual = columna.Width;
                 columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                columna.MinimumWidth = 60;
                 columna.Resizable = DataGridViewTriState.True;
-                columna.Width = Math.Max(60, anchoActual);
+            }
+
+            AjustarColumnasAlContenido(dgv);
+        }
+
+        private static void AjustarColumnasAlContenido(DataGridView dgv)
+        {
+            if (dgv.Columns.Count == 0)
+                return;
+
+            dgv.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+
+            foreach (DataGridViewColumn columna in dgv.Columns)
+            {
+                columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                columna.Width = Math.Max(columna.MinimumWidth, columna.Width);
+                columna.Resizable = DataGridViewTriState.True;
             }
         }
 

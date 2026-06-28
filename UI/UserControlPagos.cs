@@ -20,12 +20,20 @@ namespace UI
             _controlador = new CtrlFacturas(usuario);
 
             InitializeComponent();
-            ConfigurarGrid();
+            ConfigurarGrids();
+            ConfigurarFiltroHistorial();
             CargarMetodosPago();
             CargarFacturas();
+            CargarHistorialPagos();
         }
 
-        private void ConfigurarGrid()
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayout();
+        }
+
+        private void ConfigurarGrids()
         {
             gridFacturas.AutoGenerateColumns = false;
             gridFacturas.Columns.Clear();
@@ -38,6 +46,24 @@ namespace UI
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSaldo", HeaderText = "Saldo", DataPropertyName = "Saldo", Width = 100 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 95 });
             gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 130 });
+
+            gridHistorial.AutoGenerateColumns = false;
+            gridHistorial.Columns.Clear();
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pago", DataPropertyName = "PagoId", Width = 70 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Factura", DataPropertyName = "Factura", Width = 120 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 180 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Metodo", DataPropertyName = "Metodo", Width = 130 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Monto", DataPropertyName = "Monto", Width = 110, DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" } });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha pago", DataPropertyName = "FechaPago", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha factura", DataPropertyName = "FechaFactura", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado factura", DataPropertyName = "EstadoFactura", Width = 120 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Comprobante", DataPropertyName = "Comprobante", Width = 240 });
+        }
+
+        private void ConfigurarFiltroHistorial()
+        {
+            dtpPagoHasta.Value = DateTime.Today;
+            dtpPagoDesde.Value = DateTime.Today.AddDays(-29);
         }
 
         private void CargarMetodosPago()
@@ -67,6 +93,41 @@ namespace UI
             {
                 LimpiarCampos();
             }
+        }
+
+        private void CargarHistorialPagos()
+        {
+            var desde = dtpPagoDesde.Value.Date;
+            var hasta = dtpPagoHasta.Value.Date;
+
+            if (desde > hasta)
+            {
+                var auxiliar = desde;
+                desde = hasta;
+                hasta = auxiliar;
+            }
+
+            gridHistorial.DataSource = _controlador.ObtenerHistorialPagos(
+                desde,
+                hasta);
+        }
+
+        private void AjustarLayout()
+        {
+            if (tabsPagos == null || EnModoDisenio)
+                return;
+
+            var altoTabs = Math.Max(382, Height - 420);
+            tabsPagos.Height = altoTabs;
+
+            var yInfo = tabsPagos.Bottom + 28;
+            lblFacturaInfo.Top = yInfo;
+            lblMetodoPago.Top = yInfo + 46;
+            lblMonto.Top = yInfo + 46;
+            comboMetodoPago.Top = yInfo + 68;
+            txtMonto.Top = yInfo + 74;
+            btnValidar.Top = yInfo + 64;
+            btnLimpiar.Top = yInfo + 64;
         }
 
         private void SeleccionarFactura()
@@ -121,6 +182,7 @@ namespace UI
 
                 LimpiarCampos();
                 CargarFacturas();
+                CargarHistorialPagos();
             }
             catch (Exception ex)
             {
@@ -176,6 +238,14 @@ namespace UI
         private void BtnValidar_Click(object sender, EventArgs e) => ValidarTransaccion();
         private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
         private void GridFacturas_SelectionChanged(object sender, EventArgs e) => SeleccionarFactura();
+        private void BtnFiltrarPagos_Click(object sender, EventArgs e) => CargarHistorialPagos();
+
+        private void BtnTodosPagos_Click(object sender, EventArgs e)
+        {
+            dtpPagoDesde.Value = dtpPagoDesde.MinDate;
+            dtpPagoHasta.Value = DateTime.Today;
+            CargarHistorialPagos();
+        }
     }
 }
 
