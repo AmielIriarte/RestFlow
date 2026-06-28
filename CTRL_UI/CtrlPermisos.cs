@@ -55,7 +55,7 @@ namespace CTRL_UI
                 .ToList();
         }
 
-        public void CrearUsuario(string nombre, string telefono, string clave)
+        public void CrearUsuario(string nombre, string telefono, string clave, bool activo)
         {
             _usuarioBLL.CrearUsuario(new UsuarioBE
             {
@@ -63,12 +63,26 @@ namespace CTRL_UI
                 Telefono = telefono,
                 Clave = clave,
                 ClaveEncriptada = false,
-                Activo = true
+                Activo = activo
             }, _usuarioAdmin.Id);
         }
 
-        public void ActualizarUsuario(UsuarioBE usuario)
+        public void ActualizarUsuario(int usuarioId, string nombre, string telefono, string nuevaClave, bool activo)
         {
+            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
+            if (usuario == null)
+                throw new InvalidOperationException("Usuario no encontrado.");
+
+            usuario.Nombre = nombre;
+            usuario.Telefono = telefono;
+            usuario.Activo = activo;
+
+            if (!string.IsNullOrWhiteSpace(nuevaClave))
+            {
+                usuario.Clave = nuevaClave;
+                usuario.ClaveEncriptada = false;
+            }
+
             _usuarioBLL.ActualizarUsuario(usuario, _usuarioAdmin.Id);
         }
 

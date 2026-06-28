@@ -184,6 +184,7 @@ namespace UI
             dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
+            dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgv.Font = RestFlowTheme.ControlFont;
             dgv.DefaultCellStyle.Font = RestFlowTheme.ControlFont;
             dgv.RowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;

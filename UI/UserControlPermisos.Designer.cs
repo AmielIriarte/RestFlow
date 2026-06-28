@@ -106,8 +106,10 @@ namespace UI
             this.textBoxIdUsuario.Location = new System.Drawing.Point(97, 22);
             this.textBoxIdUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxIdUsuario.Name = "textBoxIdUsuario";
+            this.textBoxIdUsuario.ReadOnly = true;
             this.textBoxIdUsuario.Size = new System.Drawing.Size(55, 23);
             this.textBoxIdUsuario.TabIndex = 0;
+            this.textBoxIdUsuario.TabStop = false;
             // 
             // label1
             // 
@@ -172,6 +174,7 @@ namespace UI
             this.textBoxClaveUsuario.Name = "textBoxClaveUsuario";
             this.textBoxClaveUsuario.Size = new System.Drawing.Size(162, 23);
             this.textBoxClaveUsuario.TabIndex = 4;
+            this.textBoxClaveUsuario.UseSystemPasswordChar = true;
             // 
             // groupBox1
             // 

@@ -13,6 +13,7 @@ namespace BLL
     /// </summary>
     public class UsuarioBLL
     {
+        private const string NombreAdministradorBase = "admin";
         private readonly UsuarioMPP _usuarioMPP;
         private readonly PermisoMPP _permisoMPP;
         private readonly BitacoraBLL _bitacoraBLL;
@@ -81,9 +82,17 @@ namespace BLL
         /// </summary>
         public void CrearUsuario(UsuarioBE usuario, int usuarioAdmin)
         {
-            if (string.IsNullOrEmpty(usuario.Nombre) || string.IsNullOrEmpty(usuario.Clave))
-                throw new InvalidOperationException("El nombre y la contrase�a son requeridos.");
+            if (usuario == null)
+                throw new InvalidOperationException("El usuario es invalido.");
 
+            NormalizarDatosUsuario(usuario);
+
+            if (string.IsNullOrWhiteSpace(usuario.Nombre) || string.IsNullOrWhiteSpace(usuario.Clave))
+                throw new InvalidOperationException("El nombre y la contrasena son requeridos.");
+
+            ValidarNombreDisponible(usuario.Nombre);
+
+            usuario.ClaveEncriptada = false;
             usuario.EncriptarClave();
             _usuarioMPP.Crear(usuario);
             _bitacoraBLL.RegistrarAlta(usuarioAdmin, "Usuario", $"{usuario.Nombre}");
@@ -94,10 +103,28 @@ namespace BLL
         /// </summary>
         public void ActualizarUsuario(UsuarioBE usuario, int usuarioAdmin)
         {
-            if (usuario.ClaveEncriptada == false && !string.IsNullOrEmpty(usuario.Clave))
+            if (usuario == null)
+                throw new InvalidOperationException("El usuario es invalido.");
+
+            var usuarioActual = _usuarioMPP.ObtenerPorId(usuario.Id);
+            if (usuarioActual == null)
+                throw new InvalidOperationException("Usuario no encontrado.");
+
+            NormalizarDatosUsuario(usuario);
+
+            if (string.IsNullOrWhiteSpace(usuario.Nombre))
+                throw new InvalidOperationException("El nombre es requerido.");
+
+            ValidarNombreDisponible(usuario.Nombre, usuario.Id);
+            ValidarUsuarioProtegido(usuarioActual, usuario.Nombre, usuario.Activo, usuarioAdmin);
+
+            if (string.IsNullOrWhiteSpace(usuario.Clave))
             {
-                usuario.EncriptarClave();
+                usuario.Clave = usuarioActual.Clave;
+                usuario.ClaveEncriptada = usuarioActual.ClaveEncriptada;
             }
+            else if (!usuario.ClaveEncriptada)
+                usuario.EncriptarClave();
 
             _usuarioMPP.Actualizar(usuario);
             _bitacoraBLL.RegistrarModificacion(usuarioAdmin, "Usuario", $"{usuario.Nombre}");
@@ -109,12 +136,56 @@ namespace BLL
         public void DesactivarUsuario(int usuarioId, int usuarioAdmin)
         {
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
-            if (usuario != null)
-            {
-                usuario.Activo = false;
-                _usuarioMPP.Actualizar(usuario);
-                _bitacoraBLL.RegistrarBaja(usuarioAdmin, "Usuario", $"{usuario.Nombre}");
-            }
+            if (usuario == null)
+                throw new InvalidOperationException("Usuario no encontrado.");
+
+            ValidarUsuarioProtegido(usuario, usuario.Nombre, false, usuarioAdmin);
+
+            if (!usuario.Activo)
+                throw new InvalidOperationException("El usuario ya se encuentra desactivado.");
+
+            usuario.Activo = false;
+            _usuarioMPP.Actualizar(usuario);
+            _bitacoraBLL.RegistrarBaja(usuarioAdmin, "Usuario", $"{usuario.Nombre}");
+        }
+
+        private void ValidarNombreDisponible(string nombre, int usuarioIdExcluido = 0)
+        {
+            var existe = _usuarioMPP.ObtenerTodos().Any(u =>
+                u.Id != usuarioIdExcluido
+                && string.Equals(u.Nombre, nombre, StringComparison.OrdinalIgnoreCase));
+
+            if (existe)
+                throw new InvalidOperationException("Ya existe un usuario con ese nombre.");
+        }
+
+        private static void NormalizarDatosUsuario(UsuarioBE usuario)
+        {
+            usuario.Nombre = usuario.Nombre?.Trim();
+            usuario.Telefono = usuario.Telefono?.Trim();
+            usuario.Permisos = usuario.Permisos ?? new List<PermisoComponent>();
+        }
+
+        private static void ValidarUsuarioProtegido(
+            UsuarioBE usuarioActual,
+            string nombreNuevo,
+            bool activo,
+            int usuarioAdmin)
+        {
+            var esAdministradorBase = string.Equals(
+                usuarioActual.Nombre,
+                NombreAdministradorBase,
+                StringComparison.OrdinalIgnoreCase);
+
+            if (esAdministradorBase
+                && !string.Equals(nombreNuevo, NombreAdministradorBase, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("El nombre del administrador base no puede modificarse.");
+
+            if (!activo && esAdministradorBase)
+                throw new InvalidOperationException("El administrador base no puede desactivarse.");
+
+            if (!activo && usuarioActual.Id == usuarioAdmin)
+                throw new InvalidOperationException("No puedes desactivar el usuario con el que iniciaste sesion.");
         }
 
         /// <summary>

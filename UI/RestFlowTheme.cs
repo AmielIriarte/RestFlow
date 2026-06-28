@@ -11,16 +11,19 @@ namespace UI
     {
         public static readonly MaterialSkinManager.Themes Theme = MaterialSkinManager.Themes.LIGHT;
 
+        public static readonly Color PrimaryColor = Color.FromArgb(55, 71, 79);
+        public static readonly Color PrimaryDarkColor = Color.FromArgb(38, 50, 56);
+        public static readonly Color PrimaryLightColor = Color.FromArgb(96, 125, 139);
+
         public static ColorScheme ColorScheme => new ColorScheme(
-            Primary.BlueGrey800,
-            Primary.BlueGrey900,
-            Primary.BlueGrey500,
-            Accent.Teal200,
-            TextShade.WHITE
-        );
+            PrimaryColor,
+            PrimaryDarkColor,
+            PrimaryLightColor,
+            PrimaryColor,
+            TextShade.WHITE);
 
         public static readonly Color FormBackColor = Color.FromArgb(245, 247, 250);
-        public static readonly Color GridHeaderBackColor = Color.FromArgb(38, 50, 56);
+        public static readonly Color GridHeaderBackColor = PrimaryDarkColor;
         public static readonly Color GridSelectionBackColor = Color.FromArgb(214, 237, 240);
         public static readonly Color TextColor = Color.FromArgb(33, 33, 33);
         public static readonly Color MutedTextColor = Color.FromArgb(96, 125, 139);

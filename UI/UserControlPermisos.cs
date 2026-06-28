@@ -25,6 +25,7 @@ namespace UI
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
             InitializeComponent();
+            textBoxClaveUsuario.UseSystemPasswordChar = true;
 
             if (!ValidarAccesoAdmin())
                 return;
@@ -68,7 +69,8 @@ namespace UI
 
             foreach (var usuario in usuarios.OrderBy(u => u.Nombre))
             {
-                var nodo = treeViewUsuarios.Nodes.Add($"{usuario.Nombre} (ID:{usuario.Id})");
+                var estado = usuario.Activo ? string.Empty : " - Inactivo";
+                var nodo = treeViewUsuarios.Nodes.Add($"{usuario.Nombre} (ID:{usuario.Id}){estado}");
                 nodo.Tag = usuario;
             }
         }
@@ -132,9 +134,16 @@ namespace UI
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
             textBox1.Text = _usuarioSeleccionado.Telefono;
-            textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "��������" : _usuarioSeleccionado.Clave;
+            textBoxClaveUsuario.Clear();
+            textBoxClaveUsuario.UseSystemPasswordChar = true;
             checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
             checkBoxEnriptarDesencriptar.Checked = false;
+
+            var esAdministradorBase = string.Equals(_usuarioSeleccionado.Nombre, "admin", StringComparison.OrdinalIgnoreCase);
+            var esUsuarioActual = _usuarioSeleccionado.Id == _usuarioAdmin.Id;
+            textBoxNombreUsuario.ReadOnly = esAdministradorBase;
+            checkBoxDeshabilitar.Enabled = !esAdministradorBase && !esUsuarioActual;
+            btnEliminarUsuario.Enabled = _usuarioSeleccionado.Activo && !esAdministradorBase && !esUsuarioActual;
 
             CargarRolesPermisosDelUsuario();
         }
@@ -150,7 +159,30 @@ namespace UI
         // ======================== Usuarios ========================
         private void btnAgregarUsuario_Click(object sender, EventArgs e)
         {
-            
+            try
+            {
+                if (_usuarioSeleccionado != null)
+                {
+                    MsgWarning("Aviso", "Limpia los campos antes de agregar un usuario nuevo.");
+                    return;
+                }
+
+                if (!ValidarCamposUsuario(true))
+                    return;
+
+                _ctrlPermisos.CrearUsuario(
+                    textBoxNombreUsuario.Text,
+                    textBox1.Text,
+                    textBoxClaveUsuario.Text,
+                    !checkBoxDeshabilitar.Checked);
+
+                MsgInfo("Exito", "Usuario agregado correctamente.");
+                CargarDatos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", $"Error al agregar usuario: {ex.Message}");
+            }
         }
 
         private void btnModificarUsuario_Click(object sender, EventArgs e)
@@ -163,22 +195,18 @@ namespace UI
                     return;
                 }
 
-                _usuarioSeleccionado.Nombre = textBoxNombreUsuario.Text;
-                _usuarioSeleccionado.Telefono = textBox1.Text;
-                _usuarioSeleccionado.Activo = !checkBoxDeshabilitar.Checked;
+                if (!ValidarCamposUsuario(false))
+                    return;
 
-                // Si la contrase�a cambi�
-                if (!checkBoxEnriptarDesencriptar.Checked && textBoxClaveUsuario.Text != "��������")
-                {
-                    _usuarioSeleccionado.Clave = textBoxClaveUsuario.Text;
-                    _usuarioSeleccionado.ClaveEncriptada = false;
-                    _usuarioSeleccionado.EncriptarClave();
-                }
+                _ctrlPermisos.ActualizarUsuario(
+                    _usuarioSeleccionado.Id,
+                    textBoxNombreUsuario.Text,
+                    textBox1.Text,
+                    textBoxClaveUsuario.Text,
+                    !checkBoxDeshabilitar.Checked);
 
-                _ctrlPermisos.ActualizarUsuario(_usuarioSeleccionado);
-                MsgInfo("�xito", "Usuario modificado correctamente.");
+                MsgInfo("Exito", "Usuario modificado correctamente.");
                 CargarDatos();
-                LimpiarCampos();
             }
             catch (Exception ex)
             {
@@ -197,21 +225,39 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"�Desactivas el usuario '{_usuarioSeleccionado.Nombre}'?\nEsta es una baja l�gica.",
+                    $"Desactivar el usuario '{_usuarioSeleccionado.Nombre}'?\nEsta es una baja logica.",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.DesactivarUsuario(_usuarioSeleccionado.Id);
-                    MsgInfo("�xito", "Usuario desactivado correctamente.");
+                    MsgInfo("Exito", "Usuario desactivado correctamente.");
                     CargarDatos();
-                    LimpiarCampos();
                 }
             }
             catch (Exception ex)
             {
                 MsgError("Error", $"Error al eliminar usuario: {ex.Message}");
             }
+        }
+
+        private bool ValidarCamposUsuario(bool requiereClave)
+        {
+            if (string.IsNullOrWhiteSpace(textBoxNombreUsuario.Text))
+            {
+                MsgWarning("Validacion", "Ingresa el nombre del usuario.");
+                textBoxNombreUsuario.Focus();
+                return false;
+            }
+
+            if (requiereClave && string.IsNullOrWhiteSpace(textBoxClaveUsuario.Text))
+            {
+                MsgWarning("Validacion", "Ingresa una contrasena.");
+                textBoxClaveUsuario.Focus();
+                return false;
+            }
+
+            return true;
         }
 
         // ======================== Roles ========================
@@ -486,12 +532,20 @@ namespace UI
         // ======================== Opciones ========================
         private void LimpiarCampos()
         {
+            _usuarioSeleccionado = null;
+            _rolSeleccionado = null;
+            _permisoSeleccionado = null;
+
             textBoxIdUsuario.Clear();
             textBoxNombreUsuario.Clear();
             textBoxClaveUsuario.Clear();
+            textBoxClaveUsuario.UseSystemPasswordChar = true;
             textBox1.Clear();
             checkBoxDeshabilitar.Checked = false;
             checkBoxEnriptarDesencriptar.Checked = false;
+            textBoxNombreUsuario.ReadOnly = false;
+            checkBoxDeshabilitar.Enabled = true;
+            btnEliminarUsuario.Enabled = true;
 
             textBoxIdRol.Clear();
             textBoxNombreRol.Clear();
@@ -502,9 +556,6 @@ namespace UI
             treeViewPermisosPorRol.Nodes.Clear();
             treeViewRolesPermisosUsuario.Nodes.Clear();
 
-            _usuarioSeleccionado = null;
-            _rolSeleccionado = null;
-            _permisoSeleccionado = null;
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
@@ -521,27 +572,21 @@ namespace UI
         {
             try
             {
-                if (_usuarioSeleccionado == null)
-                {
-                    checkBoxEnriptarDesencriptar.Checked = false;
-                    MsgWarning("Aviso", "Selecciona un usuario primero.");
-                    return;
-                }
-
-                if (checkBoxEnriptarDesencriptar.Checked)
+                if (checkBoxEnriptarDesencriptar.Checked
+                    && _usuarioSeleccionado != null
+                    && string.IsNullOrEmpty(textBoxClaveUsuario.Text))
                 {
                     var claveDesencriptada = _ctrlPermisos.ObtenerClaveDesencriptada(_usuarioSeleccionado.Id);
                     textBoxClaveUsuario.Text = claveDesencriptada;
                 }
-                else
-                {
-                    textBoxClaveUsuario.Text = _usuarioSeleccionado.ClaveEncriptada ? "��������" : _usuarioSeleccionado.Clave;
-                }
+
+                textBoxClaveUsuario.UseSystemPasswordChar = !checkBoxEnriptarDesencriptar.Checked;
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al mostrar contrase�a: {ex.Message}");
+                MsgError("Error", $"Error al mostrar contrasena: {ex.Message}");
                 checkBoxEnriptarDesencriptar.Checked = false;
+                textBoxClaveUsuario.UseSystemPasswordChar = true;
             }
         }
 

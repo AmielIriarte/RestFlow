@@ -211,6 +211,7 @@ namespace UI
             dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
+            dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgv.ColumnHeadersHeight = 40;
             dgv.DefaultCellStyle.ForeColor = RestFlowTheme.TextColor;
             dgv.DefaultCellStyle.SelectionBackColor = RestFlowTheme.GridSelectionBackColor;
