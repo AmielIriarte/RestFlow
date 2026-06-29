@@ -24,7 +24,7 @@ namespace UI
         private readonly Chart chartClientes = new Chart();
         private readonly Chart chartProductosMas = new Chart();
         private readonly Chart chartProveedores = new Chart();
-        private readonly Chart chartFacturasEstado = new Chart();
+        private readonly Chart chartCategorias = new Chart();
         private readonly Chart chartClientesHorario = new Chart();
         private readonly MaterialLabel lblRango = new MaterialLabel();
         private readonly MaterialLabel lblDesde = new MaterialLabel();
@@ -43,17 +43,20 @@ namespace UI
         private readonly MaterialComboBox comboLimite = new MaterialComboBox();
         private readonly TabControl tabsDetalle = new TabControl();
         private readonly TabPage tabFinanzas = new TabPage("Finanzas");
-        private readonly TabPage tabVentasDetalle = new TabPage("Ventas y clientes");
+        private readonly TabPage tabVentasDetalle = new TabPage("Ventas / Clientes");
         private readonly TabPage tabOperacion = new TabPage("Operacion");
-        private readonly TabPage tabAbastecimiento = new TabPage("Abastecimiento");
+        private readonly TabPage tabStock = new TabPage("Stock");
+        private readonly TabPage tabRentabilidad = new TabPage("Rentabilidad");
         private readonly DataGridView gridProductos = new DataGridView();
         private readonly DataGridView gridClientesDetalle = new DataGridView();
         private readonly DataGridView gridPagosMetodo = new DataGridView();
         private readonly DataGridView gridHorarios = new DataGridView();
+        private readonly DataGridView gridRentabilidad = new DataGridView();
         private readonly MaterialLabel lblProductosTitulo = new MaterialLabel();
         private readonly MaterialLabel lblClientesDetalleTitulo = new MaterialLabel();
         private readonly MaterialLabel lblPagosMetodoTitulo = new MaterialLabel();
         private readonly MaterialLabel lblHorariosTitulo = new MaterialLabel();
+        private readonly MaterialLabel lblRentabilidadTitulo = new MaterialLabel();
         private bool _dashboardConfigurado;
 
         public UserControlReportes(UsuarioBE usuario)
@@ -195,18 +198,20 @@ namespace UI
             tabDashboard.AutoScroll = true;
             tabDetalle.BackColor = RestFlowTheme.FormBackColor;
             tabsDetalle.Dock = DockStyle.Fill;
-            tabsDetalle.TabPages.AddRange(new[] { tabFinanzas, tabVentasDetalle, tabOperacion, tabAbastecimiento });
+            tabsDetalle.TabPages.AddRange(new[] { tabFinanzas, tabVentasDetalle, tabRentabilidad, tabOperacion, tabStock });
             tabDetalle.Controls.Add(tabsDetalle);
 
             ConfigurarPaginaDetalle(tabFinanzas, lblFacturacionTitulo, gridFacturacion, lblPagosMetodoTitulo, gridPagosMetodo);
             ConfigurarPaginaDetalle(tabVentasDetalle, lblProductosTitulo, gridProductos, lblClientesDetalleTitulo, gridClientesDetalle);
+            ConfigurarPaginaUnica(tabRentabilidad, lblRentabilidadTitulo, gridRentabilidad);
             ConfigurarPaginaDetalle(tabOperacion, lblPedidosTitulo, gridPedidos, lblHorariosTitulo, gridHorarios);
-            ConfigurarPaginaDetalle(tabAbastecimiento, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
+            ConfigurarPaginaDetalle(tabStock, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
 
             lblFacturacionTitulo.Text = "Facturacion detallada";
             lblPagosMetodoTitulo.Text = "Cobros por medio de pago";
             lblProductosTitulo.Text = "Productos vendidos";
             lblClientesDetalleTitulo.Text = "Comportamiento de clientes";
+            lblRentabilidadTitulo.Text = "Margen estimado según ventas, recetas y costos actuales";
             lblPedidosTitulo.Text = "Pedidos por estado";
             lblHorariosTitulo.Text = "Actividad por horario";
             lblStockTitulo.Text = "Estado valorizado del stock";
@@ -229,20 +234,28 @@ namespace UI
             pagina.Controls.Add(gridInferior);
         }
 
+        private static void ConfigurarPaginaUnica(TabPage pagina, MaterialLabel titulo, DataGridView grid)
+        {
+            pagina.BackColor = RestFlowTheme.FormBackColor;
+            titulo.AutoSize = true;
+            pagina.Controls.Add(titulo);
+            pagina.Controls.Add(grid);
+        }
+
         private void ConfigurarCharts()
         {
             ConfigurarChart(chartVentas, "Ventas valorizadas", SeriesChartType.Column);
             ConfigurarChart(chartClientes, "Clientes que mas compraron", SeriesChartType.Pie);
             ConfigurarChart(chartProductosMas, "Productos mas vendidos", SeriesChartType.Bar);
             ConfigurarChart(chartProveedores, "Compras por proveedor", SeriesChartType.Column);
-            ConfigurarChart(chartFacturasEstado, "Facturas por estado", SeriesChartType.Pie);
+            ConfigurarChart(chartCategorias, "Distribución de ventas por categoría", SeriesChartType.Pie);
             ConfigurarChart(chartClientesHorario, "Clientes por horario", SeriesChartType.Column);
 
             tabDashboard.Controls.Add(chartVentas);
             tabDashboard.Controls.Add(chartClientes);
             tabDashboard.Controls.Add(chartProductosMas);
             tabDashboard.Controls.Add(chartProveedores);
-            tabDashboard.Controls.Add(chartFacturasEstado);
+            tabDashboard.Controls.Add(chartCategorias);
             tabDashboard.Controls.Add(chartClientesHorario);
         }
 
@@ -321,7 +334,7 @@ namespace UI
             chartVentas.SetBounds(margen, margen, anchoColumna, altoChart);
             chartClientes.SetBounds(segundaColumnaX, margen, anchoColumna, altoChart);
             chartProveedores.SetBounds(margen, segundaFilaY, anchoColumna, altoChart);
-            chartFacturasEstado.SetBounds(segundaColumnaX, segundaFilaY, anchoColumna, altoChart);
+            chartCategorias.SetBounds(segundaColumnaX, segundaFilaY, anchoColumna, altoChart);
             chartProductosMas.SetBounds(margen, terceraFilaY, anchoCompleto, altoGrande);
             chartClientesHorario.SetBounds(margen, cuartaFilaY, anchoCompleto, altoChart);
             tabDashboard.AutoScrollMinSize = new Size(0, cuartaFilaY + altoChart + margen);
@@ -331,8 +344,9 @@ namespace UI
         {
             AjustarPaginaDetalle(tabFinanzas, lblFacturacionTitulo, gridFacturacion, lblPagosMetodoTitulo, gridPagosMetodo);
             AjustarPaginaDetalle(tabVentasDetalle, lblProductosTitulo, gridProductos, lblClientesDetalleTitulo, gridClientesDetalle);
+            AjustarPaginaUnica(tabRentabilidad, lblRentabilidadTitulo, gridRentabilidad);
             AjustarPaginaDetalle(tabOperacion, lblPedidosTitulo, gridPedidos, lblHorariosTitulo, gridHorarios);
-            AjustarPaginaDetalle(tabAbastecimiento, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
+            AjustarPaginaDetalle(tabStock, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
         }
 
         private static void AjustarPaginaDetalle(
@@ -355,6 +369,17 @@ namespace UI
             gridInferior.SetBounds(margen, segundoTituloY + espacioTitulo, ancho, altoGrid);
         }
 
+        private static void AjustarPaginaUnica(TabPage pagina, Control titulo, Control grid)
+        {
+            const int margen = 12;
+            const int espacioTitulo = 30;
+            var ancho = Math.Max(600, pagina.ClientSize.Width - (margen * 2));
+            var alto = Math.Max(220, pagina.ClientSize.Height - espacioTitulo - (margen * 2));
+
+            titulo.Location = new Point(margen, margen);
+            grid.SetBounds(margen, margen + espacioTitulo, ancho, alto);
+        }
+
         private void ConfigurarGrids()
         {
             ConfigurarGridFacturacion();
@@ -365,6 +390,8 @@ namespace UI
             ConfigurarGridClientes();
             ConfigurarGridPagosMetodo();
             ConfigurarGridHorarios();
+            ConfigurarGridRentabilidad();
+            AplicarEstiloGridsReportes();
         }
 
         private void CargarReportes()
@@ -386,6 +413,7 @@ namespace UI
                 gridClientesDetalle.DataSource = _controlador.ObtenerClientesDetalle(filtro);
                 gridPagosMetodo.DataSource = _controlador.ObtenerPagosPorMetodo(filtro);
                 gridHorarios.DataSource = _controlador.ObtenerActividadHoraria(filtro);
+                gridRentabilidad.DataSource = _controlador.ObtenerRentabilidadProductos(filtro);
             }
             catch (Exception ex)
             {
@@ -411,7 +439,7 @@ namespace UI
             CargarSerie(chartClientes, "Clientes", SeriesChartType.Pie, _controlador.ObtenerClientesTop(filtro), p => p.Valor);
             CargarSerie(chartProductosMas, "Cantidad", SeriesChartType.Bar, _controlador.ObtenerProductosMasVendidos(filtro), p => p.Cantidad);
             CargarSerie(chartProveedores, "Compras", SeriesChartType.Column, _controlador.ObtenerProveedoresTop(filtro), p => p.Valor);
-            CargarSerie(chartFacturasEstado, "Facturas", SeriesChartType.Pie, _controlador.ObtenerFacturasPorEstado(filtro), p => p.Cantidad);
+            CargarSerie(chartCategorias, "Ventas", SeriesChartType.Pie, _controlador.ObtenerVentasPorCategoria(filtro), p => p.Valor);
             CargarSerie(chartClientesHorario, "Clientes", SeriesChartType.Column, _controlador.ObtenerClientesPorHorario(filtro), p => p.Cantidad);
         }
 
@@ -538,6 +566,38 @@ namespace UI
             gridHorarios.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Items", DataPropertyName = "Columna4", Width = 90 });
             gridHorarios.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ventas", DataPropertyName = "Columna5", Width = 110 });
             gridHorarios.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ticket promedio", DataPropertyName = "Columna6", Width = 120 });
+        }
+
+        private void ConfigurarGridRentabilidad()
+        {
+            PrepararGrid(gridRentabilidad);
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Producto", DataPropertyName = "Columna1", Width = 220 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidades", DataPropertyName = "Columna2", Width = 90 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ingresos", DataPropertyName = "Columna3", Width = 110 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Costo unitario", DataPropertyName = "Columna4", Width = 120 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Costo total", DataPropertyName = "Columna5", Width = 110 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Margen", DataPropertyName = "Columna6", Width = 110 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "% margen", DataPropertyName = "Columna7", Width = 90 });
+            gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Columna8", Width = 130 });
+        }
+
+        private void AplicarEstiloGridsReportes()
+        {
+            foreach (var grid in ObtenerGridsReportes())
+                FormUtils.ConfigurarGrilla(grid);
+        }
+
+        private IEnumerable<DataGridView> ObtenerGridsReportes()
+        {
+            yield return gridFacturacion;
+            yield return gridPagosMetodo;
+            yield return gridProductos;
+            yield return gridClientesDetalle;
+            yield return gridRentabilidad;
+            yield return gridPedidos;
+            yield return gridHorarios;
+            yield return gridStock;
+            yield return gridCompras;
         }
 
         private static void PrepararGrid(DataGridView grid)

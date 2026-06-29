@@ -164,7 +164,7 @@ namespace UI
             datePicker.CalendarTitleForeColor = Color.White;
         }
 
-        private static void ConfigurarGrilla(DataGridView dgv)
+        internal static void ConfigurarGrilla(DataGridView dgv)
         {
             dgv.DataBindingComplete -= Dgv_DataBindingComplete; // Evito duplicados en memoria
             dgv.DataBindingComplete += Dgv_DataBindingComplete;
@@ -183,8 +183,12 @@ namespace UI
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = RestFlowTheme.GridHeaderBackColor;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
             dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgv.ColumnHeadersHeight = 40;
             dgv.Font = RestFlowTheme.ControlFont;
             dgv.DefaultCellStyle.Font = RestFlowTheme.ControlFont;
             dgv.RowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
@@ -200,6 +204,12 @@ namespace UI
                 columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
                 columna.MinimumWidth = 60;
                 columna.Resizable = DataGridViewTriState.True;
+                columna.HeaderCell.Style.BackColor = RestFlowTheme.GridHeaderBackColor;
+                columna.HeaderCell.Style.ForeColor = Color.White;
+                columna.HeaderCell.Style.SelectionBackColor = RestFlowTheme.GridHeaderBackColor;
+                columna.HeaderCell.Style.SelectionForeColor = Color.White;
+                columna.HeaderCell.Style.Font = RestFlowTheme.GridHeaderFont;
+                columna.HeaderCell.Style.WrapMode = DataGridViewTriState.False;
             }
 
             AjustarColumnasAlContenido(dgv);

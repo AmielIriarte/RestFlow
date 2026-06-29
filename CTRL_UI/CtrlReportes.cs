@@ -13,6 +13,8 @@ namespace CTRL_UI
         private readonly PedidoBLL _pedidoBLL;
         private readonly InsumoBLL _insumoBLL;
         private readonly OrdenCompraBLL _ordenCompraBLL;
+        private readonly RecetaBLL _recetaBLL;
+        private readonly ItemMenuBLL _itemMenuBLL;
 
         public CtrlReportes()
         {
@@ -20,6 +22,8 @@ namespace CTRL_UI
             _pedidoBLL = new PedidoBLL();
             _insumoBLL = new InsumoBLL();
             _ordenCompraBLL = new OrdenCompraBLL();
+            _recetaBLL = new RecetaBLL();
+            _itemMenuBLL = new ItemMenuBLL();
         }
 
         public ReporteResumenDTO ObtenerResumen()
@@ -202,6 +206,63 @@ namespace CTRL_UI
                 .ToList();
         }
 
+        public List<ReporteFilaDTO> ObtenerRentabilidadProductos(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var productos = ObtenerProductosVendidos(filtro);
+            var items = _itemMenuBLL.ObtenerTodos();
+            var recetas = _recetaBLL.ObtenerTodas();
+            var insumos = _insumoBLL.ObtenerTodos().ToDictionary(i => i.Id);
+
+            var rentabilidades = productos.Select(producto =>
+            {
+                var item = items.FirstOrDefault(i => CoincideNombre(i.Nombre, producto.Etiqueta));
+                var receta = recetas.FirstOrDefault(r => item?.Id > 0 && r.ItemMenu?.Id == item.Id)
+                    ?? recetas.FirstOrDefault(r => CoincideNombre(r.NombreItem, producto.Etiqueta));
+                var tieneCosto = receta?.Detalles?.Any() == true;
+                var costoUnitario = tieneCosto
+                    ? receta.Detalles.Sum(d =>
+                    {
+                        var insumo = d.Insumo != null && insumos.TryGetValue(d.Insumo.Id, out var actual)
+                            ? actual
+                            : d.Insumo;
+                        return (decimal)(insumo?.PrecioUnitario ?? 0) * d.Cantidad;
+                    })
+                    : 0;
+                var costoTotal = costoUnitario * producto.Cantidad;
+                var margen = producto.Valor - costoTotal;
+                var porcentaje = producto.Valor > 0 ? margen * 100 / producto.Valor : 0;
+
+                return new RentabilidadProductoDTO
+                {
+                    Producto = producto.Etiqueta,
+                    Unidades = producto.Cantidad,
+                    Ingresos = producto.Valor,
+                    TieneCosto = tieneCosto,
+                    CostoUnitario = costoUnitario,
+                    CostoTotal = costoTotal,
+                    Margen = margen,
+                    PorcentajeMargen = porcentaje
+                };
+            });
+
+            rentabilidades = OrdenarRentabilidad(rentabilidades, filtro.Orden);
+            if (filtro.Limite != int.MaxValue)
+                rentabilidades = rentabilidades.Take(filtro.Limite);
+
+            return rentabilidades.Select(r => new ReporteFilaDTO
+            {
+                Columna1 = r.Producto,
+                Columna2 = r.Unidades.ToString(),
+                Columna3 = r.Ingresos.ToString("N2"),
+                Columna4 = r.TieneCosto ? r.CostoUnitario.ToString("N2") : "N/D",
+                Columna5 = r.TieneCosto ? r.CostoTotal.ToString("N2") : "N/D",
+                Columna6 = r.TieneCosto ? r.Margen.ToString("N2") : "N/D",
+                Columna7 = r.TieneCosto ? r.PorcentajeMargen.ToString("N2") + "%" : "N/D",
+                Columna8 = ObtenerEstadoMargen(r)
+            }).ToList();
+        }
+
         public List<ReporteFilaDTO> ObtenerClientesDetalle(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
@@ -362,6 +423,7 @@ namespace CTRL_UI
             filas.AddRange(ObtenerCompras(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7 }));
 
             AgregarSeccion(filas, "Productos vendidos", new[] { "Producto", "Unidades", "Ingresos", "Precio promedio", "% ventas" }, ObtenerProductosVendidosDetalle(filtro));
+            AgregarSeccion(filas, "Rentabilidad estimada", new[] { "Producto", "Unidades", "Ingresos", "Costo unitario", "Costo total", "Margen", "% margen", "Estado" }, ObtenerRentabilidadProductos(filtro));
             AgregarSeccion(filas, "Clientes", new[] { "Cliente", "Facturas", "Comprado", "Cobrado", "Pendiente", "Ticket promedio", "Ultima compra", "Contacto" }, ObtenerClientesDetalle(filtro));
             AgregarSeccion(filas, "Cobros por medio", new[] { "Medio", "Operaciones", "Cobrado", "Promedio", "% cobros", "Ultimo pago" }, ObtenerPagosPorMetodo(filtro));
             AgregarSeccion(filas, "Actividad horaria", new[] { "Horario", "Clientes", "Pedidos", "Items", "Ventas", "Ticket promedio" }, ObtenerActividadHoraria(filtro));
@@ -477,6 +539,26 @@ namespace CTRL_UI
                 }), filtro.Orden).ToList();
         }
 
+        public List<DashboardPuntoDTO> ObtenerVentasPorCategoria(ReporteFiltroDTO filtro)
+        {
+            filtro = NormalizarFiltro(filtro);
+            var items = _itemMenuBLL.ObtenerTodos();
+            var puntos = ObtenerProductosVendidos(filtro)
+                .GroupBy(producto =>
+                {
+                    var item = items.FirstOrDefault(i => CoincideNombre(i.Nombre, producto.Etiqueta));
+                    return string.IsNullOrWhiteSpace(item?.Tipo) ? "Sin categoría" : item.Tipo;
+                })
+                .Select(grupo => new DashboardPuntoDTO
+                {
+                    Etiqueta = grupo.Key,
+                    Valor = grupo.Sum(p => p.Valor),
+                    Cantidad = grupo.Sum(p => p.Cantidad)
+                });
+
+            return OrdenarPuntos(puntos, filtro.Orden).ToList();
+        }
+
         public List<DashboardPuntoDTO> ObtenerClientesPorHorario(DateTime desde, DateTime hasta)
         {
             return ObtenerClientesPorHorario(CrearFiltro(desde, hasta));
@@ -576,6 +658,44 @@ namespace CTRL_UI
             return pedido.Cliente.Id > 0
                 ? pedido.Cliente.Id.ToString()
                 : pedido.Cliente.Nombre;
+        }
+
+        private static bool CoincideNombre(string primero, string segundo)
+        {
+            if (string.IsNullOrWhiteSpace(primero) || string.IsNullOrWhiteSpace(segundo))
+                return false;
+
+            return string.Equals(primero, segundo, StringComparison.OrdinalIgnoreCase)
+                || primero.IndexOf(segundo, StringComparison.OrdinalIgnoreCase) >= 0
+                || segundo.IndexOf(primero, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static IEnumerable<RentabilidadProductoDTO> OrdenarRentabilidad(
+            IEnumerable<RentabilidadProductoDTO> rentabilidades,
+            ReporteOrden orden)
+        {
+            switch (orden)
+            {
+                case ReporteOrden.MenorAMayor:
+                    return rentabilidades.OrderByDescending(r => r.TieneCosto).ThenBy(r => r.Margen);
+                case ReporteOrden.AlfabeticoAZ:
+                    return rentabilidades.OrderBy(r => r.Producto);
+                case ReporteOrden.AlfabeticoZA:
+                    return rentabilidades.OrderByDescending(r => r.Producto);
+                default:
+                    return rentabilidades.OrderByDescending(r => r.TieneCosto).ThenByDescending(r => r.Margen);
+            }
+        }
+
+        private static string ObtenerEstadoMargen(RentabilidadProductoDTO rentabilidad)
+        {
+            if (!rentabilidad.TieneCosto)
+                return "Sin receta/costo";
+            if (rentabilidad.PorcentajeMargen < 0)
+                return "Margen negativo";
+            if (rentabilidad.PorcentajeMargen < 25)
+                return "Margen bajo";
+            return "Saludable";
         }
 
         private List<FacturaBE> ObtenerFacturasFiltradas(ReporteFiltroDTO filtro)
@@ -764,6 +884,18 @@ namespace CTRL_UI
             var hastaNormalizado = hasta == DateTime.MaxValue ? DateTime.MaxValue : hasta.Date.AddDays(1).AddTicks(-1);
 
             return fecha >= desdeNormalizado && fecha <= hastaNormalizado;
+        }
+
+        private class RentabilidadProductoDTO
+        {
+            public string Producto { get; set; }
+            public int Unidades { get; set; }
+            public decimal Ingresos { get; set; }
+            public bool TieneCosto { get; set; }
+            public decimal CostoUnitario { get; set; }
+            public decimal CostoTotal { get; set; }
+            public decimal Margen { get; set; }
+            public decimal PorcentajeMargen { get; set; }
         }
     }
 
