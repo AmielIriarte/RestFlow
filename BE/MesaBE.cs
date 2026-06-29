@@ -1,4 +1,4 @@
-﻿using Services;
+using Services;
 
 namespace BE
 {
@@ -16,7 +16,7 @@ namespace BE
             Capacidad = int.Parse(pO[2].ToString());
             Estado = pO[3].ToString();
         }
-        public MesaBE(int pId, int pNro, int pCapacidad, string pEstado, BEMozo pMozo)
+        public MesaBE(int pId, int pNro, int pCapacidad, string pEstado, MozoBE pMozo)
         {
             Id = pId;
             NroMesa = pNro;
@@ -28,6 +28,6 @@ namespace BE
         public int NroMesa { get; set; }
         public int Capacidad { get; set; }
         public string Estado { get; set; }
-        public BEMozo Mozo { get; set; }
+        public MozoBE Mozo { get; set; }
     }
 }

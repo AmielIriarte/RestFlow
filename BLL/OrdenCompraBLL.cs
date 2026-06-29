@@ -49,7 +49,7 @@ namespace BLL
             if (orden.Estado != OrdenCompraBE.EstadoPendiente)
                 throw new InvalidOperationException("Solo se pueden recibir órdenes pendientes.");
 
-            foreach (var detalle in orden.Detalles ?? new List<BEDetalleOrdenCompra>())
+            foreach (var detalle in orden.Detalles ?? new List<DetalleOrdenCompraBE>())
             {
                 if (detalle.Insumo == null)
                     continue;

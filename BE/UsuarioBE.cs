@@ -125,57 +125,41 @@ namespace BE
         }
     }
 
-    public class BEProveedor : PersonaBE
+    public class RecepcionistaBE : UsuarioBE
     {
-        public BEProveedor() : base() { }
-        public BEProveedor(object[] pO) : base(pO)
-        {
-            Email = pO[4].ToString();
-        }
-        public BEProveedor(int pId, string pNombre, string pTelefono, string pEmail) : base(pId, pNombre, pTelefono)
-        {
-            Email = pEmail;
-        }
-
-        public string Email { get; set; }
-        public List<OrdenCompraBE> OrdenesCompra { get; set; } = [];
-    }
-
-    public class BERecepcionista : UsuarioBE
-    {
-        public BERecepcionista() : base() { }
-        public BERecepcionista(object[] pO) : base(pO) { }
-        public BERecepcionista(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
+        public RecepcionistaBE() : base() { }
+        public RecepcionistaBE(object[] pO) : base(pO) { }
+        public RecepcionistaBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<ReservaBE> Reservas { get; set; } = [];
     }
-    public class BEMozo : UsuarioBE
+    public class MozoBE : UsuarioBE
     {
-        public BEMozo() : base() { }
-        public BEMozo(object[] pO) : base(pO) { }
-        public BEMozo(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
+        public MozoBE() : base() { }
+        public MozoBE(object[] pO) : base(pO) { }
+        public MozoBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<MesaBE> Mesas { get; set; } = [];
         public List<PedidoBE> Pedidos { get; set; } = [];
 
     }
-    public class BECajero : UsuarioBE
+    public class CajeroBE : UsuarioBE
     {
-        public BECajero() : base() { }
-        public BECajero(object[] pO) : base(pO) { }
-        public BECajero(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
+        public CajeroBE() : base() { }
+        public CajeroBE(object[] pO) : base(pO) { }
+        public CajeroBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<FacturaBE> Facturas { get; set; } = [];
     }
-    public class BECocinero : UsuarioBE
+    public class CocineroBE : UsuarioBE
     {
-        public BECocinero() : base() { }
-        public BECocinero(object[] pO) : base(pO) { }
-        public BECocinero(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
+        public CocineroBE() : base() { }
+        public CocineroBE(object[] pO) : base(pO) { }
+        public CocineroBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<PedidoBE> Pedidos { get; set; } = [];
     }
-    public class BEAdministrador : UsuarioBE
+    public class AdministradorBE : UsuarioBE
     {
-        public BEAdministrador() : base() { }
-        public BEAdministrador(object[] pO) : base(pO) { }
-        public BEAdministrador(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
+        public AdministradorBE() : base() { }
+        public AdministradorBE(object[] pO) : base(pO) { }
+        public AdministradorBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
     }
 }
 

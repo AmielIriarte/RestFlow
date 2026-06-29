@@ -16,24 +16,24 @@ namespace BLL
             _bitacoraBLL = new BitacoraBLL();
         }
 
-        public List<BEProveedor> ObtenerTodos()
+        public List<ProveedorBE> ObtenerTodos()
         {
             return _proveedorMPP.ObtenerTodos();
         }
 
-        public BEProveedor ObtenerPorId(int proveedorId)
+        public ProveedorBE ObtenerPorId(int proveedorId)
         {
             return _proveedorMPP.ObtenerPorId(proveedorId);
         }
 
-        public void Crear(BEProveedor proveedor, int usuarioId)
+        public void Crear(ProveedorBE proveedor, int usuarioId)
         {
             Validar(proveedor);
             _proveedorMPP.Crear(proveedor);
             _bitacoraBLL.RegistrarAlta(usuarioId, "Proveedor", proveedor.Nombre);
         }
 
-        public void Actualizar(BEProveedor proveedor, int usuarioId)
+        public void Actualizar(ProveedorBE proveedor, int usuarioId)
         {
             Validar(proveedor);
             _proveedorMPP.Actualizar(proveedor);
@@ -46,7 +46,7 @@ namespace BLL
             _bitacoraBLL.RegistrarBaja(usuarioId, "Proveedor", $"Id {proveedorId}");
         }
 
-        private static void Validar(BEProveedor proveedor)
+        private static void Validar(ProveedorBE proveedor)
         {
             if (proveedor == null)
                 throw new InvalidOperationException("Proveedor inválido.");

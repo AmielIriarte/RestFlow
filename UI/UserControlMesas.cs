@@ -152,7 +152,7 @@ namespace UI
         }
 
         /// <summary>
-        /// Al seleccionar una fila, se carga la info de la mesa en los campos para su modificaci�n o para ocupar/liberar la misma.
+        /// Al seleccionar una fila, se carga la info de la mesa en los campos para su modificación o para ocupar/liberar la misma.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>

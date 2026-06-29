@@ -7,7 +7,7 @@ using Mapper;
 namespace BLL
 {
     /// <summary>
-    /// La clase ReservaBLL se encarga de gestionar la l�gica de negocio relacionada con las reservas en el sistema.
+    /// La clase ReservaBLL se encarga de gestionar la lógica de negocio relacionada con las reservas en el sistema.
     /// </summary>
     public class ReservaBLL
     {
@@ -40,17 +40,17 @@ namespace BLL
             {
                 if (Math.Abs((r.FechaHora - reserva.FechaHora).TotalHours) < 1)
                 {
-                    throw new InvalidOperationException("La mesa ya est� reservada para esa fecha y hora.");
+                    throw new InvalidOperationException("La mesa ya está reservada para esa fecha y hora.");
                 }
             }
         }
 
         private void ValidarReserva(ReservaBE reserva)
         {
-            if (reserva == null) throw new InvalidOperationException("Reserva inv�lida.");
+            if (reserva == null) throw new InvalidOperationException("Reserva inválida.");
             if (reserva.Cliente == null) throw new InvalidOperationException("Cliente requerido.");
             if (reserva.Mesa == null) throw new InvalidOperationException("Mesa requerida.");
-            if (reserva.CantidadPersonas <= 0) throw new InvalidOperationException("Cantidad inv�lida.");
+            if (reserva.CantidadPersonas <= 0) throw new InvalidOperationException("Cantidad inválida.");
             ValidarFechaReserva(reserva);
         }
 

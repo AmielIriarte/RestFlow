@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
 namespace BE
 {
-    [XmlInclude(typeof(BEPagoEfectivo))]
-    [XmlInclude(typeof(BEPagoTarjeta))]
-    [XmlInclude(typeof(BEPagoTransferencia))]
+    [XmlInclude(typeof(PagoEfectivoBE))]
+    [XmlInclude(typeof(PagoTarjetaBE))]
+    [XmlInclude(typeof(PagoTransferenciaBE))]
     public abstract class MetodoPagoBE
     {
         protected MetodoPagoBE() { }
@@ -33,24 +33,24 @@ namespace BE
         }
     }
 
-    public class BEPagoEfectivo : MetodoPagoBE
+    public class PagoEfectivoBE : MetodoPagoBE
     {
-        public BEPagoEfectivo() { }
-        public BEPagoEfectivo(object[] pO) : base(pO) { }
-        public BEPagoEfectivo(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+        public PagoEfectivoBE() { }
+        public PagoEfectivoBE(object[] pO) : base(pO) { }
+        public PagoEfectivoBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 
-    public class BEPagoTarjeta : MetodoPagoBE
+    public class PagoTarjetaBE : MetodoPagoBE
     {
-        public BEPagoTarjeta() { }
-        public BEPagoTarjeta(object[] pO) : base(pO) { }
-        public BEPagoTarjeta(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+        public PagoTarjetaBE() { }
+        public PagoTarjetaBE(object[] pO) : base(pO) { }
+        public PagoTarjetaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 
-    public class BEPagoTransferencia : MetodoPagoBE
+    public class PagoTransferenciaBE : MetodoPagoBE
     {
-        public BEPagoTransferencia() { }
-        public BEPagoTransferencia(object[] pO) : base(pO) { }
-        public BEPagoTransferencia(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+        public PagoTransferenciaBE() { }
+        public PagoTransferenciaBE(object[] pO) : base(pO) { }
+        public PagoTransferenciaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 }

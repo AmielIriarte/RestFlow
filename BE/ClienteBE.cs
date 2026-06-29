@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace BE
@@ -21,22 +21,22 @@ namespace BE
 
         public string Email { get; set; }
         public DateTime FechaNacimiento { get; set; }
-        public BEHistorialCliente Historial { get; set; }
+        public HistorialClienteBE Historial { get; set; }
         public List<ReservaBE> Reservas { get; set; } = [];
         public List<PedidoBE> Pedidos { get; set; } = [];
         public List<FacturaBE> Facturas { get; set; } = [];
 
-        public class BEHistorialCliente
+        public class HistorialClienteBE
         {
-            public BEHistorialCliente() { }
-            public BEHistorialCliente(object[] pO)
+            public HistorialClienteBE() { }
+            public HistorialClienteBE(object[] pO)
             {
                 Preferencias = pO[0].ToString();
                 Comentarios = pO[1].ToString();
                 FrecuenciaVisitas = int.Parse(pO[2].ToString());
             }
 
-            public BEHistorialCliente(string pPreferencias, string pComentarios, int pFrecuenciaVisitas)
+            public HistorialClienteBE(string pPreferencias, string pComentarios, int pFrecuenciaVisitas)
             {
                 Preferencias = pPreferencias;
                 Comentarios = pComentarios;

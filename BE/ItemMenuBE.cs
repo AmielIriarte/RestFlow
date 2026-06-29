@@ -32,23 +32,23 @@ namespace BE
         public string Tipo { get; set; }
         public float Precio { get; set; }
         public int TiempoPreparacion { get; set; }
-        public BEDescuento Descuento { get; set; }
+        public DescuentoBE Descuento { get; set; }
 
         public override string ToString() => Nombre;
     }
 
-    public class BEDescuento
+    public class DescuentoBE
     {
-        public BEDescuento() { }
+        public DescuentoBE() { }
 
-        public BEDescuento(object[] pO)
+        public DescuentoBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Condicion = bool.Parse(pO[1].ToString());
             Valor = float.Parse(pO[2].ToString());
         }
 
-        public BEDescuento(int pId, bool pCondicion, float pValor)
+        public DescuentoBE(int pId, bool pCondicion, float pValor)
         {
             Id = pId;
             Condicion = pCondicion;

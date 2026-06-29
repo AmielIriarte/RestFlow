@@ -17,7 +17,7 @@ namespace UI
         private List<ClienteBE> _clientes = new List<ClienteBE>();
         private List<ItemMenuBE> _itemsMenu = new List<ItemMenuBE>();
         private List<PedidoBE> _pedidos = new List<PedidoBE>();
-        private readonly List<BEDetallePedido> _detalles = new List<BEDetallePedido>();
+        private readonly List<DetallePedidoBE> _detalles = new List<DetallePedidoBE>();
         private PedidoBE _pedidoSeleccionado;
 
         public UserControlPedidos(UsuarioBE usuario)
@@ -129,7 +129,7 @@ namespace UI
                 TiempoPreparacion = tiempo
             };
 
-            _detalles.Add(new BEDetallePedido
+            _detalles.Add(new DetallePedidoBE
             {
                 Id = _detalles.Count + 1,
                 Cantidad = cantidad,
@@ -288,9 +288,9 @@ namespace UI
                 _detalles[i].Id = i + 1;
         }
 
-        private List<BEDetallePedido> ClonarDetalles()
+        private List<DetallePedidoBE> ClonarDetalles()
         {
-            return _detalles.Select(d => new BEDetallePedido
+            return _detalles.Select(d => new DetallePedidoBE
             {
                 Id = d.Id,
                 Cantidad = d.Cantidad,
@@ -308,9 +308,9 @@ namespace UI
             }).ToList();
         }
 
-        private BEMozo CrearMozoDesdeUsuario()
+        private MozoBE CrearMozoDesdeUsuario()
         {
-            return new BEMozo(_usuario.Id, _usuario.Nombre, _usuario.Telefono, _usuario.Clave);
+            return new MozoBE(_usuario.Id, _usuario.Nombre, _usuario.Telefono, _usuario.Clave);
         }
 
         private decimal CalcularTotalLocal(PedidoBE pedido)

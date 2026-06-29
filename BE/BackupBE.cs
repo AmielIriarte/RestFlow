@@ -5,7 +5,7 @@ namespace BE
 {
     /// <summary>
     /// Representa un backup del sistema.
-    /// Almacena informaciÛn sobre cu·ndo se realizÛ y dÛnde est· ubicado.
+    /// Almacena informaci√≥n sobre cu√°ndo se realiz√≥ y d√≥nde est√° ubicado.
     /// </summary>
     [Serializable]
     public class BackupBE : IIdentificable
@@ -35,7 +35,7 @@ namespace BE
         public string FechaFormato => FechaHora.ToString("yyyy-MM-dd HH:mm:ss");
 
         /// <summary>
-        /// TamaÒo del backup en formato legible (KB, MB, etc.).
+        /// Tama√±o del backup en formato legible (KB, MB, etc.).
         /// </summary>
         public string TamanoFormato
         {

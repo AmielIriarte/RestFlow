@@ -37,7 +37,7 @@
       <Pedidos />
     </Mozo>
     <Detalles>
-      <BEDetallePedido>
+      <DetallePedidoBE>
         <Id>1</Id>
         <Cantidad>2</Cantidad>
         <PrecioTotal>13600</PrecioTotal>
@@ -50,7 +50,7 @@
           <Precio>6800</Precio>
           <TiempoPreparacion>25</TiempoPreparacion>
         </Item>
-      </BEDetallePedido>
+      </DetallePedidoBE>
     </Detalles>
   </PedidoBE>
   <PedidoBE>
@@ -90,7 +90,7 @@
       <Pedidos />
     </Mozo>
     <Detalles>
-      <BEDetallePedido>
+      <DetallePedidoBE>
         <Id>1</Id>
         <Cantidad>3</Cantidad>
         <PrecioTotal>25500</PrecioTotal>
@@ -103,7 +103,7 @@
           <Precio>8500</Precio>
           <TiempoPreparacion>20</TiempoPreparacion>
         </Item>
-      </BEDetallePedido>
+      </DetallePedidoBE>
     </Detalles>
   </PedidoBE>
   <PedidoBE>
@@ -143,7 +143,7 @@
       <Pedidos />
     </Mozo>
     <Detalles>
-      <BEDetallePedido>
+      <DetallePedidoBE>
         <Id>1</Id>
         <Cantidad>1</Cantidad>
         <PrecioTotal>9200</PrecioTotal>
@@ -156,7 +156,7 @@
           <Precio>9200</Precio>
           <TiempoPreparacion>18</TiempoPreparacion>
         </Item>
-      </BEDetallePedido>
+      </DetallePedidoBE>
     </Detalles>
   </PedidoBE>
 </PedidoBEs>

@@ -33,7 +33,7 @@ namespace UI
             gridClientes.AutoGenerateColumns = false;
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Tel�fono", DataPropertyName = "Telefono", Width = 120 });
+            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Teléfono", DataPropertyName = "Telefono", Width = 120 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Email", DataPropertyName = "Email", Width = 180 });
             gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "F. Nacimiento", DataPropertyName = "FechaNacimiento", Width = 130 });
         }
@@ -77,13 +77,13 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validaci�n", "Nombre requerido.");
+                MsgError("Validación", "Nombre requerido.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
-                MsgError("Validaci�n", "Tel�fono requerido.");
+                MsgError("Validación", "Teléfono requerido.");
                 return;
             }
 
@@ -99,7 +99,7 @@ namespace UI
                 };
 
                 _controlador.Crear(cliente);
-                MsgInfo("�xito", "Cliente registrado exitosamente.");
+                MsgInfo("Éxito", "Cliente registrado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
             }
@@ -113,13 +113,13 @@ namespace UI
         {
             if (_clienteSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un cliente para modificar.");
+                MsgError("Selección", "Seleccione un cliente para modificar.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validaci�n", "Nombre requerido.");
+                MsgError("Validación", "Nombre requerido.");
                 return;
             }
 
@@ -131,7 +131,7 @@ namespace UI
                 _clienteSeleccionado.FechaNacimiento = dtpFechaNacimiento.Value;
 
                 _controlador.Actualizar(_clienteSeleccionado);
-                MsgInfo("�xito", "Cliente modificado exitosamente.");
+                MsgInfo("Éxito", "Cliente modificado exitosamente.");
                 LimpiarCampos();
                 CargarClientes();
             }
@@ -145,20 +145,20 @@ namespace UI
         {
             if (_clienteSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un cliente para eliminar.");
+                MsgError("Selección", "Seleccione un cliente para eliminar.");
                 return;
             }
 
             var resultado = MessageBox.Show(
-                $"�Est� seguro de que desea eliminar a {_clienteSeleccionado.Nombre}?",
-                "Confirmaci�n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                $"¿Está seguro de que desea eliminar a {_clienteSeleccionado.Nombre}?",
+                "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 try
                 {
                     _controlador.Eliminar(_clienteSeleccionado.Id);
-                    MsgInfo("�xito", "Cliente eliminado exitosamente.");
+                    MsgInfo("Éxito", "Cliente eliminado exitosamente.");
                     LimpiarCampos();
                     CargarClientes();
                 }

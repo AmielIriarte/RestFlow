@@ -120,7 +120,7 @@ namespace UI
             LimpiarItemsFactura();
             SeleccionarClienteDelPedido(pedido);
 
-            foreach (var detalle in pedido.Detalles ?? new List<BEDetallePedido>())
+            foreach (var detalle in pedido.Detalles ?? new List<DetallePedidoBE>())
             {
                 var precioUnitario = detalle.Cantidad == 0 ? 0 : (decimal)detalle.PrecioTotal / detalle.Cantidad;
                 var subtotalItem = (decimal)detalle.PrecioTotal;
@@ -268,9 +268,9 @@ namespace UI
             }
         }
 
-        private List<BEDetalleFactura> ConstruirDetallesFactura()
+        private List<DetalleFacturaBE> ConstruirDetallesFactura()
         {
-            var detalles = new List<BEDetalleFactura>();
+            var detalles = new List<DetalleFacturaBE>();
 
             foreach (DataGridViewRow row in gridItems.Rows)
             {
@@ -282,7 +282,7 @@ namespace UI
                 int.TryParse(row.Cells[2].Value?.ToString(), out var cantidad);
                 decimal.TryParse(row.Cells[3].Value?.ToString(), out var subtotal);
 
-                detalles.Add(new BEDetalleFactura
+                detalles.Add(new DetalleFacturaBE
                 {
                     Id = detalles.Count + 1,
                     Descripcion = descripcion,

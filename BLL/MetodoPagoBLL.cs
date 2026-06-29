@@ -23,22 +23,22 @@ namespace BLL
         {
             return new List<MetodoPagoBE>
             {
-                new BEPagoEfectivo(1, "Efectivo", "Pago en efectivo"),
-                new BEPagoTarjeta(2, "Tarjeta", "Pago con tarjeta"),
-                new BEPagoTransferencia(3, "Transferencia", "Pago por transferencia")
+                new PagoEfectivoBE(1, "Efectivo", "Pago en efectivo"),
+                new PagoTarjetaBE(2, "Tarjeta", "Pago con tarjeta"),
+                new PagoTransferenciaBE(3, "Transferencia", "Pago por transferencia")
             };
         }
 
         private static MetodoPagoBE Clonar(MetodoPagoBE metodo)
         {
-            if (metodo is BEPagoEfectivo)
-                return new BEPagoEfectivo(metodo.Id, metodo.Nombre, metodo.Descripcion);
+            if (metodo is PagoEfectivoBE)
+                return new PagoEfectivoBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
 
-            if (metodo is BEPagoTarjeta)
-                return new BEPagoTarjeta(metodo.Id, metodo.Nombre, metodo.Descripcion);
+            if (metodo is PagoTarjetaBE)
+                return new PagoTarjetaBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
 
-            if (metodo is BEPagoTransferencia)
-                return new BEPagoTransferencia(metodo.Id, metodo.Nombre, metodo.Descripcion);
+            if (metodo is PagoTransferenciaBE)
+                return new PagoTransferenciaBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
 
             return null;
         }

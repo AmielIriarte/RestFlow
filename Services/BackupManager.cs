@@ -54,10 +54,10 @@ namespace Services
                     File.Copy(xmlFile, destFile, true);
                 }
 
-                // Crear archivo de informaci�n del backup
+                // Crear archivo de información del backup
                 string infoFileName = Path.Combine(backupPath, "backup_info.txt");
                 string infoContent = $"Backup creado: {DateTime.Now:dd/MM/yyyy HH:mm:ss}\n" +
-                                   $"Descripci�n: {descripcion}\n" +
+                                   $"Descripción: {descripcion}\n" +
                                    $"Archivos respaldados: {xmlFiles.Length}\n" +
                                    $"Archivos:\n";
 
@@ -69,7 +69,7 @@ namespace Services
 
                 File.WriteAllText(infoFileName, infoContent);
 
-                // Retornar informaci�n del backup
+                // Retornar información del backup
                 return new BackupInfo
                 {
                     Id = Guid.NewGuid().ToString(),
@@ -108,7 +108,7 @@ namespace Services
                         string folderName = Path.GetFileName(backupFolder);
                         DirectoryInfo dirInfo = new DirectoryInfo(backupFolder);
 
-                        // Obtener informaci�n del archivo info
+                        // Obtener información del archivo info
                         string infoFile = Path.Combine(backupFolder, "backup_info.txt");
                         string descripcion = "";
                         int cantidadArchivos = 0;
@@ -121,7 +121,7 @@ namespace Services
                             cantidadArchivos = ExtraerCantidadArchivos(infoContent);
                         }
 
-                        // Calcular tama�o total
+                        // Calcular tamaño total
                         string[] xmlFiles = Directory.GetFiles(backupFolder, "*.xml");
                         tamanioTotal = xmlFiles.Sum(f => new FileInfo(f).Length);
 
@@ -152,7 +152,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Obtiene un backup espec�fico por su nombre
+        /// Obtiene un backup específico por su nombre
         /// </summary>
         public BackupInfo ObtenerBackupPorNombre(string nombreBackup)
         {
@@ -222,7 +222,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Elimina un backup espec�fico
+        /// Elimina un backup específico
         /// </summary>
         public void EliminarBackup(string nombreBackup)
         {
@@ -242,7 +242,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Obtiene los archivos XML de un backup espec�fico
+        /// Obtiene los archivos XML de un backup específico
         /// </summary>
         public List<BackupFileInfo> ObtenerArchivosDelBackup(string nombreBackup)
         {
@@ -277,7 +277,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Obtiene el tama�o total de la carpeta de backups
+        /// Obtiene el tamaño total de la carpeta de backups
         /// </summary>
         public long ObtenerTamanioTotalBackups()
         {
@@ -296,7 +296,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Limpia backups antiguos (m�s de X d�as)
+        /// Limpia backups antiguos (más de X días)
         /// </summary>
         public int LimpiarBackupsAntiguos(int diasRetencion)
         {
@@ -344,9 +344,9 @@ namespace Services
                 string[] lineas = contenido.Split(new string[] { "\n" }, StringSplitOptions.None);
                 foreach (string linea in lineas)
                 {
-                    if (linea.StartsWith("Descripci�n:"))
+                    if (linea.StartsWith("Descripción:"))
                     {
-                        return linea.Replace("Descripci�n:", "").Trim();
+                        return linea.Replace("Descripción:", "").Trim();
                     }
                 }
             }
@@ -378,7 +378,7 @@ namespace Services
     }
 
     /// <summary>
-    /// Informaci�n de un backup
+    /// Información de un backup
     /// </summary>
     public class BackupInfo
     {
@@ -409,7 +409,7 @@ namespace Services
     }
 
     /// <summary>
-    /// Informaci�n de un archivo dentro de un backup
+    /// Información de un archivo dentro de un backup
     /// </summary>
     public class BackupFileInfo : BackupInfo
     {

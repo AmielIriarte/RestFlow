@@ -21,7 +21,7 @@
       <OrdenesCompra />
     </Proveedor>
     <Detalles>
-      <BEDetalleOrdenCompra>
+      <DetalleOrdenCompraBE>
         <Id>1</Id>
         <Cantidad>20</Cantidad>
         <PrecioTotal>19000</PrecioTotal>
@@ -34,7 +34,7 @@
           <StockMinimo>10</StockMinimo>
           <Estado>Bajo stock</Estado>
         </Insumo>
-      </BEDetalleOrdenCompra>
+      </DetalleOrdenCompraBE>
     </Detalles>
   </OrdenCompraBE>
   <OrdenCompraBE>
@@ -58,7 +58,7 @@
       <OrdenesCompra />
     </Proveedor>
     <Detalles>
-      <BEDetalleOrdenCompra>
+      <DetalleOrdenCompraBE>
         <Id>1</Id>
         <Cantidad>15</Cantidad>
         <PrecioTotal>18000</PrecioTotal>
@@ -71,7 +71,7 @@
           <StockMinimo>8</StockMinimo>
           <Estado>Disponible</Estado>
         </Insumo>
-      </BEDetalleOrdenCompra>
+      </DetalleOrdenCompraBE>
     </Detalles>
   </OrdenCompraBE>
   <OrdenCompraBE>
@@ -95,7 +95,7 @@
       <OrdenesCompra />
     </Proveedor>
     <Detalles>
-      <BEDetalleOrdenCompra>
+      <DetalleOrdenCompraBE>
         <Id>1</Id>
         <Cantidad>8</Cantidad>
         <PrecioTotal>27200</PrecioTotal>
@@ -108,7 +108,7 @@
           <StockMinimo>6</StockMinimo>
           <Estado>Bajo stock</Estado>
         </Insumo>
-      </BEDetalleOrdenCompra>
+      </DetalleOrdenCompraBE>
     </Detalles>
   </OrdenCompraBE>
 </OrdenCompraBEs>

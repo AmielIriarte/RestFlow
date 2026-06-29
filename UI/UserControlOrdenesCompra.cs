@@ -18,9 +18,9 @@ namespace UI
         private readonly CtrlOrdenesCompra _controlador;
 
         private List<OrdenCompraBE> _ordenes = new List<OrdenCompraBE>();
-        private List<BEProveedor> _proveedores = new List<BEProveedor>();
+        private List<ProveedorBE> _proveedores = new List<ProveedorBE>();
         private List<InsumoBE> _insumos = new List<InsumoBE>();
-        private readonly List<BEDetalleOrdenCompra> _detalles = new List<BEDetalleOrdenCompra>();
+        private readonly List<DetalleOrdenCompraBE> _detalles = new List<DetalleOrdenCompraBE>();
         private OrdenCompraBE _ordenSeleccionada;
 
         public UserControlOrdenesCompra(UsuarioBE usuario)
@@ -150,7 +150,7 @@ namespace UI
             }
 
             var cantidad = (int)numCantidad.Value;
-            _detalles.Add(new BEDetalleOrdenCompra
+            _detalles.Add(new DetalleOrdenCompraBE
             {
                 Id = _detalles.Count + 1,
                 Cantidad = cantidad,
@@ -174,7 +174,7 @@ namespace UI
 
         private void CrearOrden()
         {
-            if (comboProveedor.SelectedItem is not BEProveedor proveedor)
+            if (comboProveedor.SelectedItem is not ProveedorBE proveedor)
             {
                 MsgError("Validación", "Seleccione un proveedor.");
                 return;
@@ -260,7 +260,7 @@ namespace UI
             }
 
             lblOrdenSeleccionada.Text = $"Orden seleccionada: {_ordenSeleccionada.Id} - {_ordenSeleccionada.EstadoDescripcion}";
-            gridDetalleOrden.DataSource = (_ordenSeleccionada.Detalles ?? new List<BEDetalleOrdenCompra>())
+            gridDetalleOrden.DataSource = (_ordenSeleccionada.Detalles ?? new List<DetalleOrdenCompraBE>())
                 .Select(d => new
                 {
                     Insumo = d.Insumo?.Nombre ?? "N/A",
@@ -310,9 +310,9 @@ namespace UI
                 _detalles[i].Id = i + 1;
         }
 
-        private List<BEDetalleOrdenCompra> ClonarDetalles()
+        private List<DetalleOrdenCompraBE> ClonarDetalles()
         {
-            return _detalles.Select(d => new BEDetalleOrdenCompra
+            return _detalles.Select(d => new DetalleOrdenCompraBE
             {
                 Id = d.Id,
                 Cantidad = d.Cantidad,

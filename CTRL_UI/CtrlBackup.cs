@@ -25,7 +25,7 @@ namespace CTRL_UI
         {
             if (string.IsNullOrWhiteSpace(descripcion))
             {
-                descripcion = "Backup sin descripci�n";
+                descripcion = "Backup sin descripción";
             }
 
             return MapearBackup(_backupBLL.CrearBackupNuevo(descripcion));
@@ -42,7 +42,7 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Restaura un backup espec�fico
+        /// Restaura un backup específico
         /// </summary>
         public void RestaurarBackupSeleccionado(string nombreBackup)
         {
@@ -60,7 +60,7 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Elimina un backup espec�fico
+        /// Elimina un backup específico
         /// </summary>
         public void EliminarBackupSeleccionado(string nombreBackup)
         {
@@ -94,14 +94,14 @@ namespace CTRL_UI
         {
             if (diasRetencion < 1)
             {
-                throw new ArgumentException("D�as de retenci�n debe ser al menos 1");
+                throw new ArgumentException("Días de retención debe ser al menos 1");
             }
 
             return _backupBLL.LimpiarBackupsAntiguos(diasRetencion);
         }
 
         /// <summary>
-        /// Formatea tama�o en bytes a formato legible
+        /// Formatea tamaño en bytes a formato legible
         /// </summary>
         public string FormatearTamanio(long bytes)
         {

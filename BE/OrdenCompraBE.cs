@@ -18,7 +18,7 @@ namespace BE
             Fecha = DateTime.Parse(pO[1].ToString());
             Estado = int.Parse(pO[2].ToString());
         }
-        public OrdenCompraBE(int pId, DateTime pFecha, int pEstado, BEAdministrador pAdmin, BEProveedor pProv)
+        public OrdenCompraBE(int pId, DateTime pFecha, int pEstado, AdministradorBE pAdmin, ProveedorBE pProv)
         {
             Id = pId;
             Fecha = pFecha;
@@ -30,9 +30,9 @@ namespace BE
         public DateTime Fecha { get; set; }
         public int Estado { get; set; }
 
-        public BEAdministrador Administrador { get; set; }
-        public BEProveedor Proveedor { get; set; }
-        public List<BEDetalleOrdenCompra> Detalles { get; set; } = [];
+        public AdministradorBE Administrador { get; set; }
+        public ProveedorBE Proveedor { get; set; }
+        public List<DetalleOrdenCompraBE> Detalles { get; set; } = [];
 
         [XmlIgnore]
         public string EstadoDescripcion
@@ -46,7 +46,7 @@ namespace BE
         }
     }
 
-    public class BEDetalleOrdenCompra
+    public class DetalleOrdenCompraBE
     {
         public int Id { get; set; }
         public int Cantidad { get; set; }
@@ -55,14 +55,14 @@ namespace BE
         public OrdenCompraBE OrdenCompra { get; set; }
         public InsumoBE Insumo { get; set; }
 
-        public BEDetalleOrdenCompra() { }
-        public BEDetalleOrdenCompra(object[] o)
+        public DetalleOrdenCompraBE() { }
+        public DetalleOrdenCompraBE(object[] o)
         {
             Id = int.Parse(o[0].ToString());
             Cantidad = int.Parse(o[1].ToString());
             PrecioTotal = float.Parse(o[2].ToString());
         }
-        public BEDetalleOrdenCompra(int id, int cant, float precio, OrdenCompraBE pOrden, InsumoBE insumo)
+        public DetalleOrdenCompraBE(int id, int cant, float precio, OrdenCompraBE pOrden, InsumoBE insumo)
         {
             Id = id;
             Cantidad = cant; PrecioTotal = precio; OrdenCompra = pOrden; Insumo = insumo;

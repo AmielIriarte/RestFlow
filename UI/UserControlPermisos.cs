@@ -133,7 +133,7 @@ namespace UI
         {
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
-            textBox1.Text = _usuarioSeleccionado.Telefono;
+            textBoxTelefono.Text = _usuarioSeleccionado.Telefono;
             textBoxClaveUsuario.Clear();
             textBoxClaveUsuario.UseSystemPasswordChar = true;
             checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
@@ -172,7 +172,7 @@ namespace UI
 
                 _ctrlPermisos.CrearUsuario(
                     textBoxNombreUsuario.Text,
-                    textBox1.Text,
+                    textBoxTelefono.Text,
                     textBoxClaveUsuario.Text,
                     !checkBoxDeshabilitar.Checked);
 
@@ -201,7 +201,7 @@ namespace UI
                 _ctrlPermisos.ActualizarUsuario(
                     _usuarioSeleccionado.Id,
                     textBoxNombreUsuario.Text,
-                    textBox1.Text,
+                    textBoxTelefono.Text,
                     textBoxClaveUsuario.Text,
                     !checkBoxDeshabilitar.Checked);
 
@@ -267,12 +267,12 @@ namespace UI
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    MsgError("Validaci�n", "El nombre del rol no puede estar vac�o.");
+                    MsgError("Validación", "El nombre del rol no puede estar vacío.");
                     return;
                 }
 
                 _ctrlPermisos.CrearRol(textBoxNombreRol.Text);
-                MsgInfo("�xito", "Rol creado correctamente.");
+                MsgInfo("Éxito", "Rol creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -293,7 +293,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarRol(_rolSeleccionado.Id, textBoxNombreRol.Text);
-                MsgInfo("�xito", "Rol modificado correctamente.");
+                MsgInfo("Éxito", "Rol modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -314,13 +314,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"�Eliminas el rol '{_rolSeleccionado.Nombre}'?",
+                    $"¿Eliminas el rol '{_rolSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarRol(_rolSeleccionado.Id);
-                    MsgInfo("�xito", "Rol eliminado correctamente.");
+                    MsgInfo("Éxito", "Rol eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -341,7 +341,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
-                MsgInfo("�xito", $"Rol asignado correctamente.");
+                MsgInfo("Éxito", $"Rol asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -362,7 +362,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
-                MsgInfo("�xito", "Rol quitado correctamente.");
+                MsgInfo("Éxito", "Rol quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -380,12 +380,12 @@ namespace UI
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
                 {
-                    MsgError("Validaci�n", "El nombre del permiso no puede estar vac�o.");
+                    MsgError("Validación", "El nombre del permiso no puede estar vacío.");
                     return;
                 }
 
                 _ctrlPermisos.CrearPermiso(textBoxNombrePermiso.Text);
-                MsgInfo("�xito", "Permiso creado correctamente.");
+                MsgInfo("Éxito", "Permiso creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -406,7 +406,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarPermiso(_permisoSeleccionado.Id, textBoxNombrePermiso.Text);
-                MsgInfo("�xito", "Permiso modificado correctamente.");
+                MsgInfo("Éxito", "Permiso modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -427,13 +427,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"�Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
+                    $"¿Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarPermiso(_permisoSeleccionado.Id);
-                    MsgInfo("�xito", "Permiso eliminado correctamente.");
+                    MsgInfo("Éxito", "Permiso eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -455,7 +455,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("�xito", "Permiso asignado correctamente.");
+                MsgInfo("Éxito", "Permiso asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -476,7 +476,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("�xito", "Permiso quitado correctamente.");
+                MsgInfo("Éxito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -497,7 +497,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("�xito", "Permiso asociado correctamente.");
+                MsgInfo("Éxito", "Permiso asociado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
@@ -518,7 +518,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("�xito", "Permiso quitado correctamente.");
+                MsgInfo("Éxito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarPermisosPorRol();
             }
@@ -540,7 +540,7 @@ namespace UI
             textBoxNombreUsuario.Clear();
             textBoxClaveUsuario.Clear();
             textBoxClaveUsuario.UseSystemPasswordChar = true;
-            textBox1.Clear();
+            textBoxTelefono.Clear();
             checkBoxDeshabilitar.Checked = false;
             checkBoxEnriptarDesencriptar.Checked = false;
             textBoxNombreUsuario.ReadOnly = false;

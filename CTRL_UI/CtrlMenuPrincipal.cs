@@ -66,7 +66,7 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Obtiene lista din�mica de men�s seg�n permisos del usuario.
+        /// Obtiene lista dinámica de menús según permisos del usuario.
         /// </summary>
         public List<MenuItem> ObtenerMenusDinamicos()
         {
@@ -112,8 +112,8 @@ namespace CTRL_UI
         }
 
         /// <summary>
-        /// Registra el logout del usuario en la bit�cora.
-        /// Se debe llamar antes de cerrar sesi�n.
+        /// Registra el logout del usuario en la bitácora.
+        /// Se debe llamar antes de cerrar sesión.
         /// </summary>
         public void RegistrarLogout()
         {

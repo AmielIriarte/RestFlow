@@ -86,7 +86,7 @@ namespace UI
                 Observaciones = txtObservaciones.Text,
                 Cliente = cliente,
                 Mesa = mesa,
-                Recepcionista = _usuario as BERecepcionista
+                Recepcionista = _usuario as RecepcionistaBE
             };
 
             try

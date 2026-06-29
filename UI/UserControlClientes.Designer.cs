@@ -249,7 +249,7 @@ namespace UI
             this.Controls.Add(this.txtTelefono);
             this.Controls.Add(this.txtNombre);
             this.Name = "UserControlClientes";
-                        this.Text = "Gesti�n de Clientes";
+                        this.Text = "Gestión de Clientes";
             ((System.ComponentModel.ISupportInitialize)(this.gridClientes)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

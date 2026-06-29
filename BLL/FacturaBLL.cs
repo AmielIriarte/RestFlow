@@ -146,7 +146,7 @@ namespace BLL
                 Monto = montoAplicado,
                 Fecha = fechaPago,
                 MetodoPago = metodoPago,
-                Comprobante = new PagoBE.BEComprobantePago
+                Comprobante = new PagoBE.ComprobantePagoBE
                 {
                     Id = pagoId,
                     FechaEmision = fechaPago,
@@ -249,7 +249,7 @@ namespace BLL
 
         private static void NormalizarDetallesFactura(FacturaBE factura)
         {
-            factura.Detalles ??= new List<BEDetalleFactura>();
+            factura.Detalles ??= new List<DetalleFacturaBE>();
 
             if (!factura.Detalles.Any() && factura.Pedido?.Detalles?.Any() == true)
                 factura.Detalles = MapearDetallesPedido(factura.Pedido.Detalles);
@@ -269,7 +269,7 @@ namespace BLL
             }
         }
 
-        private static List<BEDetalleFactura> MapearDetallesPedido(IEnumerable<BEDetallePedido> detalles)
+        private static List<DetalleFacturaBE> MapearDetallesPedido(IEnumerable<DetallePedidoBE> detalles)
         {
             return detalles
                 .Where(d => d != null)
@@ -278,7 +278,7 @@ namespace BLL
                     var subtotal = (decimal)detalle.PrecioTotal;
                     var cantidad = detalle.Cantidad <= 0 ? 1 : detalle.Cantidad;
 
-                    return new BEDetalleFactura
+                    return new DetalleFacturaBE
                     {
                         Id = index + 1,
                         Descripcion = detalle.Item?.Nombre ?? "Item",
@@ -290,14 +290,14 @@ namespace BLL
                 .ToList();
         }
 
-        private static List<BEDetalleFactura> ObtenerDetallesFactura(FacturaBE factura)
+        private static List<DetalleFacturaBE> ObtenerDetallesFactura(FacturaBE factura)
         {
             if (factura.Detalles?.Any() == true)
                 return factura.Detalles;
 
             return factura.Pedido?.Detalles?.Any() == true
                 ? MapearDetallesPedido(factura.Pedido.Detalles)
-                : new List<BEDetalleFactura>();
+                : new List<DetalleFacturaBE>();
         }
 
         private List<string> ConstruirLineasPdf(FacturaBE factura)

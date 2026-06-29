@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 using Services;
@@ -20,10 +20,10 @@ namespace BE
             FechaHora = DateTime.Parse(pO[1].ToString());
             Estado = pO[2].ToString();
             Cliente = new ClienteBE { Id = int.Parse(pO[3].ToString()) };
-            Mozo = new BEMozo { Id = int.Parse(pO[4].ToString()) };
+            Mozo = new MozoBE { Id = int.Parse(pO[4].ToString()) };
         }
 
-        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pCliente, BEMozo pMozo)
+        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pCliente, MozoBE pMozo)
         {
             Id = pId;
             FechaHora = pFecha;
@@ -37,22 +37,22 @@ namespace BE
         public string Estado { get; set; }
         public MesaBE Mesa { get; set; }
         public ClienteBE Cliente { get; set; }
-        public BEMozo Mozo { get; set; }
-        public BECocinero Cocinero { get; set; }
-        public List<BEDetallePedido> Detalles { get; set; } = [];
+        public MozoBE Mozo { get; set; }
+        public CocineroBE Cocinero { get; set; }
+        public List<DetallePedidoBE> Detalles { get; set; } = [];
     }
 
-    public class BEDetallePedido
+    public class DetallePedidoBE
     {
-        public BEDetallePedido() { }
-        public BEDetallePedido(object[] pO)
+        public DetallePedidoBE() { }
+        public DetallePedidoBE(object[] pO)
         {
             Id = int.Parse(pO[0].ToString());
             Cantidad = int.Parse(pO[1].ToString());
             PrecioTotal = float.Parse(pO[2].ToString());
             TiempoEstimadoTotal = int.Parse(pO[3].ToString());
         }
-        public BEDetallePedido(int pId, int pCantidad, PedidoBE pPedido, ItemMenuBE pItem)
+        public DetallePedidoBE(int pId, int pCantidad, PedidoBE pPedido, ItemMenuBE pItem)
         {
             Id = pId;
             Cantidad = pCantidad;

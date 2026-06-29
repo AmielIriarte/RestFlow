@@ -6,7 +6,7 @@ using System.Text;
 namespace Services
 {
     /// <summary>
-    /// Gestor de encriptaci�n reversible para contrase�as y datos sensibles.
+    /// Gestor de encriptación reversible para contraseñas y datos sensibles.
     /// Utiliza UTF-16 (Unicode).
     /// </summary>
     public static class Encriptacion

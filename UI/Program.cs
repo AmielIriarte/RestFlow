@@ -29,7 +29,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al iniciar la aplicaci�n: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

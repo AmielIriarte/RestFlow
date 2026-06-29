@@ -16,17 +16,17 @@ namespace CTRL_UI
             _usuarioLogueado = usuarioLogueado ?? throw new ArgumentNullException(nameof(usuarioLogueado));
         }
 
-        public List<BEProveedor> ObtenerTodos()
+        public List<ProveedorBE> ObtenerTodos()
         {
             return _proveedorBLL.ObtenerTodos();
         }
 
-        public void Crear(BEProveedor proveedor)
+        public void Crear(ProveedorBE proveedor)
         {
             _proveedorBLL.Crear(proveedor, _usuarioLogueado.Id);
         }
 
-        public void Actualizar(BEProveedor proveedor)
+        public void Actualizar(ProveedorBE proveedor)
         {
             _proveedorBLL.Actualizar(proveedor, _usuarioLogueado.Id);
         }

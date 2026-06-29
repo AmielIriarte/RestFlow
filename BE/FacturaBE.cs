@@ -44,7 +44,7 @@ namespace BE
         public decimal DescuentoAplicado { get; set; }
         public decimal Total { get; set; }
         public string Estado { get; set; } = EstadoPendiente;
-        public List<BEDetalleFactura> Detalles { get; set; } = [];
+        public List<DetalleFacturaBE> Detalles { get; set; } = [];
         public List<PagoBE> Pagos { get; set; } = [];
 
         [XmlIgnore]
@@ -64,7 +64,7 @@ namespace BE
         public bool EstaCancelada => Estado == EstadoCancelada;
     }
 
-    public class BEDetalleFactura
+    public class DetalleFacturaBE
     {
         public int Id { get; set; }
         public string Descripcion { get; set; }

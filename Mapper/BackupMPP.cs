@@ -8,8 +8,8 @@ using Services;
 namespace Mapper
 {
     /// <summary>
-    /// Mapper para persistencia de información de Backups en XML.
-    /// Gestiona el registro histórico de backups realizados.
+    /// Mapper para persistencia de informaciÃ³n de Backups en XML.
+    /// Gestiona el registro histÃ³rico de backups realizados.
     /// </summary>
     public class BackupMPP
     {
@@ -55,7 +55,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene backups de un usuario específico.
+        /// Obtiene backups de un usuario especÃ­fico.
         /// </summary>
         public List<BackupBE> ObtenerPorUsuario(int usuarioId)
         {
@@ -85,7 +85,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Elimina el registro de un backup (no elimina los archivos físicos).
+        /// Elimina el registro de un backup (no elimina los archivos fÃ­sicos).
         /// </summary>
         public void EliminarRegistro(int backupId)
         {
@@ -93,7 +93,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene el último ID registrado en backups.
+        /// Obtiene el Ãšltimo ID registrado en backups.
         /// </summary>
         private int ObtenerUltimoId()
         {
@@ -102,7 +102,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Limpia registros de backups que ya no existen físicamente.
+        /// Limpia registros de backups que ya no existen fÃ­sicamente.
         /// </summary>
         public void LimpiarRegistrosOrfanos()
         {

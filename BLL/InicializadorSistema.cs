@@ -25,6 +25,7 @@ namespace BLL
 
         public InicializadorSistema()
         {
+            MigradorDatosXml.NormalizarNombresEntidades();
             _usuarioMPP = new UsuarioMPP();
             _bitacoraMPP = new BitacoraMPP();
             _permisoMPP = new PermisoMPP();
@@ -253,7 +254,7 @@ namespace BLL
 
             var cliente = new ClienteBE(0, nombre, telefono, email, nacimiento)
             {
-                Historial = new ClienteBE.BEHistorialCliente("Demo", "Cliente generado para pruebas.", 3)
+                Historial = new ClienteBE.HistorialClienteBE("Demo", "Cliente generado para pruebas.", 3)
             };
 
             _clienteMPP.Crear(cliente);
@@ -282,13 +283,13 @@ namespace BLL
             return insumo;
         }
 
-        private BEProveedor ObtenerOCrearProveedor(string nombre, string telefono, string email)
+        private ProveedorBE ObtenerOCrearProveedor(string nombre, string telefono, string email)
         {
             var existente = _proveedorMPP.ObtenerTodos().FirstOrDefault(p => p.Nombre == nombre);
             if (existente != null)
                 return existente;
 
-            var proveedor = new BEProveedor(0, nombre, telefono, email);
+            var proveedor = new ProveedorBE(0, nombre, telefono, email);
             _proveedorMPP.Crear(proveedor);
             return proveedor;
         }
@@ -370,7 +371,7 @@ namespace BLL
             if (pedidos.Any(p => p.Estado == estado && p.Cliente?.Nombre == cliente.Nombre && p.Mesa?.NroMesa == mesa.NroMesa))
                 return;
 
-            var detalle = new BEDetallePedido
+            var detalle = new DetallePedidoBE
             {
                 Id = 1,
                 Cantidad = cantidad,
@@ -385,14 +386,14 @@ namespace BLL
                 Estado = estado,
                 Cliente = cliente,
                 Mesa = mesa,
-                Mozo = new BEMozo(3, "Laura", "333-333", "mozo"),
-                Detalles = new List<BEDetallePedido> { detalle }
+                Mozo = new MozoBE(3, "Laura", "333-333", "mozo"),
+                Detalles = new List<DetallePedidoBE> { detalle }
             };
 
             _pedidoMPP.Crear(pedido);
         }
 
-        private void AsegurarOrdenCompraDemo(BEProveedor proveedor, int estado, InsumoBE insumo, int cantidad, float total)
+        private void AsegurarOrdenCompraDemo(ProveedorBE proveedor, int estado, InsumoBE insumo, int cantidad, float total)
         {
             var ordenes = _ordenCompraMPP.ObtenerTodos();
             if (ordenes.Any(o => o.Proveedor?.Nombre == proveedor.Nombre && o.Estado == estado && o.Detalles?.Any(d => d.Insumo?.Nombre == insumo.Nombre) == true))
@@ -403,10 +404,10 @@ namespace BLL
                 Fecha = DateTime.Now.AddDays(-estado - 1),
                 Estado = estado,
                 Proveedor = proveedor,
-                Administrador = new BEAdministrador(1, "Usuario1", "111-111", "a"),
-                Detalles = new List<BEDetalleOrdenCompra>
+                Administrador = new AdministradorBE(1, "Usuario1", "111-111", "a"),
+                Detalles = new List<DetalleOrdenCompraBE>
                 {
-                    new BEDetalleOrdenCompra
+                    new DetalleOrdenCompraBE
                     {
                         Id = 1,
                         Cantidad = cantidad,
@@ -448,7 +449,7 @@ namespace BLL
                 Monto = monto,
                 Fecha = fecha,
                 MetodoPago = metodo,
-                Comprobante = new PagoBE.BEComprobantePago
+                Comprobante = new PagoBE.ComprobantePagoBE
                 {
                     Id = id,
                     FechaEmision = fecha,

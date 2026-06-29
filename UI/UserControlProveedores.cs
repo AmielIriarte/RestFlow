@@ -16,8 +16,8 @@ namespace UI
 
         private readonly CtrlProveedores _controlador;
 
-        private List<BEProveedor> _proveedores = new List<BEProveedor>();
-        private BEProveedor _proveedorSeleccionado;
+        private List<ProveedorBE> _proveedores = new List<ProveedorBE>();
+        private ProveedorBE _proveedorSeleccionado;
 
         public UserControlProveedores(UsuarioBE usuario)
         {
@@ -81,7 +81,7 @@ namespace UI
         {
             try
             {
-                var proveedor = new BEProveedor
+                var proveedor = new ProveedorBE
                 {
                     Id = _proveedores.Any() ? _proveedores.Max(p => p.Id) + 1 : 1,
                     Nombre = txtNombre.Text.Trim(),

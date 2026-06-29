@@ -6,8 +6,8 @@ using Mapper;
 namespace BLL
 {
     /// <summary>
-    /// Capa de lÛgica de negocio para la bit·cora.
-    /// Centraliza la gestiÛn de eventos del sistema.
+    /// Capa de l√≥gica de negocio para la bit√°cora.
+    /// Centraliza la gesti√≥n de eventos del sistema.
     /// </summary>
     public class BitacoraBLL
     {
@@ -19,23 +19,23 @@ namespace BLL
         }
 
         /// <summary>
-        /// Registra un login en la bit·cora.
+        /// Registra un login en la bit√°cora.
         /// </summary>
         public void RegistrarLogin(int usuarioId, string nombreUsuario)
         {
-            _bitacoraMPP.RegistrarEvento("LOGIN", $"Usuario '{nombreUsuario}' iniciÛ sesiÛn", usuarioId);
+            _bitacoraMPP.RegistrarEvento("LOGIN", $"Usuario '{nombreUsuario}' inici√≥ sesi√≥n", usuarioId);
         }
 
         /// <summary>
-        /// Registra un logout en la bit·cora.
+        /// Registra un logout en la bit√°cora.
         /// </summary>
         public void RegistrarLogout(int usuarioId, string nombreUsuario)
         {
-            _bitacoraMPP.RegistrarEvento("LOGOUT", $"Usuario '{nombreUsuario}' cerrÛ sesiÛn", usuarioId);
+            _bitacoraMPP.RegistrarEvento("LOGOUT", $"Usuario '{nombreUsuario}' cerr√≥ sesi√≥n", usuarioId);
         }
 
         /// <summary>
-        /// Registra un backup en la bit·cora.
+        /// Registra un backup en la bit√°cora.
         /// </summary>
         public void RegistrarBackup(int usuarioId, string ruta)
         {
@@ -43,7 +43,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Registra un restore en la bit·cora.
+        /// Registra un restore en la bit√°cora.
         /// </summary>
         public void RegistrarRestore(int usuarioId, string rutaBackup)
         {
@@ -51,7 +51,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Registra un evento genÈrico de creaciÛn.
+        /// Registra un evento gen√©rico de creaci√≥n.
         /// </summary>
         public void RegistrarAlta(int usuarioId, string entidad, string descripcion)
         {
@@ -59,7 +59,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Registra un evento genÈrico de eliminaciÛn.
+        /// Registra un evento gen√©rico de eliminaci√≥n.
         /// </summary>
         public void RegistrarBaja(int usuarioId, string entidad, string descripcion)
         {
@@ -67,7 +67,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Registra un evento genÈrico de modificaciÛn.
+        /// Registra un evento gen√©rico de modificaci√≥n.
         /// </summary>
         public void RegistrarModificacion(int usuarioId, string entidad, string descripcion)
         {
@@ -75,7 +75,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Obtiene todos los eventos de la bit·cora.
+        /// Obtiene todos los eventos de la bit√°cora.
         /// </summary>
         public List<BitacoraBE> ObtenerTodos()
         {
@@ -83,7 +83,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Obtiene eventos filtrando por acciÛn.
+        /// Obtiene eventos filtrando por acci√≥n.
         /// </summary>
         public List<BitacoraBE> ObtenerPorAccion(string accion)
         {
@@ -91,7 +91,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Obtiene eventos de un usuario especÌfico.
+        /// Obtiene eventos de un usuario espec√≠fico.
         /// </summary>
         public List<BitacoraBE> ObtenerPorUsuario(int usuarioId)
         {

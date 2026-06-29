@@ -150,12 +150,12 @@ namespace BLL
             }
         }
 
-        private List<ConsumoInsumo> CalcularConsumosPorReceta(PedidoBE pedido, List<InsumoBE> insumos, out List<BEDetallePedido> detallesSinReceta)
+        private List<ConsumoInsumo> CalcularConsumosPorReceta(PedidoBE pedido, List<InsumoBE> insumos, out List<DetallePedidoBE> detallesSinReceta)
         {
             var consumos = new List<ConsumoInsumo>();
-            detallesSinReceta = new List<BEDetallePedido>();
+            detallesSinReceta = new List<DetallePedidoBE>();
 
-            foreach (var detalle in pedido.Detalles ?? new List<BEDetallePedido>())
+            foreach (var detalle in pedido.Detalles ?? new List<DetallePedidoBE>())
             {
                 var receta = _recetaBLL.ObtenerPorItem(detalle.Item);
                 if (receta?.Detalles == null || receta.Detalles.Count == 0)
@@ -185,11 +185,11 @@ namespace BLL
                 ?? insumos.FirstOrDefault(i => string.Equals(i.Nombre, insumoReceta.Nombre, StringComparison.OrdinalIgnoreCase));
         }
 
-        private static List<ConsumoInsumo> CalcularConsumosEstimados(IEnumerable<BEDetallePedido> detalles, List<InsumoBE> insumos)
+        private static List<ConsumoInsumo> CalcularConsumosEstimados(IEnumerable<DetallePedidoBE> detalles, List<InsumoBE> insumos)
         {
             var consumos = new List<ConsumoInsumo>();
 
-            foreach (var detalle in detalles ?? new List<BEDetallePedido>())
+            foreach (var detalle in detalles ?? new List<DetallePedidoBE>())
             {
                 var item = detalle.Item?.Nombre ?? string.Empty;
                 var cantidad = Math.Max(1, detalle.Cantidad);

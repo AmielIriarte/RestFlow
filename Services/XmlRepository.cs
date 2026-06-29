@@ -7,7 +7,7 @@ using System.Xml.Serialization;
 namespace Services
 {
     /// <summary>
-    /// Repositorio gen�rico para manejar persistencia en XML con operaciones CRUD
+    /// Repositorio genérico para manejar persistencia en XML con operaciones CRUD
     /// </summary>
     public class XmlRepository<T> where T : class, IIdentificable, new()
     {
@@ -19,6 +19,7 @@ namespace Services
 
         public XmlRepository()
         {
+            MigradorDatosXml.NormalizarNombresEntidades();
             string dataFolder = DirectoryManager.getDataDirectory();
 
             if (!Directory.Exists(dataFolder))
@@ -67,7 +68,7 @@ namespace Services
 
             var lista = GetAll();
 
-            // Asignar ID autom�ticamente si es 0
+            // Asignar ID automáticamente si es 0
             if (objeto.Id == 0)
             {
                 objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
@@ -88,7 +89,7 @@ namespace Services
             var indice = lista.FindIndex(x => x.Id == objeto.Id);
 
             if (indice == -1)
-                throw new Exception($"No se encontr� {_rutaNombre} con ID {objeto.Id}");
+                throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
 
             lista[indice] = objeto;
             SaveAll(lista);
@@ -103,7 +104,7 @@ namespace Services
             var elemento = lista.FirstOrDefault(x => x.Id == id);
 
             if (elemento == null)
-                throw new Exception($"No se encontr� {_rutaNombre} con ID {id}");
+                throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
             lista.RemoveAll(x => x.Id == elemento.Id);
             SaveAll(lista);
@@ -138,7 +139,7 @@ namespace Services
         }
 
         /// <summary>
-        /// Cuenta cu�ntos elementos hay
+        /// Cuenta cuántos elementos hay
         /// </summary>
         public int Count()
         {

@@ -8,8 +8,8 @@ using Services;
 namespace BLL
 {
     /// <summary>
-    /// Capa de l�gica de negocio para gesti�n de backups.
-    /// Coordina la creaci�n, restauraci�n y gesti�n de backups del sistema.
+    /// Capa de lógica de negocio para gestión de backups.
+    /// Coordina la creación, restauración y gestión de backups del sistema.
     /// </summary>
     public class BackupBLL
     {
@@ -56,13 +56,13 @@ namespace BLL
                     archivosCopiados++;
                 }
 
-                // Calcular tama�o
+                // Calcular tamaño
                 var tamanioBytes = CalcularTamanoDirectorio(backupDir);
 
                 // Registrar backup
                 _backupMPP.RegistrarBackup(backupDir, usuarioId, tamanioBytes, descripcion);
 
-                // Registrar en bit�cora
+                // Registrar en bitácora
                 _bitacoraBLL.RegistrarBackup(usuarioId, backupDir);
 
                 return backupDir;
@@ -98,7 +98,7 @@ namespace BLL
                     File.Copy(archivo, destino, true);
                 }
 
-                // Registrar en bit�cora
+                // Registrar en bitácora
                 _bitacoraBLL.RegistrarRestore(usuarioId, backup.Ruta);
             }
             catch (Exception ex)
@@ -189,7 +189,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Obtiene backups de un usuario espec�fico.
+        /// Obtiene backups de un usuario específico.
         /// </summary>
         public List<BackupBE> ObtenerBackupsDelUsuario(int usuarioId)
         {
@@ -237,7 +237,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Calcula el tama�o total de un directorio en bytes.
+        /// Calcula el tamaño total de un directorio en bytes.
         /// </summary>
         private long CalcularTamanoDirectorio(string ruta)
         {

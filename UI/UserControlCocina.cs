@@ -80,7 +80,7 @@ namespace UI
             }
 
             lblPedido.Text = $"Pedido Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
-            gridDetalle.DataSource = (_pedidoSeleccionado.Detalles ?? new List<BEDetallePedido>())
+            gridDetalle.DataSource = (_pedidoSeleccionado.Detalles ?? new List<DetallePedidoBE>())
                 .Select(d => new
                 {
                     Item = d.Item?.Nombre ?? "N/A",

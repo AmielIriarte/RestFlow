@@ -41,7 +41,7 @@ namespace UI
                 dgvBackups.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "FechaCreacion",
-                    HeaderText = "Fecha de Creaci�n",
+                    HeaderText = "Fecha de Creación",
                     DataPropertyName = "FechaCreacion",
                     Width = 160,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -51,7 +51,7 @@ namespace UI
                 dgvBackups.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "Descripcion",
-                    HeaderText = "Descripci�n",
+                    HeaderText = "Descripción",
                     DataPropertyName = "Descripcion",
                     Width = 200,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
@@ -69,7 +69,7 @@ namespace UI
                 dgvBackups.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "TamanioTotalFormateado",
-                    HeaderText = "Tama�o",
+                    HeaderText = "Tamaño",
                     DataPropertyName = "TamanioTotalFormateado",
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
@@ -88,7 +88,7 @@ namespace UI
                 _listaBackups = _ctrlBackup.ObtenerListaBackups();
                 dgvBackups.DataSource = _listaBackups;
 
-                // Actualizar informaci�n
+                // Actualizar información
                 ActualizarInformacion();
             }
             catch (Exception ex)
@@ -104,8 +104,8 @@ namespace UI
                 if (_listaBackups.Count == 0)
                 {
                     labelTotalBackups.Text = "Total: 0 backups";
-                    labelTamanioTotal.Text = "Tama�o total: 0 KB";
-                    labelUltimoBackup.Text = "�ltimo backup: No disponible";
+                    labelTamanioTotal.Text = "Tamaño total: 0 KB";
+                    labelUltimoBackup.Text = "Último backup: No disponible";
                 }
                 else
                 {
@@ -117,15 +117,15 @@ namespace UI
                         tamanioTotal += backup.TamanioTotal;
                     }
 
-                    labelTamanioTotal.Text = $"Tama�o total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
+                    labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
 
                     var backupMasReciente = _listaBackups[0];
-                    labelUltimoBackup.Text = $"�ltimo backup: {backupMasReciente.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
+                    labelUltimoBackup.Text = $"Último backup: {backupMasReciente.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
                 }
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al actualizar informaci�n: {ex.Message}");
+                MsgError("Error", $"Error al actualizar información: {ex.Message}");
             }
         }
 
@@ -138,12 +138,12 @@ namespace UI
 
                 if (string.IsNullOrWhiteSpace(descripcion))
                 {
-                    descripcion = $"Backup autom�tico - {DateTime.Now:dd/MM/yyyy}";
+                    descripcion = $"Backup automático - {DateTime.Now:dd/MM/yyyy}";
                 }
 
                 var backupCreado = _ctrlBackup.CrearBackupNuevo(descripcion);
 
-                MsgInfo("�xito", $"Backup creado correctamente:\n{backupCreado.Nombre}");
+                MsgInfo("Éxito", $"Backup creado correctamente:\n{backupCreado.Nombre}");
 
                 textBoxDescripcion.Clear();
                 CargarBackups();
@@ -161,16 +161,16 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    MsgError("Validaci�n", "Debe seleccionar un backup para restaurar");
+                    MsgError("Validación", "Debe seleccionar un backup para restaurar");
                     return;
                 }
 
                 BackupVistaDTO backupSeleccionado = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
 
                 DialogResult resultado = MessageBox.Show(
-                    $"�Est� seguro de que desea restaurar el backup del {backupSeleccionado.FechaCreacion:dd/MM/yyyy HH:mm:ss}?\n\n" +
-                    "Se crear� un backup de los datos actuales antes de restaurar.",
-                    "Confirmar restauraci�n",
+                    $"¿Está seguro de que desea restaurar el backup del {backupSeleccionado.FechaCreacion:dd/MM/yyyy HH:mm:ss}?\n\n" +
+                    "Se creará un backup de los datos actuales antes de restaurar.",
+                    "Confirmar restauración",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
@@ -179,7 +179,7 @@ namespace UI
 
                 _ctrlBackup.RestaurarBackupSeleccionado(backupSeleccionado.Nombre);
 
-                MsgInfo("�xito", "Backup restaurado correctamente");
+                MsgInfo("Éxito", "Backup restaurado correctamente");
                 CargarBackups();
             }
             catch (Exception ex)
@@ -195,15 +195,15 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    MsgError("Validaci�n", "Debe seleccionar un backup para eliminar");
+                    MsgError("Validación", "Debe seleccionar un backup para eliminar");
                     return;
                 }
 
                 BackupVistaDTO backupSeleccionado = (BackupVistaDTO)dgvBackups.SelectedRows[0].DataBoundItem;
 
                 DialogResult resultado = MessageBox.Show(
-                    $"�Est� seguro de que desea eliminar el backup '{backupSeleccionado.Nombre}'?",
-                    "Confirmar eliminaci�n",
+                    $"¿Está seguro de que desea eliminar el backup '{backupSeleccionado.Nombre}'?",
+                    "Confirmar eliminación",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
@@ -212,7 +212,7 @@ namespace UI
 
                 _ctrlBackup.EliminarBackupSeleccionado(backupSeleccionado.Nombre);
 
-                MsgInfo("�xito", "Backup eliminado correctamente");
+                MsgInfo("Éxito", "Backup eliminado correctamente");
                 CargarBackups();
             }
             catch (Exception ex)
@@ -227,7 +227,7 @@ namespace UI
             try
             {
                 CargarBackups();
-                MsgInfo("Informaci�n", "Lista de backups actualizada");
+                MsgInfo("Información", "Lista de backups actualizada");
             }
             catch (Exception ex)
             {
@@ -242,7 +242,7 @@ namespace UI
             {
                 if (dgvBackups.SelectedRows.Count == 0)
                 {
-                    MsgError("Validaci�n", "Debe seleccionar un backup");
+                    MsgError("Validación", "Debe seleccionar un backup");
                     return;
                 }
 
@@ -264,7 +264,7 @@ namespace UI
         {
             try
             {
-                // Di�logo para seleccionar d�as
+                // Diálogo para seleccionar días
                 FormSeleccionarDias formDias = new FormSeleccionarDias();
                 if (formDias.ShowDialog() != DialogResult.OK)
                     return;
@@ -272,7 +272,7 @@ namespace UI
                 int diasRetencion = formDias.DiasSeleccionados;
                 int backupsEliminados = _ctrlBackup.LimpiarBackupsAntiguos(diasRetencion);
 
-                MsgInfo("�xito", $"Se eliminaron {backupsEliminados} backup(s) m�s antiguo(s) de {diasRetencion} d�as");
+                MsgInfo("Éxito", $"Se eliminaron {backupsEliminados} backup(s) más antiguo(s) de {diasRetencion} días");
                 CargarBackups();
             }
             catch (Exception ex)
@@ -304,7 +304,7 @@ namespace UI
             }
         }
 
-        // ==================== SELECCI�N EN DATAGRIDVIEW ====================
+        // ==================== SELECCIÓN EN DATAGRIDVIEW ====================
         private void DgvBackups_SelectionChanged(object sender, EventArgs e)
         {
             try
@@ -316,7 +316,7 @@ namespace UI
                 }
                 else
                 {
-                    labelInfoSeleccionado.Text = "Seleccione un backup para ver m�s detalles";
+                    labelInfoSeleccionado.Text = "Seleccione un backup para ver más detalles";
                 }
             }
             catch (Exception) { }

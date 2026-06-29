@@ -39,7 +39,7 @@ namespace UI
             this.label3 = new MaterialSkin.Controls.MaterialLabel();
             this.textBoxClaveUsuario = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.textBoxTelefono = new System.Windows.Forms.TextBox();
             this.label7 = new MaterialSkin.Controls.MaterialLabel();
             this.btnEliminarUsuario = new MaterialSkin.Controls.MaterialButton();
             this.btnModificarUsuario = new MaterialSkin.Controls.MaterialButton();
@@ -179,7 +179,7 @@ namespace UI
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.groupBox1.Controls.Add(this.textBox1);
+            this.groupBox1.Controls.Add(this.textBoxTelefono);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.btnEliminarUsuario);
             this.groupBox1.Controls.Add(this.btnModificarUsuario);
@@ -203,16 +203,16 @@ namespace UI
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Usuario";
             // 
-            // textBox1
+            // textBoxTelefono
             // 
-            this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.textBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBox1.Location = new System.Drawing.Point(97, 107);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(162, 23);
-            this.textBox1.TabIndex = 15;
+            this.textBoxTelefono.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.textBoxTelefono.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxTelefono.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.textBoxTelefono.Location = new System.Drawing.Point(97, 107);
+            this.textBoxTelefono.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.textBoxTelefono.Name = "textBoxTelefono";
+            this.textBoxTelefono.Size = new System.Drawing.Size(162, 23);
+            this.textBoxTelefono.TabIndex = 15;
             // 
             // label7
             // 
@@ -1084,7 +1084,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnEliminarUsuario;
         private MaterialSkin.Controls.MaterialButton btnModificarUsuario;
         private MaterialSkin.Controls.MaterialButton btnAgregarUsuario;
-        private TextBox textBox1;
+        private TextBox textBoxTelefono;
         private MaterialSkin.Controls.MaterialLabel label7;
         private MaterialSkin.Controls.MaterialButton btnModificarPermiso;
     }

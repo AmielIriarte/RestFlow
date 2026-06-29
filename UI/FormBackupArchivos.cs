@@ -44,7 +44,7 @@ namespace UI
                 dgvArchivos.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "TamanioFormateado",
-                    HeaderText = "Tama�o",
+                    HeaderText = "Tamaño",
                     DataPropertyName = "TamanioFormateado",
                     Width = 100,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None
@@ -53,7 +53,7 @@ namespace UI
                 dgvArchivos.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "FechaModificacion",
-                    HeaderText = "Fecha de Modificaci�n",
+                    HeaderText = "Fecha de Modificación",
                     DataPropertyName = "FechaModificacion",
                     Width = 160,
                     AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
@@ -72,7 +72,7 @@ namespace UI
             {
                 dgvArchivos.DataSource = _archivos;
 
-                // Actualizar informaci�n
+                // Actualizar información
                 labelTotalArchivos.Text = $"Total de archivos: {_archivos.Count}";
                 labelBackupNombre.Text = $"Backup: {_backupInfo.Nombre}";
                 labelFechaBackup.Text = $"Fecha: {_backupInfo.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
@@ -83,7 +83,7 @@ namespace UI
                     tamanioTotal += archivo.Tamanio;
                 }
 
-                labelTamanioTotal.Text = $"Tama�o total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
+                labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
             }
             catch (Exception ex)
             {

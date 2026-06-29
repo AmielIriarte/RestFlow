@@ -7,7 +7,7 @@ using Services;
 namespace Mapper
 {
     /// <summary>
-    /// Mapper para persistencia de Bit·cora en XML.
+    /// Mapper para persistencia de Bit√°cora en XML.
     /// Gestiona el registro de eventos del sistema.
     /// </summary>
     public class BitacoraMPP
@@ -20,7 +20,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Registra un evento en la bit·cora.
+        /// Registra un evento en la bit√°cora.
         /// </summary>
         public void RegistrarEvento(string accion, string detalle, int usuarioId)
         {
@@ -37,7 +37,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene todos los eventos de la bit·cora.
+        /// Obtiene todos los eventos de la bit√°cora.
         /// </summary>
         public List<BitacoraBE> ObtenerTodos()
         {
@@ -45,7 +45,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene eventos filtrando por acciÛn.
+        /// Obtiene eventos filtrando por acci√≥n.
         /// </summary>
         public List<BitacoraBE> ObtenerPorAccion(string accion)
         {
@@ -53,7 +53,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene eventos de un usuario especÌfico.
+        /// Obtiene eventos de un usuario espec√≠fico.
         /// </summary>
         public List<BitacoraBE> ObtenerPorUsuario(int usuarioId)
         {
@@ -72,7 +72,7 @@ namespace Mapper
         }
 
         /// <summary>
-        /// Obtiene el ˙ltimo ID registrado en bit·cora.
+        /// Obtiene el √öltimo ID registrado en bit√°cora.
         /// </summary>
         private int ObtenerUltimoId()
         {

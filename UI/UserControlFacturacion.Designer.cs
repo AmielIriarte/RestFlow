@@ -181,7 +181,7 @@ namespace UI
             // 
             // colDescripcion
             // 
-            this.colDescripcion.HeaderText = "Descripci�n";
+            this.colDescripcion.HeaderText = "Descripción";
             this.colDescripcion.MinimumWidth = 6;
             this.colDescripcion.Name = "colDescripcion";
             this.colDescripcion.ReadOnly = true;

@@ -8,8 +8,8 @@ using Services;
 namespace BLL
 {
     /// <summary>
-    /// Capa de l�gica de negocio para gesti�n de usuarios.
-    /// Maneja login, validaci�n de credenciales y gesti�n de permisos.
+    /// Capa de lógica de negocio para gestión de usuarios.
+    /// Maneja login, validación de credenciales y gestión de permisos.
     /// </summary>
     public class UsuarioBLL
     {
@@ -78,7 +78,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Crea un nuevo usuario con contrase�a encriptada.
+        /// Crea un nuevo usuario con contraseña encriptada.
         /// </summary>
         public void CrearUsuario(UsuarioBE usuario, int usuarioAdmin)
         {
@@ -131,7 +131,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Desactiva un usuario (baja l�gica).
+        /// Desactiva un usuario (baja lógica).
         /// </summary>
         public void DesactivarUsuario(int usuarioId, int usuarioAdmin)
         {
@@ -203,7 +203,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Cambia la contrase�a de un usuario.
+        /// Cambia la contraseña de un usuario.
         /// </summary>
         public void CambiarClave(int usuarioId, string claveActual, string claveNueva, int usuarioAdmin)
         {
@@ -212,17 +212,17 @@ namespace BLL
                 throw new InvalidOperationException("Usuario no encontrado.");
 
             if (!usuario.ValidarClave(claveActual))
-                throw new InvalidOperationException("La contrase�a actual es incorrecta.");
+                throw new InvalidOperationException("La contraseña actual es incorrecta.");
 
             usuario.Clave = claveNueva;
             usuario.ClaveEncriptada = false;
             usuario.EncriptarClave();
             _usuarioMPP.Actualizar(usuario);
-            _bitacoraBLL.RegistrarModificacion(usuarioAdmin, "Usuario", $"Cambio de contrase�a para {usuario.Nombre}");
+            _bitacoraBLL.RegistrarModificacion(usuarioAdmin, "Usuario", $"Cambio de contraseña para {usuario.Nombre}");
         }
 
         /// <summary>
-        /// Resetea la contrase�a de un usuario (solo admin).
+        /// Resetea la contraseña de un usuario (solo admin).
         /// </summary>
         public void ResetearClave(int usuarioId, string claveNueva, int usuarioAdmin)
         {
@@ -234,11 +234,11 @@ namespace BLL
             usuario.ClaveEncriptada = false;
             usuario.EncriptarClave();
             _usuarioMPP.Actualizar(usuario);
-            _bitacoraBLL.RegistrarModificacion(usuarioAdmin, "Usuario", $"Reseteo de contrase�a para {usuario.Nombre}");
+            _bitacoraBLL.RegistrarModificacion(usuarioAdmin, "Usuario", $"Reseteo de contraseña para {usuario.Nombre}");
         }
 
         /// <summary>
-        /// Obtiene la contrase�a desencriptada de un usuario (solo para demostraci�n).
+        /// Obtiene la contraseña desencriptada de un usuario (solo para demostración).
         /// </summary>
         public string ObtenerClaveDesencriptada(int usuarioId, int usuarioSolicitante)
         {
@@ -246,7 +246,7 @@ namespace BLL
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
 
-            _bitacoraBLL.RegistrarModificacion(usuarioSolicitante, "Usuario", $"Desencriptaci�n de contrase�a para {usuario.Nombre}");
+            _bitacoraBLL.RegistrarModificacion(usuarioSolicitante, "Usuario", $"Desencriptación de contraseña para {usuario.Nombre}");
             return usuario.ObtenerClaveDesencriptada();
         }
 

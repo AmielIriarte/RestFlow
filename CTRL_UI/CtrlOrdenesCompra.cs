@@ -25,7 +25,7 @@ namespace CTRL_UI
             return _ordenCompraBLL.ObtenerTodos();
         }
 
-        public List<BEProveedor> ObtenerProveedores()
+        public List<ProveedorBE> ObtenerProveedores()
         {
             return _proveedorBLL.ObtenerTodos();
         }
@@ -37,7 +37,7 @@ namespace CTRL_UI
 
         public void Crear(OrdenCompraBE orden)
         {
-            orden.Administrador = new BEAdministrador(_usuarioLogueado.Id, _usuarioLogueado.Nombre, _usuarioLogueado.Telefono, _usuarioLogueado.Clave);
+            orden.Administrador = new AdministradorBE(_usuarioLogueado.Id, _usuarioLogueado.Nombre, _usuarioLogueado.Telefono, _usuarioLogueado.Clave);
             _ordenCompraBLL.Crear(orden, _usuarioLogueado.Id);
         }
 

@@ -36,7 +36,7 @@ namespace UI
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad de Medida", DataPropertyName = "UnidadMedida", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio Unitario", DataPropertyName = "PrecioUnitario", Width = 100 });
             gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock M�nimo", DataPropertyName = "StockMinimo", Width = 100 });
+            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mínimo", DataPropertyName = "StockMinimo", Width = 100 });
         }
 
         private void CargarInsumos()
@@ -80,19 +80,19 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validaci�n", "Nombre del insumo requerido.");
+                MsgError("Validación", "Nombre del insumo requerido.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtUnidadMedida.Text))
             {
-                MsgError("Validaci�n", "Unidad de medida requerida.");
+                MsgError("Validación", "Unidad de medida requerida.");
                 return;
             }
 
             if (numPrecio.Value <= 0)
             {
-                MsgError("Validaci�n", "Precio debe ser mayor a 0.");
+                MsgError("Validación", "Precio debe ser mayor a 0.");
                 return;
             }
 
@@ -109,7 +109,7 @@ namespace UI
                 };
 
                 _controlador.CrearInsumo(insumo);
-                MsgInfo("�xito", "Insumo registrado exitosamente.");
+                MsgInfo("Éxito", "Insumo registrado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
             }
@@ -123,13 +123,13 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un insumo para modificar.");
+                MsgError("Selección", "Seleccione un insumo para modificar.");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgError("Validaci�n", "Nombre del insumo requerido.");
+                MsgError("Validación", "Nombre del insumo requerido.");
                 return;
             }
 
@@ -141,7 +141,7 @@ namespace UI
                 _insumoSeleccionado.StockMinimo = (int)numStockMinimo.Value;
 
                 _controlador.ActualizarInsumo(_insumoSeleccionado);
-                MsgInfo("�xito", "Insumo modificado exitosamente.");
+                MsgInfo("Éxito", "Insumo modificado exitosamente.");
                 LimpiarCampos();
                 CargarInsumos();
             }
@@ -155,20 +155,20 @@ namespace UI
         {
             if (_insumoSeleccionado == null)
             {
-                MsgError("Selecci�n", "Seleccione un insumo para eliminar.");
+                MsgError("Selección", "Seleccione un insumo para eliminar.");
                 return;
             }
 
             var resultado = MessageBox.Show(
-                $"�Est� seguro de que desea eliminar '{_insumoSeleccionado.Nombre}'?",
-                "Confirmaci�n de Eliminaci�n", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                $"¿Está seguro de que desea eliminar '{_insumoSeleccionado.Nombre}'?",
+                "Confirmación de Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (resultado == DialogResult.Yes)
             {
                 try
                 {
                     _controlador.EliminarInsumo(_insumoSeleccionado.Id);
-                    MsgInfo("�xito", "Insumo eliminado exitosamente.");
+                    MsgInfo("Éxito", "Insumo eliminado exitosamente.");
                     LimpiarCampos();
                     CargarInsumos();
                 }

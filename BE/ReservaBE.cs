@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Services;
 
 namespace BE
@@ -19,6 +19,6 @@ namespace BE
 
         public ClienteBE Cliente { get; set; }
         public MesaBE Mesa { get; set; }
-        public BERecepcionista Recepcionista { get; set; }
+        public RecepcionistaBE Recepcionista { get; set; }
     }
 }

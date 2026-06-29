@@ -14,7 +14,7 @@ namespace BE
             Fecha = pO.Length > 2 ? DateTime.Parse(pO[2].ToString()) : DateTime.Now;
         }
 
-        public PagoBE(int pId, decimal pMonto, MetodoPagoBE pMetodo, BEComprobantePago pComp)
+        public PagoBE(int pId, decimal pMonto, MetodoPagoBE pMetodo, ComprobantePagoBE pComp)
         {
             Id = pId;
             Monto = pMonto;
@@ -27,23 +27,23 @@ namespace BE
         public decimal Monto { get; set; }
         public DateTime Fecha { get; set; }
 
-        [XmlElement("Efectivo", typeof(BEPagoEfectivo))]
-        [XmlElement("Tarjeta", typeof(BEPagoTarjeta))]
-        [XmlElement("Transferencia", typeof(BEPagoTransferencia))]
+        [XmlElement("Efectivo", typeof(PagoEfectivoBE))]
+        [XmlElement("Tarjeta", typeof(PagoTarjetaBE))]
+        [XmlElement("Transferencia", typeof(PagoTransferenciaBE))]
         public MetodoPagoBE MetodoPago { get; set; }
 
-        public BEComprobantePago Comprobante { get; set; }
+        public ComprobantePagoBE Comprobante { get; set; }
 
-        public class BEComprobantePago
+        public class ComprobantePagoBE
         {
             public int Id { get; set; }
             public DateTime FechaEmision { get; set; }
             public decimal Monto { get; set; }
             public string Detalle { get; set; }
 
-            public BEComprobantePago() { }
+            public ComprobantePagoBE() { }
 
-            public BEComprobantePago(object[] pO)
+            public ComprobantePagoBE(object[] pO)
             {
                 Id = int.Parse(pO[0].ToString());
                 FechaEmision = DateTime.Parse(pO[1].ToString());
@@ -51,7 +51,7 @@ namespace BE
                 Detalle = pO[3].ToString();
             }
 
-            public BEComprobantePago(int pId, DateTime pFecha, decimal pMonto, string pDetalle)
+            public ComprobantePagoBE(int pId, DateTime pFecha, decimal pMonto, string pDetalle)
             {
                 Id = pId;
                 FechaEmision = pFecha;
