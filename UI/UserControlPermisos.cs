@@ -8,9 +8,12 @@ namespace UI
 {
     public partial class UserControlPermisos : RestFlowUserControl
     {
+        private const string ClaveOculta = "********";
+
         public UserControlPermisos()
         {
             InitializeComponent();
+            ConfigurarCampoClave();
         }
 
         private readonly CtrlPermisos _ctrlPermisos;
@@ -19,13 +22,15 @@ namespace UI
         private UsuarioBE _usuarioSeleccionado;
         private PermisoNodoDTO _rolSeleccionado;
         private PermisoNodoDTO _permisoSeleccionado;
+        private bool _actualizandoCampoClave;
+        private bool _mostrandoClaveGuardada;
 
         public UserControlPermisos(UsuarioBE usuarioAdmin)
         {
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
             InitializeComponent();
-            textBoxClaveUsuario.UseSystemPasswordChar = true;
+            ConfigurarCampoClave();
 
             if (!ValidarAccesoAdmin())
                 return;
@@ -134,10 +139,8 @@ namespace UI
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
             textBoxTelefono.Text = _usuarioSeleccionado.Telefono;
-            textBoxClaveUsuario.Clear();
-            textBoxClaveUsuario.UseSystemPasswordChar = true;
+            MostrarMarcadorClave();
             checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
-            checkBoxEnriptarDesencriptar.Checked = false;
 
             var esAdministradorBase = string.Equals(_usuarioSeleccionado.Nombre, "admin", StringComparison.OrdinalIgnoreCase);
             var esUsuarioActual = _usuarioSeleccionado.Id == _usuarioAdmin.Id;
@@ -202,7 +205,7 @@ namespace UI
                     _usuarioSeleccionado.Id,
                     textBoxNombreUsuario.Text,
                     textBoxTelefono.Text,
-                    textBoxClaveUsuario.Text,
+                    ObtenerNuevaClaveUsuario(),
                     !checkBoxDeshabilitar.Checked);
 
                 MsgInfo("Exito", "Usuario modificado correctamente.");
@@ -530,6 +533,36 @@ namespace UI
 
 
         // ======================== Opciones ========================
+        private void ConfigurarCampoClave()
+        {
+            textBoxClaveUsuario.UseSystemPasswordChar = true;
+            textBoxClaveUsuario.TextChanged += textBoxClaveUsuario_TextChanged;
+            textBoxClaveUsuario.Enter += textBoxClaveUsuario_Enter;
+        }
+
+        private void MostrarMarcadorClave()
+        {
+            _actualizandoCampoClave = true;
+            try
+            {
+                checkBoxEnriptarDesencriptar.Checked = false;
+                textBoxClaveUsuario.UseSystemPasswordChar = true;
+                textBoxClaveUsuario.Text = ClaveOculta;
+                _mostrandoClaveGuardada = false;
+            }
+            finally
+            {
+                _actualizandoCampoClave = false;
+            }
+        }
+
+        private string ObtenerNuevaClaveUsuario()
+        {
+            return string.Equals(textBoxClaveUsuario.Text, ClaveOculta, StringComparison.Ordinal)
+                ? null
+                : textBoxClaveUsuario.Text;
+        }
+
         private void LimpiarCampos()
         {
             _usuarioSeleccionado = null;
@@ -538,11 +571,20 @@ namespace UI
 
             textBoxIdUsuario.Clear();
             textBoxNombreUsuario.Clear();
-            textBoxClaveUsuario.Clear();
-            textBoxClaveUsuario.UseSystemPasswordChar = true;
+            _actualizandoCampoClave = true;
+            try
+            {
+                textBoxClaveUsuario.Clear();
+                textBoxClaveUsuario.UseSystemPasswordChar = true;
+                checkBoxEnriptarDesencriptar.Checked = false;
+                _mostrandoClaveGuardada = false;
+            }
+            finally
+            {
+                _actualizandoCampoClave = false;
+            }
             textBoxTelefono.Clear();
             checkBoxDeshabilitar.Checked = false;
-            checkBoxEnriptarDesencriptar.Checked = false;
             textBoxNombreUsuario.ReadOnly = false;
             checkBoxDeshabilitar.Enabled = true;
             btnEliminarUsuario.Enabled = true;
@@ -570,24 +612,63 @@ namespace UI
 
         private void checkBoxEnriptarDesencriptar_CheckedChanged(object sender, EventArgs e)
         {
+            if (_actualizandoCampoClave)
+                return;
+
             try
             {
                 if (checkBoxEnriptarDesencriptar.Checked
                     && _usuarioSeleccionado != null
-                    && string.IsNullOrEmpty(textBoxClaveUsuario.Text))
+                    && (string.IsNullOrEmpty(textBoxClaveUsuario.Text)
+                        || string.Equals(textBoxClaveUsuario.Text, ClaveOculta, StringComparison.Ordinal)))
                 {
                     var claveDesencriptada = _ctrlPermisos.ObtenerClaveDesencriptada(_usuarioSeleccionado.Id);
-                    textBoxClaveUsuario.Text = claveDesencriptada;
+                    _actualizandoCampoClave = true;
+                    try
+                    {
+                        textBoxClaveUsuario.Text = claveDesencriptada;
+                    }
+                    finally
+                    {
+                        _actualizandoCampoClave = false;
+                    }
+                    _mostrandoClaveGuardada = true;
                 }
 
                 textBoxClaveUsuario.UseSystemPasswordChar = !checkBoxEnriptarDesencriptar.Checked;
+
+                if (!checkBoxEnriptarDesencriptar.Checked && _mostrandoClaveGuardada)
+                    MostrarMarcadorClave();
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al mostrar contrasena: {ex.Message}");
-                checkBoxEnriptarDesencriptar.Checked = false;
-                textBoxClaveUsuario.UseSystemPasswordChar = true;
+                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
+                MostrarMarcadorClave();
             }
+        }
+
+        private void textBoxClaveUsuario_TextChanged(object sender, EventArgs e)
+        {
+            if (!_actualizandoCampoClave)
+                _mostrandoClaveGuardada = false;
+        }
+
+        private void textBoxClaveUsuario_Enter(object sender, EventArgs e)
+        {
+            if (_usuarioSeleccionado == null
+                || !string.Equals(textBoxClaveUsuario.Text, ClaveOculta, StringComparison.Ordinal))
+                return;
+
+            _actualizandoCampoClave = true;
+            try
+            {
+                textBoxClaveUsuario.Clear();
+            }
+            finally
+            {
+                _actualizandoCampoClave = false;
+            }
+            _mostrandoClaveGuardada = false;
         }
 
         // ======================== TreeViews ========================

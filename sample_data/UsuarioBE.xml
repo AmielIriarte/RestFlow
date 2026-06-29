@@ -4,8 +4,8 @@
     <Id>1</Id>
     <Nombre>Usuario1</Nombre>
     <Telefono>111-111</Telefono>
-    <Clave>a</Clave>
-    <ClaveEncriptada>false</ClaveEncriptada>
+    <Clave>RF2:dTY0nfDaIKRwfJaQglHX6zOD7xidMVWHAgsni3KPoRpDuZaGLMbfCjztyTiTpGYG82ps9uyBtbDiEMrJm8jXGQ==</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -114,8 +114,8 @@
     <Id>2</Id>
     <Nombre>José</Nombre>
     <Telefono>222-222</Telefono>
-    <Clave>recepcion</Clave>
-    <ClaveEncriptada>false</ClaveEncriptada>
+    <Clave>RF2:m4DN1DfxUlo0QLfzfzQX6dc9VykEisVk1j863oV3NLgaFwsllZntv4L9YXWr8dDb/DL60JUT6UYgX2GXZGtJsw==</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -138,8 +138,8 @@
     <Id>3</Id>
     <Nombre>Laura</Nombre>
     <Telefono>333-333</Telefono>
-    <Clave>mozo</Clave>
-    <ClaveEncriptada>false</ClaveEncriptada>
+    <Clave>RF2:M3eTsopTxjizrHikOVaC4rS/IoFAPV/LAvvhRQul7FRKwBew9NKAhy+IckgryK2VWm/v9lK8weRCwOdlTHFgDw==</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -162,8 +162,8 @@
     <Id>4</Id>
     <Nombre>Matías</Nombre>
     <Telefono>444-444</Telefono>
-    <Clave>cocina</Clave>
-    <ClaveEncriptada>false</ClaveEncriptada>
+    <Clave>RF2:9klnRVZsJeIqzu/QijDGfQDOq8nWn5dAaQc4nRyXlvAI9532ytp++ZnR0v5hb5U3H6GIX2a5Wmpg1kUOCN3y5w==</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -186,8 +186,8 @@
     <Id>5</Id>
     <Nombre>Ana</Nombre>
     <Telefono>555-555</Telefono>
-    <Clave>encargado</Clave>
-    <ClaveEncriptada>false</ClaveEncriptada>
+    <Clave>RF2:bzZHZZyOJYJ4FbKDHczWDiJiFoTwZfr+9nv/6JNMJPOaz2c0IsPJh/hmmtp65AwnFrHpYYyudvezEJE3VkIG0Q==</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -224,7 +224,7 @@
     <Id>6</Id>
     <Nombre>test</Nombre>
     <Telefono>1122334455</Telefono>
-    <Clave>ARzKYBZbhx4=</Clave>
+    <Clave>RF2:C/O0PtYfBKu+O/M0IL66RM5loot8DHoiCJwFurAXJe3ClHVlzfzlgqtXfOyGjtN/E6VUajoKNyb6T+aZv9QIrA==</Clave>
     <ClaveEncriptada>true</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos />

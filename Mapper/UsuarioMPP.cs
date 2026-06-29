@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using BE;
 using Services;
 
@@ -22,5 +24,15 @@ namespace Mapper
 
         public UsuarioBE BuscarPorNombreYClave(string nombre, string clave)
             => ObtenerTodos().Find(u => u.Nombre == nombre && u.ValidarClave(clave));
+
+        public void RespaldarAntesDeMigrarClaves()
+        {
+            var archivo = Path.Combine(DirectoryManager.getDataDirectory(), "UsuarioBE.xml");
+            if (!File.Exists(archivo))
+                return;
+
+            var respaldo = archivo + $".{DateTime.Now:yyyyMMddHHmmssfff}.pre-aes.bak";
+            File.Copy(archivo, respaldo, false);
+        }
     }
 }

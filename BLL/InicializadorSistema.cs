@@ -109,6 +109,12 @@ namespace BLL
         private void AsegurarUsuarios()
         {
             var usuarios = _usuarioMPP.ObtenerTodos();
+            var requiereMigracionClaves = usuarios.Any(u =>
+                !string.IsNullOrWhiteSpace(u.Clave)
+                && (!u.ClaveEncriptada || !Encriptacion.EsFormatoActual(u.Clave)));
+
+            if (requiereMigracionClaves)
+                _usuarioMPP.RespaldarAntesDeMigrarClaves();
 
             var admin = usuarios.FirstOrDefault(u => string.Equals(u.Nombre, "admin", StringComparison.OrdinalIgnoreCase));
             if (admin == null)
@@ -157,6 +163,16 @@ namespace BLL
 
                 if (cambioAdmin)
                     _usuarioMPP.Actualizar(admin);
+            }
+
+            foreach (var usuario in usuarios.Where(u => !string.IsNullOrWhiteSpace(u.Clave)))
+            {
+                var claveAnterior = usuario.Clave;
+                var estabaEncriptada = usuario.ClaveEncriptada;
+                usuario.EncriptarClave();
+
+                if (!estabaEncriptada || !string.Equals(claveAnterior, usuario.Clave, StringComparison.Ordinal))
+                    _usuarioMPP.Actualizar(usuario);
             }
 
             foreach (var usuario in usuarios.Where(u => u.Permisos?.OfType<Rol>().Any(r => r.Nombre == "Administrador") == true))

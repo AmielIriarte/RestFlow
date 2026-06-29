@@ -34,11 +34,18 @@ namespace BE
         /// </summary>
         public void EncriptarClave()
         {
-            if (!ClaveEncriptada && !string.IsNullOrEmpty(Clave))
-            {
-                Clave = Encriptacion.Encriptar(Clave);
-                ClaveEncriptada = true;
-            }
+            if (string.IsNullOrEmpty(Clave))
+                return;
+
+            if (ClaveEncriptada && Encriptacion.EsFormatoActual(Clave))
+                return;
+
+            var clavePlana = ClaveEncriptada
+                ? Encriptacion.Desencriptar(Clave)
+                : Clave;
+
+            Clave = Encriptacion.Encriptar(clavePlana);
+            ClaveEncriptada = true;
         }
 
         /// <summary>
