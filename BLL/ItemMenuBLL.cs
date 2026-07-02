@@ -71,6 +71,12 @@ namespace BLL
 
             if (item.TiempoPreparacion <= 0)
                 throw new InvalidOperationException("El tiempo de preparacion debe ser mayor a 0.");
+
+            if (item.Descuento != null && (item.Descuento.Valor < 0 || item.Descuento.Valor > 100))
+                throw new InvalidOperationException("El descuento debe estar entre 0 y 100 por ciento.");
+
+            if (item.Descuento != null && item.Descuento.Valor == 0)
+                item.Descuento.Condicion = false;
         }
 
         private void ValidarNombreDuplicado(ItemMenuBE item)

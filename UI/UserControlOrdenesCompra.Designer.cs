@@ -22,8 +22,11 @@ namespace UI
             this.gridDetalleOrden = new System.Windows.Forms.DataGridView();
             this.btnAgregarDetalle = new MaterialSkin.Controls.MaterialButton();
             this.btnQuitarDetalle = new MaterialSkin.Controls.MaterialButton();
+            this.btnAgregarBajoStock = new MaterialSkin.Controls.MaterialButton();
             this.btnCrearOrden = new MaterialSkin.Controls.MaterialButton();
+            this.btnEnviar = new MaterialSkin.Controls.MaterialButton();
             this.btnRecibir = new MaterialSkin.Controls.MaterialButton();
+            this.btnGenerarPdf = new MaterialSkin.Controls.MaterialButton();
             this.btnCancelarOrden = new MaterialSkin.Controls.MaterialButton();
             this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
             this.lblProveedor = new MaterialSkin.Controls.MaterialLabel();
@@ -88,7 +91,7 @@ namespace UI
             // numCantidad
             // 
             this.numCantidad.Location = new System.Drawing.Point(438, 112);
-            this.numCantidad.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
+            this.numCantidad.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
             this.numCantidad.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numCantidad.Name = "numCantidad";
             this.numCantidad.Size = new System.Drawing.Size(80, 22);
@@ -123,7 +126,7 @@ namespace UI
             this.gridOrdenes.Name = "gridOrdenes";
             this.gridOrdenes.ReadOnly = true;
             this.gridOrdenes.RowHeadersWidth = 51;
-            this.gridOrdenes.Size = new System.Drawing.Size(860, 300);
+            this.gridOrdenes.Size = new System.Drawing.Size(670, 300);
             this.gridOrdenes.TabIndex = 13;
             this.gridOrdenes.SelectionChanged += new System.EventHandler(this.GridOrdenes_SelectionChanged);
             // 
@@ -132,11 +135,11 @@ namespace UI
             this.gridDetalleOrden.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalleOrden.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridDetalleOrden.Location = new System.Drawing.Point(910, 442);
+            this.gridDetalleOrden.Location = new System.Drawing.Point(710, 442);
             this.gridDetalleOrden.Name = "gridDetalleOrden";
             this.gridDetalleOrden.ReadOnly = true;
             this.gridDetalleOrden.RowHeadersWidth = 51;
-            this.gridDetalleOrden.Size = new System.Drawing.Size(450, 300);
+            this.gridDetalleOrden.Size = new System.Drawing.Size(670, 300);
             this.gridDetalleOrden.TabIndex = 15;
             // 
             // btnAgregarDetalle
@@ -179,6 +182,26 @@ namespace UI
             this.btnQuitarDetalle.UseVisualStyleBackColor = true;
             this.btnQuitarDetalle.Click += new System.EventHandler(this.BtnQuitarDetalle_Click);
             // 
+            // btnAgregarBajoStock
+            //
+            this.btnAgregarBajoStock.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnAgregarBajoStock.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnAgregarBajoStock.Depth = 0;
+            this.btnAgregarBajoStock.HighEmphasis = true;
+            this.btnAgregarBajoStock.Icon = null;
+            this.btnAgregarBajoStock.Location = new System.Drawing.Point(290, 151);
+            this.btnAgregarBajoStock.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnAgregarBajoStock.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnAgregarBajoStock.Name = "btnAgregarBajoStock";
+            this.btnAgregarBajoStock.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnAgregarBajoStock.Size = new System.Drawing.Size(147, 36);
+            this.btnAgregarBajoStock.TabIndex = 17;
+            this.btnAgregarBajoStock.Text = "Reponer bajos";
+            this.btnAgregarBajoStock.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnAgregarBajoStock.UseAccentColor = false;
+            this.btnAgregarBajoStock.UseVisualStyleBackColor = true;
+            this.btnAgregarBajoStock.Click += new System.EventHandler(this.BtnAgregarBajoStock_Click);
+            //
             // btnCrearOrden
             // 
             this.btnCrearOrden.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -199,14 +222,34 @@ namespace UI
             this.btnCrearOrden.UseVisualStyleBackColor = true;
             this.btnCrearOrden.Click += new System.EventHandler(this.BtnCrearOrden_Click);
             // 
-            // btnRecibir
+            // btnEnviar
+            //
+            this.btnEnviar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnEnviar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnEnviar.Depth = 0;
+            this.btnEnviar.HighEmphasis = true;
+            this.btnEnviar.Icon = null;
+            this.btnEnviar.Location = new System.Drawing.Point(150, 388);
+            this.btnEnviar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnEnviar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnEnviar.Name = "btnEnviar";
+            this.btnEnviar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnEnviar.Size = new System.Drawing.Size(79, 36);
+            this.btnEnviar.TabIndex = 18;
+            this.btnEnviar.Text = "Enviar";
+            this.btnEnviar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnEnviar.UseAccentColor = false;
+            this.btnEnviar.UseVisualStyleBackColor = true;
+            this.btnEnviar.Click += new System.EventHandler(this.BtnEnviar_Click);
             // 
+            // btnRecibir
+            //
             this.btnRecibir.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRecibir.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnRecibir.Depth = 0;
             this.btnRecibir.HighEmphasis = true;
             this.btnRecibir.Icon = null;
-            this.btnRecibir.Location = new System.Drawing.Point(160, 388);
+            this.btnRecibir.Location = new System.Drawing.Point(240, 388);
             this.btnRecibir.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnRecibir.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnRecibir.Name = "btnRecibir";
@@ -219,6 +262,26 @@ namespace UI
             this.btnRecibir.UseVisualStyleBackColor = true;
             this.btnRecibir.Click += new System.EventHandler(this.BtnRecibir_Click);
             // 
+            // btnGenerarPdf
+            //
+            this.btnGenerarPdf.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnGenerarPdf.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnGenerarPdf.Depth = 0;
+            this.btnGenerarPdf.HighEmphasis = true;
+            this.btnGenerarPdf.Icon = null;
+            this.btnGenerarPdf.Location = new System.Drawing.Point(330, 388);
+            this.btnGenerarPdf.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnGenerarPdf.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnGenerarPdf.Name = "btnGenerarPdf";
+            this.btnGenerarPdf.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnGenerarPdf.Size = new System.Drawing.Size(99, 36);
+            this.btnGenerarPdf.TabIndex = 19;
+            this.btnGenerarPdf.Text = "Generar PDF";
+            this.btnGenerarPdf.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnGenerarPdf.UseAccentColor = false;
+            this.btnGenerarPdf.UseVisualStyleBackColor = true;
+            this.btnGenerarPdf.Click += new System.EventHandler(this.BtnGenerarPdf_Click);
+            //
             // btnCancelarOrden
             // 
             this.btnCancelarOrden.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -226,7 +289,7 @@ namespace UI
             this.btnCancelarOrden.Depth = 0;
             this.btnCancelarOrden.HighEmphasis = true;
             this.btnCancelarOrden.Icon = null;
-            this.btnCancelarOrden.Location = new System.Drawing.Point(254, 388);
+            this.btnCancelarOrden.Location = new System.Drawing.Point(440, 388);
             this.btnCancelarOrden.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCancelarOrden.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCancelarOrden.Name = "btnCancelarOrden";
@@ -246,7 +309,7 @@ namespace UI
             this.btnLimpiar.Depth = 0;
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(368, 388);
+            this.btnLimpiar.Location = new System.Drawing.Point(550, 388);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -318,7 +381,7 @@ namespace UI
             // 
             this.lblOrdenSeleccionada.AutoSize = true;
             this.lblOrdenSeleccionada.Depth = 0;
-            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(910, 410);
+            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(710, 410);
             this.lblOrdenSeleccionada.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblOrdenSeleccionada.Name = "lblOrdenSeleccionada";
             this.lblOrdenSeleccionada.Size = new System.Drawing.Size(211, 19);
@@ -337,8 +400,11 @@ namespace UI
             this.Controls.Add(this.lblProveedor);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnCancelarOrden);
+            this.Controls.Add(this.btnGenerarPdf);
             this.Controls.Add(this.btnRecibir);
+            this.Controls.Add(this.btnEnviar);
             this.Controls.Add(this.btnCrearOrden);
+            this.Controls.Add(this.btnAgregarBajoStock);
             this.Controls.Add(this.btnQuitarDetalle);
             this.Controls.Add(this.btnAgregarDetalle);
             this.Controls.Add(this.gridDetalleOrden);
@@ -367,8 +433,11 @@ namespace UI
         private System.Windows.Forms.DataGridView gridDetalleOrden;
         private MaterialSkin.Controls.MaterialButton btnAgregarDetalle;
         private MaterialSkin.Controls.MaterialButton btnQuitarDetalle;
+        private MaterialSkin.Controls.MaterialButton btnAgregarBajoStock;
         private MaterialSkin.Controls.MaterialButton btnCrearOrden;
+        private MaterialSkin.Controls.MaterialButton btnEnviar;
         private MaterialSkin.Controls.MaterialButton btnRecibir;
+        private MaterialSkin.Controls.MaterialButton btnGenerarPdf;
         private MaterialSkin.Controls.MaterialButton btnCancelarOrden;
         private MaterialSkin.Controls.MaterialButton btnLimpiar;
         private MaterialSkin.Controls.MaterialLabel lblProveedor;

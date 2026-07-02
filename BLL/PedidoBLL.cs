@@ -13,6 +13,7 @@ namespace BLL
         private readonly MesaBLL _mesaBLL;
         private readonly InsumoBLL _insumoBLL;
         private readonly RecetaBLL _recetaBLL;
+        private readonly ClienteBLL _clienteBLL;
 
         public PedidoBLL()
         {
@@ -21,21 +22,42 @@ namespace BLL
             _mesaBLL = new MesaBLL();
             _insumoBLL = new InsumoBLL();
             _recetaBLL = new RecetaBLL();
+            _clienteBLL = new ClienteBLL();
         }
 
         public void CrearPedido(PedidoBE pedido, int usuarioId)
         {
             ValidarPedido(pedido);
             PrepararDetalles(pedido);
+            ValidarMesaDisponible(pedido);
 
             pedido.FechaHora = DateTime.Now;
             pedido.Estado = PedidoBE.EstadoPendiente;
             _pedidoMPP.Crear(pedido);
 
             if (pedido.Mesa?.Id > 0)
-                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoOcupada);
+                _mesaBLL.AsignarMozo(pedido.Mesa.Id, pedido.Mozo, usuarioId);
 
+            _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
             _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido Nro {pedido.Id} creado");
+        }
+
+        private void ValidarMesaDisponible(PedidoBE pedido)
+        {
+            if (pedido.Mesa?.Id <= 0)
+                return;
+
+            var mesa = _mesaBLL.ObtenerPorId(pedido.Mesa.Id);
+            if (mesa == null || !mesa.Habilitada)
+                throw new InvalidOperationException("La mesa seleccionada no está habilitada.");
+            if (!string.Equals(mesa.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("La mesa seleccionada no está libre.");
+
+            var tienePedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Mesa?.Id == mesa.Id
+                && !PedidoBE.EsEntregado(p.Estado)
+                && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
+            if (tienePedidoActivo)
+                throw new InvalidOperationException("La mesa ya tiene un pedido activo.");
         }
 
         public PedidoBE ObtenerPorId(int pedidoId)
@@ -51,7 +73,8 @@ namespace BLL
         public List<PedidoBE> ObtenerActivos()
         {
             return _pedidoMPP.ObtenerTodos()
-                .Where(p => p.Estado != PedidoBE.EstadoCompletado && p.Estado != PedidoBE.EstadoCancelado)
+                .Where(p => !PedidoBE.EsEntregado(p.Estado)
+                    && p.Estado != PedidoBE.EstadoCancelado)
                 .ToList();
         }
 
@@ -61,16 +84,32 @@ namespace BLL
             if (pedido == null)
                 throw new InvalidOperationException("Pedido no encontrado.");
 
-            var completaPedido = nuevoEstado == PedidoBE.EstadoCompletado && pedido.Estado != PedidoBE.EstadoCompletado;
-            if (completaPedido)
+            if (nuevoEstado == PedidoBE.EstadoListo)
+                nuevoEstado = PedidoBE.EstadoFinalizado;
+            if (nuevoEstado == PedidoBE.EstadoCompletado)
+                nuevoEstado = PedidoBE.EstadoEntregado;
+
+            ValidarTransicion(pedido.Estado, nuevoEstado);
+
+            var finalizaPedido = PedidoBE.EsFinalizado(nuevoEstado) || PedidoBE.EsEntregado(nuevoEstado);
+            if (finalizaPedido && !pedido.StockDescontado)
+            {
                 DescontarStockPorPedido(pedido, usuarioId);
+                pedido.StockDescontado = true;
+                pedido.FechaFinalizacion = DateTime.Now;
+            }
+
+            if (PedidoBE.EsEntregado(nuevoEstado))
+                pedido.FechaEntrega = DateTime.Now;
 
             pedido.Estado = nuevoEstado;
             _pedidoMPP.Actualizar(pedido);
 
-            if ((nuevoEstado == PedidoBE.EstadoCompletado || nuevoEstado == PedidoBE.EstadoCancelado) && pedido.Mesa?.Id > 0)
-                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoLibre);
+            if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase)
+                && pedido.Mesa?.Id > 0)
+                LiberarMesaCancelada(pedido, usuarioId);
 
+            _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
             _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido Nro {pedidoId} cambio a {nuevoEstado}");
         }
 
@@ -89,7 +128,27 @@ namespace BLL
 
         public void CompletarPedido(int pedidoId, int usuarioId)
         {
-            ActualizarEstado(pedidoId, PedidoBE.EstadoCompletado, usuarioId);
+            EntregarPedido(pedidoId, usuarioId);
+        }
+
+        public void FinalizarPedido(int pedidoId, int usuarioId)
+        {
+            ActualizarEstado(pedidoId, PedidoBE.EstadoFinalizado, usuarioId);
+        }
+
+        public void EntregarPedido(int pedidoId, int usuarioId)
+        {
+            ActualizarEstado(pedidoId, PedidoBE.EstadoEntregado, usuarioId);
+        }
+
+        private void LiberarMesaCancelada(PedidoBE pedido, int usuarioId)
+        {
+            var tieneOtroPedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Id != pedido.Id
+                && p.Mesa?.Id == pedido.Mesa.Id
+                && !PedidoBE.EsEntregado(p.Estado)
+                && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
+            if (!tieneOtroPedidoActivo)
+                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoLibre, usuarioId);
         }
 
         private static void ValidarPedido(PedidoBE pedido)
@@ -99,6 +158,30 @@ namespace BLL
 
             if (pedido.Detalles == null || pedido.Detalles.Count == 0)
                 throw new InvalidOperationException("El pedido debe tener al menos un item.");
+
+            if (pedido.Mesa?.Id > 0 && (pedido.Mozo == null || pedido.Mozo.Id <= 0))
+                throw new InvalidOperationException("El pedido con mesa debe tener un mozo asignado.");
+        }
+
+        private static void ValidarTransicion(string estadoActual, string nuevoEstado)
+        {
+            if (string.Equals(estadoActual, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("No se puede modificar un pedido cancelado.");
+            if (PedidoBE.EsEntregado(estadoActual))
+                throw new InvalidOperationException("El pedido ya fue entregado.");
+
+            if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
+                return;
+            if (string.Equals(nuevoEstado, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(estadoActual, PedidoBE.EstadoPendiente, StringComparison.OrdinalIgnoreCase))
+                return;
+            if (PedidoBE.EsFinalizado(nuevoEstado)
+                && string.Equals(estadoActual, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase))
+                return;
+            if (PedidoBE.EsEntregado(nuevoEstado) && PedidoBE.EsFinalizado(estadoActual))
+                return;
+
+            throw new InvalidOperationException($"Transición de estado inválida: {estadoActual} -> {nuevoEstado}.");
         }
 
         private static void PrepararDetalles(PedidoBE pedido)

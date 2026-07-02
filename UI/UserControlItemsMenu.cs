@@ -36,6 +36,7 @@ namespace UI
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTipo", HeaderText = "Tipo", DataPropertyName = "Tipo", Width = 130 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio", DataPropertyName = "Precio", Width = 100 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTiempo", HeaderText = "Min.", DataPropertyName = "TiempoPreparacion", Width = 80 });
+            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPromocion", HeaderText = "Promoción", DataPropertyName = "Promocion", Width = 120 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDescripcion", HeaderText = "Descripcion", DataPropertyName = "Descripcion", Width = 420 });
         }
 
@@ -51,6 +52,7 @@ namespace UI
                     i.Tipo,
                     Precio = i.Precio.ToString("N2"),
                     i.TiempoPreparacion,
+                    Promocion = i.Descuento?.EstaVigente(DateTime.Now) == true ? $"{i.Descuento.Valor:N0}%" : "Sin promoción",
                     i.Descripcion
                 }).ToList();
             }
@@ -136,7 +138,13 @@ namespace UI
                 Descripcion = txtDescripcion.Text.Trim(),
                 Tipo = txtTipo.Text.Trim(),
                 Precio = (float)numPrecio.Value,
-                TiempoPreparacion = (int)numTiempo.Value
+                TiempoPreparacion = (int)numTiempo.Value,
+                Descuento = new DescuentoBE
+                {
+                    Id = _itemSeleccionado?.Descuento?.Id ?? 0,
+                    Condicion = chkDescuentoActivo.Checked,
+                    Valor = (float)numDescuento.Value
+                }
             };
         }
 
@@ -155,6 +163,8 @@ namespace UI
             txtDescripcion.Text = _itemSeleccionado.Descripcion;
             numPrecio.Value = (decimal)_itemSeleccionado.Precio;
             numTiempo.Value = _itemSeleccionado.TiempoPreparacion;
+            chkDescuentoActivo.Checked = _itemSeleccionado.Descuento?.Condicion == true;
+            numDescuento.Value = (decimal)(_itemSeleccionado.Descuento?.Valor ?? 0);
         }
 
         private void LimpiarCampos()
@@ -164,6 +174,8 @@ namespace UI
             txtDescripcion.Clear();
             numPrecio.Value = 0;
             numTiempo.Value = 10;
+            chkDescuentoActivo.Checked = false;
+            numDescuento.Value = 0;
             _itemSeleccionado = null;
         }
 

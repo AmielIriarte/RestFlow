@@ -64,7 +64,7 @@ namespace UI
             // 
             this.lblCobrado.AutoSize = true;
             this.lblCobrado.Depth = 0;
-            this.lblCobrado.Location = new System.Drawing.Point(240, 64);
+            this.lblCobrado.Location = new System.Drawing.Point(260, 64);
             this.lblCobrado.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCobrado.Name = "lblCobrado";
             this.lblCobrado.Size = new System.Drawing.Size(95, 19);
@@ -75,7 +75,7 @@ namespace UI
             // 
             this.lblPendiente.AutoSize = true;
             this.lblPendiente.Depth = 0;
-            this.lblPendiente.Location = new System.Drawing.Point(440, 64);
+            this.lblPendiente.Location = new System.Drawing.Point(500, 64);
             this.lblPendiente.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPendiente.Name = "lblPendiente";
             this.lblPendiente.Size = new System.Drawing.Size(112, 19);
@@ -97,7 +97,7 @@ namespace UI
             // 
             this.lblPedidos.AutoSize = true;
             this.lblPedidos.Depth = 0;
-            this.lblPedidos.Location = new System.Drawing.Point(240, 96);
+            this.lblPedidos.Location = new System.Drawing.Point(360, 96);
             this.lblPedidos.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPedidos.Name = "lblPedidos";
             this.lblPedidos.Size = new System.Drawing.Size(194, 19);
@@ -108,7 +108,7 @@ namespace UI
             // 
             this.lblStock.AutoSize = true;
             this.lblStock.Depth = 0;
-            this.lblStock.Location = new System.Drawing.Point(20, 128);
+            this.lblStock.Location = new System.Drawing.Point(720, 96);
             this.lblStock.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblStock.Name = "lblStock";
             this.lblStock.Size = new System.Drawing.Size(92, 19);
@@ -119,7 +119,7 @@ namespace UI
             // 
             this.lblCompras.AutoSize = true;
             this.lblCompras.Depth = 0;
-            this.lblCompras.Location = new System.Drawing.Point(240, 128);
+            this.lblCompras.Location = new System.Drawing.Point(900, 96);
             this.lblCompras.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCompras.Name = "lblCompras";
             this.lblCompras.Size = new System.Drawing.Size(211, 19);
@@ -133,7 +133,7 @@ namespace UI
             this.btnActualizar.Depth = 0;
             this.btnActualizar.HighEmphasis = true;
             this.btnActualizar.Icon = null;
-            this.btnActualizar.Location = new System.Drawing.Point(760, 64);
+            this.btnActualizar.Location = new System.Drawing.Point(20, 118);
             this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnActualizar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnActualizar.Name = "btnActualizar";
@@ -153,7 +153,7 @@ namespace UI
             this.btnExportar.Depth = 0;
             this.btnExportar.HighEmphasis = true;
             this.btnExportar.Icon = null;
-            this.btnExportar.Location = new System.Drawing.Point(884, 64);
+            this.btnExportar.Location = new System.Drawing.Point(144, 118);
             this.btnExportar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnExportar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnExportar.Name = "btnExportar";

@@ -8,7 +8,7 @@ using MaterialSkin.Controls;
 
 namespace UI
 {
-    public class FormMenuPrincipal : FormUtils
+    public class FormMenuPrincipal : MaterialForm
     {
         private readonly CtrlMenuPrincipal _controlador;
         private readonly MenuPrincipalConfig _config;
@@ -61,6 +61,7 @@ namespace UI
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
+            RestFlowUserControl.ConfigurarFormulario(this);
             _usuarioLogueado = usuario;
             _controlador = new CtrlMenuPrincipal(usuario);
             _config = _controlador.ObtenerConfiguracion();
@@ -74,6 +75,7 @@ namespace UI
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            RestFlowUserControl.AplicarEstilosFormulario(this);
             BloquearPantallaCompleta();
         }
 

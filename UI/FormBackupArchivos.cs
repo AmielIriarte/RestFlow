@@ -1,11 +1,12 @@
 using CTRL_UI;
+using MaterialSkin.Controls;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace UI
 {
-    public partial class FormBackupArchivos : FormUtils
+    public partial class FormBackupArchivos : MaterialForm
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
         private List<BackupArchivoDTO> _archivos;
@@ -14,6 +15,7 @@ namespace UI
         public FormBackupArchivos(List<BackupArchivoDTO> archivos, BackupVistaDTO backupInfo)
         {
             InitializeComponent();
+            RestFlowUserControl.ConfigurarFormulario(this);
             _archivos = archivos;
             _backupInfo = backupInfo;
             ConfigurarDataGridView();
@@ -62,7 +64,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
+                RestFlowUserControl.MsgError("Error", $"Error al configurar DataGridView: {ex.Message}");
             }
         }
 
@@ -87,13 +89,19 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al cargar archivos: {ex.Message}");
+                RestFlowUserControl.MsgError("Error", $"Error al cargar archivos: {ex.Message}");
             }
         }
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            RestFlowUserControl.AplicarEstilosFormulario(this);
         }
     }
 }

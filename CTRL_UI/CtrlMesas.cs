@@ -8,21 +8,25 @@ namespace CTRL_UI
     public class CtrlMesas
     {
         private readonly MesaBLL _mesaBLL;
+        private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlMesas(UsuarioBE usuarioAdmin)
         {
             _mesaBLL = new MesaBLL();
+            _reservaBLL = new ReservaBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
         public List<MesaBE> ObtenerTodas()
         {
+            _reservaBLL.SincronizarEstadosActualesMesas();
             return _mesaBLL.ObtenerTodas();
         }
 
         public List<MesaBE> ObtenerDisponibles(int capacidadMinima)
         {
+            _reservaBLL.SincronizarEstadosActualesMesas();
             return _mesaBLL.ObtenerDisponibles(capacidadMinima);
         }
 
@@ -41,14 +45,5 @@ namespace CTRL_UI
             _mesaBLL.ActualizarMesa(mesa, _usuarioAdmin.Id);
         }
 
-        public void OcuparMesa(int mesaId)
-        {
-            _mesaBLL.ActualizarEstado(mesaId, MesaBE.EstadoOcupada, _usuarioAdmin.Id);
-        }
-
-        public void LiberarMesa(int mesaId)
-        {
-            _mesaBLL.ActualizarEstado(mesaId, MesaBE.EstadoLibre, _usuarioAdmin.Id);
-        }
     }
 }

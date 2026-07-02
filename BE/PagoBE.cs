@@ -25,6 +25,8 @@ namespace BE
 
         public int Id { get; set; }
         public decimal Monto { get; set; }
+        public decimal MontoRecibido { get; set; }
+        public decimal Cambio { get; set; }
         public DateTime Fecha { get; set; }
 
         [XmlElement("Efectivo", typeof(PagoEfectivoBE))]

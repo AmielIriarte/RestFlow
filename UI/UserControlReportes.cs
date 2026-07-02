@@ -296,20 +296,27 @@ namespace UI
             dtpHasta.Location = new Point(lblHasta.Right + 8, 22);
             btnAplicarFiltro.Location = new Point(dtpHasta.Right + 12, 12);
 
-            lblStock.Location = new Point(650, 96);
-            lblCompras.Location = new Point(850, 96);
+            lblFacturado.Location = new Point(20, 64);
+            lblCobrado.Location = new Point(260, 64);
+            lblPendiente.Location = new Point(500, 64);
+            lblFacturas.Location = new Point(20, 96);
+            lblPedidos.Location = new Point(360, 96);
+            lblStock.Location = new Point(720, 96);
+            lblCompras.Location = new Point(900, 96);
+            btnActualizar.Location = new Point(20, 118);
+            btnExportar.Location = new Point(144, 118);
 
-            lblOrden.Location = new Point(margen, 158);
-            comboOrden.Location = new Point(78, 148);
-            lblEstado.Location = new Point(278, 158);
-            comboEstado.Location = new Point(342, 148);
-            lblMetodo.Location = new Point(497, 158);
-            comboMetodo.Location = new Point(610, 148);
-            lblLimite.Location = new Point(775, 158);
-            comboLimite.Location = new Point(845, 148);
+            lblOrden.Location = new Point(margen, 180);
+            comboOrden.Location = new Point(78, 170);
+            lblEstado.Location = new Point(278, 180);
+            comboEstado.Location = new Point(342, 170);
+            lblMetodo.Location = new Point(497, 180);
+            comboMetodo.Location = new Point(610, 170);
+            lblLimite.Location = new Point(775, 180);
+            comboLimite.Location = new Point(845, 170);
 
-            tabsReportes.Location = new Point(margen, 198);
-            tabsReportes.Size = new Size(anchoDisponible, Math.Max(390, Height - 220));
+            tabsReportes.Location = new Point(margen, 220);
+            tabsReportes.Size = new Size(anchoDisponible, Math.Max(390, Height - 242));
 
             AjustarCharts();
             AjustarDetalle();
@@ -584,7 +591,7 @@ namespace UI
         private void AplicarEstiloGridsReportes()
         {
             foreach (var grid in ObtenerGridsReportes())
-                FormUtils.ConfigurarGrilla(grid);
+                RestFlowUserControl.ConfigurarGrilla(grid);
         }
 
         private IEnumerable<DataGridView> ObtenerGridsReportes()

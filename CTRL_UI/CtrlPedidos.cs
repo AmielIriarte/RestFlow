@@ -11,6 +11,7 @@ namespace CTRL_UI
         private readonly MesaBLL _mesaBLL;
         private readonly ClienteBLL _clienteBLL;
         private readonly ItemMenuBLL _itemMenuBLL;
+        private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlPedidos(UsuarioBE usuarioAdmin)
@@ -19,6 +20,7 @@ namespace CTRL_UI
             _mesaBLL = new MesaBLL();
             _clienteBLL = new ClienteBLL();
             _itemMenuBLL = new ItemMenuBLL();
+            _reservaBLL = new ReservaBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
@@ -44,7 +46,8 @@ namespace CTRL_UI
 
         public List<MesaBE> ObtenerMesas()
         {
-            return _mesaBLL.ObtenerTodas();
+            _reservaBLL.SincronizarEstadosActualesMesas();
+            return _mesaBLL.ObtenerDisponibles(1);
         }
 
         public List<ClienteBE> ObtenerClientes()
@@ -75,6 +78,16 @@ namespace CTRL_UI
         public void Completar(int pedidoId)
         {
             _pedidoBLL.CompletarPedido(pedidoId, _usuarioAdmin.Id);
+        }
+
+        public void Finalizar(int pedidoId)
+        {
+            _pedidoBLL.FinalizarPedido(pedidoId, _usuarioAdmin.Id);
+        }
+
+        public void Entregar(int pedidoId)
+        {
+            _pedidoBLL.EntregarPedido(pedidoId, _usuarioAdmin.Id);
         }
     }
 }

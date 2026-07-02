@@ -14,6 +14,7 @@ namespace UI
         {
             InitializeComponent();
             ConfigurarCampoClave();
+            AjustarLayoutResponsive();
         }
 
         private readonly CtrlPermisos _ctrlPermisos;
@@ -31,11 +32,56 @@ namespace UI
             _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
             InitializeComponent();
             ConfigurarCampoClave();
+            AjustarLayoutResponsive();
 
             if (!ValidarAccesoAdmin())
                 return;
 
             CargarDatos();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            AjustarLayoutResponsive();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayoutResponsive();
+        }
+
+        private void AjustarLayoutResponsive()
+        {
+            if (EnModoDisenio || groupBox4 == null || groupBox8 == null)
+                return;
+
+            var grupos = new[] { groupBox4, groupBox6, groupBox5, groupBox7, groupBox8 };
+            var arboles = new[]
+            {
+                treeViewUsuarios,
+                treeViewPermisos,
+                treeViewRoles,
+                treeViewPermisosPorRol,
+                treeViewRolesPermisosUsuario
+            };
+            const int margen = 20;
+            const int separacion = 10;
+            const int superior = 298;
+            var ancho = Math.Max(180, (Width - (margen * 2) - (separacion * 4)) / 5);
+            var alto = Math.Max(300, Height - superior - 20);
+
+            for (var indice = 0; indice < grupos.Length; indice++)
+            {
+                var grupo = grupos[indice];
+                grupo.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+                grupo.SetBounds(margen + ((ancho + separacion) * indice), superior, ancho, alto);
+
+                var arbol = arboles[indice];
+                arbol.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                arbol.SetBounds(6, 21, Math.Max(100, grupo.ClientSize.Width - 12), Math.Max(100, grupo.ClientSize.Height - 27));
+            }
         }
 
         private bool ValidarAccesoAdmin()

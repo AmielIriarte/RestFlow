@@ -2,16 +2,18 @@ using System;
 using System.Windows.Forms;
 using CTRL_UI;
 using BE;
+using MaterialSkin.Controls;
 
 namespace UI
 {
-    public partial class FormLogin : FormUtils
+    public partial class FormLogin : MaterialForm
     {
         private readonly CtrlLogin loginControl = new CtrlLogin();
 
         public FormLogin()
         {
             InitializeComponent();
+            RestFlowUserControl.ConfigurarFormulario(this);
             AcceptButton = btnIngresar;
             StartPosition = FormStartPosition.CenterScreen;
         }
@@ -30,20 +32,27 @@ namespace UI
                 {
                     UsuarioLogueado = usuario;
                     Logueado = true;
-                    MsgInfo("Éxito", $"Bienvenido {usuario.Nombre}");
                     DialogResult = DialogResult.OK;
                     Close();
-                    return;
+                }
+                else
+                {
+                    RestFlowUserControl.MsgError("Error", "Usuario o clave incorrectos");
+                    textBoxClave.Clear();
+                    textBoxClave.Focus();
                 }
 
-                MsgError("Error", "Usuario o clave incorrectos");
-                textBoxClave.Clear();
-                textBoxClave.Focus();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error de Login: " + ex.Message, "Error");
             }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            RestFlowUserControl.AplicarEstilosFormulario(this);
         }
     }
 }

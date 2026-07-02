@@ -52,7 +52,7 @@ namespace UI
             // 
             this.lblNombreItem.AutoSize = true;
             this.lblNombreItem.Depth = 0;
-            this.lblNombreItem.Location = new System.Drawing.Point(20, 76);
+            this.lblNombreItem.Location = new System.Drawing.Point(20, 68);
             this.lblNombreItem.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblNombreItem.Name = "lblNombreItem";
             this.lblNombreItem.Size = new System.Drawing.Size(98, 19);
@@ -65,16 +65,16 @@ namespace UI
             this.comboItemMenu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboItemMenu.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.comboItemMenu.FormattingEnabled = true;
-            this.comboItemMenu.Location = new System.Drawing.Point(124, 73);
+            this.comboItemMenu.Location = new System.Drawing.Point(20, 92);
             this.comboItemMenu.Name = "comboItemMenu";
-            this.comboItemMenu.Size = new System.Drawing.Size(280, 25);
+            this.comboItemMenu.Size = new System.Drawing.Size(350, 25);
             this.comboItemMenu.TabIndex = 2;
             // 
             // lblInsumo
             // 
             this.lblInsumo.AutoSize = true;
             this.lblInsumo.Depth = 0;
-            this.lblInsumo.Location = new System.Drawing.Point(430, 76);
+            this.lblInsumo.Location = new System.Drawing.Point(390, 68);
             this.lblInsumo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblInsumo.Name = "lblInsumo";
             this.lblInsumo.Size = new System.Drawing.Size(56, 19);
@@ -87,16 +87,16 @@ namespace UI
             this.comboInsumo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboInsumo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.comboInsumo.FormattingEnabled = true;
-            this.comboInsumo.Location = new System.Drawing.Point(492, 72);
+            this.comboInsumo.Location = new System.Drawing.Point(390, 92);
             this.comboInsumo.Name = "comboInsumo";
-            this.comboInsumo.Size = new System.Drawing.Size(250, 25);
+            this.comboInsumo.Size = new System.Drawing.Size(320, 25);
             this.comboInsumo.TabIndex = 4;
             // 
             // lblCantidad
             // 
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.Depth = 0;
-            this.lblCantidad.Location = new System.Drawing.Point(768, 76);
+            this.lblCantidad.Location = new System.Drawing.Point(730, 68);
             this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(65, 19);
@@ -107,7 +107,7 @@ namespace UI
             // 
             this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.numCantidad.Location = new System.Drawing.Point(840, 74);
+            this.numCantidad.Location = new System.Drawing.Point(730, 92);
             this.numCantidad.Maximum = new decimal(new int[] {
             999999,
             0,
@@ -134,7 +134,7 @@ namespace UI
             this.btnAgregarDetalle.Depth = 0;
             this.btnAgregarDetalle.HighEmphasis = true;
             this.btnAgregarDetalle.Icon = null;
-            this.btnAgregarDetalle.Location = new System.Drawing.Point(940, 66);
+            this.btnAgregarDetalle.Location = new System.Drawing.Point(830, 86);
             this.btnAgregarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarDetalle.Name = "btnAgregarDetalle";
@@ -154,7 +154,7 @@ namespace UI
             this.btnQuitarDetalle.Depth = 0;
             this.btnQuitarDetalle.HighEmphasis = true;
             this.btnQuitarDetalle.Icon = null;
-            this.btnQuitarDetalle.Location = new System.Drawing.Point(1040, 66);
+            this.btnQuitarDetalle.Location = new System.Drawing.Point(950, 86);
             this.btnQuitarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnQuitarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarDetalle.Name = "btnQuitarDetalle";
@@ -174,7 +174,7 @@ namespace UI
             this.btnRegistrar.Depth = 0;
             this.btnRegistrar.HighEmphasis = true;
             this.btnRegistrar.Icon = null;
-            this.btnRegistrar.Location = new System.Drawing.Point(20, 286);
+            this.btnRegistrar.Location = new System.Drawing.Point(20, 314);
             this.btnRegistrar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnRegistrar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnRegistrar.Name = "btnRegistrar";
@@ -194,7 +194,7 @@ namespace UI
             this.btnModificar.Depth = 0;
             this.btnModificar.HighEmphasis = true;
             this.btnModificar.Icon = null;
-            this.btnModificar.Location = new System.Drawing.Point(130, 286);
+            this.btnModificar.Location = new System.Drawing.Point(130, 314);
             this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnModificar.Name = "btnModificar";
@@ -214,7 +214,7 @@ namespace UI
             this.btnEliminar.Depth = 0;
             this.btnEliminar.HighEmphasis = true;
             this.btnEliminar.Icon = null;
-            this.btnEliminar.Location = new System.Drawing.Point(240, 286);
+            this.btnEliminar.Location = new System.Drawing.Point(240, 314);
             this.btnEliminar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnEliminar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnEliminar.Name = "btnEliminar";
@@ -234,7 +234,7 @@ namespace UI
             this.btnLimpiar.Depth = 0;
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(340, 286);
+            this.btnLimpiar.Location = new System.Drawing.Point(340, 314);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -253,11 +253,11 @@ namespace UI
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridDetalle.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridDetalle.Location = new System.Drawing.Point(20, 142);
+            this.gridDetalle.Location = new System.Drawing.Point(20, 160);
             this.gridDetalle.Name = "gridDetalle";
             this.gridDetalle.ReadOnly = true;
             this.gridDetalle.RowHeadersWidth = 51;
-            this.gridDetalle.Size = new System.Drawing.Size(1340, 130);
+            this.gridDetalle.Size = new System.Drawing.Size(1340, 140);
             this.gridDetalle.TabIndex = 10;
             // 
             // gridRecetas
@@ -267,11 +267,11 @@ namespace UI
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridRecetas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridRecetas.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridRecetas.Location = new System.Drawing.Point(20, 362);
+            this.gridRecetas.Location = new System.Drawing.Point(20, 390);
             this.gridRecetas.Name = "gridRecetas";
             this.gridRecetas.ReadOnly = true;
             this.gridRecetas.RowHeadersWidth = 51;
-            this.gridRecetas.Size = new System.Drawing.Size(1340, 390);
+            this.gridRecetas.Size = new System.Drawing.Size(1340, 362);
             this.gridRecetas.TabIndex = 16;
             this.gridRecetas.SelectionChanged += new System.EventHandler(this.GridRecetas_SelectionChanged);
             // 
@@ -279,7 +279,7 @@ namespace UI
             // 
             this.lblDetalle.AutoSize = true;
             this.lblDetalle.Depth = 0;
-            this.lblDetalle.Location = new System.Drawing.Point(20, 118);
+            this.lblDetalle.Location = new System.Drawing.Point(20, 136);
             this.lblDetalle.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblDetalle.Name = "lblDetalle";
             this.lblDetalle.Size = new System.Drawing.Size(118, 19);
@@ -290,7 +290,7 @@ namespace UI
             // 
             this.lblRecetas.AutoSize = true;
             this.lblRecetas.Depth = 0;
-            this.lblRecetas.Location = new System.Drawing.Point(20, 338);
+            this.lblRecetas.Location = new System.Drawing.Point(20, 366);
             this.lblRecetas.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblRecetas.Name = "lblRecetas";
             this.lblRecetas.Size = new System.Drawing.Size(122, 19);

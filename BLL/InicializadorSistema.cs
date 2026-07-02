@@ -72,6 +72,7 @@ namespace BLL
             AsegurarRol(PermisosSistema.CrearRolRecepcionista());
             AsegurarRol(PermisosSistema.CrearRolMozo());
             AsegurarRol(PermisosSistema.CrearRolCocinero());
+            AsegurarRol(PermisosSistema.CrearRolCajero());
             AsegurarRol(PermisosSistema.CrearRolGerente());
             AsegurarRol(PermisosSistema.CrearRolAdministrador());
         }
@@ -203,7 +204,7 @@ namespace BLL
 
             var mesa1 = ObtenerOCrearMesa(1, 2, MesaBE.EstadoLibre);
             var mesa4 = ObtenerOCrearMesa(4, 4, MesaBE.EstadoLibre);
-            var mesa6 = ObtenerOCrearMesa(6, 6, MesaBE.EstadoReservada);
+            var mesa6 = ObtenerOCrearMesa(6, 6, MesaBE.EstadoLibre);
 
             var harina = ObtenerOCrearInsumo("Harina 0000", "kg", 950, 6, 10, "Bajo stock");
             var tomate = ObtenerOCrearInsumo("Tomate perita", "kg", 1200, 18, 8, "Disponible");

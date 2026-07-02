@@ -172,12 +172,11 @@ namespace UI
             {
                 var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
                 var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
-                var cambio = monto - saldo;
                 var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
                 var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
                 var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
 
-                EmitirRecibo(pago, monto, cambio);
+                EmitirRecibo(pago);
                 MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
 
                 LimpiarCampos();
@@ -205,7 +204,7 @@ namespace UI
             return metodo.Id;
         }
 
-        private void EmitirRecibo(PagoBE pago, decimal montoRecibido, decimal cambio)
+        private void EmitirRecibo(PagoBE pago)
         {
             var recibo = "RECIBO DE PAGO\n";
             recibo += "========================================\n";
@@ -213,16 +212,36 @@ namespace UI
             recibo += $"Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"}\n";
             recibo += $"Fecha: {pago.Fecha:dd/MM/yyyy HH:mm:ss}\n";
             recibo += $"Metodo: {pago.MetodoPago?.Nombre ?? "N/A"}\n";
-            recibo += $"Monto recibido: ${montoRecibido:N2}\n";
+            recibo += $"Monto recibido: ${pago.MontoRecibido:N2}\n";
             recibo += $"Monto aplicado: ${pago.Monto:N2}\n";
 
-            if (cambio > 0)
-                recibo += $"Cambio: ${cambio:N2}\n";
+            if (pago.Cambio > 0)
+                recibo += $"Cambio: ${pago.Cambio:N2}\n";
 
             recibo += "========================================\n";
             recibo += "Gracias por su pago.";
 
+            var pdfGenerado = GuardarReciboPdf(pago);
+            if (pdfGenerado)
+                recibo += "\nPDF generado correctamente.";
+
             MsgInfo("Recibo", recibo);
+        }
+
+        private bool GuardarReciboPdf(PagoBE pago)
+        {
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Guardar recibo PDF";
+                dialog.Filter = "PDF (*.pdf)|*.pdf";
+                dialog.FileName = $"REC-{_facturaSeleccionada.Numero}-{pago.Id:000}.pdf";
+
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return false;
+
+                _controlador.GenerarPdfRecibo(_facturaSeleccionada.Id, pago.Id, dialog.FileName);
+                return true;
+            }
         }
 
         private void LimpiarCampos()

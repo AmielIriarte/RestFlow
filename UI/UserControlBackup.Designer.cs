@@ -324,7 +324,7 @@ namespace UI
             this.groupBoxNuevoBackup.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.groupBoxNuevoBackup.Location = new System.Drawing.Point(18, 72);
             this.groupBoxNuevoBackup.Name = "groupBoxNuevoBackup";
-            this.groupBoxNuevoBackup.Size = new System.Drawing.Size(451, 96);
+            this.groupBoxNuevoBackup.Size = new System.Drawing.Size(451, 130);
             this.groupBoxNuevoBackup.TabIndex = 1;
             this.groupBoxNuevoBackup.TabStop = false;
             this.groupBoxNuevoBackup.Text = "Crear Nuevo Backup";
@@ -345,7 +345,7 @@ namespace UI
             this.groupBoxOpciones.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.groupBoxOpciones.Location = new System.Drawing.Point(475, 72);
             this.groupBoxOpciones.Name = "groupBoxOpciones";
-            this.groupBoxOpciones.Size = new System.Drawing.Size(883, 134);
+            this.groupBoxOpciones.Size = new System.Drawing.Size(883, 130);
             this.groupBoxOpciones.TabIndex = 2;
             this.groupBoxOpciones.TabStop = false;
             this.groupBoxOpciones.Text = "Opciones";

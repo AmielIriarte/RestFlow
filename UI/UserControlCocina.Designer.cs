@@ -20,7 +20,6 @@ namespace UI
             this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
             this.btnPreparacion = new MaterialSkin.Controls.MaterialButton();
             this.btnListo = new MaterialSkin.Controls.MaterialButton();
-            this.btnCompletar = new MaterialSkin.Controls.MaterialButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalle)).BeginInit();
             this.SuspendLayout();
@@ -150,43 +149,19 @@ namespace UI
             this.btnListo.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnListo.Name = "btnListo";
             this.btnListo.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnListo.Size = new System.Drawing.Size(125, 36);
+            this.btnListo.Size = new System.Drawing.Size(147, 36);
             this.btnListo.TabIndex = 6;
-            this.btnListo.Text = "Marcar listo";
+            this.btnListo.Text = "Finalizar pedido";
             this.btnListo.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnListo.UseAccentColor = false;
             this.btnListo.UseVisualStyleBackColor = false;
             this.btnListo.Click += new System.EventHandler(this.BtnListo_Click);
-            // 
-            // btnCompletar
-            // 
-            this.btnCompletar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCompletar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnCompletar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnCompletar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnCompletar.Depth = 0;
-            this.btnCompletar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnCompletar.HighEmphasis = true;
-            this.btnCompletar.Icon = null;
-            this.btnCompletar.Location = new System.Drawing.Point(1215, 68);
-            this.btnCompletar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnCompletar.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnCompletar.Name = "btnCompletar";
-            this.btnCompletar.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnCompletar.Size = new System.Drawing.Size(108, 36);
-            this.btnCompletar.TabIndex = 7;
-            this.btnCompletar.Text = "Completar";
-            this.btnCompletar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnCompletar.UseAccentColor = false;
-            this.btnCompletar.UseVisualStyleBackColor = false;
-            this.btnCompletar.Click += new System.EventHandler(this.BtnCompletar_Click);
             // 
             // FormCocina
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
-            this.Controls.Add(this.btnCompletar);
             this.Controls.Add(this.btnListo);
             this.Controls.Add(this.btnPreparacion);
             this.Controls.Add(this.btnActualizar);
@@ -210,7 +185,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnActualizar;
         private MaterialSkin.Controls.MaterialButton btnPreparacion;
         private MaterialSkin.Controls.MaterialButton btnListo;
-        private MaterialSkin.Controls.MaterialButton btnCompletar;
     }
 }
 

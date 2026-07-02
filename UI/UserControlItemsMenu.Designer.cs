@@ -23,6 +23,9 @@ namespace UI
             this.numPrecio = new System.Windows.Forms.NumericUpDown();
             this.lblTiempo = new MaterialSkin.Controls.MaterialLabel();
             this.numTiempo = new System.Windows.Forms.NumericUpDown();
+            this.lblDescuento = new MaterialSkin.Controls.MaterialLabel();
+            this.numDescuento = new System.Windows.Forms.NumericUpDown();
+            this.chkDescuentoActivo = new MaterialSkin.Controls.MaterialCheckbox();
             this.lblDescripcion = new MaterialSkin.Controls.MaterialLabel();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.btnRegistrar = new MaterialSkin.Controls.MaterialButton();
@@ -32,6 +35,7 @@ namespace UI
             this.gridItems = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTiempo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numDescuento)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridItems)).BeginInit();
             this.SuspendLayout();
             // 
@@ -150,6 +154,43 @@ namespace UI
             0,
             0});
             // 
+            // lblDescuento
+            //
+            this.lblDescuento.AutoSize = true;
+            this.lblDescuento.Depth = 0;
+            this.lblDescuento.Location = new System.Drawing.Point(1045, 76);
+            this.lblDescuento.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblDescuento.Name = "lblDescuento";
+            this.lblDescuento.Size = new System.Drawing.Size(82, 19);
+            this.lblDescuento.TabIndex = 16;
+            this.lblDescuento.Text = "Descuento %";
+            //
+            // numDescuento
+            //
+            this.numDescuento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numDescuento.DecimalPlaces = 2;
+            this.numDescuento.Location = new System.Drawing.Point(1140, 74);
+            this.numDescuento.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
+            this.numDescuento.Name = "numDescuento";
+            this.numDescuento.Size = new System.Drawing.Size(90, 24);
+            this.numDescuento.TabIndex = 17;
+            //
+            // chkDescuentoActivo
+            //
+            this.chkDescuentoActivo.AutoSize = true;
+            this.chkDescuentoActivo.Depth = 0;
+            this.chkDescuentoActivo.Location = new System.Drawing.Point(1245, 67);
+            this.chkDescuentoActivo.Margin = new System.Windows.Forms.Padding(0);
+            this.chkDescuentoActivo.MouseLocation = new System.Drawing.Point(-1, -1);
+            this.chkDescuentoActivo.MouseState = MaterialSkin.MouseState.HOVER;
+            this.chkDescuentoActivo.Name = "chkDescuentoActivo";
+            this.chkDescuentoActivo.ReadOnly = false;
+            this.chkDescuentoActivo.Ripple = true;
+            this.chkDescuentoActivo.Size = new System.Drawing.Size(78, 37);
+            this.chkDescuentoActivo.TabIndex = 18;
+            this.chkDescuentoActivo.Text = "Activa";
+            this.chkDescuentoActivo.UseVisualStyleBackColor = true;
+            //
             // lblDescripcion
             // 
             this.lblDescripcion.AutoSize = true;
@@ -273,6 +314,9 @@ namespace UI
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.gridItems);
+            this.Controls.Add(this.chkDescuentoActivo);
+            this.Controls.Add(this.numDescuento);
+            this.Controls.Add(this.lblDescuento);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnEliminar);
             this.Controls.Add(this.btnModificar);
@@ -292,6 +336,7 @@ namespace UI
             this.Size = new System.Drawing.Size(1400, 802);
             ((System.ComponentModel.ISupportInitialize)(this.numPrecio)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTiempo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numDescuento)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridItems)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -306,6 +351,9 @@ namespace UI
         private System.Windows.Forms.NumericUpDown numPrecio;
         private MaterialSkin.Controls.MaterialLabel lblTiempo;
         private System.Windows.Forms.NumericUpDown numTiempo;
+        private MaterialSkin.Controls.MaterialLabel lblDescuento;
+        private System.Windows.Forms.NumericUpDown numDescuento;
+        private MaterialSkin.Controls.MaterialCheckbox chkDescuentoActivo;
         private MaterialSkin.Controls.MaterialLabel lblDescripcion;
         private System.Windows.Forms.TextBox txtDescripcion;
         private MaterialSkin.Controls.MaterialButton btnRegistrar;

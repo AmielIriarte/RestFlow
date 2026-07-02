@@ -1,3 +1,4 @@
+using System;
 using Services;
 
 namespace BE
@@ -58,5 +59,15 @@ namespace BE
         public int Id { get; set; }
         public bool Condicion { get; set; }
         public float Valor { get; set; }
+        public DateTime? FechaDesde { get; set; }
+        public DateTime? FechaHasta { get; set; }
+
+        public bool EstaVigente(DateTime fecha)
+        {
+            return Condicion
+                && Valor > 0
+                && (!FechaDesde.HasValue || FechaDesde.Value.Date <= fecha.Date)
+                && (!FechaHasta.HasValue || FechaHasta.Value.Date >= fecha.Date);
+        }
     }
 }

@@ -95,7 +95,7 @@ namespace UI
             this.comboCliente.FormattingEnabled = true;
             this.comboCliente.IntegralHeight = false;
             this.comboCliente.ItemHeight = 43;
-            this.comboCliente.Location = new System.Drawing.Point(110, 76);
+            this.comboCliente.Location = new System.Drawing.Point(110, 84);
             this.comboCliente.MaxDropDownItems = 4;
             this.comboCliente.MouseState = MaterialSkin.MouseState.OUT;
             this.comboCliente.Name = "comboCliente";
@@ -111,7 +111,7 @@ namespace UI
             this.lblClienteInfo.Depth = 0;
             this.lblClienteInfo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblClienteInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblClienteInfo.Location = new System.Drawing.Point(320, 78);
+            this.lblClienteInfo.Location = new System.Drawing.Point(320, 92);
             this.lblClienteInfo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblClienteInfo.Name = "lblClienteInfo";
             this.lblClienteInfo.Size = new System.Drawing.Size(149, 19);
@@ -123,7 +123,7 @@ namespace UI
             this.txtDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtDescripcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtDescripcion.Location = new System.Drawing.Point(110, 110);
+            this.txtDescripcion.Location = new System.Drawing.Point(110, 142);
             this.txtDescripcion.Name = "txtDescripcion";
             this.txtDescripcion.Size = new System.Drawing.Size(200, 24);
             this.txtDescripcion.TabIndex = 2;
@@ -133,7 +133,7 @@ namespace UI
             this.txtPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtPrecio.Location = new System.Drawing.Point(320, 110);
+            this.txtPrecio.Location = new System.Drawing.Point(320, 142);
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(100, 24);
             this.txtPrecio.TabIndex = 3;
@@ -143,7 +143,7 @@ namespace UI
             this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.numCantidad.Location = new System.Drawing.Point(430, 110);
+            this.numCantidad.Location = new System.Drawing.Point(430, 142);
             this.numCantidad.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -172,7 +172,7 @@ namespace UI
             this.colCantidad,
             this.colSubtotal});
             this.gridItems.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridItems.Location = new System.Drawing.Point(20, 188);
+            this.gridItems.Location = new System.Drawing.Point(20, 190);
             this.gridItems.Name = "gridItems";
             this.gridItems.ReadOnly = true;
             this.gridItems.RowHeadersWidth = 51;
@@ -219,7 +219,7 @@ namespace UI
             this.btnAgregar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAgregar.HighEmphasis = true;
             this.btnAgregar.Icon = null;
-            this.btnAgregar.Location = new System.Drawing.Point(520, 110);
+            this.btnAgregar.Location = new System.Drawing.Point(520, 136);
             this.btnAgregar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregar.Name = "btnAgregar";
@@ -316,7 +316,7 @@ namespace UI
             this.btnGenerar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnGenerar.HighEmphasis = true;
             this.btnGenerar.Icon = null;
-            this.btnGenerar.Location = new System.Drawing.Point(630, 408);
+            this.btnGenerar.Location = new System.Drawing.Point(630, 400);
             this.btnGenerar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnGenerar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnGenerar.Name = "btnGenerar";
@@ -338,7 +338,7 @@ namespace UI
             this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(630, 448);
+            this.btnLimpiar.Location = new System.Drawing.Point(630, 452);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -358,7 +358,7 @@ namespace UI
             this.lblCliente.Depth = 0;
             this.lblCliente.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCliente.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblCliente.Location = new System.Drawing.Point(20, 78);
+            this.lblCliente.Location = new System.Drawing.Point(20, 92);
             this.lblCliente.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCliente.Name = "lblCliente";
             this.lblCliente.Size = new System.Drawing.Size(49, 19);
@@ -372,7 +372,7 @@ namespace UI
             this.lblDescripcion.Depth = 0;
             this.lblDescripcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblDescripcion.Location = new System.Drawing.Point(20, 113);
+            this.lblDescripcion.Location = new System.Drawing.Point(20, 145);
             this.lblDescripcion.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblDescripcion.Name = "lblDescripcion";
             this.lblDescripcion.Size = new System.Drawing.Size(84, 19);
@@ -386,7 +386,7 @@ namespace UI
             this.lblPrecio.Depth = 0;
             this.lblPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblPrecio.Location = new System.Drawing.Point(270, 113);
+            this.lblPrecio.Location = new System.Drawing.Point(270, 145);
             this.lblPrecio.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPrecio.Name = "lblPrecio";
             this.lblPrecio.Size = new System.Drawing.Size(45, 19);
@@ -400,7 +400,7 @@ namespace UI
             this.lblCantidad.Depth = 0;
             this.lblCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblCantidad.Location = new System.Drawing.Point(380, 113);
+            this.lblCantidad.Location = new System.Drawing.Point(380, 145);
             this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(65, 19);

@@ -139,7 +139,7 @@ namespace UI
             this.btnFiltrar.Depth = 0;
             this.btnFiltrar.HighEmphasis = true;
             this.btnFiltrar.Icon = null;
-            this.btnFiltrar.Location = new System.Drawing.Point(918, 58);
+            this.btnFiltrar.Location = new System.Drawing.Point(20, 105);
             this.btnFiltrar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnFiltrar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnFiltrar.Name = "btnFiltrar";
@@ -159,7 +159,7 @@ namespace UI
             this.btnLimpiar.Depth = 0;
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(1014, 58);
+            this.btnLimpiar.Location = new System.Drawing.Point(116, 105);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -179,7 +179,7 @@ namespace UI
             this.btnExportar.Depth = 0;
             this.btnExportar.HighEmphasis = true;
             this.btnExportar.Icon = null;
-            this.btnExportar.Location = new System.Drawing.Point(1116, 58);
+            this.btnExportar.Location = new System.Drawing.Point(219, 105);
             this.btnExportar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnExportar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnExportar.Name = "btnExportar";
@@ -196,7 +196,7 @@ namespace UI
             // 
             this.lblTotal.AutoSize = true;
             this.lblTotal.Depth = 0;
-            this.lblTotal.Location = new System.Drawing.Point(20, 118);
+            this.lblTotal.Location = new System.Drawing.Point(330, 114);
             this.lblTotal.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(161, 19);
@@ -209,11 +209,11 @@ namespace UI
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridBitacora.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridBitacora.Location = new System.Drawing.Point(20, 150);
+            this.gridBitacora.Location = new System.Drawing.Point(20, 155);
             this.gridBitacora.Name = "gridBitacora";
             this.gridBitacora.ReadOnly = true;
             this.gridBitacora.RowHeadersWidth = 51;
-            this.gridBitacora.Size = new System.Drawing.Size(1348, 626);
+            this.gridBitacora.Size = new System.Drawing.Size(1348, 621);
             this.gridBitacora.TabIndex = 13;
             // 
             // UserControlBitacora

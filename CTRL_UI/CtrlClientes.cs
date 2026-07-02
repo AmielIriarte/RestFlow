@@ -21,6 +21,16 @@ namespace CTRL_UI
             return _clienteBLL.ObtenerTodos();
         }
 
+        public ClienteBE BuscarCoincidencia(string nombre, string telefono, string email)
+        {
+            return _clienteBLL.BuscarCoincidencia(nombre, telefono, email);
+        }
+
+        public void SincronizarHistorial(int clienteId)
+        {
+            _clienteBLL.SincronizarHistorial(clienteId);
+        }
+
         public void Crear(ClienteBE cliente)
         {
             _clienteBLL.Crear(cliente, _usuarioLogueado.Id);

@@ -17,6 +17,8 @@ namespace UI
         private PedidoBE _pedidoSeleccionado;
         private decimal _subtotal = 0;
         private decimal _descuento = 0;
+        private decimal _descuentoPromociones = 0;
+        private decimal _descuentoManual = 0;
         private decimal _total = 0;
         private bool _cargandoCombos;
 
@@ -44,10 +46,21 @@ namespace UI
 
             var panelTotalesX = Math.Max(760, Width - 300);
             var anchoGrilla = Math.Max(600, panelTotalesX - gridItems.Left - 24);
-            var altoGrilla = Math.Max(350, Height - gridItems.Top - 36);
+
+            comboCliente.Top = 84;
+            lblCliente.Top = 92;
+            lblClienteInfo.Top = 92;
+            txtDescripcion.Top = 142;
+            txtPrecio.Top = 142;
+            numCantidad.Top = 142;
+            lblDescripcion.Top = 145;
+            lblPrecio.Top = 145;
+            lblCantidad.Top = 145;
+            btnAgregar.Top = 136;
+            gridItems.Top = 190;
 
             gridItems.Width = anchoGrilla;
-            gridItems.Height = altoGrilla;
+            gridItems.Height = Math.Max(350, Height - gridItems.Top - 36);
 
             lblDescuentoPorcentaje.Left = panelTotalesX;
             txtDescuentoPorcentaje.Left = panelTotalesX;
@@ -57,6 +70,8 @@ namespace UI
             lblTotal.Left = panelTotalesX;
             btnGenerar.Left = panelTotalesX;
             btnLimpiar.Left = panelTotalesX;
+            btnGenerar.Top = 400;
+            btnLimpiar.Top = 452;
         }
 
         private void CargarClientes()
@@ -125,6 +140,8 @@ namespace UI
                 var precioUnitario = detalle.Cantidad == 0 ? 0 : (decimal)detalle.PrecioTotal / detalle.Cantidad;
                 var subtotalItem = (decimal)detalle.PrecioTotal;
                 _subtotal += subtotalItem;
+                if (detalle.Item?.Descuento?.EstaVigente(DateTime.Now) == true)
+                    _descuentoPromociones += subtotalItem * (decimal)detalle.Item.Descuento.Valor / 100m;
 
                 gridItems.Rows.Add(
                     detalle.Item?.Nombre ?? "N/A",
@@ -134,6 +151,7 @@ namespace UI
             }
 
             txtDescuentoPorcentaje.Text = "0";
+            _descuento = _descuentoPromociones;
             ActualizarTotal();
         }
 
@@ -204,7 +222,8 @@ namespace UI
                 return;
             }
 
-            _descuento = _subtotal * (porcentaje / 100);
+            _descuentoManual = (_subtotal - _descuentoPromociones) * (porcentaje / 100);
+            _descuento = _descuentoPromociones + _descuentoManual;
             ActualizarTotal();
         }
 
@@ -316,6 +335,8 @@ namespace UI
             _pedidoSeleccionado = null;
             _subtotal = 0;
             _descuento = 0;
+            _descuentoPromociones = 0;
+            _descuentoManual = 0;
             _total = 0;
             gridItems.Rows.Clear();
             txtDescuentoPorcentaje.Clear();
@@ -329,6 +350,8 @@ namespace UI
         {
             _subtotal = 0;
             _descuento = 0;
+            _descuentoPromociones = 0;
+            _descuentoManual = 0;
             _total = 0;
             gridItems.Rows.Clear();
             txtDescuentoPorcentaje.Text = "0";

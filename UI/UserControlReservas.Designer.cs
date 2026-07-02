@@ -32,6 +32,7 @@ namespace UI
             this.lblFecha = new MaterialSkin.Controls.MaterialLabel();
             this.lblPersonas = new MaterialSkin.Controls.MaterialLabel();
             this.lblObs = new MaterialSkin.Controls.MaterialLabel();
+            this.lblDisponibilidad = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numPersonas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridReservas)).BeginInit();
             this.SuspendLayout();
@@ -91,6 +92,7 @@ namespace UI
             this.dtpFecha.ShowUpDown = true;
             this.dtpFecha.Size = new System.Drawing.Size(200, 22);
             this.dtpFecha.TabIndex = 2;
+            this.dtpFecha.ValueChanged += new System.EventHandler(this.FiltroDisponibilidad_Changed);
             // 
             // numPersonas
             // 
@@ -108,6 +110,7 @@ namespace UI
             this.numPersonas.Name = "numPersonas";
             this.numPersonas.Size = new System.Drawing.Size(80, 22);
             this.numPersonas.TabIndex = 3;
+            this.numPersonas.ValueChanged += new System.EventHandler(this.FiltroDisponibilidad_Changed);
             this.numPersonas.Value = new decimal(new int[] {
             1,
             0,
@@ -277,9 +280,21 @@ namespace UI
             this.lblObs.TabIndex = 15;
             this.lblObs.Text = "Observaciones";
             // 
+            // lblDisponibilidad
+            //
+            this.lblDisponibilidad.AutoSize = false;
+            this.lblDisponibilidad.Depth = 0;
+            this.lblDisponibilidad.Location = new System.Drawing.Point(890, 108);
+            this.lblDisponibilidad.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblDisponibilidad.Name = "lblDisponibilidad";
+            this.lblDisponibilidad.Size = new System.Drawing.Size(470, 38);
+            this.lblDisponibilidad.TabIndex = 16;
+            this.lblDisponibilidad.Text = "Disponibilidad pendiente de consulta";
+            //
             // UserControlReservas
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.Controls.Add(this.lblDisponibilidad);
             this.Controls.Add(this.lblObs);
             this.Controls.Add(this.lblPersonas);
             this.Controls.Add(this.lblFecha);
@@ -321,5 +336,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblFecha;
         private MaterialSkin.Controls.MaterialLabel lblPersonas;
         private MaterialSkin.Controls.MaterialLabel lblObs;
+        private MaterialSkin.Controls.MaterialLabel lblDisponibilidad;
     }
 }

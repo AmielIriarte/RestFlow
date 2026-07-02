@@ -86,6 +86,13 @@ namespace Services
             return rol;
         }
 
+        public static Rol CrearRolCajero()
+        {
+            var rol = new Rol("Cajero") { Id = 500 };
+            rol.AgregarPermiso(CrearPermiso(GenerarFactura));
+            return rol;
+        }
+
         public static Rol CrearRolGerente()
         {
             var rol = new Rol("Gerente") { Id = 600 };
@@ -100,6 +107,7 @@ namespace Services
             rol.AgregarPermiso(CrearRolRecepcionista());
             rol.AgregarPermiso(CrearRolMozo());
             rol.AgregarPermiso(CrearRolCocinero());
+            rol.AgregarPermiso(CrearRolCajero());
             rol.AgregarPermiso(CrearRolGerente());
 
             foreach (var permiso in ObtenerPermisosBase())

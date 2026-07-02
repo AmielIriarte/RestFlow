@@ -19,6 +19,8 @@ namespace UI
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.dtpFechaNacimiento = new System.Windows.Forms.DateTimePicker();
+            this.txtPreferencias = new System.Windows.Forms.TextBox();
+            this.txtComentarios = new System.Windows.Forms.TextBox();
             this.gridClientes = new System.Windows.Forms.DataGridView();
             this.btnRegistrar = new MaterialSkin.Controls.MaterialButton();
             this.btnModificar = new MaterialSkin.Controls.MaterialButton();
@@ -28,6 +30,9 @@ namespace UI
             this.lblTelefono = new MaterialSkin.Controls.MaterialLabel();
             this.lblEmail = new MaterialSkin.Controls.MaterialLabel();
             this.lblFecha = new MaterialSkin.Controls.MaterialLabel();
+            this.lblPreferencias = new MaterialSkin.Controls.MaterialLabel();
+            this.lblComentarios = new MaterialSkin.Controls.MaterialLabel();
+            this.lblHistorial = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.gridClientes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -71,6 +76,22 @@ namespace UI
             this.dtpFechaNacimiento.Size = new System.Drawing.Size(200, 24);
             this.dtpFechaNacimiento.TabIndex = 3;
             // 
+            // txtPreferencias
+            //
+            this.txtPreferencias.Location = new System.Drawing.Point(700, 76);
+            this.txtPreferencias.Name = "txtPreferencias";
+            this.txtPreferencias.Size = new System.Drawing.Size(300, 24);
+            this.txtPreferencias.TabIndex = 4;
+            //
+            // txtComentarios
+            //
+            this.txtComentarios.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtComentarios.Location = new System.Drawing.Point(700, 110);
+            this.txtComentarios.Name = "txtComentarios";
+            this.txtComentarios.Size = new System.Drawing.Size(660, 24);
+            this.txtComentarios.TabIndex = 5;
+            //
             // gridClientes
             // 
             this.gridClientes.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -78,11 +99,11 @@ namespace UI
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridClientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridClientes.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridClientes.Location = new System.Drawing.Point(20, 188);
+            this.gridClientes.Location = new System.Drawing.Point(20, 232);
             this.gridClientes.Name = "gridClientes";
             this.gridClientes.ReadOnly = true;
             this.gridClientes.RowHeadersWidth = 51;
-            this.gridClientes.Size = new System.Drawing.Size(1340, 560);
+            this.gridClientes.Size = new System.Drawing.Size(1340, 516);
             this.gridClientes.TabIndex = 8;
             this.gridClientes.SelectionChanged += new System.EventHandler(this.GridClientes_SelectionChanged);
             // 
@@ -95,7 +116,7 @@ namespace UI
             this.btnRegistrar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnRegistrar.HighEmphasis = true;
             this.btnRegistrar.Icon = null;
-            this.btnRegistrar.Location = new System.Drawing.Point(20, 148);
+            this.btnRegistrar.Location = new System.Drawing.Point(20, 188);
             this.btnRegistrar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnRegistrar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnRegistrar.Name = "btnRegistrar";
@@ -117,7 +138,7 @@ namespace UI
             this.btnModificar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnModificar.HighEmphasis = true;
             this.btnModificar.Icon = null;
-            this.btnModificar.Location = new System.Drawing.Point(130, 148);
+            this.btnModificar.Location = new System.Drawing.Point(130, 188);
             this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnModificar.Name = "btnModificar";
@@ -139,7 +160,7 @@ namespace UI
             this.btnEliminar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnEliminar.HighEmphasis = true;
             this.btnEliminar.Icon = null;
-            this.btnEliminar.Location = new System.Drawing.Point(240, 148);
+            this.btnEliminar.Location = new System.Drawing.Point(240, 188);
             this.btnEliminar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnEliminar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnEliminar.Name = "btnEliminar";
@@ -161,7 +182,7 @@ namespace UI
             this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(350, 148);
+            this.btnLimpiar.Location = new System.Drawing.Point(350, 188);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -230,11 +251,49 @@ namespace UI
             this.lblFecha.TabIndex = 12;
             this.lblFecha.Text = "F. Nacimiento";
             // 
+            // lblPreferencias
+            //
+            this.lblPreferencias.AutoSize = true;
+            this.lblPreferencias.Depth = 0;
+            this.lblPreferencias.Location = new System.Drawing.Point(600, 78);
+            this.lblPreferencias.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblPreferencias.Name = "lblPreferencias";
+            this.lblPreferencias.Size = new System.Drawing.Size(86, 19);
+            this.lblPreferencias.TabIndex = 13;
+            this.lblPreferencias.Text = "Preferencias";
+            //
+            // lblComentarios
+            //
+            this.lblComentarios.AutoSize = true;
+            this.lblComentarios.Depth = 0;
+            this.lblComentarios.Location = new System.Drawing.Point(600, 112);
+            this.lblComentarios.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblComentarios.Name = "lblComentarios";
+            this.lblComentarios.Size = new System.Drawing.Size(87, 19);
+            this.lblComentarios.TabIndex = 14;
+            this.lblComentarios.Text = "Comentarios";
+            //
+            // lblHistorial
+            //
+            this.lblHistorial.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblHistorial.AutoSize = false;
+            this.lblHistorial.Depth = 0;
+            this.lblHistorial.Location = new System.Drawing.Point(600, 148);
+            this.lblHistorial.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblHistorial.Name = "lblHistorial";
+            this.lblHistorial.Size = new System.Drawing.Size(760, 36);
+            this.lblHistorial.TabIndex = 15;
+            this.lblHistorial.Text = "Historial: seleccione un cliente";
+            //
             // FormClientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
+            this.Controls.Add(this.lblHistorial);
+            this.Controls.Add(this.lblComentarios);
+            this.Controls.Add(this.lblPreferencias);
             this.Controls.Add(this.lblFecha);
             this.Controls.Add(this.lblEmail);
             this.Controls.Add(this.lblTelefono);
@@ -244,6 +303,8 @@ namespace UI
             this.Controls.Add(this.btnModificar);
             this.Controls.Add(this.btnRegistrar);
             this.Controls.Add(this.gridClientes);
+            this.Controls.Add(this.txtComentarios);
+            this.Controls.Add(this.txtPreferencias);
             this.Controls.Add(this.dtpFechaNacimiento);
             this.Controls.Add(this.txtEmail);
             this.Controls.Add(this.txtTelefono);
@@ -260,6 +321,8 @@ namespace UI
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.DateTimePicker dtpFechaNacimiento;
+        private System.Windows.Forms.TextBox txtPreferencias;
+        private System.Windows.Forms.TextBox txtComentarios;
         private System.Windows.Forms.DataGridView gridClientes;
         private MaterialSkin.Controls.MaterialButton btnRegistrar;
         private MaterialSkin.Controls.MaterialButton btnModificar;
@@ -269,6 +332,9 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblTelefono;
         private MaterialSkin.Controls.MaterialLabel lblEmail;
         private MaterialSkin.Controls.MaterialLabel lblFecha;
+        private MaterialSkin.Controls.MaterialLabel lblPreferencias;
+        private MaterialSkin.Controls.MaterialLabel lblComentarios;
+        private MaterialSkin.Controls.MaterialLabel lblHistorial;
     }
 }
 

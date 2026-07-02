@@ -52,10 +52,10 @@ namespace CTRL_UI
                 CantidadFacturas = facturas.Count,
                 FacturasPagadas = facturas.Count(f => _facturaBLL.ObtenerEstadoPago(f) == FacturaBE.EstadoPagada),
                 FacturasPendientes = facturas.Count(f => _facturaBLL.CalcularSaldoPendiente(f) > 0),
-                PedidosActivos = pedidos.Count(p => p.Estado != PedidoBE.EstadoCompletado && p.Estado != PedidoBE.EstadoCancelado),
-                PedidosCompletados = pedidos.Count(p => p.Estado == PedidoBE.EstadoCompletado),
+                PedidosActivos = pedidos.Count(p => !PedidoBE.EsEntregado(p.Estado) && p.Estado != PedidoBE.EstadoCancelado),
+                PedidosCompletados = pedidos.Count(p => PedidoBE.EsEntregado(p.Estado)),
                 StockBajo = insumos.Count(i => i.StockActual <= i.StockMinimo),
-                OrdenesPendientes = ordenes.Count(o => o.Estado == OrdenCompraBE.EstadoPendiente),
+                OrdenesPendientes = ordenes.Count(o => o.Estado == OrdenCompraBE.EstadoPendiente || o.Estado == OrdenCompraBE.EstadoEnviada),
                 OrdenesRecibidas = ordenes.Count(o => o.Estado == OrdenCompraBE.EstadoRecibida)
             };
         }
@@ -490,15 +490,6 @@ namespace CTRL_UI
                 .ToList();
         }
 
-        public List<DashboardPuntoDTO> ObtenerProductosMenosVendidos(DateTime desde, DateTime hasta, int limite = 10)
-        {
-            return ObtenerProductosVendidos(desde, hasta)
-                .OrderBy(p => p.Cantidad)
-                .ThenBy(p => p.Valor)
-                .Take(limite)
-                .ToList();
-        }
-
         public List<DashboardPuntoDTO> ObtenerProveedoresTop(DateTime desde, DateTime hasta, int limite = 10)
         {
             var filtro = CrearFiltro(desde, hasta);
@@ -519,24 +510,6 @@ namespace CTRL_UI
                 });
 
             return AplicarLimite(OrdenarPuntos(puntos, filtro.Orden), filtro.Limite).ToList();
-        }
-
-        public List<DashboardPuntoDTO> ObtenerFacturasPorEstado(DateTime desde, DateTime hasta)
-        {
-            return ObtenerFacturasPorEstado(CrearFiltro(desde, hasta));
-        }
-
-        public List<DashboardPuntoDTO> ObtenerFacturasPorEstado(ReporteFiltroDTO filtro)
-        {
-            filtro = NormalizarFiltro(filtro);
-            return OrdenarPuntos(ObtenerFacturasFiltradas(filtro)
-                .GroupBy(f => _facturaBLL.ObtenerEstadoPago(f))
-                .Select(g => new DashboardPuntoDTO
-                {
-                    Etiqueta = g.Key,
-                    Valor = g.Sum(f => f.Total),
-                    Cantidad = g.Count()
-                }), filtro.Orden).ToList();
         }
 
         public List<DashboardPuntoDTO> ObtenerVentasPorCategoria(ReporteFiltroDTO filtro)
@@ -591,21 +564,6 @@ namespace CTRL_UI
                 });
 
             return OrdenarPuntos(puntos, filtro.Orden).ToList();
-        }
-
-        private List<DashboardPuntoDTO> ObtenerProductosVendidos(DateTime desde, DateTime hasta)
-        {
-            return ObtenerFacturasEnRango(desde, hasta)
-                .SelectMany(ObtenerDetallesVendidos)
-                .Where(d => !string.IsNullOrWhiteSpace(d.Etiqueta))
-                .GroupBy(d => d.Etiqueta)
-                .Select(g => new DashboardPuntoDTO
-                {
-                    Etiqueta = g.Key,
-                    Valor = g.Sum(d => d.Valor),
-                    Cantidad = g.Sum(d => d.Cantidad)
-                })
-                .ToList();
         }
 
         private List<DashboardPuntoDTO> ObtenerProductosVendidos(ReporteFiltroDTO filtro)

@@ -19,6 +19,7 @@ namespace UI
         public UserControlRecetas()
         {
             InitializeComponent();
+            AjustarLayoutResponsive();
         }
 
         public UserControlRecetas(UsuarioBE usuario)
@@ -27,9 +28,49 @@ namespace UI
 
             InitializeComponent();
             ConfigurarGrids();
+            AjustarLayoutResponsive();
             CargarCombos();
             CargarRecetas();
             RefrescarDetalle();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            AjustarLayoutResponsive();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayoutResponsive();
+        }
+
+        private void AjustarLayoutResponsive()
+        {
+            if (EnModoDisenio || gridDetalle == null || gridRecetas == null)
+                return;
+
+            lblNombreItem.SetBounds(20, 68, 350, lblNombreItem.Height);
+            comboItemMenu.SetBounds(20, 92, 350, comboItemMenu.Height);
+            lblInsumo.SetBounds(390, 68, 320, lblInsumo.Height);
+            comboInsumo.SetBounds(390, 92, 320, comboInsumo.Height);
+            lblCantidad.SetBounds(730, 68, 90, lblCantidad.Height);
+            numCantidad.SetBounds(730, 92, 80, numCantidad.Height);
+            btnAgregarDetalle.Location = new System.Drawing.Point(830, 86);
+            btnQuitarDetalle.Location = new System.Drawing.Point(950, 86);
+
+            lblDetalle.Location = new System.Drawing.Point(20, 136);
+            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            gridDetalle.SetBounds(20, 160, Math.Max(500, Width - 40), 140);
+
+            btnRegistrar.Location = new System.Drawing.Point(20, 314);
+            btnModificar.Location = new System.Drawing.Point(130, 314);
+            btnEliminar.Location = new System.Drawing.Point(240, 314);
+            btnLimpiar.Location = new System.Drawing.Point(340, 314);
+            lblRecetas.Location = new System.Drawing.Point(20, 366);
+            gridRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            gridRecetas.SetBounds(20, 390, Math.Max(500, Width - 40), Math.Max(220, Height - 410));
         }
 
         private void ConfigurarGrids()

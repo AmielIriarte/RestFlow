@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Xml.Serialization;
 
 namespace Services
@@ -11,6 +12,7 @@ namespace Services
     /// </summary>
     public class XmlRepository<T> where T : class, IIdentificable, new()
     {
+        private static readonly object SyncRoot = new object();
         private readonly string _rutaNombre = $"{typeof(T).Name}";
         private readonly string _rutaArchivo;
         //private readonly XmlSerializer _serializer = new XmlSerializer(typeof(T));
@@ -35,19 +37,22 @@ namespace Services
         /// </summary>
         public List<T> GetAll()
         {
-            if (!File.Exists(_rutaArchivo)) return new List<T>();
+            lock (SyncRoot)
+            {
+                if (!File.Exists(_rutaArchivo)) return new List<T>();
 
-            try
-            {
-                using (var fs = new StreamReader(_rutaArchivo))
+                try
                 {
-                    var resultado = (List<T>)_serializerList.Deserialize(fs)!;
-                    return resultado ?? new List<T>();
+                    using (var fs = new StreamReader(_rutaArchivo))
+                    {
+                        var resultado = (List<T>)_serializerList.Deserialize(fs)!;
+                        return resultado ?? new List<T>();
+                    }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Error al leer la lista de {_rutaNombre}: {ex.Message}", ex);
+                catch (Exception ex)
+                {
+                    throw new Exception($"Error al leer la lista de {_rutaNombre}: {ex.Message}", ex);
+                }
             }
         }
 
@@ -66,16 +71,19 @@ namespace Services
         {
             if (objeto == null) throw new ArgumentNullException(nameof(objeto));
 
-            var lista = GetAll();
-
-            // Asignar ID automáticamente si es 0
-            if (objeto.Id == 0)
+            lock (SyncRoot)
             {
-                objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
-            }
+                var lista = GetAll();
 
-            lista.Add(objeto);
-            SaveAll(lista);
+                // Asignar ID automáticamente si es 0
+                if (objeto.Id == 0)
+                {
+                    objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
+                }
+
+                lista.Add(objeto);
+                SaveAll(lista);
+            }
         }
 
         /// <summary>
@@ -85,14 +93,17 @@ namespace Services
         {
             if (objeto == null) throw new ArgumentNullException(nameof(objeto));
 
-            var lista = GetAll();
-            var indice = lista.FindIndex(x => x.Id == objeto.Id);
+            lock (SyncRoot)
+            {
+                var lista = GetAll();
+                var indice = lista.FindIndex(x => x.Id == objeto.Id);
 
-            if (indice == -1)
-                throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
+                if (indice == -1)
+                    throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
 
-            lista[indice] = objeto;
-            SaveAll(lista);
+                lista[indice] = objeto;
+                SaveAll(lista);
+            }
         }
 
         /// <summary>
@@ -100,14 +111,17 @@ namespace Services
         /// </summary>
         public void Delete(int id)
         {
-            var lista = GetAll();
-            var elemento = lista.FirstOrDefault(x => x.Id == id);
+            lock (SyncRoot)
+            {
+                var lista = GetAll();
+                var elemento = lista.FirstOrDefault(x => x.Id == id);
 
-            if (elemento == null)
-                throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
+                if (elemento == null)
+                    throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
-            lista.RemoveAll(x => x.Id == elemento.Id);
-            SaveAll(lista);
+                lista.RemoveAll(x => x.Id == elemento.Id);
+                SaveAll(lista);
+            }
         }
 
         /// <summary>
@@ -117,16 +131,51 @@ namespace Services
         {
             if (lista == null) throw new ArgumentNullException(nameof(lista));
 
-            try
+            lock (SyncRoot)
             {
-                using (var fs = new StreamWriter(_rutaArchivo))
+                var rutaTemporal = Path.Combine(
+                    Path.GetDirectoryName(_rutaArchivo) ?? string.Empty,
+                    $".{Path.GetFileName(_rutaArchivo)}.{Guid.NewGuid():N}.tmp");
+
+                try
                 {
-                    _serializerList.Serialize(fs, lista);
+                    using (var fs = new StreamWriter(rutaTemporal))
+                    {
+                        _serializerList.Serialize(fs, lista);
+                    }
+
+                    ReemplazarArchivoConReintentos(rutaTemporal);
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"Error al guardar la lista de {_rutaNombre}: {ex.Message}", ex);
+                }
+                finally
+                {
+                    if (File.Exists(rutaTemporal))
+                        File.Delete(rutaTemporal);
                 }
             }
-            catch (Exception ex)
+        }
+
+        private void ReemplazarArchivoConReintentos(string rutaTemporal)
+        {
+            const int intentos = 4;
+            for (var intento = 1; intento <= intentos; intento++)
             {
-                throw new Exception($"Error al guardar la lista de {_rutaNombre}: {ex.Message}", ex);
+                try
+                {
+                    if (File.Exists(_rutaArchivo))
+                        File.Replace(rutaTemporal, _rutaArchivo, null, true);
+                    else
+                        File.Move(rutaTemporal, _rutaArchivo);
+
+                    return;
+                }
+                catch (IOException) when (intento < intentos)
+                {
+                    Thread.Sleep(75 * intento);
+                }
             }
         }
 

@@ -36,6 +36,7 @@ namespace UI
         public static readonly Font WelcomeTextFont = new Font("Roboto", 26F, FontStyle.Regular, GraphicsUnit.Pixel);
         public static readonly Font WelcomeNameFont = new Font("Roboto", 28F, FontStyle.Bold, GraphicsUnit.Pixel);
         public static readonly Font GridHeaderFont = ControlFontBold;
+        public const int InputHeight = 24;
 
         public static readonly MaterialButton.MaterialButtonType PrimaryButtonType = MaterialButton.MaterialButtonType.Contained;
         public static readonly MaterialButton.MaterialButtonDensity ButtonDensity = MaterialButton.MaterialButtonDensity.Default;

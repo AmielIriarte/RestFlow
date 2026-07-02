@@ -10,6 +10,7 @@ namespace BE
         public const int EstadoPendiente = 0;
         public const int EstadoRecibida = 1;
         public const int EstadoCancelada = 2;
+        public const int EstadoEnviada = 3;
 
         public OrdenCompraBE() { }
         public OrdenCompraBE(object[] pO)
@@ -29,6 +30,8 @@ namespace BE
         public int Id { get; set; }
         public DateTime Fecha { get; set; }
         public int Estado { get; set; }
+        public DateTime? FechaEnvio { get; set; }
+        public DateTime? FechaRecepcion { get; set; }
 
         public AdministradorBE Administrador { get; set; }
         public ProveedorBE Proveedor { get; set; }
@@ -41,6 +44,7 @@ namespace BE
             {
                 if (Estado == EstadoRecibida) return "Recibida";
                 if (Estado == EstadoCancelada) return "Cancelada";
+                if (Estado == EstadoEnviada) return "Enviada";
                 return "Pendiente";
             }
         }
@@ -50,6 +54,7 @@ namespace BE
     {
         public int Id { get; set; }
         public int Cantidad { get; set; }
+        public int CantidadRecibida { get; set; }
         public float PrecioTotal { get; set; }
         [XmlIgnore]
         public OrdenCompraBE OrdenCompra { get; set; }

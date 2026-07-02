@@ -1,23 +1,33 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
+using MaterialSkin;
 using MaterialSkin.Controls;
 
 namespace UI
 {
     public class RestFlowUserControl : UserControl
     {
+        private const int MargenVisual = 20;
+        private const int SeparacionBotones = 10;
+        private static readonly ConditionalWeakTable<DataGridView, EstadoOrdenGrilla> OrdenesGrilla =
+            new ConditionalWeakTable<DataGridView, EstadoOrdenGrilla>();
+
         protected bool EnModoDisenio => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
             BackColor = RestFlowTheme.FormBackColor;
-            FormUtils.AplicarEstilos(Controls);
+            AplicarEstilos(Controls);
             OcultarBotonesSalir(Controls);
             AplicarLayoutResponsivo();
+            AjustarLabelsParaLectura(Controls);
         }
 
         protected override void OnSizeChanged(EventArgs e)
@@ -25,7 +35,10 @@ namespace UI
             base.OnSizeChanged(e);
 
             if (IsHandleCreated && !EnModoDisenio)
+            {
                 AplicarLayoutResponsivo();
+                AjustarLabelsParaLectura(Controls);
+            }
         }
 
         protected void CerrarVista()
@@ -40,17 +53,33 @@ namespace UI
             Dispose();
         }
 
-        protected void MsgError(string titulo, string msj)
+        public static void ConfigurarFormulario(MaterialForm form)
+        {
+            var skinManager = MaterialSkinManager.Instance;
+            skinManager.AddFormToManage(form);
+            skinManager.Theme = RestFlowTheme.Theme;
+            skinManager.ColorScheme = RestFlowTheme.ColorScheme;
+            form.ShowIcon = false;
+        }
+
+        public static void AplicarEstilosFormulario(MaterialForm form)
+        {
+            form.BackColor = RestFlowTheme.FormBackColor;
+            AplicarEstilos(form.Controls);
+            AjustarLabelsParaLectura(form.Controls);
+        }
+
+        public static void MsgError(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        protected void MsgInfo(string titulo, string msj)
+        public static void MsgInfo(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        protected void MsgWarning(string titulo, string msj)
+        public static void MsgWarning(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
@@ -74,6 +103,8 @@ namespace UI
 
             SuspendLayout();
             AjustarControlesAlAncho(Controls);
+            AcomodarBotonesEnContenedor(this);
+            AcomodarBotones(Controls);
             ResumeLayout(false);
         }
 
@@ -93,20 +124,22 @@ namespace UI
             if (control.Parent == null)
                 return;
 
+            var anchoObjetivo = ObtenerAnchoConMargenSimetrico(control);
             var margenDerecho = control.Parent.ClientSize.Width - control.Right;
             var margenInferior = control.Parent.ClientSize.Height - control.Bottom;
             var puedeExpandir = margenDerecho > 24 && !TieneControlALaDerecha(control);
+            var debeAjustarAncho = anchoObjetivo > 0 && (control.Width > anchoObjetivo || puedeExpandir);
             var puedeExpandirVertical = margenInferior > 32 && !TieneControlDebajo(control);
 
             if (control is DataGridView)
             {
                 control.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
 
-                if (puedeExpandir)
-                    control.Width = Math.Max(control.Width, control.Parent.ClientSize.Width - control.Left - 24);
+                if (debeAjustarAncho)
+                    control.Width = Math.Max(120, anchoObjetivo);
 
                 if (puedeExpandirVertical && control.Height >= 140)
-                    control.Height = Math.Max(control.Height, control.Parent.ClientSize.Height - control.Top - 28);
+                    control.Height = Math.Max(control.Height, control.Parent.ClientSize.Height - control.Top - MargenVisual);
 
                 return;
             }
@@ -115,12 +148,21 @@ namespace UI
             {
                 control.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
-                if (control.Height >= 220)
+                if (control.Height >= 220 && !TieneTag(control, "FixedHeight"))
                     control.Anchor |= AnchorStyles.Bottom;
 
-                if (puedeExpandir)
-                    control.Width = Math.Max(control.Width, control.Parent.ClientSize.Width - control.Left - 24);
+                if (debeAjustarAncho)
+                    control.Width = Math.Max(160, anchoObjetivo);
             }
+        }
+
+        private static int ObtenerAnchoConMargenSimetrico(Control control)
+        {
+            if (control.Parent == null)
+                return 0;
+
+            var margenDerecho = Math.Max(MargenVisual, control.Left);
+            return control.Parent.ClientSize.Width - control.Left - margenDerecho;
         }
 
         private static bool TieneControlALaDerecha(Control control)
@@ -157,7 +199,7 @@ namespace UI
             return false;
         }
 
-        private void AplicarEstilos(Control.ControlCollection controles)
+        public static void AplicarEstilos(Control.ControlCollection controles)
         {
             foreach (Control control in controles)
             {
@@ -168,33 +210,164 @@ namespace UI
             }
         }
 
-        private void AplicarEstilo(Control control)
+        private static void AplicarEstilo(Control control)
         {
+            AplicarFuente(control);
+
             switch (control)
             {
                 case DataGridView dgv:
                     ConfigurarGrilla(dgv);
                     break;
+                case MaterialButton button:
+                    ConfigurarBoton(button);
+                    break;
+                case MaterialComboBox combo:
+                    ConfigurarCombo(combo);
+                    break;
+                case ComboBox combo:
+                    ConfigurarComboNativo(combo);
+                    break;
+                case MaterialLabel label:
+                    ConfigurarLabel(label);
+                    break;
+                case TextBoxBase textBox:
+                    ConfigurarTextBox(textBox);
+                    break;
                 case MaterialCheckbox check:
                     check.Ripple = true;
                     break;
+                case TreeView treeView:
+                    ConfigurarTreeView(treeView);
+                    break;
                 case NumericUpDown numeric:
-                    numeric.BorderStyle = BorderStyle.FixedSingle;
-                    numeric.BackColor = RestFlowTheme.InputBackColor;
-                    numeric.ForeColor = RestFlowTheme.TextColor;
+                    ConfigurarNumeric(numeric);
                     break;
                 case DateTimePicker datePicker:
-                    datePicker.CalendarForeColor = RestFlowTheme.TextColor;
-                    datePicker.CalendarTitleBackColor = RestFlowTheme.GridHeaderBackColor;
-                    datePicker.CalendarTitleForeColor = Color.White;
+                    ConfigurarDateTime(datePicker);
                     break;
             }
         }
 
-        private void ConfigurarGrilla(DataGridView dgv)
+        private static void AplicarFuente(Control control)
+        {
+            control.Font = ObtenerFuente(control);
+        }
+
+        private static bool EsTituloPrincipal(Control control)
+        {
+            var nombre = control.Name ?? string.Empty;
+            return nombre.IndexOf("Titulo", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static Font ObtenerFuente(Control control)
+        {
+            if (TieneTag(control, "WelcomeName"))
+                return RestFlowTheme.WelcomeNameFont;
+
+            if (TieneTag(control, "WelcomeText"))
+                return RestFlowTheme.WelcomeTextFont;
+
+            return EsTituloPrincipal(control)
+                ? RestFlowTheme.TitleFont
+                : RestFlowTheme.ControlFont;
+        }
+
+        private static bool TieneTag(Control control, string valor)
+        {
+            return string.Equals(control.Tag as string, valor, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void ConfigurarBoton(MaterialButton button)
+        {
+            button.Font = RestFlowTheme.ControlFont;
+            button.Density = RestFlowTheme.ButtonDensity;
+            button.Margin = new Padding(SeparacionBotones / 2, 6, SeparacionBotones / 2, 6);
+        }
+
+        private static void ConfigurarCombo(MaterialComboBox combo)
+        {
+            combo.Font = RestFlowTheme.ControlFont;
+            combo.UseTallSize = false;
+            AplicarAltoInput(combo);
+        }
+
+        private static void ConfigurarComboNativo(ComboBox combo)
+        {
+            combo.Font = RestFlowTheme.ControlFont;
+            combo.BackColor = RestFlowTheme.InputBackColor;
+            combo.ForeColor = RestFlowTheme.TextColor;
+            combo.FlatStyle = FlatStyle.Flat;
+            combo.IntegralHeight = false;
+            combo.ItemHeight = Math.Max(1, RestFlowTheme.InputHeight - 6);
+            AplicarAltoInput(combo);
+        }
+
+        private static void ConfigurarTextBox(TextBoxBase textBox)
+        {
+            textBox.Font = RestFlowTheme.ControlFont;
+            textBox.BorderStyle = BorderStyle.FixedSingle;
+            textBox.BackColor = RestFlowTheme.InputBackColor;
+            textBox.ForeColor = RestFlowTheme.TextColor;
+            textBox.Margin = new Padding(3, 4, 3, 4);
+
+            if (!textBox.Multiline)
+                AplicarAltoInput(textBox);
+        }
+
+        private static void ConfigurarLabel(MaterialLabel label)
+        {
+            label.Font = ObtenerFuente(label);
+            label.AutoSize = true;
+
+            if (TieneTag(label, "WelcomeName"))
+                label.ForeColor = RestFlowTheme.AccentTextColor;
+            else if (TieneTag(label, "WelcomeText"))
+                label.ForeColor = RestFlowTheme.MutedTextColor;
+
+            AjustarLabelParaLectura(label);
+        }
+
+        private static void ConfigurarTreeView(TreeView treeView)
+        {
+            treeView.Font = RestFlowTheme.ControlFont;
+            treeView.ForeColor = RestFlowTheme.TextColor;
+        }
+
+        private static void ConfigurarNumeric(NumericUpDown numeric)
+        {
+            numeric.Font = RestFlowTheme.ControlFont;
+            numeric.BorderStyle = BorderStyle.FixedSingle;
+            numeric.BackColor = RestFlowTheme.InputBackColor;
+            numeric.ForeColor = RestFlowTheme.TextColor;
+            numeric.Margin = new Padding(3, 4, 3, 4);
+            AplicarAltoInput(numeric);
+        }
+
+        private static void ConfigurarDateTime(DateTimePicker datePicker)
+        {
+            datePicker.Font = RestFlowTheme.ControlFont;
+            datePicker.BackColor = RestFlowTheme.InputBackColor;
+            datePicker.ForeColor = RestFlowTheme.TextColor;
+            datePicker.CalendarForeColor = RestFlowTheme.TextColor;
+            datePicker.CalendarTitleBackColor = RestFlowTheme.GridHeaderBackColor;
+            datePicker.CalendarTitleForeColor = Color.White;
+            datePicker.Margin = new Padding(3, 4, 3, 4);
+            AplicarAltoInput(datePicker);
+        }
+
+        private static void AplicarAltoInput(Control control)
+        {
+            control.MinimumSize = new Size(control.MinimumSize.Width, RestFlowTheme.InputHeight);
+            control.Height = RestFlowTheme.InputHeight;
+        }
+
+        internal static void ConfigurarGrilla(DataGridView dgv)
         {
             dgv.DataBindingComplete -= Dgv_DataBindingComplete;
             dgv.DataBindingComplete += Dgv_DataBindingComplete;
+            dgv.ColumnHeaderMouseClick -= Dgv_ColumnHeaderMouseClick;
+            dgv.ColumnHeaderMouseClick += Dgv_ColumnHeaderMouseClick;
 
             dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv.MultiSelect = false;
@@ -206,7 +379,7 @@ namespace UI
 
             dgv.EnableHeadersVisualStyles = false;
             dgv.BorderStyle = BorderStyle.None;
-            //dgv.BackgroundColor = RestFlowTheme.SurfaceColor;
+            dgv.BackgroundColor = Color.LightGray;
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
@@ -214,18 +387,28 @@ namespace UI
             dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
             dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
-            dgv.ColumnHeadersHeight = 40;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgv.ColumnHeadersHeight = 30;
+            dgv.Font = RestFlowTheme.ControlFont;
+            dgv.DefaultCellStyle.Font = RestFlowTheme.ControlFont;
+            dgv.RowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
+            dgv.AlternatingRowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
             dgv.DefaultCellStyle.ForeColor = RestFlowTheme.TextColor;
             dgv.DefaultCellStyle.SelectionBackColor = RestFlowTheme.GridSelectionBackColor;
             dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.TextColor;
-            dgv.GridColor = Color.FromArgb(230, 230, 230);
-            dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
+            dgv.GridColor = Color.LightGray;
+            dgv.EditMode = string.Equals(dgv.Tag?.ToString(), "Editable", StringComparison.OrdinalIgnoreCase)
+                ? DataGridViewEditMode.EditOnEnter
+                : DataGridViewEditMode.EditProgrammatically;
 
             foreach (DataGridViewColumn columna in dgv.Columns)
             {
                 columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
                 columna.MinimumWidth = 60;
                 columna.Resizable = DataGridViewTriState.True;
+                columna.SortMode = columna is DataGridViewButtonColumn || columna is DataGridViewImageColumn
+                    ? DataGridViewColumnSortMode.NotSortable
+                    : DataGridViewColumnSortMode.Programmatic;
                 columna.HeaderCell.Style.BackColor = RestFlowTheme.GridHeaderBackColor;
                 columna.HeaderCell.Style.ForeColor = Color.White;
                 columna.HeaderCell.Style.SelectionBackColor = RestFlowTheme.GridHeaderBackColor;
@@ -252,10 +435,274 @@ namespace UI
             }
         }
 
-        private void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        private static void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             if (sender is DataGridView dgv)
                 ConfigurarGrilla(dgv);
+        }
+
+        private static void Dgv_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (sender is not DataGridView dgv || e.ColumnIndex < 0 || e.ColumnIndex >= dgv.Columns.Count)
+                return;
+
+            var columna = dgv.Columns[e.ColumnIndex];
+            if (columna.SortMode == DataGridViewColumnSortMode.NotSortable)
+                return;
+
+            var estado = OrdenesGrilla.GetOrCreateValue(dgv);
+            var claveColumna = ObtenerClaveColumna(columna);
+            var direccion = estado.ClaveColumna == claveColumna
+                && estado.Direccion == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+
+            OrdenarGrilla(dgv, columna, direccion);
+            estado.ClaveColumna = claveColumna;
+            estado.Direccion = direccion;
+        }
+
+        internal static void ReaplicarOrden(DataGridView dgv)
+        {
+            if (!OrdenesGrilla.TryGetValue(dgv, out var estado)
+                || string.IsNullOrWhiteSpace(estado.ClaveColumna))
+                return;
+
+            var columna = dgv.Columns.Cast<DataGridViewColumn>()
+                .FirstOrDefault(c => ObtenerClaveColumna(c) == estado.ClaveColumna);
+            if (columna != null)
+                OrdenarGrilla(dgv, columna, estado.Direccion);
+        }
+
+        private static void OrdenarGrilla(DataGridView dgv, DataGridViewColumn columna, ListSortDirection direccion)
+        {
+            var anchos = dgv.Columns.Cast<DataGridViewColumn>()
+                .Select(c => c.Width)
+                .ToArray();
+
+            if (dgv.DataSource == null)
+            {
+                dgv.Sort(columna, direccion);
+            }
+            else
+            {
+                var bindingSource = dgv.DataSource as BindingSource;
+                IEnumerable origen = bindingSource != null
+                    ? bindingSource.List
+                    : dgv.DataSource as IEnumerable;
+                if (origen == null)
+                    return;
+
+                var elementos = origen.Cast<object>().ToList();
+                if (elementos.Count > 0)
+                {
+                    var propiedad = TypeDescriptor.GetProperties(elementos[0])
+                        .Find(columna.DataPropertyName, true);
+                    if (propiedad == null)
+                        return;
+
+                    elementos.Sort((izquierda, derecha) =>
+                    {
+                        var valorIzquierdo = propiedad.GetValue(izquierda);
+                        var valorDerecho = propiedad.GetValue(derecha);
+                        return direccion == ListSortDirection.Ascending
+                            ? CompararValores(valorIzquierdo, valorDerecho)
+                            : CompararValores(valorDerecho, valorIzquierdo);
+                    });
+
+                    var listaOrdenada = CrearListaTipada(elementos[0].GetType(), elementos);
+                    if (bindingSource != null)
+                        bindingSource.DataSource = listaOrdenada;
+                    else
+                        dgv.DataSource = listaOrdenada;
+                }
+            }
+
+            for (var indice = 0; indice < dgv.Columns.Count && indice < anchos.Length; indice++)
+                dgv.Columns[indice].Width = anchos[indice];
+
+            foreach (DataGridViewColumn otraColumna in dgv.Columns)
+                otraColumna.HeaderCell.SortGlyphDirection = SortOrder.None;
+
+            var claveColumna = ObtenerClaveColumna(columna);
+            var columnaActual = dgv.Columns.Cast<DataGridViewColumn>()
+                .FirstOrDefault(c => ObtenerClaveColumna(c) == claveColumna);
+            if (columnaActual != null)
+            {
+                columnaActual.HeaderCell.SortGlyphDirection = direccion == ListSortDirection.Ascending
+                    ? SortOrder.Ascending
+                    : SortOrder.Descending;
+            }
+        }
+
+        private static string ObtenerClaveColumna(DataGridViewColumn columna)
+        {
+            return $"{columna.Index}|{columna.Name}|{columna.DataPropertyName}";
+        }
+
+        private static IList CrearListaTipada(Type tipoElemento, IEnumerable<object> elementos)
+        {
+            var lista = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(tipoElemento));
+            foreach (var elemento in elementos)
+                lista.Add(elemento);
+            return lista;
+        }
+
+        private static int CompararValores(object izquierda, object derecha)
+        {
+            if (ReferenceEquals(izquierda, derecha))
+                return 0;
+            if (izquierda == null)
+                return -1;
+            if (derecha == null)
+                return 1;
+            if (izquierda is string textoIzquierda && derecha is string textoDerecha)
+                return string.Compare(textoIzquierda, textoDerecha, StringComparison.CurrentCultureIgnoreCase);
+            if (izquierda is IComparable comparable)
+            {
+                try
+                {
+                    return comparable.CompareTo(derecha);
+                }
+                catch (ArgumentException)
+                {
+                    // Se comparan como texto cuando las implementaciones no son compatibles.
+                }
+            }
+
+            return string.Compare(
+                izquierda.ToString(),
+                derecha.ToString(),
+                StringComparison.CurrentCultureIgnoreCase);
+        }
+
+        private sealed class EstadoOrdenGrilla
+        {
+            public string ClaveColumna { get; set; }
+            public ListSortDirection Direccion { get; set; } = ListSortDirection.Ascending;
+        }
+
+        public static void AjustarLabelsParaLectura(Control.ControlCollection controles)
+        {
+            foreach (Control control in controles)
+            {
+                if (control is MaterialLabel label)
+                    AjustarLabelParaLectura(label);
+
+                if (control.HasChildren)
+                    AjustarLabelsParaLectura(control.Controls);
+            }
+        }
+
+        private static void AjustarLabelParaLectura(MaterialLabel label)
+        {
+            if (label.Parent == null)
+                return;
+
+            var anchoDisponible = Math.Max(80, label.Parent.ClientSize.Width - label.Left - 12);
+            label.MaximumSize = new Size(anchoDisponible, 0);
+            ReducirLabelSiHayControlALaDerecha(label);
+            label.BringToFront();
+        }
+
+        private static void ReducirLabelSiHayControlALaDerecha(MaterialLabel label)
+        {
+            if (label.Parent == null || !label.AutoSize)
+                return;
+
+            var controlDerecha = label.Parent.Controls
+                .Cast<Control>()
+                .Where(c => c != label && c.Visible && EsControlVisualPrincipal(c))
+                .Where(c => c.Left > label.Left && c.Top < label.Bottom && c.Bottom > label.Top)
+                .OrderBy(c => c.Left)
+                .FirstOrDefault();
+
+            if (controlDerecha == null)
+                return;
+
+            var anchoSeguro = controlDerecha.Left - label.Left - 8;
+            if (anchoSeguro >= 60 && label.Right > controlDerecha.Left - 6)
+                label.MaximumSize = new Size(anchoSeguro, 0);
+        }
+
+        private static bool EsControlVisualPrincipal(Control control)
+        {
+            return control is TextBoxBase
+                || control is ComboBox
+                || control is MaterialComboBox
+                || control is NumericUpDown
+                || control is DateTimePicker
+                || control is Button
+                || control is MaterialButton
+                || control is DataGridView
+                || control is TabControl
+                || control is TreeView
+                || control is CheckedListBox
+                || control is ListBox;
+        }
+
+        private static void AcomodarBotones(Control.ControlCollection controles)
+        {
+            foreach (Control contenedor in controles)
+            {
+                AcomodarBotonesEnContenedor(contenedor);
+
+                if (contenedor.HasChildren)
+                    AcomodarBotones(contenedor.Controls);
+            }
+        }
+
+        private static void AcomodarBotonesEnContenedor(Control contenedor)
+        {
+            var botones = contenedor.Controls
+                .Cast<Control>()
+                .Where(c => c.Visible && EsBoton(c) && c.Width > 0 && c.Height > 0)
+                .OrderBy(c => c.Top)
+                .ThenBy(c => c.Left)
+                .ToList();
+
+            while (botones.Count > 0)
+            {
+                var fila = botones
+                    .Where(b => Math.Abs(b.Top - botones[0].Top) <= 10)
+                    .OrderBy(b => b.Left)
+                    .ToList();
+
+                SepararFilaBotones(fila, contenedor.ClientSize.Width);
+
+                foreach (var boton in fila)
+                    botones.Remove(boton);
+            }
+        }
+
+        private static void SepararFilaBotones(System.Collections.Generic.IReadOnlyList<Control> botones, int anchoContenedor)
+        {
+            if (botones.Count < 2)
+                return;
+
+            for (var i = 1; i < botones.Count; i++)
+            {
+                var anterior = botones[i - 1];
+                var actual = botones[i];
+                var izquierdaMinima = anterior.Right + SeparacionBotones;
+
+                if (actual.Left < izquierdaMinima)
+                    actual.Left = izquierdaMinima;
+            }
+
+            var margenDerecho = Math.Max(MargenVisual, botones[0].Left);
+            var exceso = botones[botones.Count - 1].Right - (anchoContenedor - margenDerecho);
+            if (exceso <= 0)
+                return;
+
+            var movimiento = Math.Min(exceso, Math.Max(0, botones[0].Left - MargenVisual));
+            foreach (var boton in botones)
+                boton.Left -= movimiento;
+        }
+
+        private static bool EsBoton(Control control)
+        {
+            return control is Button || control is MaterialButton;
         }
     }
 }

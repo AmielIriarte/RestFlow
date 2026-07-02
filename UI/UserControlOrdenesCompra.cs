@@ -55,19 +55,37 @@ namespace UI
             SuspendLayout();
 
             var anchoDisponible = Math.Max(960, Width);
-            gridDetalle.Width = Math.Max(710, anchoDisponible - gridDetalle.Left - 40);
+            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            gridDetalle.Width = Math.Max(710, anchoDisponible - gridDetalle.Left - 20);
+            gridDetalle.Height = 180;
 
-            var anchoDetalleOrden = Math.Max(360, (anchoDisponible - 80) / 3);
-            gridOrdenes.Width = Math.Max(620, anchoDisponible - anchoDetalleOrden - 80);
+            var filaAccionesY = gridDetalle.Bottom + 12;
+            btnCrearOrden.Top = filaAccionesY;
+            btnEnviar.Top = filaAccionesY;
+            btnRecibir.Top = filaAccionesY;
+            btnGenerarPdf.Top = filaAccionesY;
+            btnCancelarOrden.Top = filaAccionesY;
+            btnLimpiar.Top = filaAccionesY;
+
+            const int margen = 20;
+            const int separacion = 20;
+            var anchoMitad = Math.Max(420, (anchoDisponible - (margen * 2) - separacion) / 2);
+            var inicioGrillasInferiores = btnCrearOrden.Bottom + 18;
+            gridOrdenes.Left = margen;
+            gridOrdenes.Top = inicioGrillasInferiores;
+            gridOrdenes.Width = anchoMitad;
             gridDetalleOrden.Left = gridOrdenes.Right + 20;
-            gridDetalleOrden.Width = Math.Max(320, anchoDisponible - gridDetalleOrden.Left - 40);
+            gridDetalleOrden.Top = inicioGrillasInferiores;
+            gridDetalleOrden.Width = anchoMitad;
 
             var altoInferior = Math.Max(220, Height - gridOrdenes.Top - 36);
             gridOrdenes.Height = altoInferior;
             gridDetalleOrden.Height = altoInferior;
 
             lblOrdenSeleccionada.Left = gridDetalleOrden.Left;
+            lblOrdenSeleccionada.Top = filaAccionesY + 8;
             lblTotal.Left = Math.Max(560, gridDetalle.Right - lblTotal.Width - 40);
+            lblTotal.Top = filaAccionesY + 8;
 
             ResumeLayout(false);
         }
@@ -92,9 +110,14 @@ namespace UI
 
             gridDetalleOrden.AutoGenerateColumns = false;
             gridDetalleOrden.Columns.Clear();
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Insumo", DataPropertyName = "Insumo", Width = 180 });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cant.", DataPropertyName = "Cantidad", Width = 70 });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 100 });
+            gridDetalleOrden.ReadOnly = false;
+            gridDetalleOrden.Tag = "Editable";
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { Name = "colRecepcionId", DataPropertyName = "Id", Visible = false });
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Insumo", DataPropertyName = "Insumo", Width = 180, ReadOnly = true });
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Solicitado", DataPropertyName = "Cantidad", Width = 85, ReadOnly = true });
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCantidadRecibida", HeaderText = "Recibido", DataPropertyName = "CantidadRecibida", Width = 85, ReadOnly = false });
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pendiente", DataPropertyName = "CantidadPendiente", Width = 85, ReadOnly = true });
+            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 100, ReadOnly = true });
         }
 
         private void CargarCombos()
@@ -172,6 +195,31 @@ namespace UI
             RefrescarDetalleNuevo();
         }
 
+        private void AgregarBajoStock()
+        {
+            var existentes = new HashSet<int>(_detalles.Where(d => d.Insumo != null).Select(d => d.Insumo.Id));
+            var agregados = 0;
+            foreach (var insumo in _controlador.ObtenerInsumosBajoStock().Where(i => !existentes.Contains(i.Id)))
+            {
+                if (insumo.PrecioUnitario <= 0)
+                    continue;
+
+                var cantidad = Math.Min(100, Math.Max(1, insumo.StockMinimo * 2 - insumo.StockActual));
+                _detalles.Add(new DetalleOrdenCompraBE
+                {
+                    Id = _detalles.Count + 1,
+                    Cantidad = cantidad,
+                    Insumo = insumo,
+                    PrecioTotal = insumo.PrecioUnitario * cantidad
+                });
+                agregados++;
+            }
+
+            RefrescarDetalleNuevo();
+            if (agregados == 0)
+                MsgInfo("Stock", "No hay nuevos insumos bajo stock para agregar.");
+        }
+
         private void CrearOrden()
         {
             if (comboProveedor.SelectedItem is not ProveedorBE proveedor)
@@ -210,14 +258,73 @@ namespace UI
 
             try
             {
-                _controlador.Recibir(_ordenSeleccionada.Id);
-                MsgInfo("Éxito", "Orden recibida y stock actualizado.");
+                gridDetalleOrden.EndEdit();
+                var cantidades = gridDetalleOrden.Rows
+                    .Cast<DataGridViewRow>()
+                    .Where(r => !r.IsNewRow)
+                    .ToDictionary(
+                        r => Convert.ToInt32(r.Cells["colRecepcionId"].Value),
+                        r => Convert.ToInt32(r.Cells["colCantidadRecibida"].Value));
+
+                _controlador.Recibir(_ordenSeleccionada.Id, cantidades);
+                MsgInfo("Éxito", "Recepción registrada y stock actualizado.");
                 CargarCombos();
                 CargarOrdenes();
             }
             catch (Exception ex)
             {
                 MsgError("Error", ex.Message);
+            }
+        }
+
+        private void EnviarOrden()
+        {
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Selección", "Seleccione una orden.");
+                return;
+            }
+
+            try
+            {
+                var resultado = _controlador.Enviar(_ordenSeleccionada.Id);
+                CargarOrdenes();
+                if (resultado.Enviada)
+                    MsgInfo("Orden enviada", resultado.Mensaje);
+                else
+                    MsgWarning("Orden emitida", $"La orden quedó como enviada, pero el correo no pudo entregarse.\n{resultado.Mensaje}");
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
+
+        private void GenerarPdfOrden()
+        {
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Selección", "Seleccione una orden.");
+                return;
+            }
+
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Guardar orden de compra PDF";
+                dialog.Filter = "PDF (*.pdf)|*.pdf";
+                dialog.FileName = $"OC-{_ordenSeleccionada.Id:000000}.pdf";
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    _controlador.GenerarPdf(_ordenSeleccionada.Id, dialog.FileName);
+                    MsgInfo("PDF", "Orden de compra generada correctamente.");
+                }
+                catch (Exception ex)
+                {
+                    MsgError("Error", ex.Message);
+                }
             }
         }
 
@@ -248,6 +355,12 @@ namespace UI
 
             var id = Convert.ToInt32(gridOrdenes.CurrentRow.Cells["colOrdenId"].Value);
             _ordenSeleccionada = _ordenes.FirstOrDefault(o => o.Id == id);
+            btnEnviar.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoPendiente;
+            btnRecibir.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoEnviada;
+            btnCancelarOrden.Enabled = _ordenSeleccionada != null
+                && _ordenSeleccionada.Estado != OrdenCompraBE.EstadoRecibida
+                && (_ordenSeleccionada.Detalles?.All(d => d.CantidadRecibida == 0) ?? true);
+            btnGenerarPdf.Enabled = _ordenSeleccionada != null;
             CargarDetalleOrden();
         }
 
@@ -261,10 +374,12 @@ namespace UI
 
             lblOrdenSeleccionada.Text = $"Orden seleccionada: {_ordenSeleccionada.Id} - {_ordenSeleccionada.EstadoDescripcion}";
             gridDetalleOrden.DataSource = (_ordenSeleccionada.Detalles ?? new List<DetalleOrdenCompraBE>())
-                .Select(d => new
+                .Select(d => new DetalleRecepcionVista
                 {
+                    Id = d.Id,
                     Insumo = d.Insumo?.Nombre ?? "N/A",
-                    d.Cantidad,
+                    Cantidad = d.Cantidad,
+                    CantidadRecibida = d.CantidadRecibida,
                     Subtotal = d.PrecioTotal.ToString("N2")
                 })
                 .ToList();
@@ -302,6 +417,10 @@ namespace UI
             _ordenSeleccionada = null;
             lblOrdenSeleccionada.Text = "Orden seleccionada: ninguna";
             gridDetalleOrden.DataSource = new List<object>();
+            btnEnviar.Enabled = false;
+            btnRecibir.Enabled = false;
+            btnCancelarOrden.Enabled = false;
+            btnGenerarPdf.Enabled = false;
         }
 
         private void ReordenarDetalles()
@@ -334,11 +453,24 @@ namespace UI
 
         private void BtnAgregarDetalle_Click(object sender, EventArgs e) => AgregarDetalle();
         private void BtnQuitarDetalle_Click(object sender, EventArgs e) => QuitarDetalle();
+        private void BtnAgregarBajoStock_Click(object sender, EventArgs e) => AgregarBajoStock();
         private void BtnCrearOrden_Click(object sender, EventArgs e) => CrearOrden();
+        private void BtnEnviar_Click(object sender, EventArgs e) => EnviarOrden();
         private void BtnRecibir_Click(object sender, EventArgs e) => RecibirOrden();
+        private void BtnGenerarPdf_Click(object sender, EventArgs e) => GenerarPdfOrden();
         private void BtnCancelarOrden_Click(object sender, EventArgs e) => CancelarOrden();
         private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarNuevaOrden();
         private void ComboInsumo_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarInsumo();
         private void GridOrdenes_SelectionChanged(object sender, EventArgs e) => SeleccionarOrden();
+
+        private class DetalleRecepcionVista
+        {
+            public int Id { get; set; }
+            public string Insumo { get; set; }
+            public int Cantidad { get; set; }
+            public int CantidadRecibida { get; set; }
+            public int CantidadPendiente => Cantidad - CantidadRecibida;
+            public string Subtotal { get; set; }
+        }
     }
 }

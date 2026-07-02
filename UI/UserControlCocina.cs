@@ -18,8 +18,37 @@ namespace UI
             _controlador = new CtrlPedidos(usuario);
 
             InitializeComponent();
+            btnListo.Text = "Finalizar pedido";
             ConfigurarGrids();
+            AjustarLayoutResponsive();
             CargarPedidos();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            AjustarLayoutResponsive();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayoutResponsive();
+        }
+
+        private void AjustarLayoutResponsive()
+        {
+            if (EnModoDisenio || gridPedidos == null || gridDetalle == null)
+                return;
+
+            var ancho = Math.Max(500, Width - 40);
+            var altoPedidos = Math.Max(220, (Height - 200) * 45 / 100);
+
+            gridPedidos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            gridPedidos.SetBounds(20, 120, ancho, altoPedidos);
+            lblPedido.SetBounds(20, gridPedidos.Bottom + 14, ancho, lblPedido.Height);
+            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            gridDetalle.SetBounds(20, lblPedido.Bottom + 10, ancho, Math.Max(160, Height - lblPedido.Bottom - 30));
         }
 
         private void ConfigurarGrids()
@@ -43,7 +72,9 @@ namespace UI
         private void CargarPedidos()
         {
             _pedidos = _controlador.ObtenerActivos()
-                .Where(p => p.Estado == PedidoBE.EstadoPendiente || p.Estado == PedidoBE.EstadoEnPreparacion || p.Estado == PedidoBE.EstadoListo)
+                .Where(p => p.Estado == PedidoBE.EstadoPendiente
+                    || p.Estado == PedidoBE.EstadoEnPreparacion
+                    || PedidoBE.EsFinalizado(p.Estado))
                 .OrderBy(p => p.FechaHora)
                 .ToList();
 
@@ -68,6 +99,8 @@ namespace UI
 
             var id = Convert.ToInt32(gridPedidos.CurrentRow.Cells["colId"].Value);
             _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
+            btnPreparacion.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoPendiente;
+            btnListo.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoEnPreparacion;
             CargarDetalle();
         }
 
@@ -120,10 +153,10 @@ namespace UI
 
             try
             {
-                _controlador.Completar(_pedidoSeleccionado.Id);
+                _controlador.Finalizar(_pedidoSeleccionado.Id);
                 LimpiarDetalle();
                 CargarPedidos();
-                MsgInfo("Exito", "Pedido completado.");
+                MsgInfo("Exito", "Pedido finalizado y stock actualizado.");
             }
             catch (Exception ex)
             {
@@ -136,12 +169,13 @@ namespace UI
             _pedidoSeleccionado = null;
             lblPedido.Text = "Pedido seleccionado: ninguno";
             gridDetalle.DataSource = new List<object>();
+            btnPreparacion.Enabled = false;
+            btnListo.Enabled = false;
         }
 
         private void BtnActualizar_Click(object sender, EventArgs e) => CargarPedidos();
         private void BtnPreparacion_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoEnPreparacion);
-        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoListo);
-        private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
+        private void BtnListo_Click(object sender, EventArgs e) => CompletarPedido();
         private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
     }
 }

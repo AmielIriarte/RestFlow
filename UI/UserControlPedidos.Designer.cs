@@ -18,8 +18,6 @@ namespace UI
             this.lblTitulo = new MaterialSkin.Controls.MaterialLabel();
             this.gridPedidos = new System.Windows.Forms.DataGridView();
             this.lblPedidoSeleccionado = new MaterialSkin.Controls.MaterialLabel();
-            this.btnEnPreparacion = new MaterialSkin.Controls.MaterialButton();
-            this.btnListo = new MaterialSkin.Controls.MaterialButton();
             this.btnCompletar = new MaterialSkin.Controls.MaterialButton();
             this.btnCancelar = new MaterialSkin.Controls.MaterialButton();
             this.grpNuevoPedido = new System.Windows.Forms.GroupBox();
@@ -60,7 +58,7 @@ namespace UI
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(137, 19);
             this.lblTitulo.TabIndex = 0;
-            this.lblTitulo.Text = "Gestion de Pedidos";
+            this.lblTitulo.Text = "Gestión de Pedidos";
             // 
             // gridPedidos
             // 
@@ -70,13 +68,13 @@ namespace UI
             this.gridPedidos.AllowUserToDeleteRows = false;
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPedidos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridPedidos.Location = new System.Drawing.Point(20, 114);
+            this.gridPedidos.Location = new System.Drawing.Point(20, 493);
             this.gridPedidos.MultiSelect = false;
             this.gridPedidos.Name = "gridPedidos";
             this.gridPedidos.ReadOnly = true;
             this.gridPedidos.RowHeadersWidth = 51;
             this.gridPedidos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridPedidos.Size = new System.Drawing.Size(1340, 220);
+            this.gridPedidos.Size = new System.Drawing.Size(1340, 261);
             this.gridPedidos.TabIndex = 1;
             this.gridPedidos.SelectionChanged += new System.EventHandler(this.GridPedidos_SelectionChanged);
             // 
@@ -87,56 +85,12 @@ namespace UI
             this.lblPedidoSeleccionado.Depth = 0;
             this.lblPedidoSeleccionado.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPedidoSeleccionado.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblPedidoSeleccionado.Location = new System.Drawing.Point(20, 349);
+            this.lblPedidoSeleccionado.Location = new System.Drawing.Point(20, 455);
             this.lblPedidoSeleccionado.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPedidoSeleccionado.Name = "lblPedidoSeleccionado";
             this.lblPedidoSeleccionado.Size = new System.Drawing.Size(213, 19);
             this.lblPedidoSeleccionado.TabIndex = 2;
             this.lblPedidoSeleccionado.Text = "Pedido seleccionado: ninguno";
-            // 
-            // btnEnPreparacion
-            // 
-            this.btnEnPreparacion.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnEnPreparacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnEnPreparacion.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnEnPreparacion.Depth = 0;
-            this.btnEnPreparacion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnEnPreparacion.HighEmphasis = true;
-            this.btnEnPreparacion.Icon = null;
-            this.btnEnPreparacion.Location = new System.Drawing.Point(350, 341);
-            this.btnEnPreparacion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnEnPreparacion.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnEnPreparacion.Name = "btnEnPreparacion";
-            this.btnEnPreparacion.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnEnPreparacion.Size = new System.Drawing.Size(143, 36);
-            this.btnEnPreparacion.TabIndex = 3;
-            this.btnEnPreparacion.Text = "En Preparacion";
-            this.btnEnPreparacion.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnEnPreparacion.UseAccentColor = false;
-            this.btnEnPreparacion.UseVisualStyleBackColor = false;
-            this.btnEnPreparacion.Click += new System.EventHandler(this.BtnEnPreparacion_Click);
-            // 
-            // btnListo
-            // 
-            this.btnListo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnListo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnListo.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnListo.Depth = 0;
-            this.btnListo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnListo.HighEmphasis = true;
-            this.btnListo.Icon = null;
-            this.btnListo.Location = new System.Drawing.Point(490, 341);
-            this.btnListo.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnListo.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnListo.Name = "btnListo";
-            this.btnListo.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnListo.Size = new System.Drawing.Size(64, 36);
-            this.btnListo.TabIndex = 4;
-            this.btnListo.Text = "Listo";
-            this.btnListo.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnListo.UseAccentColor = false;
-            this.btnListo.UseVisualStyleBackColor = false;
-            this.btnListo.Click += new System.EventHandler(this.BtnListo_Click);
             // 
             // btnCompletar
             // 
@@ -147,14 +101,14 @@ namespace UI
             this.btnCompletar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnCompletar.HighEmphasis = true;
             this.btnCompletar.Icon = null;
-            this.btnCompletar.Location = new System.Drawing.Point(595, 341);
+            this.btnCompletar.Location = new System.Drawing.Point(350, 447);
             this.btnCompletar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCompletar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCompletar.Name = "btnCompletar";
             this.btnCompletar.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnCompletar.Size = new System.Drawing.Size(108, 36);
             this.btnCompletar.TabIndex = 5;
-            this.btnCompletar.Text = "Completar";
+            this.btnCompletar.Text = "Entregar pedido";
             this.btnCompletar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnCompletar.UseAccentColor = false;
             this.btnCompletar.UseVisualStyleBackColor = false;
@@ -169,7 +123,7 @@ namespace UI
             this.btnCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnCancelar.HighEmphasis = true;
             this.btnCancelar.Icon = null;
-            this.btnCancelar.Location = new System.Drawing.Point(715, 341);
+            this.btnCancelar.Location = new System.Drawing.Point(478, 447);
             this.btnCancelar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCancelar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCancelar.Name = "btnCancelar";
@@ -207,12 +161,13 @@ namespace UI
             this.grpNuevoPedido.Controls.Add(this.lblMesa);
             this.grpNuevoPedido.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.grpNuevoPedido.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.grpNuevoPedido.Location = new System.Drawing.Point(20, 389);
+            this.grpNuevoPedido.Location = new System.Drawing.Point(20, 110);
             this.grpNuevoPedido.Name = "grpNuevoPedido";
             this.grpNuevoPedido.Size = new System.Drawing.Size(1340, 330);
+            this.grpNuevoPedido.Tag = "FixedHeight";
             this.grpNuevoPedido.TabIndex = 7;
             this.grpNuevoPedido.TabStop = false;
-            this.grpNuevoPedido.Text = "Nuevo pedido";
+            this.grpNuevoPedido.Text = "Nuevo pedido: seleccione mesa y cliente, agregue ítems y confirme";
             // 
             // btnLimpiar
             // 
@@ -318,13 +273,13 @@ namespace UI
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.gridDetalle.DefaultCellStyle = dataGridViewCellStyle4;
             this.gridDetalle.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.gridDetalle.Location = new System.Drawing.Point(15, 125);
+            this.gridDetalle.Location = new System.Drawing.Point(15, 145);
             this.gridDetalle.MultiSelect = false;
             this.gridDetalle.Name = "gridDetalle";
             this.gridDetalle.ReadOnly = true;
             this.gridDetalle.RowHeadersWidth = 51;
             this.gridDetalle.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridDetalle.Size = new System.Drawing.Size(1310, 145);
+            this.gridDetalle.Size = new System.Drawing.Size(1310, 125);
             this.gridDetalle.TabIndex = 13;
             // 
             // btnAgregarItem
@@ -336,7 +291,7 @@ namespace UI
             this.btnAgregarItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAgregarItem.HighEmphasis = true;
             this.btnAgregarItem.Icon = null;
-            this.btnAgregarItem.Location = new System.Drawing.Point(765, 74);
+            this.btnAgregarItem.Location = new System.Drawing.Point(765, 99);
             this.btnAgregarItem.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregarItem.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarItem.Name = "btnAgregarItem";
@@ -354,7 +309,7 @@ namespace UI
             this.numTiempo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numTiempo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numTiempo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.numTiempo.Location = new System.Drawing.Point(675, 78);
+            this.numTiempo.Location = new System.Drawing.Point(675, 104);
             this.numTiempo.Maximum = new decimal(new int[] {
             240,
             0,
@@ -381,7 +336,7 @@ namespace UI
             this.lblTiempo.Depth = 0;
             this.lblTiempo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblTiempo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblTiempo.Location = new System.Drawing.Point(672, 55);
+            this.lblTiempo.Location = new System.Drawing.Point(672, 81);
             this.lblTiempo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTiempo.Name = "lblTiempo";
             this.lblTiempo.Size = new System.Drawing.Size(71, 19);
@@ -393,7 +348,7 @@ namespace UI
             this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.numCantidad.Location = new System.Drawing.Point(585, 78);
+            this.numCantidad.Location = new System.Drawing.Point(585, 104);
             this.numCantidad.Maximum = new decimal(new int[] {
             99,
             0,
@@ -420,7 +375,7 @@ namespace UI
             this.lblCantidad.Depth = 0;
             this.lblCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblCantidad.Location = new System.Drawing.Point(582, 55);
+            this.lblCantidad.Location = new System.Drawing.Point(582, 81);
             this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(65, 19);
@@ -432,7 +387,7 @@ namespace UI
             this.txtPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtPrecio.Location = new System.Drawing.Point(465, 78);
+            this.txtPrecio.Location = new System.Drawing.Point(465, 104);
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(100, 24);
             this.txtPrecio.TabIndex = 7;
@@ -444,7 +399,7 @@ namespace UI
             this.lblPrecio.Depth = 0;
             this.lblPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblPrecio.Location = new System.Drawing.Point(462, 55);
+            this.lblPrecio.Location = new System.Drawing.Point(462, 81);
             this.lblPrecio.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPrecio.Name = "lblPrecio";
             this.lblPrecio.Size = new System.Drawing.Size(45, 19);
@@ -457,7 +412,7 @@ namespace UI
             this.comboItem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboItem.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.comboItem.FormattingEnabled = true;
-            this.comboItem.Location = new System.Drawing.Point(15, 77);
+            this.comboItem.Location = new System.Drawing.Point(15, 103);
             this.comboItem.Name = "comboItem";
             this.comboItem.Size = new System.Drawing.Size(430, 25);
             this.comboItem.TabIndex = 5;
@@ -470,7 +425,7 @@ namespace UI
             this.lblItem.Depth = 0;
             this.lblItem.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblItem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblItem.Location = new System.Drawing.Point(12, 55);
+            this.lblItem.Location = new System.Drawing.Point(12, 81);
             this.lblItem.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblItem.Name = "lblItem";
             this.lblItem.Size = new System.Drawing.Size(32, 19);
@@ -557,8 +512,6 @@ namespace UI
             this.Controls.Add(this.grpNuevoPedido);
             this.Controls.Add(this.btnCancelar);
             this.Controls.Add(this.btnCompletar);
-            this.Controls.Add(this.btnListo);
-            this.Controls.Add(this.btnEnPreparacion);
             this.Controls.Add(this.lblPedidoSeleccionado);
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.lblTitulo);
@@ -578,8 +531,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblTitulo;
         private System.Windows.Forms.DataGridView gridPedidos;
         private MaterialSkin.Controls.MaterialLabel lblPedidoSeleccionado;
-        private MaterialSkin.Controls.MaterialButton btnEnPreparacion;
-        private MaterialSkin.Controls.MaterialButton btnListo;
         private MaterialSkin.Controls.MaterialButton btnCompletar;
         private MaterialSkin.Controls.MaterialButton btnCancelar;
         private System.Windows.Forms.GroupBox grpNuevoPedido;

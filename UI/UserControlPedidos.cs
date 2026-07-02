@@ -20,16 +20,28 @@ namespace UI
         private readonly List<DetallePedidoBE> _detalles = new List<DetallePedidoBE>();
         private PedidoBE _pedidoSeleccionado;
 
+        public UserControlPedidos()
+        {
+            InitializeComponent();
+            ConfigurarVista();
+        }
+
         public UserControlPedidos(UsuarioBE usuario)
         {
             _usuario = usuario;
             _controlador = new CtrlPedidos(usuario);
 
             InitializeComponent();
-            ConfigurarGrids();
+            ConfigurarVista();
             CargarCombos();
             CargarPedidos();
             RefrescarDetalle();
+        }
+
+        private void ConfigurarVista()
+        {
+            btnCompletar.Text = "Entregar pedido";
+            ConfigurarGrids();
         }
 
         private void ConfigurarGrids()
@@ -126,7 +138,8 @@ namespace UI
                 Descripcion = itemSeleccionado.Descripcion,
                 Tipo = itemSeleccionado.Tipo,
                 Precio = (float)precio,
-                TiempoPreparacion = tiempo
+                TiempoPreparacion = tiempo,
+                Descuento = ClonarDescuento(itemSeleccionado.Descuento)
             };
 
             _detalles.Add(new DetallePedidoBE
@@ -215,8 +228,8 @@ namespace UI
 
             try
             {
-                _controlador.Completar(_pedidoSeleccionado.Id);
-                MsgInfo("Exito", "Pedido completado.");
+                _controlador.Entregar(_pedidoSeleccionado.Id);
+                MsgInfo("Exito", "Pedido entregado al cliente.");
                 CargarCombos();
                 CargarPedidos();
             }
@@ -257,6 +270,8 @@ namespace UI
             lblPedidoSeleccionado.Text = _pedidoSeleccionado == null
                 ? "Pedido seleccionado: ninguno"
                 : $"Pedido seleccionado: Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+            btnCompletar.Enabled = _pedidoSeleccionado != null && PedidoBE.EsFinalizado(_pedidoSeleccionado.Estado);
+            btnCancelar.Enabled = _pedidoSeleccionado != null;
         }
 
         private void RefrescarDetalle()
@@ -303,9 +318,25 @@ namespace UI
                     Descripcion = d.Item.Descripcion,
                     Tipo = d.Item.Tipo,
                     Precio = d.Item.Precio,
-                    TiempoPreparacion = d.Item.TiempoPreparacion
+                    TiempoPreparacion = d.Item.TiempoPreparacion,
+                    Descuento = ClonarDescuento(d.Item.Descuento)
                 }
             }).ToList();
+        }
+
+        private static DescuentoBE ClonarDescuento(DescuentoBE descuento)
+        {
+            if (descuento == null)
+                return null;
+
+            return new DescuentoBE
+            {
+                Id = descuento.Id,
+                Condicion = descuento.Condicion,
+                Valor = descuento.Valor,
+                FechaDesde = descuento.FechaDesde,
+                FechaHasta = descuento.FechaHasta
+            };
         }
 
         private MozoBE CrearMozoDesdeUsuario()
@@ -341,8 +372,6 @@ namespace UI
         private void BtnAgregarItem_Click(object sender, EventArgs e) => AgregarItem();
         private void BtnQuitarItem_Click(object sender, EventArgs e) => QuitarItem();
         private void BtnCrearPedido_Click(object sender, EventArgs e) => CrearPedido();
-        private void BtnEnPreparacion_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoEnPreparacion);
-        private void BtnListo_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoListo);
         private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
         private void BtnCancelar_Click(object sender, EventArgs e) => CancelarPedido();
         private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarNuevoPedido();
