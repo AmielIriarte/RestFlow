@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ClienteBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ClienteBE>
+    <Id>1</Id>
+    <Nombre>Ana</Nombre>
+    <Telefono>4444</Telefono>
+    <Email>aaaa</Email>
+    <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+  <ClienteBE>
+    <Id>2</Id>
+    <Nombre>Amiel</Nombre>
+    <Telefono>4444</Telefono>
+    <Email>amiel</Email>
+    <FechaNacimiento>2026-01-26T20:47:21</FechaNacimiento>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+  <ClienteBE>
+    <Id>3</Id>
+    <Nombre>Cliente Demo Corporativo</Nombre>
+    <Telefono>1122-3344</Telefono>
+    <Email>corporativo@restflow.local</Email>
+    <FechaNacimiento>1988-04-12T00:00:00</FechaNacimiento>
+    <Historial>
+      <Preferencias>Demo</Preferencias>
+      <Comentarios>Cliente generado para pruebas.</Comentarios>
+      <FrecuenciaVisitas>3</FrecuenciaVisitas>
+    </Historial>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+  <ClienteBE>
+    <Id>4</Id>
+    <Nombre>Cliente Demo Mesa</Nombre>
+    <Telefono>2233-4455</Telefono>
+    <Email>mesa@restflow.local</Email>
+    <FechaNacimiento>1992-08-23T00:00:00</FechaNacimiento>
+    <Historial>
+      <Preferencias>Demo</Preferencias>
+      <Comentarios>Cliente generado para pruebas.</Comentarios>
+      <FrecuenciaVisitas>3</FrecuenciaVisitas>
+    </Historial>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+  <ClienteBE>
+    <Id>5</Id>
+    <Nombre>Cliente Demo Delivery</Nombre>
+    <Telefono>3344-5566</Telefono>
+    <Email>delivery@restflow.local</Email>
+    <FechaNacimiento>1996-11-05T00:00:00</FechaNacimiento>
+    <Historial>
+      <Preferencias>Demo</Preferencias>
+      <Comentarios>Cliente generado para pruebas.</Comentarios>
+      <FrecuenciaVisitas>3</FrecuenciaVisitas>
+    </Historial>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+</ClienteBEs>

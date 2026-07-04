@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FacturaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FacturaBE>
+    <Id>1</Id>
+    <Numero>F-DEMO-0001</Numero>
+    <Fecha>2026-06-21T20:23:07.0651448-03:00</Fecha>
+    <Cliente>
+      <Id>3</Id>
+      <Nombre>Cliente Demo Corporativo</Nombre>
+      <Telefono>1122-3344</Telefono>
+      <Email>corporativo@restflow.local</Email>
+      <FechaNacimiento>1988-04-12T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Subtotal>25500</Subtotal>
+    <DescuentoAplicado>1500</DescuentoAplicado>
+    <Total>24000</Total>
+    <Estado>Pagada</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Menu ejecutivo</Descripcion>
+        <Cantidad>3</Cantidad>
+        <PrecioUnitario>8500</PrecioUnitario>
+        <Subtotal>25500</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>24000</Monto>
+        <Fecha>2026-06-21T20:23:07.0589118-03:00</Fecha>
+        <Efectivo>
+          <Id>1</Id>
+          <Nombre>Efectivo</Nombre>
+          <Descripcion>Pago en efectivo</Descripcion>
+          <Pagos />
+        </Efectivo>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-06-21T20:23:07.0589118-03:00</FechaEmision>
+          <Monto>24000</Monto>
+          <Detalle>Pago demo</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>2</Id>
+    <Numero>F-DEMO-0002</Numero>
+    <Fecha>2026-06-21T20:23:07.1222755-03:00</Fecha>
+    <Cliente>
+      <Id>4</Id>
+      <Nombre>Cliente Demo Mesa</Nombre>
+      <Telefono>2233-4455</Telefono>
+      <Email>mesa@restflow.local</Email>
+      <FechaNacimiento>1992-08-23T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Subtotal>31200</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>31200</Total>
+    <Estado>Parcial</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Milanesa con papas</Descripcion>
+        <Cantidad>3</Cantidad>
+        <PrecioUnitario>6800</PrecioUnitario>
+        <Subtotal>20400</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Bebida</Descripcion>
+        <Cantidad>6</Cantidad>
+        <PrecioUnitario>1800</PrecioUnitario>
+        <Subtotal>10800</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>12000</Monto>
+        <Fecha>2026-06-22T20:23:07.0907529-03:00</Fecha>
+        <Transferencia>
+          <Id>3</Id>
+          <Nombre>Transferencia</Nombre>
+          <Descripcion>Pago por transferencia</Descripcion>
+          <Pagos />
+        </Transferencia>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-06-22T20:23:07.0907529-03:00</FechaEmision>
+          <Monto>12000</Monto>
+          <Detalle>Pago demo</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>3</Id>
+    <Numero>F-DEMO-0003</Numero>
+    <Fecha>2026-06-22T20:23:07.1380393-03:00</Fecha>
+    <Cliente>
+      <Id>5</Id>
+      <Nombre>Cliente Demo Delivery</Nombre>
+      <Telefono>3344-5566</Telefono>
+      <Email>delivery@restflow.local</Email>
+      <FechaNacimiento>1996-11-05T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Subtotal>18400</Subtotal>
+    <DescuentoAplicado>900</DescuentoAplicado>
+    <Total>17500</Total>
+    <Estado>Pendiente</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Pizza muzzarella</Descripcion>
+        <Cantidad>2</Cantidad>
+        <PrecioUnitario>9200</PrecioUnitario>
+        <Subtotal>18400</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos />
+  </FacturaBE>
+</FacturaBEs>

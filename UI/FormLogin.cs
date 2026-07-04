@@ -1,37 +1,58 @@
+using System;
+using System.Windows.Forms;
 using CTRL_UI;
+using BE;
+using MaterialSkin.Controls;
 
 namespace UI
 {
-    public partial class FormLogin : Form
+    public partial class FormLogin : MaterialForm
     {
-        CtrlLogin loginControl = new CtrlLogin();
+        private readonly CtrlLogin loginControl = new CtrlLogin();
+
         public FormLogin()
         {
             InitializeComponent();
+            RestFlowUserControl.ConfigurarFormulario(this);
+            AcceptButton = btnIngresar;
+            StartPosition = FormStartPosition.CenterScreen;
         }
-        public bool Logueado { get; set; } = false;
+
+        public bool Logueado { get; private set; }
+
+        public UsuarioBE UsuarioLogueado { get; private set; }
+
         private void btnIngresar_Click(object sender, EventArgs e)
-        {   // Leo los datos de los textbox
-            string usuario = textBoxUsuario.Text;
-            string clave = textBoxClave.Text;
-            // Valido el login
-            bool logueado = false;
+        {
             try
             {
-                logueado = loginControl.ValidarLogin(usuario, clave);
-                if (loginControl.ValidarLogin(usuario, clave))
+                var usuario = loginControl.ValidarLogin(textBoxUsuario.Text, textBoxClave.Text);
+
+                if (usuario != null)
                 {
-                    Utils.MsgInfo("Éxito", "Inicio de sesión exitosa.");
+                    UsuarioLogueado = usuario;
                     Logueado = true;
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
+                    DialogResult = DialogResult.OK;
+                    Close();
                 }
                 else
                 {
-                    Utils.MsgError("Error de Login", "Usuario o clave incorrectos.");
+                    RestFlowUserControl.MsgError("Error", "Usuario o clave incorrectos");
+                    textBoxClave.Clear();
+                    textBoxClave.Focus();
                 }
+
             }
-            catch (Exception ex) { MessageBox.Show("Error de Login: " + ex.Message, "Error"); }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error de Login: " + ex.Message, "Error");
+            }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            RestFlowUserControl.AplicarEstilosFormulario(this);
         }
     }
 }

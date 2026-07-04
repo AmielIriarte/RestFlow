@@ -1,3 +1,7 @@
+using CTRL_UI;
+using System;
+using System.Windows.Forms;
+
 namespace UI
 {
     internal static class Program
@@ -8,15 +12,27 @@ namespace UI
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            // Realizo el login principal
-            FormLogin login = new FormLogin();
-            if (login.ShowDialog() == DialogResult.OK)
+            try
             {
-                Application.Run(new FormPermisos());
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+
+                // Inicializar el sistema (crear usuario admin si no existe)
+                var ctrlSistema = new CtrlSistema();
+                ctrlSistema.InicializarSistema();
+
+                using (var login = new FormLogin())
+                {
+                    if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                        Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
     }
 }
+

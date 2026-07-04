@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PedidoBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <PedidoBE>
+    <Id>1</Id>
+    <FechaHora>2026-06-23T18:23:06.9436583-03:00</FechaHora>
+    <Estado>Pendiente</Estado>
+    <Mesa>
+      <Id>3</Id>
+      <NroMesa>4</NroMesa>
+      <Capacidad>4</Capacidad>
+      <Estado>Libre</Estado>
+    </Mesa>
+    <Cliente>
+      <Id>4</Id>
+      <Nombre>Cliente Demo Mesa</Nombre>
+      <Telefono>2233-4455</Telefono>
+      <Email>mesa@restflow.local</Email>
+      <FechaNacimiento>1992-08-23T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Mozo>
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+      <Clave>mozo</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Mesas />
+      <Pedidos />
+    </Mozo>
+    <Detalles>
+      <DetallePedidoBE>
+        <Id>1</Id>
+        <Cantidad>2</Cantidad>
+        <PrecioTotal>13600</PrecioTotal>
+        <TiempoEstimadoTotal>50</TiempoEstimadoTotal>
+        <Item>
+          <Id>0</Id>
+          <Nombre>Milanesa con papas</Nombre>
+          <Descripcion>Item demo</Descripcion>
+          <Tipo>Principal</Tipo>
+          <Precio>6800</Precio>
+          <TiempoPreparacion>25</TiempoPreparacion>
+        </Item>
+      </DetallePedidoBE>
+    </Detalles>
+  </PedidoBE>
+  <PedidoBE>
+    <Id>2</Id>
+    <FechaHora>2026-06-23T17:23:07.001164-03:00</FechaHora>
+    <Estado>Completado</Estado>
+    <Mesa>
+      <Id>1</Id>
+      <NroMesa>1</NroMesa>
+      <Capacidad>2</Capacidad>
+      <Estado>Libre</Estado>
+    </Mesa>
+    <Cliente>
+      <Id>3</Id>
+      <Nombre>Cliente Demo Corporativo</Nombre>
+      <Telefono>1122-3344</Telefono>
+      <Email>corporativo@restflow.local</Email>
+      <FechaNacimiento>1988-04-12T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Mozo>
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+      <Clave>mozo</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Mesas />
+      <Pedidos />
+    </Mozo>
+    <Detalles>
+      <DetallePedidoBE>
+        <Id>1</Id>
+        <Cantidad>3</Cantidad>
+        <PrecioTotal>25500</PrecioTotal>
+        <TiempoEstimadoTotal>60</TiempoEstimadoTotal>
+        <Item>
+          <Id>0</Id>
+          <Nombre>Menu ejecutivo</Nombre>
+          <Descripcion>Item demo</Descripcion>
+          <Tipo>Principal</Tipo>
+          <Precio>8500</Precio>
+          <TiempoPreparacion>20</TiempoPreparacion>
+        </Item>
+      </DetallePedidoBE>
+    </Detalles>
+  </PedidoBE>
+  <PedidoBE>
+    <Id>3</Id>
+    <FechaHora>2026-06-23T19:23:07.0115322-03:00</FechaHora>
+    <Estado>En Preparacion</Estado>
+    <Mesa>
+      <Id>4</Id>
+      <NroMesa>6</NroMesa>
+      <Capacidad>6</Capacidad>
+      <Estado>Reservada</Estado>
+    </Mesa>
+    <Cliente>
+      <Id>5</Id>
+      <Nombre>Cliente Demo Delivery</Nombre>
+      <Telefono>3344-5566</Telefono>
+      <Email>delivery@restflow.local</Email>
+      <FechaNacimiento>1996-11-05T00:00:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Demo</Preferencias>
+        <Comentarios>Cliente generado para pruebas.</Comentarios>
+        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+      </Historial>
+      <Reservas />
+      <Pedidos />
+      <Facturas />
+    </Cliente>
+    <Mozo>
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+      <Clave>mozo</Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Mesas />
+      <Pedidos />
+    </Mozo>
+    <Detalles>
+      <DetallePedidoBE>
+        <Id>1</Id>
+        <Cantidad>1</Cantidad>
+        <PrecioTotal>9200</PrecioTotal>
+        <TiempoEstimadoTotal>18</TiempoEstimadoTotal>
+        <Item>
+          <Id>0</Id>
+          <Nombre>Pizza muzzarella</Nombre>
+          <Descripcion>Item demo</Descripcion>
+          <Tipo>Principal</Tipo>
+          <Precio>9200</Precio>
+          <TiempoPreparacion>18</TiempoPreparacion>
+        </Item>
+      </DetallePedidoBE>
+    </Detalles>
+  </PedidoBE>
+</PedidoBEs>

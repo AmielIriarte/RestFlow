@@ -1,0 +1,7 @@
+Backup creado: 12/05/2026 10:43:01
+Descripción: Back1
+Archivos respaldados: 3
+Archivos:
+  - PermisoSimple.xml (5010 bytes)
+  - Rol.xml (13120 bytes)
+  - UsuarioBE.xml (4436 bytes)

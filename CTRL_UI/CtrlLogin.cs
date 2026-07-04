@@ -1,21 +1,24 @@
-﻿using Entity;
-using Services;
+﻿using BE;
+using BLL;
 
 namespace CTRL_UI
 {
-    public class CtrlLogin : XmlManager<BEUsuario>
+    public class CtrlLogin
     {
-        public CtrlLogin()
-        {
-            Usuarios = LeerXmlLista();
-        }
-        private List<BEUsuario>? Usuarios { get; set; }
-        public bool ValidarLogin(string usuario, string clave)
-        {   // Valida que el usuario y la clave sean correctas
-            if (Usuarios == null) throw new Exception("No existen usuarios cargados.");
+        private readonly UsuarioBLL _usuarioBLL = new();
 
-            bool validacion = Usuarios.Any(x => (x.Nombre == usuario) & (x.Clave == clave));
-            return validacion;
+        /// <summary>
+        /// Valida las credenciales del usuario.
+        /// Retorna el usuario si las credenciales son correctas, null en caso contrario.
+        /// </summary>
+        public UsuarioBE ValidarLogin(string usuario, string clave)
+        {
+            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(clave))
+            {
+                return null;
+            }
+
+            return _usuarioBLL.ValidarCredenciales(usuario.Trim(), clave.Trim());
         }
     }
 }

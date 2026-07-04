@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemMenuBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ItemMenuBE>
+    <Id>1</Id>
+    <Nombre>Pizza muzzarella</Nombre>
+    <Descripcion>Pizza clásica con salsa de tomate y muzzarella.</Descripcion>
+    <Tipo>Principal</Tipo>
+    <Precio>9200</Precio>
+    <TiempoPreparacion>18</TiempoPreparacion>
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>2</Id>
+    <Nombre>Milanesa con papas</Nombre>
+    <Descripcion>Milanesa tradicional con guarnición.</Descripcion>
+    <Tipo>Principal</Tipo>
+    <Precio>6800</Precio>
+    <TiempoPreparacion>25</TiempoPreparacion>
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>3</Id>
+    <Nombre>Menu ejecutivo</Nombre>
+    <Descripcion>Plato ejecutivo del día.</Descripcion>
+    <Tipo>Principal</Tipo>
+    <Precio>8500</Precio>
+    <TiempoPreparacion>20</TiempoPreparacion>
+  </ItemMenuBE>
+</ItemMenuBEs>

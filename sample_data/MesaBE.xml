@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MesaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MesaBE>
+    <Id>1</Id>
+    <NroMesa>1</NroMesa>
+    <Capacidad>2</Capacidad>
+    <Estado>Libre</Estado>
+    <Comentarios>Salón principal</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>2</Id>
+    <NroMesa>2</NroMesa>
+    <Capacidad>2</Capacidad>
+    <Estado>Ocupada</Estado>
+    <Comentarios>Sector junto a la ventana</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>3</Id>
+    <NroMesa>4</NroMesa>
+    <Capacidad>4</Capacidad>
+    <Estado>Libre</Estado>
+    <Comentarios>Terraza</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>4</Id>
+    <NroMesa>6</NroMesa>
+    <Capacidad>6</Capacidad>
+    <Estado>Libre</Estado>
+    <Comentarios>Sector para grupos</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+</MesaBEs>

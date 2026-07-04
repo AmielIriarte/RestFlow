@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<InsumoBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <InsumoBE>
+    <Id>1</Id>
+    <Nombre>Harina 0000</Nombre>
+    <UnidadMedida>kg</UnidadMedida>
+    <PrecioUnitario>950</PrecioUnitario>
+    <StockActual>6</StockActual>
+    <StockMinimo>10</StockMinimo>
+    <Estado>Bajo stock</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>2</Id>
+    <Nombre>Tomate perita</Nombre>
+    <UnidadMedida>kg</UnidadMedida>
+    <PrecioUnitario>1200</PrecioUnitario>
+    <StockActual>18</StockActual>
+    <StockMinimo>8</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>3</Id>
+    <Nombre>Queso muzzarella</Nombre>
+    <UnidadMedida>kg</UnidadMedida>
+    <PrecioUnitario>3400</PrecioUnitario>
+    <StockActual>5</StockActual>
+    <StockMinimo>6</StockMinimo>
+    <Estado>Bajo stock</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>4</Id>
+    <Nombre>Carne vacuna</Nombre>
+    <UnidadMedida>kg</UnidadMedida>
+    <PrecioUnitario>6200</PrecioUnitario>
+    <StockActual>14</StockActual>
+    <StockMinimo>8</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+</InsumoBEs>

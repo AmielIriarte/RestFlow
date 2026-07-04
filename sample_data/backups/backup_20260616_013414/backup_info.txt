@@ -1,0 +1,11 @@
+Backup creado: 16/06/2026 01:34:14
+Descripción: test xd
+Archivos respaldados: 7
+Archivos:
+  - BitacoraBE.xml (44739 bytes)
+  - ClienteBE.xml (667 bytes)
+  - MesaBE.xml (412 bytes)
+  - PermisoSimple.xml (5012 bytes)
+  - ReservaBE.xml (4375 bytes)
+  - Rol.xml (9341 bytes)
+  - UsuarioBE.xml (5027 bytes)

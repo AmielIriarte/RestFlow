@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ClienteBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ClienteBE>
+    <Id>1</Id>
+    <Nombre>Ana</Nombre>
+    <Telefono>4444</Telefono>
+    <Email>aaaa</Email>
+    <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+  <ClienteBE>
+    <Id>2</Id>
+    <Nombre>Amiel</Nombre>
+    <Telefono>4444</Telefono>
+    <Email>amiel</Email>
+    <FechaNacimiento>2026-01-26T20:47:21</FechaNacimiento>
+    <Reservas />
+    <Pedidos />
+    <Facturas />
+  </ClienteBE>
+</ClienteBEs>
