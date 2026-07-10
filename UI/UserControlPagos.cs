@@ -254,10 +254,25 @@ namespace UI
                 comboMetodoPago.SelectedIndex = 0;
         }
 
-        private void BtnValidar_Click(object sender, EventArgs e) => ValidarTransaccion();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridFacturas_SelectionChanged(object sender, EventArgs e) => SeleccionarFactura();
-        private void BtnFiltrarPagos_Click(object sender, EventArgs e) => CargarHistorialPagos();
+        private void BtnValidar_Click(object sender, EventArgs e)
+        {
+            ValidarTransaccion();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridFacturas_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarFactura();
+        }
+
+        private void BtnFiltrarPagos_Click(object sender, EventArgs e)
+        {
+            CargarHistorialPagos();
+        }
 
         private void BtnTodosPagos_Click(object sender, EventArgs e)
         {

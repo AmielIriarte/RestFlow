@@ -18,7 +18,13 @@ namespace UI
         private static readonly ConditionalWeakTable<DataGridView, EstadoOrdenGrilla> OrdenesGrilla =
             new ConditionalWeakTable<DataGridView, EstadoOrdenGrilla>();
 
-        protected bool EnModoDisenio => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+        protected bool EnModoDisenio
+        {
+            get
+            {
+                return DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+            }
+        }
 
         protected override void OnLoad(EventArgs e)
         {

@@ -15,12 +15,18 @@ namespace UI
         public static readonly Color PrimaryDarkColor = Color.FromArgb(38, 50, 56);
         public static readonly Color PrimaryLightColor = Color.FromArgb(96, 125, 139);
 
-        public static ColorScheme ColorScheme => new ColorScheme(
-            PrimaryColor,
-            PrimaryDarkColor,
-            PrimaryLightColor,
-            PrimaryColor,
-            TextShade.WHITE);
+        public static ColorScheme ColorScheme
+        {
+            get
+            {
+                return new ColorScheme(
+                    PrimaryColor,
+                    PrimaryDarkColor,
+                    PrimaryLightColor,
+                    PrimaryColor,
+                    TextShade.WHITE);
+            }
+        }
 
         public static readonly Color FormBackColor = Color.FromArgb(245, 247, 250);
         public static readonly Color GridHeaderBackColor = PrimaryDarkColor;

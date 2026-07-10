@@ -469,7 +469,13 @@ namespace UI
             public string Insumo { get; set; }
             public int Cantidad { get; set; }
             public int CantidadRecibida { get; set; }
-            public int CantidadPendiente => Cantidad - CantidadRecibida;
+            public int CantidadPendiente
+            {
+                get
+                {
+                    return Cantidad - CantidadRecibida;
+                }
+            }
             public string Subtotal { get; set; }
         }
     }
