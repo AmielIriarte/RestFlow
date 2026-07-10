@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
+using Services;
 
 namespace UI
 {
@@ -26,6 +27,7 @@ namespace UI
             InitializeComponent();
             ConfigurarGrid();
             CargarClientes();
+            AplicarPermisosVista();
         }
 
         private void ConfigurarGrid()
@@ -207,11 +209,30 @@ namespace UI
             }
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarCliente();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarCliente();
-        private void BtnEliminar_Click(object sender, EventArgs e) => EliminarCliente();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridClientes_SelectionChanged(object sender, EventArgs e) => SeleccionarCliente();
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            RegistrarCliente();
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            ModificarCliente();
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            EliminarCliente();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridClientes_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarCliente();
+        }
 
         private void MostrarHistorial(ClienteBE cliente)
         {
@@ -221,6 +242,21 @@ namespace UI
                 : "Sin visitas";
             lblHistorial.Text = $"Historial: {historial.ReservasRegistradas} reservas ({historial.ReservasCanceladas} canceladas) | "
                 + $"{historial.PedidosRealizados} pedidos | {historial.FacturasEmitidas} facturas | Última visita: {ultimaVisita}";
+        }
+        private void AplicarPermisosVista()
+        {
+            if (_controlador == null)
+                return;
+
+            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.RegistrarCliente);
+            var puedeModificar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.ModificarCliente);
+            var puedeEliminar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.EliminarCliente);
+            var puedeEditar = puedeRegistrar || puedeModificar;
+
+            AplicarPermisoEdicion(puedeEditar, txtNombre, txtTelefono, txtEmail, dtpFechaNacimiento, txtPreferencias, txtComentarios);
+            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
+            AplicarPermisoAccion(puedeModificar, btnModificar);
+            AplicarPermisoAccion(puedeEliminar, btnEliminar);
         }
     }
 }

@@ -170,13 +170,12 @@ namespace UI
 
             try
             {
-                var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
                 var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
                 var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
                 var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
                 var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
 
-                EmitirRecibo(pago);
+                EmitirRecibo(facturaActualizada, pago);
                 MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
 
                 LimpiarCampos();
@@ -204,27 +203,10 @@ namespace UI
             return metodo.Id;
         }
 
-        private void EmitirRecibo(PagoBE pago)
+        private void EmitirRecibo(FacturaBE factura, PagoBE pago)
         {
-            var recibo = "RECIBO DE PAGO\n";
-            recibo += "========================================\n";
-            recibo += $"Numero: {_facturaSeleccionada.Numero}\n";
-            recibo += $"Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"}\n";
-            recibo += $"Fecha: {pago.Fecha:dd/MM/yyyy HH:mm:ss}\n";
-            recibo += $"Metodo: {pago.MetodoPago?.Nombre ?? "N/A"}\n";
-            recibo += $"Monto recibido: ${pago.MontoRecibido:N2}\n";
-            recibo += $"Monto aplicado: ${pago.Monto:N2}\n";
-
-            if (pago.Cambio > 0)
-                recibo += $"Cambio: ${pago.Cambio:N2}\n";
-
-            recibo += "========================================\n";
-            recibo += "Gracias por su pago.";
-
             var pdfGenerado = GuardarReciboPdf(pago);
-            if (pdfGenerado)
-                recibo += "\nPDF generado correctamente.";
-
+            var recibo = _controlador.ConstruirResumenRecibo(factura, pago, pdfGenerado);
             MsgInfo("Recibo", recibo);
         }
 

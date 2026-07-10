@@ -13,14 +13,12 @@ namespace BLL
 
         private readonly OrdenCompraMPP _ordenCompraMPP;
         private readonly InsumoBLL _insumoBLL;
-        private readonly BitacoraBLL _bitacoraBLL;
         private readonly EmailService _emailService;
 
         public OrdenCompraBLL()
         {
             _ordenCompraMPP = new OrdenCompraMPP();
             _insumoBLL = new InsumoBLL();
-            _bitacoraBLL = new BitacoraBLL();
             _emailService = new EmailService();
         }
 
@@ -48,7 +46,6 @@ namespace BLL
                 detalle.CantidadRecibida = 0;
 
             _ordenCompraMPP.Crear(orden);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Orden de compra", $"Orden {orden.Id} - {orden.Proveedor?.Nombre}");
         }
 
         public ResultadoEmail Enviar(int ordenId, int usuarioId)
@@ -65,10 +62,6 @@ namespace BLL
                 ConstruirCuerpoCorreo(orden));
 
             _ordenCompraMPP.Actualizar(orden);
-            _bitacoraBLL.RegistrarModificacion(
-                usuarioId,
-                "Orden de compra",
-                $"Orden {orden.Id} emitida. Correo: {(resultado.Enviado ? "enviado" : "no enviado")}");
             return resultado;
         }
 
@@ -117,10 +110,6 @@ namespace BLL
             }
 
             _ordenCompraMPP.Actualizar(orden);
-            _bitacoraBLL.RegistrarModificacion(
-                usuarioId,
-                "Orden de compra",
-                completa ? $"Orden {orden.Id} recibida completamente" : $"Orden {orden.Id} recibida parcialmente");
         }
 
         public void Cancelar(int ordenId, int usuarioId)
@@ -133,14 +122,12 @@ namespace BLL
 
             orden.Estado = OrdenCompraBE.EstadoCancelada;
             _ordenCompraMPP.Actualizar(orden);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "Orden de compra", $"Orden {orden.Id} cancelada");
         }
 
         public void GenerarPdf(int ordenId, string ruta, int usuarioId)
         {
             var orden = ObtenerOrden(ordenId);
-            SimplePdfDocument.Save(ruta, $"Orden de compra {orden.Id}", ConstruirLineasPdf(orden));
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Orden de compra", $"PDF generado para orden {orden.Id}");
+            SimplePdfDocument.Save(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdfUniforme(orden), "Courier");
         }
 
         private OrdenCompraBE ObtenerOrden(int ordenId)
@@ -226,6 +213,65 @@ namespace BLL
             lineas.Add(new string('-', 90));
             lineas.Add($"TOTAL: {(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0):N2}");
             return lineas;
+        }
+
+        private static List<string> ConstruirLineasPdfUniforme(OrdenCompraBE orden)
+        {
+            var total = (decimal)(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
+            var lineas = new List<string>
+            {
+                string.Empty,
+                "Razon Social: RESTFLOW",
+                "Sistema de gestion gastronomica",
+                SeparadorLineasPdf(),
+                $"Reposicion: {orden.Id}     Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}     Estado: {orden.EstadoDescripcion}",
+                string.Empty,
+                SeparadorLineasPdf(),
+                "DATOS DEL PROVEEDOR",
+                SeparadorLineasPdf(),
+                $"Nombre: {orden.Proveedor?.Nombre ?? "N/A"}",
+                $"Email: {orden.Proveedor?.Email ?? "N/A"}",
+                $"Telefono: {orden.Proveedor?.Telefono ?? "-"}",
+                string.Empty,
+                SeparadorLineasPdf(),
+                "DETALLE DE LA REPOSICION",
+                SeparadorLineasPdf(),
+                $"{ "Insumo",-26} {"Solicitado",10} {"Recibido",10} {"Subtotal",12}",
+                SeparadorLineasPdf()
+            };
+
+            foreach (var detalle in orden.Detalles ?? new List<DetalleOrdenCompraBE>())
+            {
+                lineas.Add(
+                    $"{AcortarLineaPdf(detalle.Insumo?.Nombre ?? "N/A", 26),-26} {detalle.Cantidad,10} {detalle.CantidadRecibida,10} {FormatearImporte(total: (decimal)detalle.PrecioTotal)}");
+            }
+
+            lineas.Add(SeparadorLineasPdf());
+            lineas.Add($"{ "Importe Total:",40}    {FormatearImporte(total)}");
+            lineas.Add(string.Empty);
+            lineas.Add("Documento generado por RestFlow.");
+            return lineas;
+        }
+
+        private static string SeparadorLineasPdf()
+        {
+            return new string('-', 74);
+        }
+
+        private static string FormatearImporte(decimal total, int ancho = 12)
+        {
+            return ("$" + total.ToString("N2")).PadLeft(ancho);
+        }
+
+        private static string AcortarLineaPdf(string valor, int largoMaximo)
+        {
+            if (string.IsNullOrWhiteSpace(valor))
+                return "-";
+
+            valor = valor.Trim();
+            return valor.Length <= largoMaximo
+                ? valor
+                : valor.Substring(0, largoMaximo - 3) + "...";
         }
     }
 }

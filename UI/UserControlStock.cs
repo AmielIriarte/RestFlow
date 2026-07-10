@@ -145,10 +145,25 @@ namespace UI
             }
         }
 
-        private void BtnIngresar_Click(object sender, EventArgs e) => IngresarStock();
-        private void BtnDescontar_Click(object sender, EventArgs e) => DescontarStock();
-        private void BtnChequearStock_Click(object sender, EventArgs e) => VerificaAlertas();
-        private void GridStock_SelectionChanged(object sender, EventArgs e) => SeleccionarInsumo();
+        private void BtnIngresar_Click(object sender, EventArgs e)
+        {
+            IngresarStock();
+        }
+
+        private void BtnDescontar_Click(object sender, EventArgs e)
+        {
+            DescontarStock();
+        }
+
+        private void BtnChequearStock_Click(object sender, EventArgs e)
+        {
+            VerificaAlertas();
+        }
+
+        private void GridStock_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarInsumo();
+        }
     }
 }
 

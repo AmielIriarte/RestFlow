@@ -44,34 +44,67 @@ namespace UI
             if (EnModoDisenio || gridItems == null)
                 return;
 
-            var panelTotalesX = Math.Max(760, Width - 300);
+            const int margen = 20;
+            const int espacio = 12;
+            const int anchoPrecio = 100;
+            const int anchoCantidad = 80;
+            const int anchoPanelDerecho = 180;
+            const int anchoBoton = 118;
+            var panelTotalesX = Math.Max(760, Width - (anchoPanelDerecho + 100));
             var anchoGrilla = Math.Max(600, panelTotalesX - gridItems.Left - 24);
+            var anchoDescripcion = Math.Max(220,
+                panelTotalesX - margen - anchoPrecio - anchoCantidad - btnAgregar.Width - (espacio * 3));
 
+            comboPedido.Width = Math.Max(320, panelTotalesX - comboPedido.Left - 24);
             comboCliente.Top = 84;
             lblCliente.Top = 92;
+            lblClienteInfo.Left = comboCliente.Right + espacio;
             lblClienteInfo.Top = 92;
-            txtDescripcion.Top = 142;
-            txtPrecio.Top = 142;
-            numCantidad.Top = 142;
-            lblDescripcion.Top = 145;
-            lblPrecio.Top = 145;
-            lblCantidad.Top = 145;
-            btnAgregar.Top = 136;
-            gridItems.Top = 190;
+            lblClienteInfo.MaximumSize = new System.Drawing.Size(
+                Math.Max(180, panelTotalesX - lblClienteInfo.Left - 20),
+                0);
 
+            txtDescripcion.Left = margen;
+            txtDescripcion.Top = 142;
+            txtDescripcion.Width = anchoDescripcion;
+            lblDescripcion.Left = txtDescripcion.Left;
+            lblDescripcion.Top = 120;
+
+            txtPrecio.Left = txtDescripcion.Right + espacio;
+            txtPrecio.Top = 142;
+            txtPrecio.Width = anchoPrecio;
+            lblPrecio.Left = txtPrecio.Left;
+            lblPrecio.Top = 120;
+
+            numCantidad.Left = txtPrecio.Right + espacio;
+            numCantidad.Top = 142;
+            numCantidad.Width = anchoCantidad;
+            lblCantidad.Left = numCantidad.Left;
+            lblCantidad.Top = 120;
+
+            btnAgregar.Left = numCantidad.Right + espacio;
+            btnAgregar.Top = 136;
+
+            gridItems.Top = 190;
             gridItems.Width = anchoGrilla;
             gridItems.Height = Math.Max(350, Height - gridItems.Top - 36);
 
             lblDescuentoPorcentaje.Left = panelTotalesX;
+            lblDescuentoPorcentaje.Top = gridItems.Top;
             txtDescuentoPorcentaje.Left = panelTotalesX;
-            btnDescuento.Left = panelTotalesX;
+            txtDescuentoPorcentaje.Top = lblDescuentoPorcentaje.Bottom + 8;
+            txtDescuentoPorcentaje.Width = 90;
+
+            btnDescuento.SetBounds(panelTotalesX, txtDescuentoPorcentaje.Bottom + 12, anchoBoton, btnDescuento.Height);
             lblSubtotal.Left = panelTotalesX;
+            lblSubtotal.Top = btnDescuento.Bottom + 20;
             lblDescuento.Left = panelTotalesX;
+            lblDescuento.Top = lblSubtotal.Bottom + 10;
             lblTotal.Left = panelTotalesX;
-            btnGenerar.Left = panelTotalesX;
-            btnLimpiar.Left = panelTotalesX;
-            btnGenerar.Top = 400;
-            btnLimpiar.Top = 452;
+            lblTotal.Top = lblDescuento.Bottom + 10;
+
+            btnGenerar.SetBounds(panelTotalesX, lblTotal.Bottom + 24, anchoBoton, btnGenerar.Height);
+            btnLimpiar.SetBounds(panelTotalesX, btnGenerar.Bottom + 12, anchoBoton, btnLimpiar.Height);
         }
 
         private void CargarClientes()
@@ -366,12 +399,35 @@ namespace UI
             btnAgregar.Enabled = habilitado;
         }
 
-        private void BtnAgregar_Click(object sender, EventArgs e) => AgregarItem();
-        private void BtnDescuento_Click(object sender, EventArgs e) => AplicarDescuento();
-        private void BtnGenerar_Click(object sender, EventArgs e) => GenerarFactura();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarFormulario();
-        private void ComboCliente_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarCliente();
-        private void ComboPedido_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarPedido();
+        private void BtnAgregar_Click(object sender, EventArgs e)
+        {
+            AgregarItem();
+        }
+
+        private void BtnDescuento_Click(object sender, EventArgs e)
+        {
+            AplicarDescuento();
+        }
+
+        private void BtnGenerar_Click(object sender, EventArgs e)
+        {
+            GenerarFactura();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarFormulario();
+        }
+
+        private void ComboCliente_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SeleccionarCliente();
+        }
+
+        private void ComboPedido_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SeleccionarPedido();
+        }
 
         private class PedidoFacturaOpcion
         {

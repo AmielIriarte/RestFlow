@@ -9,12 +9,10 @@ namespace BLL
     public class ItemMenuBLL
     {
         private readonly ItemMenuMPP _itemMenuMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public ItemMenuBLL()
         {
             _itemMenuMPP = new ItemMenuMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public List<ItemMenuBE> ObtenerTodos()
@@ -33,7 +31,6 @@ namespace BLL
             ValidarNombreDuplicado(item);
 
             _itemMenuMPP.Crear(item);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "ItemMenu", item.Nombre);
         }
 
         public void ActualizarItem(ItemMenuBE item, int usuarioId)
@@ -42,7 +39,6 @@ namespace BLL
             ValidarNombreDuplicado(item);
 
             _itemMenuMPP.Actualizar(item);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "ItemMenu", item.Nombre);
         }
 
         public void EliminarItem(int itemId, int usuarioId)
@@ -52,7 +48,6 @@ namespace BLL
                 throw new InvalidOperationException("Item no encontrado.");
 
             _itemMenuMPP.Eliminar(itemId);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "ItemMenu", item.Nombre);
         }
 
         private static void ValidarItem(ItemMenuBE item)

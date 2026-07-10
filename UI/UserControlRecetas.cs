@@ -329,12 +329,39 @@ namespace UI
                 comboItemMenu.SelectedItem = item;
         }
 
-        private void BtnAgregarDetalle_Click(object sender, EventArgs e) => AgregarDetalle();
-        private void BtnQuitarDetalle_Click(object sender, EventArgs e) => QuitarDetalle();
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarReceta();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarReceta();
-        private void BtnEliminar_Click(object sender, EventArgs e) => EliminarReceta();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridRecetas_SelectionChanged(object sender, EventArgs e) => SeleccionarReceta();
+        private void BtnAgregarDetalle_Click(object sender, EventArgs e)
+        {
+            AgregarDetalle();
+        }
+
+        private void BtnQuitarDetalle_Click(object sender, EventArgs e)
+        {
+            QuitarDetalle();
+        }
+
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            RegistrarReceta();
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            ModificarReceta();
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            EliminarReceta();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridRecetas_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarReceta();
+        }
     }
 }

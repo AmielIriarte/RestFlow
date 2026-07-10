@@ -124,7 +124,7 @@ namespace UI
             this.lblCompras.Name = "lblCompras";
             this.lblCompras.Size = new System.Drawing.Size(211, 19);
             this.lblCompras.TabIndex = 7;
-            this.lblCompras.Text = "Compras pendientes/recibidas";
+            this.lblCompras.Text = "Órdenes de compra pendientes/recibidas";
             // 
             // btnActualizar
             // 
@@ -248,7 +248,7 @@ namespace UI
             this.lblComprasTitulo.Name = "lblComprasTitulo";
             this.lblComprasTitulo.Size = new System.Drawing.Size(147, 19);
             this.lblComprasTitulo.TabIndex = 16;
-            this.lblComprasTitulo.Text = "Órdenes de compra";
+            this.lblComprasTitulo.Text = "Reposición";
             // 
             // UserControlReportes
             // 

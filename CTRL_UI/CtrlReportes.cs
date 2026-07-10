@@ -418,7 +418,7 @@ namespace CTRL_UI
             filas.AddRange(ObtenerStockDetalle(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7, r.Columna8 }));
 
             filas.Add(new string[0]);
-            filas.Add(new[] { "Ordenes de compra" });
+            filas.Add(new[] { "Reposición" });
             filas.Add(new[] { "Orden", "Proveedor", "Estado", "Total", "Unidades", "Insumos", "Fecha" });
             filas.AddRange(ObtenerCompras(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7 }));
 

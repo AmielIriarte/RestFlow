@@ -7,16 +7,6 @@ namespace BE
     {
         public ItemMenuBE() { }
 
-        public ItemMenuBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Nombre = pO[1].ToString();
-            Descripcion = pO[2].ToString();
-            Tipo = pO[3].ToString();
-            Precio = float.Parse(pO[4].ToString());
-            TiempoPreparacion = int.Parse(pO[5].ToString());
-        }
-
         public ItemMenuBE(int pId, string pNombre, string pDesc, string pTipo, float pPrecio, int pTiempo)
         {
             Id = pId;
@@ -41,13 +31,6 @@ namespace BE
     public class DescuentoBE
     {
         public DescuentoBE() { }
-
-        public DescuentoBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Condicion = bool.Parse(pO[1].ToString());
-            Valor = float.Parse(pO[2].ToString());
-        }
 
         public DescuentoBE(int pId, bool pCondicion, float pValor)
         {

@@ -30,7 +30,7 @@ namespace UI
                 var resumen = _controlador.ObtenerResumen(_usuario);
 
                 lblUsuario.Text = $"Usuario: {resumen.Usuario}";
-                lblTelefono.Text = $"Teléfono: {resumen.Telefono}";
+                lblTelefono.Text = $"Telefono: {resumen.Telefono}";
                 txtPermisos.Text = string.IsNullOrWhiteSpace(resumen.Permisos)
                     ? "Sin permisos asignados"
                     : resumen.Permisos;
@@ -42,13 +42,34 @@ namespace UI
                 lblFacturas.Text = $"Facturas: {resumen.Facturas}";
                 lblPedidos.Text = $"Pedidos: {resumen.Pedidos}";
                 lblOrdenes.Text = $"Órdenes de compra: {resumen.OrdenesCompra}";
+                btnGestionarUsuarios.Visible = CtrlUsuarios.PuedeGestionarUsuarios(_usuario);
             }
             catch (Exception ex)
             {
-                MsgError("Error al cargar administración", ex.Message);
+                MsgError("Error al cargar administracion", ex.Message);
             }
         }
 
-        private void BtnActualizar_Click(object sender, EventArgs e) => CargarResumen();
+        private void BtnActualizar_Click(object sender, EventArgs e)
+        {
+            CargarResumen();
+        }
+
+        private void BtnGestionarUsuarios_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (var formUsuarios = new FormUsuarios(_usuario))
+                {
+                    formUsuarios.ShowDialog(FindForm());
+                }
+
+                CargarResumen();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
+        }
     }
 }

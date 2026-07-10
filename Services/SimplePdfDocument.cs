@@ -10,7 +10,7 @@ namespace Services
     {
         private const int LinesPerPage = 42;
 
-        public static void Save(string path, string title, IEnumerable<string> lines)
+        public static void Save(string path, string title, IEnumerable<string> lines, string baseFont = "Helvetica")
         {
             if (string.IsNullOrWhiteSpace(path))
                 throw new InvalidOperationException("Ruta de PDF invalida.");
@@ -32,17 +32,17 @@ namespace Services
                 .Select(g => g.Select(x => x.line).ToList())
                 .ToList();
 
-            WritePdf(path, NormalizeLine(title), pages);
+            WritePdf(path, NormalizeLine(title), pages, string.IsNullOrWhiteSpace(baseFont) ? "Helvetica" : baseFont.Trim());
         }
 
-        private static void WritePdf(string path, string title, List<List<string>> pages)
+        private static void WritePdf(string path, string title, List<List<string>> pages, string baseFont)
         {
             var objects = new List<string>();
             var kids = string.Join(" ", Enumerable.Range(0, pages.Count).Select(i => $"{4 + i * 2} 0 R"));
 
             objects.Add("<< /Type /Catalog /Pages 2 0 R >>");
             objects.Add($"<< /Type /Pages /Kids [{kids}] /Count {pages.Count} >>");
-            objects.Add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+            objects.Add($"<< /Type /Font /Subtype /Type1 /BaseFont /{baseFont} /Encoding /WinAnsiEncoding >>");
 
             for (var i = 0; i < pages.Count; i++)
             {

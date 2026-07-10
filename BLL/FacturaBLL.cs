@@ -10,7 +10,6 @@ namespace BLL
     public class FacturaBLL
     {
         private readonly FacturaMPP _facturaMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
         private readonly PedidoBLL _pedidoBLL;
         private readonly ClienteBLL _clienteBLL;
         private readonly MesaBLL _mesaBLL;
@@ -18,7 +17,6 @@ namespace BLL
         public FacturaBLL()
         {
             _facturaMPP = new FacturaMPP();
-            _bitacoraBLL = new BitacoraBLL();
             _pedidoBLL = new PedidoBLL();
             _clienteBLL = new ClienteBLL();
             _mesaBLL = new MesaBLL();
@@ -27,7 +25,7 @@ namespace BLL
         public void GenerarFactura(FacturaBE factura, int usuarioId)
         {
             if (factura == null)
-                throw new InvalidOperationException("Factura invalida.");
+                throw new InvalidOperationException("Factura inválida.");
 
             if (factura.Pedido?.Cliente != null && factura.Cliente == null)
                 factura.Cliente = factura.Pedido.Cliente;
@@ -63,7 +61,6 @@ namespace BLL
             _facturaMPP.Crear(factura);
             LiberarMesaFacturada(factura, usuarioId);
             _clienteBLL.SincronizarHistorial(factura.Cliente.Id);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Factura", $"Factura {factura.Numero} generada - Monto: ${factura.Total}");
         }
 
         public FacturaBE ObtenerPorId(int facturaId)
@@ -99,8 +96,7 @@ namespace BLL
             if (factura == null)
                 throw new InvalidOperationException("Factura no encontrada.");
 
-            SimplePdfDocument.Save(ruta, $"Factura {factura.Numero}", ConstruirLineasPdf(factura));
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"PDF generado para factura {factura.Numero}");
+            SimplePdfDocument.Save(ruta, $"Factura {factura.Numero}", ConstruirLineasFactura(factura), "Courier");
         }
 
         public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta, int usuarioId)
@@ -110,8 +106,7 @@ namespace BLL
             if (factura == null || pago == null)
                 throw new InvalidOperationException("Pago o factura no encontrados.");
 
-            SimplePdfDocument.Save(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasRecibo(factura, pago));
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pago", $"Recibo PDF generado para factura {factura.Numero}");
+            SimplePdfDocument.Save(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasReciboUniforme(factura, pago), "Courier");
         }
 
         public List<PedidoBE> ObtenerPedidosFacturables()
@@ -207,7 +202,6 @@ namespace BLL
             factura.Pagos.Add(pago);
             ActualizarEstadoPago(factura);
             _facturaMPP.Actualizar(factura);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Pago registrado para factura {factura.Numero} - Monto: ${pago.Monto:N2}");
 
             return pago;
         }
@@ -223,7 +217,6 @@ namespace BLL
 
             factura.Estado = FacturaBE.EstadoPagada;
             _facturaMPP.Actualizar(factura);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} pagada");
         }
 
         public void CancelarFactura(int facturaId, int usuarioId)
@@ -235,7 +228,6 @@ namespace BLL
             factura.Estado = FacturaBE.EstadoCancelada;
             _facturaMPP.Actualizar(factura);
             _clienteBLL.SincronizarHistorial(factura.Cliente?.Id ?? 0);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Factura", $"Factura {factura.Numero} cancelada");
         }
 
         public decimal CalcularTotalPendiente()
@@ -368,24 +360,29 @@ namespace BLL
             return new List<DetalleFacturaBE>();
         }
 
-        private List<string> ConstruirLineasPdf(FacturaBE factura)
+        private List<string> ConstruirLineasFactura(FacturaBE factura)
         {
             var detalles = ObtenerDetallesFactura(factura);
             var lineas = new List<string>
             {
-                "RESTFLOW",
+                string.Empty,
+                "Razón Social: RESTFLOW",
                 "Sistema de gestion gastronomica",
                 SeparadorLineasPdf(),
-                $"FACTURA: {factura.Numero}     FECHA: {factura.Fecha:dd/MM/yyyy HH:mm}     ESTADO: {ObtenerEstadoPago(factura)}",
-                $"PEDIDO: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
+                $"Nro Comp.: {factura.Numero}     Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}     Estado: {ObtenerEstadoPago(factura)}",
+                $"Pedido: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
+                string.Empty,
                 SeparadorLineasPdf(),
                 "DATOS DEL CLIENTE",
+                SeparadorLineasPdf(),
                 $"Nombre: {factura.Cliente?.Nombre ?? "Consumidor final"}",
                 $"Telefono: {factura.Cliente?.Telefono ?? "-"}",
                 $"Email: {factura.Cliente?.Email ?? "-"}",
+                string.Empty,
                 SeparadorLineasPdf(),
                 "DETALLE DEL CONSUMO",
-                $"{"Descripcion",-45} {"Cant.",5} {"P.Unit.",12} {"Subtotal",12}",
+                SeparadorLineasPdf(),
+                $"{ "Descripcion",-38}  {"Cant.",6} {"P. Unit.",12} {"Subtotal",12}",
                 SeparadorLineasPdf()
             };
 
@@ -396,30 +393,20 @@ namespace BLL
             else
             {
                 foreach (var detalle in detalles)
-                    lineas.Add($"{AcortarLineaPdf(detalle.Descripcion.ToLower(), 25),-45} {detalle.Cantidad,5} {FormatearImporte(detalle.PrecioUnitario)} {FormatearImporte(detalle.Subtotal)}");
+                    lineas.Add($"{AcortarLineaPdf(detalle.Descripcion, 38),-38}  {detalle.Cantidad,6} {FormatearImporte(detalle.PrecioUnitario)} {FormatearImporte(detalle.Subtotal)}");
             }
 
             lineas.AddRange(new[]
             {
                 SeparadorLineasPdf(),
-                $"{"Subtotal:",-40}{FormatearImporte(factura.Subtotal)}",
-                $"{"Descuento:",-40}{FormatearImporte(factura.DescuentoAplicado)}",
-                $"{"TOTAL:",-40}{FormatearImporte(factura.Total)}",
-                $"{"Pagado:",-40}{FormatearImporte(CalcularTotalPagado(factura))}",
-                $"{"Saldo:",-40}{FormatearImporte(CalcularSaldoPendiente(factura))}",
+                $"{"Subtotal:",40}         {FormatearImporte(factura.Subtotal), 12}",
+                $"{"Descuento:",40}        {FormatearImporte(factura.DescuentoAplicado)}",
+                $"{"Importe Total:",40}    {FormatearImporte(factura.Total)}",
+                $"{"Pagado:",40}           {FormatearImporte(CalcularTotalPagado(factura))}",
+                $"{"Saldo:",40}            {FormatearImporte(CalcularSaldoPendiente(factura))}",
                 string.Empty,
                 "Comprobante generado por RestFlow."
             });
-
-            if (factura.Pagos?.Any() == true)
-            {
-                lineas.Add(string.Empty);
-                lineas.Add("PAGOS REGISTRADOS");
-                lineas.Add($"{"Fecha",-18} {"Metodo",-22} {"Monto",12}");
-                lineas.Add(SeparadorLineasPdf());
-                foreach (var pago in factura.Pagos)
-                    lineas.Add($"{pago.Fecha:dd/MM/yyyy HH:mm} {AcortarLineaPdf(pago.MetodoPago?.Nombre ?? "Metodo", 22),-22} {FormatearImporte(pago.Monto)}");
-            }
 
             return lineas;
         }
@@ -446,14 +433,45 @@ namespace BLL
             };
         }
 
-        private static string SeparadorLineasPdf()
+        private List<string> ConstruirLineasReciboUniforme(FacturaBE factura, PagoBE pago)
         {
-            return new string('-', 105);
+            return new List<string>
+            {
+                string.Empty,
+                "Razon Social: RESTFLOW",
+                "Sistema de gestion gastronomica",
+                SeparadorLineasPdf(),
+                $"Recibo: {factura.Numero}-{pago.Id:000}     Factura: {factura.Numero}",
+                $"Fecha: {pago.Fecha:dd/MM/yyyy HH:mm}     Estado factura: {ObtenerEstadoPago(factura)}",
+                string.Empty,
+                SeparadorLineasPdf(),
+                "DATOS DEL CLIENTE",
+                SeparadorLineasPdf(),
+                $"Nombre: {factura.Cliente?.Nombre ?? "Consumidor final"}",
+                $"Telefono: {factura.Cliente?.Telefono ?? "-"}",
+                $"Email: {factura.Cliente?.Email ?? "-"}",
+                string.Empty,
+                SeparadorLineasPdf(),
+                "DATOS DEL PAGO",
+                SeparadorLineasPdf(),
+                $"Metodo: {pago.MetodoPago?.Nombre ?? "No informado"}",
+                $"{"Monto recibido:",40}    {FormatearImporte(pago.MontoRecibido > 0 ? pago.MontoRecibido : pago.Monto)}",
+                $"{"Monto aplicado:",40}    {FormatearImporte(pago.Monto)}",
+                $"{"Cambio:",40}            {FormatearImporte(pago.Cambio)}",
+                $"{"Saldo pendiente:",40}   {FormatearImporte(CalcularSaldoPendiente(factura))}",
+                SeparadorLineasPdf(),
+                "Pago registrado correctamente."
+            };
         }
 
-        private static string FormatearImporte(decimal importe)
+        private static string SeparadorLineasPdf()
         {
-            return $"{"$" + $"{importe:N2}", 12}";
+            return new string('-', 74);
+        }
+
+        private static string FormatearImporte(decimal importe, int ancho = 12)
+        {
+            return ("$" + importe.ToString("N2")).PadLeft(ancho);
         }
 
         private static string AcortarLineaPdf(string valor, int largoMaximo)
@@ -462,9 +480,14 @@ namespace BLL
                 return "-";
 
             valor = valor.Trim();
-            return valor.Length <= largoMaximo
-                ? valor
-                : valor.Substring(0, largoMaximo - 3) + "...";
+            if (valor.Length <= largoMaximo)
+            {
+                return valor;
+            }
+            else
+            {
+                return valor.Substring(0, largoMaximo - 3) + "...";
+            }
         }
 
         private static bool EsCancelada(FacturaBE factura)

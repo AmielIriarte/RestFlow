@@ -11,6 +11,7 @@ namespace CTRL_UI
         private readonly FacturaBLL _facturaBLL;
         private readonly ClienteBLL _clienteBLL;
         private readonly MetodoPagoBLL _metodoPagoBLL;
+        private readonly PagoBLL _pagoBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlFacturas(UsuarioBE usuarioAdmin)
@@ -18,6 +19,7 @@ namespace CTRL_UI
             _facturaBLL = new FacturaBLL();
             _clienteBLL = new ClienteBLL();
             _metodoPagoBLL = new MetodoPagoBLL();
+            _pagoBLL = new PagoBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
@@ -31,11 +33,6 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerPorId(facturaId);
         }
 
-        public List<FacturaBE> ObtenerTodas()
-        {
-            return _facturaBLL.ObtenerTodas();
-        }
-
         public void GenerarPdf(int facturaId, string ruta)
         {
             _facturaBLL.GenerarPdfFactura(facturaId, ruta, _usuarioAdmin.Id);
@@ -43,7 +40,7 @@ namespace CTRL_UI
 
         public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta)
         {
-            _facturaBLL.GenerarPdfRecibo(facturaId, pagoId, ruta, _usuarioAdmin.Id);
+            _pagoBLL.GenerarPdfRecibo(facturaId, pagoId, ruta, _usuarioAdmin.Id);
         }
 
         public List<ClienteBE> ObtenerClientes()
@@ -54,11 +51,6 @@ namespace CTRL_UI
         public List<PedidoBE> ObtenerPedidosFacturables()
         {
             return _facturaBLL.ObtenerPedidosFacturables();
-        }
-
-        public List<FacturaBE> ObtenerActivas()
-        {
-            return _facturaBLL.ObtenerActivas();
         }
 
         public List<FacturaBE> ObtenerPendientesDePago()
@@ -116,19 +108,9 @@ namespace CTRL_UI
             return _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
         }
 
-        public void MarcarPagada(int facturaId)
+        public string ConstruirResumenRecibo(FacturaBE factura, PagoBE pago, bool pdfGenerado)
         {
-            _facturaBLL.MarcarPagada(facturaId, _usuarioAdmin.Id);
-        }
-
-        public void Cancelar(int facturaId)
-        {
-            _facturaBLL.CancelarFactura(facturaId, _usuarioAdmin.Id);
-        }
-
-        public decimal ObtenerTotalPendiente()
-        {
-            return _facturaBLL.CalcularTotalPendiente();
+            return _pagoBLL.ConstruirResumenRecibo(factura, pago, pdfGenerado);
         }
     }
 

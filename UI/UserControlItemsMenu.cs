@@ -179,10 +179,29 @@ namespace UI
             _itemSeleccionado = null;
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarItem();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarItem();
-        private void BtnEliminar_Click(object sender, EventArgs e) => EliminarItem();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridItems_SelectionChanged(object sender, EventArgs e) => SeleccionarItem();
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            RegistrarItem();
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            ModificarItem();
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            EliminarItem();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridItems_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarItem();
+        }
     }
 }

@@ -173,10 +173,25 @@ namespace UI
             btnListo.Enabled = false;
         }
 
-        private void BtnActualizar_Click(object sender, EventArgs e) => CargarPedidos();
-        private void BtnPreparacion_Click(object sender, EventArgs e) => CambiarEstado(PedidoBE.EstadoEnPreparacion);
-        private void BtnListo_Click(object sender, EventArgs e) => CompletarPedido();
-        private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
+        private void BtnActualizar_Click(object sender, EventArgs e)
+        {
+            CargarPedidos();
+        }
+
+        private void BtnPreparacion_Click(object sender, EventArgs e)
+        {
+            CambiarEstado(PedidoBE.EstadoEnPreparacion);
+        }
+
+        private void BtnListo_Click(object sender, EventArgs e)
+        {
+            CompletarPedido();
+        }
+
+        private void GridPedidos_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarPedido();
+        }
     }
 }
 

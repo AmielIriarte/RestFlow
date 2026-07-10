@@ -48,7 +48,7 @@ namespace CTRL_UI
         {
             var filas = new List<string[]>
             {
-                new[] { "Id", "Fecha", "Accion", "Usuario", "Detalle" }
+                new[] { "Id", "Fecha", "Accion", "Id Usuario", "Detalle" }
             };
 
             filas.AddRange(eventos.Select(b => new[]

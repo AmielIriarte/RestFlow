@@ -369,14 +369,45 @@ namespace UI
             numTiempo.Value = Math.Max(numTiempo.Minimum, Math.Min(numTiempo.Maximum, tiempo));
         }
 
-        private void BtnAgregarItem_Click(object sender, EventArgs e) => AgregarItem();
-        private void BtnQuitarItem_Click(object sender, EventArgs e) => QuitarItem();
-        private void BtnCrearPedido_Click(object sender, EventArgs e) => CrearPedido();
-        private void BtnCompletar_Click(object sender, EventArgs e) => CompletarPedido();
-        private void BtnCancelar_Click(object sender, EventArgs e) => CancelarPedido();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarNuevoPedido();
-        private void GridPedidos_SelectionChanged(object sender, EventArgs e) => SeleccionarPedido();
-        private void ComboItem_SelectedIndexChanged(object sender, EventArgs e) => SeleccionarItemMenu();
+        private void BtnAgregarItem_Click(object sender, EventArgs e)
+        {
+            AgregarItem();
+        }
+
+        private void BtnQuitarItem_Click(object sender, EventArgs e)
+        {
+            QuitarItem();
+        }
+
+        private void BtnCrearPedido_Click(object sender, EventArgs e)
+        {
+            CrearPedido();
+        }
+
+        private void BtnCompletar_Click(object sender, EventArgs e)
+        {
+            CompletarPedido();
+        }
+
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+            CancelarPedido();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarNuevoPedido();
+        }
+
+        private void GridPedidos_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarPedido();
+        }
+
+        private void ComboItem_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SeleccionarItemMenu();
+        }
     }
 }
 

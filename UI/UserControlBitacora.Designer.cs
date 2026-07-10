@@ -85,7 +85,7 @@ namespace UI
             this.lblUsuario.Name = "lblUsuario";
             this.lblUsuario.Size = new System.Drawing.Size(58, 19);
             this.lblUsuario.TabIndex = 3;
-            this.lblUsuario.Text = "Usuario";
+            this.lblUsuario.Text = "Id Usuario";
             // 
             // txtUsuarioId
             // 

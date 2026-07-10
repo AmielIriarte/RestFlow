@@ -90,6 +90,37 @@ namespace UI
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        protected void AplicarPermisoAccion(bool permitido, params Control[] controles)
+        {
+            foreach (var control in controles.Where(c => c != null))
+                control.Enabled = permitido;
+        }
+
+        protected void AplicarPermisoEdicion(bool permitido, params Control[] controles)
+        {
+            foreach (var control in controles.Where(c => c != null))
+            {
+                switch (control)
+                {
+                    case TextBoxBase textBox:
+                        textBox.ReadOnly = !permitido;
+                        break;
+                    case ComboBox comboBox:
+                        comboBox.Enabled = permitido;
+                        break;
+                    case NumericUpDown numeric:
+                        numeric.Enabled = permitido;
+                        break;
+                    case DateTimePicker datePicker:
+                        datePicker.Enabled = permitido;
+                        break;
+                    default:
+                        control.Enabled = permitido;
+                        break;
+                }
+            }
+        }
+
         private void OcultarBotonesSalir(Control.ControlCollection controles)
         {
             foreach (Control control in controles)

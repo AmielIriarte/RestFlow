@@ -7,12 +7,6 @@ namespace BE
     {
         public ClienteBE() { }
 
-        public ClienteBE(object[] pO) : base(pO)
-        {
-            Email = pO[3].ToString();
-            FechaNacimiento = DateTime.Parse(pO[4].ToString());
-        }
-
         public ClienteBE(int pId, string pNombre, string pTelefono, string pEmail, DateTime pFechaNacimiento) : base(pId, pNombre, pTelefono)
         {
             Email = pEmail;
@@ -29,12 +23,6 @@ namespace BE
         public class HistorialClienteBE
         {
             public HistorialClienteBE() { }
-            public HistorialClienteBE(object[] pO)
-            {
-                Preferencias = pO[0].ToString();
-                Comentarios = pO[1].ToString();
-                FrecuenciaVisitas = int.Parse(pO[2].ToString());
-            }
 
             public HistorialClienteBE(string pPreferencias, string pComentarios, int pFrecuenciaVisitas)
             {

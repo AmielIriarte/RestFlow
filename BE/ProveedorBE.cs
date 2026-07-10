@@ -6,11 +6,6 @@ namespace BE
     {
         public ProveedorBE() { }
 
-        public ProveedorBE(object[] datos) : base(datos)
-        {
-            Email = datos[4].ToString();
-        }
-
         public ProveedorBE(int id, string nombre, string telefono, string email)
             : base(id, nombre, telefono)
         {

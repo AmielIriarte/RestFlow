@@ -13,16 +13,6 @@ namespace BE
         public string Estado { get; set; }
 
         public InsumoBE() { }
-        public InsumoBE(object[] o)
-        {
-            Id = int.Parse(o[0].ToString());
-            Nombre = o[1]?.ToString();
-            UnidadMedida = o[2]?.ToString();
-            PrecioUnitario = float.Parse(o[3].ToString());
-            StockActual = int.Parse(o[4].ToString());
-            StockMinimo = int.Parse(o[5].ToString());
-            Estado = o[6]?.ToString();
-        }
         public InsumoBE(int id, string nombre, string unidad, float precio, int stock, int minimo, string estado)
         {
             Id = id; Nombre = nombre; UnidadMedida = unidad; PrecioUnitario = precio;

@@ -215,7 +215,7 @@ namespace UI
             lblPedidosTitulo.Text = "Pedidos por estado";
             lblHorariosTitulo.Text = "Actividad por horario";
             lblStockTitulo.Text = "Estado valorizado del stock";
-            lblComprasTitulo.Text = "Ordenes de compra";
+            lblComprasTitulo.Text = "Reposición";
         }
 
         private static void ConfigurarPaginaDetalle(
@@ -286,40 +286,109 @@ namespace UI
                 return;
 
             const int margen = 20;
+            const int separacion = 12;
+            const int separacionGrande = 24;
             var anchoDisponible = Math.Max(900, Width - (margen * 2));
 
-            lblRango.Location = new Point(Math.Max(620, Width - 760), 24);
-            comboRango.Location = new Point(lblRango.Right + 10, 14);
-            lblDesde.Location = new Point(comboRango.Right + 12, 24);
-            dtpDesde.Location = new Point(lblDesde.Right + 8, 22);
-            lblHasta.Location = new Point(dtpDesde.Right + 12, 24);
-            dtpHasta.Location = new Point(lblHasta.Right + 8, 22);
-            btnAplicarFiltro.Location = new Point(dtpHasta.Right + 12, 12);
+            var anchoFilaFecha = lblRango.Width + comboRango.Width + lblDesde.Width + dtpDesde.Width
+                + lblHasta.Width + dtpHasta.Width + btnAplicarFiltro.Width + (separacion * 6);
+            var xFecha = Math.Max(lblTitulo.Right + 30, Width - margen - anchoFilaFecha);
+            var yFecha = 14;
 
-            lblFacturado.Location = new Point(20, 64);
-            lblCobrado.Location = new Point(260, 64);
-            lblPendiente.Location = new Point(500, 64);
-            lblFacturas.Location = new Point(20, 96);
-            lblPedidos.Location = new Point(360, 96);
-            lblStock.Location = new Point(720, 96);
-            lblCompras.Location = new Point(900, 96);
-            btnActualizar.Location = new Point(20, 118);
-            btnExportar.Location = new Point(144, 118);
+            lblRango.Location = new Point(xFecha, yFecha + 10);
+            comboRango.Location = new Point(lblRango.Right + separacion, yFecha);
+            lblDesde.Location = new Point(comboRango.Right + separacion, yFecha + 10);
+            dtpDesde.Location = new Point(lblDesde.Right + 8, yFecha + 8);
+            lblHasta.Location = new Point(dtpDesde.Right + separacion, yFecha + 10);
+            dtpHasta.Location = new Point(lblHasta.Right + 8, yFecha + 8);
+            btnAplicarFiltro.Location = new Point(dtpHasta.Right + separacion, yFecha - 2);
 
-            lblOrden.Location = new Point(margen, 180);
-            comboOrden.Location = new Point(78, 170);
-            lblEstado.Location = new Point(278, 180);
-            comboEstado.Location = new Point(342, 170);
-            lblMetodo.Location = new Point(497, 180);
-            comboMetodo.Location = new Point(610, 170);
-            lblLimite.Location = new Point(775, 180);
-            comboLimite.Location = new Point(845, 170);
+            var filaResumen1Bottom = PosicionarControlesEnFila(
+                new Control[] { lblFacturado, lblCobrado, lblPendiente },
+                64,
+                margen,
+                Width - margen,
+                separacionGrande,
+                6);
+            var filaResumen2Bottom = PosicionarControlesEnFila(
+                new Control[] { lblFacturas, lblPedidos, lblStock, lblCompras },
+                filaResumen1Bottom + 6,
+                margen,
+                Width - margen,
+                separacionGrande,
+                6);
 
-            tabsReportes.Location = new Point(margen, 220);
-            tabsReportes.Size = new Size(anchoDisponible, Math.Max(390, Height - 242));
+            var botonesY = filaResumen2Bottom + 14;
+            btnActualizar.Location = new Point(margen, botonesY);
+            btnExportar.Location = new Point(btnActualizar.Right + separacion, botonesY);
+
+            var filtrosY = btnActualizar.Bottom + 16;
+            var xFiltro = margen;
+            PosicionarParFiltro(lblOrden, comboOrden, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
+            PosicionarParFiltro(lblEstado, comboEstado, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
+            PosicionarParFiltro(lblMetodo, comboMetodo, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
+            PosicionarParFiltro(lblLimite, comboLimite, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
+            var filtrosBottom = Math.Max(
+                Math.Max(comboOrden.Bottom, comboEstado.Bottom),
+                Math.Max(comboMetodo.Bottom, comboLimite.Bottom));
+
+            tabsReportes.Location = new Point(margen, filtrosBottom + 16);
+            tabsReportes.Size = new Size(anchoDisponible, Math.Max(320, Height - tabsReportes.Top - 22));
 
             AjustarCharts();
             AjustarDetalle();
+        }
+
+        private static int PosicionarControlesEnFila(
+            Control[] controles,
+            int y,
+            int inicioX,
+            int limiteX,
+            int separacionHorizontal,
+            int separacionVertical)
+        {
+            var x = inicioX;
+            var baseY = y;
+            var altoFila = 0;
+
+            foreach (var control in controles)
+            {
+                if (x > inicioX && x + control.Width > limiteX)
+                {
+                    x = inicioX;
+                    y = baseY + altoFila + separacionVertical;
+                    baseY = y;
+                    altoFila = 0;
+                }
+
+                control.Location = new Point(x, y);
+                x = control.Right + separacionHorizontal;
+                altoFila = Math.Max(altoFila, control.Height);
+            }
+
+            return baseY + altoFila;
+        }
+
+        private static void PosicionarParFiltro(
+            Control etiqueta,
+            Control combo,
+            ref int x,
+            ref int y,
+            int inicioX,
+            int limiteX,
+            int separacionHorizontal,
+            int separacionVertical)
+        {
+            var anchoPar = etiqueta.Width + separacionHorizontal + combo.Width;
+            if (x > inicioX && x + anchoPar > limiteX)
+            {
+                x = inicioX;
+                y = combo.Bottom + separacionVertical;
+            }
+
+            etiqueta.Location = new Point(x, y + 10);
+            combo.Location = new Point(etiqueta.Right + separacionHorizontal, y);
+            x = combo.Right + (separacionHorizontal * 2);
         }
 
         private void AjustarCharts()
@@ -421,6 +490,7 @@ namespace UI
                 gridPagosMetodo.DataSource = _controlador.ObtenerPagosPorMetodo(filtro);
                 gridHorarios.DataSource = _controlador.ObtenerActividadHoraria(filtro);
                 gridRentabilidad.DataSource = _controlador.ObtenerRentabilidadProductos(filtro);
+                AjustarLayoutResponsive();
             }
             catch (Exception ex)
             {
@@ -437,7 +507,7 @@ namespace UI
             lblFacturas.Text = $"Facturas: {resumen.CantidadFacturas} | Pagadas/Pendientes: {resumen.FacturasPagadas}/{resumen.FacturasPendientes}";
             lblPedidos.Text = $"Pedidos activos/completados: {resumen.PedidosActivos}/{resumen.PedidosCompletados}";
             lblStock.Text = $"Stock bajo: {resumen.StockBajo}";
-            lblCompras.Text = $"Compras pendientes/recibidas: {resumen.OrdenesPendientes}/{resumen.OrdenesRecibidas}";
+            lblCompras.Text = $"Órdenes de compra pendientes/recibidas: {resumen.OrdenesPendientes}/{resumen.OrdenesRecibidas}";
         }
 
         private void CargarDashboard(ReporteFiltroDTO filtro)
@@ -672,11 +742,20 @@ namespace UI
             CargarReportes();
         }
 
-        private void FiltroAvanzado_SelectedIndexChanged(object sender, EventArgs e) => CargarReportes();
+        private void FiltroAvanzado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarReportes();
+        }
 
-        private void BtnActualizar_Click(object sender, EventArgs e) => CargarReportes();
+        private void BtnActualizar_Click(object sender, EventArgs e)
+        {
+            CargarReportes();
+        }
 
-        private void BtnAplicarFiltro_Click(object sender, EventArgs e) => CargarReportes();
+        private void BtnAplicarFiltro_Click(object sender, EventArgs e)
+        {
+            CargarReportes();
+        }
 
         private void BtnExportar_Click(object sender, EventArgs e)
         {

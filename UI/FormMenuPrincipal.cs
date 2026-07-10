@@ -37,7 +37,7 @@ namespace UI
         private readonly TabPage tabInsumos = new TabPage("Insumos");
         private readonly TabPage tabRecetas = new TabPage("Recetas");
         private readonly TabPage tabProveedores = new TabPage("Proveedores");
-        private readonly TabPage tabOrdenesCompra = new TabPage("Órdenes de Compra");
+        private readonly TabPage tabOrdenesCompra = new TabPage("Reposición");
         private readonly TabPage tabReportes = new TabPage("Reportes");
         private readonly TabPage tabBitacora = new TabPage("Bitácora");
         private readonly TabPage tabAdministracion = new TabPage("Administración");

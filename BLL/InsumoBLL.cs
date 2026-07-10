@@ -9,12 +9,10 @@ namespace BLL
     public class InsumoBLL
     {
         private readonly InsumoMPP _insumoMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public InsumoBLL()
         {
             _insumoMPP = new InsumoMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public void CrearInsumo(InsumoBE insumo, int usuarioId)
@@ -26,7 +24,6 @@ namespace BLL
                 throw new InvalidOperationException("La cantidad no puede ser negativa.");
 
             _insumoMPP.Crear(insumo);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Insumo", $"{insumo.Nombre} - Stock: {insumo.StockActual}");
         }
 
         public InsumoBE ObtenerPorId(int insumoId)
@@ -51,13 +48,11 @@ namespace BLL
                 throw new InvalidOperationException("El precio debe ser mayor a 0.");
 
             _insumoMPP.Actualizar(insumo);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Insumo", insumo.Nombre);
         }
 
         public void EliminarInsumo(int insumoId, int usuarioId)
         {
             _insumoMPP.Eliminar(insumoId);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "Insumo", $"Id {insumoId}");
         }
 
         public List<InsumoBE> ObtenerBajoStock(int minimo = 10)
@@ -78,7 +73,6 @@ namespace BLL
 
             insumo.StockActual += cantidad;
             _insumoMPP.Actualizar(insumo);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Stock", $"+{cantidad} unidades de {insumo.Nombre}");
         }
 
         public void ReducirStock(int insumoId, int cantidad, int usuarioId)
@@ -95,7 +89,6 @@ namespace BLL
 
             insumo.StockActual -= cantidad;
             _insumoMPP.Actualizar(insumo);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Stock", $"-{cantidad} unidades de {insumo.Nombre}");
         }
 
         public void ActualizarPrecio(int insumoId, decimal nuevoPrecio, int usuarioId)
@@ -107,7 +100,6 @@ namespace BLL
             var precioAnterior = insumo.PrecioUnitario;
             insumo.PrecioUnitario = (float)nuevoPrecio;
             _insumoMPP.Actualizar(insumo);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Precio", $"{insumo.Nombre}: ${precioAnterior} ? ${nuevoPrecio}");
         }
     }
 }

@@ -16,14 +16,6 @@ namespace BE
         public const string EstadoCancelado = "Cancelado";
 
         public PedidoBE() { }
-        public PedidoBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            FechaHora = DateTime.Parse(pO[1].ToString());
-            Estado = pO[2].ToString();
-            Cliente = new ClienteBE { Id = int.Parse(pO[3].ToString()) };
-            Mozo = new MozoBE { Id = int.Parse(pO[4].ToString()) };
-        }
 
         public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pCliente, MozoBE pMozo)
         {
@@ -62,13 +54,6 @@ namespace BE
     public class DetallePedidoBE
     {
         public DetallePedidoBE() { }
-        public DetallePedidoBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Cantidad = int.Parse(pO[1].ToString());
-            PrecioTotal = float.Parse(pO[2].ToString());
-            TiempoEstimadoTotal = int.Parse(pO[3].ToString());
-        }
         public DetallePedidoBE(int pId, int pCantidad, PedidoBE pPedido, ItemMenuBE pItem)
         {
             Id = pId;

@@ -9,12 +9,10 @@ namespace BLL
     public class MesaBLL
     {
         private readonly MesaMPP _mesaMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public MesaBLL()
         {
             _mesaMPP = new MesaMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public List<MesaBE> ObtenerTodas()
@@ -50,7 +48,6 @@ namespace BLL
             mesa.Mozo = null;
 
             _mesaMPP.Crear(mesa);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Mesa", $"Mesa {mesa.NroMesa} creada");
         }
 
         public void ActualizarMesa(MesaBE mesa, int usuarioId)
@@ -69,7 +66,6 @@ namespace BLL
             mesa.Mozo = actual.Mozo;
 
             _mesaMPP.Actualizar(mesa);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Mesa", $"Mesa {mesa.NroMesa} actualizada");
         }
 
         public void ActualizarEstado(int mesaId, string estado)
@@ -91,8 +87,6 @@ namespace BLL
                 mesa.Mozo = null;
             _mesaMPP.Actualizar(mesa);
 
-            if (usuarioId > 0)
-                _bitacoraBLL.RegistrarModificacion(usuarioId, "Mesa", $"Mesa {mesa.NroMesa} cambio a {estado}");
         }
 
         public void AsignarMozo(int mesaId, MozoBE mozo, int usuarioId)
@@ -110,7 +104,6 @@ namespace BLL
             mesa.Mozo = mozo;
             mesa.Estado = MesaBE.EstadoOcupada;
             _mesaMPP.Actualizar(mesa);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Mesa", $"Mesa {mesa.NroMesa} asignada a {mozo.Nombre}");
         }
 
         private static void ValidarMesa(MesaBE mesa)

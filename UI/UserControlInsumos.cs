@@ -179,11 +179,30 @@ namespace UI
             }
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarInsumo();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarInsumo();
-        private void BtnEliminar_Click(object sender, EventArgs e) => EliminarInsumo();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridInsumos_SelectionChanged(object sender, EventArgs e) => SeleccionarInsumo();
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            RegistrarInsumo();
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            ModificarInsumo();
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            EliminarInsumo();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridInsumos_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarInsumo();
+        }
     }
 }
 

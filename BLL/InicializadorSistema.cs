@@ -10,7 +10,6 @@ namespace BLL
     public class InicializadorSistema
     {
         private readonly UsuarioMPP _usuarioMPP;
-        private readonly BitacoraMPP _bitacoraMPP;
         private readonly PermisoMPP _permisoMPP;
         private readonly ClienteMPP _clienteMPP;
         private readonly MesaMPP _mesaMPP;
@@ -27,7 +26,6 @@ namespace BLL
         {
             MigradorDatosXml.NormalizarNombresEntidades();
             _usuarioMPP = new UsuarioMPP();
-            _bitacoraMPP = new BitacoraMPP();
             _permisoMPP = new PermisoMPP();
             _clienteMPP = new ClienteMPP();
             _mesaMPP = new MesaMPP();
@@ -68,6 +66,9 @@ namespace BLL
                 _permisoMPP.GuardarPermiso(permiso);
                 permisos.Add(permiso);
             }
+
+            foreach (var rolModulo in PermisosSistema.ObtenerRolesModuloBase())
+                AsegurarRol(rolModulo);
 
             AsegurarRol(PermisosSistema.CrearRolRecepcionista());
             AsegurarRol(PermisosSistema.CrearRolMozo());
@@ -130,7 +131,6 @@ namespace BLL
                 admin.EncriptarClave();
                 _usuarioMPP.Crear(admin);
                 usuarios.Add(admin);
-                _bitacoraMPP.RegistrarEvento("SISTEMA", "Usuario admin inicial creado.", admin.Id);
             }
             else
             {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using CTRL_UI;
+using Services;
 
 namespace UI
 {
@@ -16,6 +17,10 @@ namespace UI
         private ReservaBE _reservaSeleccionada;
         private bool _actualizandoFormulario;
         private string _ultimoFiltroSinDisponibilidad;
+        private bool _puedeRegistrarReserva;
+        private bool _puedeModificarReserva;
+        private bool _puedeCancelarReserva;
+        private bool _puedeConfirmarReserva;
 
         public event EventHandler CerrarSolicitado;
 
@@ -36,6 +41,7 @@ namespace UI
                 if (dtpFecha.Value <= DateTime.Now)
                     dtpFecha.Value = DateTime.Now.AddHours(1);
                 CargarDatos();
+                AplicarPermisosVista();
             }
             finally
             {
@@ -80,9 +86,7 @@ namespace UI
             var sinCapacidad = _disponibilidad.Count(d => d.Estado == "Sin capacidad");
             var deshabilitadas = _disponibilidad.Count(d => d.Estado == "Deshabilitada");
             lblDisponibilidad.Text = $"Disponibles: {disponibles} | Reservadas: {reservadas} | Ocupadas: {ocupadas} | Sin capacidad: {sinCapacidad} | Deshabilitadas: {deshabilitadas}";
-
-            btnRegistrar.Enabled = mesas.Count > 0;
-            btnModificar.Enabled = mesas.Count > 0 && _reservaSeleccionada != null;
+            ActualizarAccionesReserva();
 
             if (mesas.Count > 0)
             {
@@ -123,6 +127,7 @@ namespace UI
                 r.Estado,
                 r.Observaciones,
             }).ToList();
+            ActualizarAccionesReserva();
         }
 
         private void BtnRegistrar_Click(object sender, EventArgs e)
@@ -240,6 +245,8 @@ namespace UI
             {
                 _actualizandoFormulario = false;
             }
+
+            ActualizarAccionesReserva();
         }
 
         private RecepcionistaBE CrearRecepcionistaDesdeUsuario()
@@ -256,6 +263,30 @@ namespace UI
         private void BtnSalir_Click(object sender, EventArgs e)
         {
             CerrarSolicitado?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void AplicarPermisosVista()
+        {
+            if (_ctrlReservas == null)
+                return;
+
+            _puedeRegistrarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.RegistrarReserva);
+            _puedeModificarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.ModificarReserva);
+            _puedeCancelarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.CancelarReserva);
+            _puedeConfirmarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.ConfirmarReserva);
+
+            var puedeEditarReserva = _puedeRegistrarReserva || _puedeModificarReserva;
+            AplicarPermisoEdicion(puedeEditarReserva, comboClientes, comboMesas, dtpFecha, numPersonas, txtObservaciones);
+            ActualizarAccionesReserva();
+        }
+
+        private void ActualizarAccionesReserva()
+        {
+            var hayMesasDisponibles = comboMesas.Items.Count > 0;
+            btnRegistrar.Enabled = _puedeRegistrarReserva && hayMesasDisponibles;
+            btnModificar.Enabled = _puedeModificarReserva && hayMesasDisponibles && _reservaSeleccionada != null;
+            btnCancelar.Enabled = _puedeCancelarReserva && _reservaSeleccionada != null;
+            btnConfirmar.Enabled = _puedeConfirmarReserva && _reservaSeleccionada != null;
         }
     }
 }

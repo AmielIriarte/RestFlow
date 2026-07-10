@@ -2,6 +2,7 @@ using CTRL_UI;
 using MaterialSkin.Controls;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace UI
@@ -9,17 +10,18 @@ namespace UI
     public partial class FormBackupArchivos : MaterialForm
     {
         private readonly CtrlBackup _ctrlBackup = new CtrlBackup();
-        private List<BackupArchivoDTO> _archivos;
-        private BackupVistaDTO _backupInfo;
+        private readonly List<BackupArchivoDTO> _archivos;
+        private readonly BackupVistaDTO _backupInfo;
 
         public FormBackupArchivos(List<BackupArchivoDTO> archivos, BackupVistaDTO backupInfo)
         {
             InitializeComponent();
             RestFlowUserControl.ConfigurarFormulario(this);
-            _archivos = archivos;
-            _backupInfo = backupInfo;
+            _archivos = archivos ?? new List<BackupArchivoDTO>();
+            _backupInfo = backupInfo ?? new BackupVistaDTO();
             ConfigurarDataGridView();
             CargarArchivos();
+            AjustarLayout();
         }
 
         private void ConfigurarDataGridView()
@@ -74,18 +76,16 @@ namespace UI
             {
                 dgvArchivos.DataSource = _archivos;
 
-                // Actualizar información
                 labelTotalArchivos.Text = $"Total de archivos: {_archivos.Count}";
                 labelBackupNombre.Text = $"Backup: {_backupInfo.Nombre}";
                 labelFechaBackup.Text = $"Fecha: {_backupInfo.FechaCreacion:dd/MM/yyyy HH:mm:ss}";
 
                 long tamanioTotal = 0;
                 foreach (var archivo in _archivos)
-                {
                     tamanioTotal += archivo.Tamanio;
-                }
 
                 labelTamanioTotal.Text = $"Tamaño total: {_ctrlBackup.FormatearTamanio(tamanioTotal)}";
+                AjustarLayout();
             }
             catch (Exception ex)
             {
@@ -93,16 +93,58 @@ namespace UI
             }
         }
 
+        private void AjustarLayout()
+        {
+            const int margen = 14;
+            const int separacion = 12;
+
+            if (!IsHandleCreated && !Visible)
+                return;
+
+            groupBoxInfo.SetBounds(
+                margen,
+                groupBoxInfo.Top,
+                Math.Max(300, ClientSize.Width - (margen * 2)),
+                groupBoxInfo.Height);
+
+            var anchoLabels = Math.Max(180, groupBoxInfo.ClientSize.Width - 28);
+            var topLabel = 24;
+
+            foreach (var label in new[] { labelBackupNombre, labelFechaBackup, labelTotalArchivos, labelTamanioTotal })
+            {
+                label.MaximumSize = new Size(anchoLabels, 0);
+                label.Location = new Point(14, topLabel);
+                topLabel += 25;
+            }
+
+            var topGrid = groupBoxInfo.Bottom + separacion;
+            dgvArchivos.SetBounds(
+                margen,
+                topGrid,
+                Math.Max(300, ClientSize.Width - (margen * 2)),
+                Math.Max(180, ClientSize.Height - topGrid - btnCerrar.Height - (separacion * 3)));
+
+            btnCerrar.Location = new Point(
+                Math.Max(margen, ClientSize.Width - btnCerrar.Width - 24),
+                Math.Max(topGrid + 40, ClientSize.Height - btnCerrar.Height - 16));
+        }
+
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
             RestFlowUserControl.AplicarEstilosFormulario(this);
+            AjustarLayout();
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            AjustarLayout();
         }
     }
 }
-

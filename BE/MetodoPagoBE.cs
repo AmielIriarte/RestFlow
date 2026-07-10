@@ -7,7 +7,7 @@ namespace BE
     [XmlInclude(typeof(PagoEfectivoBE))]
     [XmlInclude(typeof(PagoTarjetaBE))]
     [XmlInclude(typeof(PagoTransferenciaBE))]
-    public abstract class MetodoPagoBE
+    public abstract class MetodoPagoBE : ICloneable
     {
         protected MetodoPagoBE() { }
         protected MetodoPagoBE(object[] pO)
@@ -31,6 +31,8 @@ namespace BE
         {
             return Nombre;
         }
+
+        public abstract object Clone();
     }
 
     public class PagoEfectivoBE : MetodoPagoBE
@@ -38,6 +40,11 @@ namespace BE
         public PagoEfectivoBE() { }
         public PagoEfectivoBE(object[] pO) : base(pO) { }
         public PagoEfectivoBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+
+        public override object Clone()
+        {
+            return new PagoEfectivoBE(Id, Nombre, Descripcion);
+        }
     }
 
     public class PagoTarjetaBE : MetodoPagoBE
@@ -45,6 +52,11 @@ namespace BE
         public PagoTarjetaBE() { }
         public PagoTarjetaBE(object[] pO) : base(pO) { }
         public PagoTarjetaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+
+        public override object Clone()
+        {
+            return new PagoTarjetaBE(Id, Nombre, Descripcion);
+        }
     }
 
     public class PagoTransferenciaBE : MetodoPagoBE
@@ -52,5 +64,10 @@ namespace BE
         public PagoTransferenciaBE() { }
         public PagoTransferenciaBE(object[] pO) : base(pO) { }
         public PagoTransferenciaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
+
+        public override object Clone()
+        {
+            return new PagoTransferenciaBE(Id, Nombre, Descripcion);
+        }
     }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
+using Services;
 
 namespace UI
 {
@@ -36,6 +37,7 @@ namespace UI
             ConfigurarGrid();
             CargarMesas();
             ConfigurarActualizacionEstados();
+            AplicarPermisosVista();
         }
 
         private void ConfigurarControles()
@@ -158,6 +160,20 @@ namespace UI
             gridMesas.CurrentCell = null;
         }
 
+        private void AplicarPermisosVista()
+        {
+            if (_controlador == null)
+                return;
+
+            var puedeRegistrar = _controlador.TienePermiso(PermisosSistema.RegistrarMesa);
+            var puedeModificar = _controlador.TienePermiso(PermisosSistema.ModificarMesa);
+            var puedeEditarDatos = puedeRegistrar || puedeModificar;
+
+            AplicarPermisoEdicion(puedeEditarDatos, numCapacidad, comboHabilitacion, txtComentarios);
+            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
+            AplicarPermisoAccion(puedeModificar, btnModificar);
+        }
+
         private void BtnRegistrar_Click(object sender, EventArgs e)
         {
             try
@@ -226,7 +242,10 @@ namespace UI
             txtComentarios.Text = _mesaSeleccionada.Comentarios ?? string.Empty;
         }
 
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
 
         private void Filtros_SelectedIndexChanged(object sender, EventArgs e)
         {

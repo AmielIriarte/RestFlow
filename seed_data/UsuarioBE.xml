@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UsuarioBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <UsuarioBE>
+    <Id>1</Id>
+    <Nombre>admin</Nombre>
+    <Telefono>000-000</Telefono>
+    <Clave>RF3:7e3M0KXikI0=</Clave>
+    <ClaveEncriptada>true</ClaveEncriptada>
+    <Activo>true</Activo>
+    <Permisos>
+      <Rol>
+        <Id>400</Id>
+        <Nombre>Administrador</Nombre>
+        <Permisos />
+      </Rol>
+    </Permisos>
+  </UsuarioBE>
+</UsuarioBEs>

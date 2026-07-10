@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using System.Windows.Forms;
-using CTRL_UI;
 using BE;
+using CTRL_UI;
 
 namespace UI
 {
@@ -10,28 +10,33 @@ namespace UI
     {
         private const string ClaveOculta = "********";
 
-        public UserControlPermisos()
-        {
-            InitializeComponent();
-            ConfigurarCampoClave();
-            AjustarLayoutResponsive();
-        }
-
         private readonly CtrlPermisos _ctrlPermisos;
         private readonly UsuarioBE _usuarioAdmin;
 
         private UsuarioBE _usuarioSeleccionado;
         private PermisoNodoDTO _rolSeleccionado;
         private PermisoNodoDTO _permisoSeleccionado;
+        private PermisoNodoDTO _componenteSeleccionadoParaRol;
+        private PermisoNodoDTO _rolDisponibleParaComposicion;
         private bool _actualizandoCampoClave;
         private bool _mostrandoClaveGuardada;
+
+        public UserControlPermisos()
+        {
+            InitializeComponent();
+            ConfigurarCampoClave();
+            ConfigurarVistaSoloGestionPermisos();
+            AjustarLayoutResponsive();
+        }
 
         public UserControlPermisos(UsuarioBE usuarioAdmin)
         {
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
+
             InitializeComponent();
             ConfigurarCampoClave();
+            ConfigurarVistaSoloGestionPermisos();
             AjustarLayoutResponsive();
 
             if (!ValidarAccesoAdmin())
@@ -57,6 +62,19 @@ namespace UI
             if (EnModoDisenio || groupBox4 == null || groupBox8 == null)
                 return;
 
+            const int margen = 20;
+            const int separacion = 12;
+
+            groupBox1.Location = new System.Drawing.Point(margen, 11);
+            groupBox2.Location = new System.Drawing.Point(groupBox1.Right + separacion, 13);
+            groupBox3.Location = new System.Drawing.Point(groupBox2.Right + separacion, 13);
+
+            var filaAccionesY = groupBox2.Bottom + 12;
+            groupBox9.Location = new System.Drawing.Point(groupBox2.Left, filaAccionesY);
+            groupBox10.Location = new System.Drawing.Point(groupBox9.Right + separacion, filaAccionesY);
+            groupBox11.Location = new System.Drawing.Point(groupBox10.Right + separacion, filaAccionesY - 1);
+            groupBox13.Location = new System.Drawing.Point(groupBox11.Right + separacion, filaAccionesY - 1);
+
             var grupos = new[] { groupBox4, groupBox6, groupBox5, groupBox7, groupBox8 };
             var arboles = new[]
             {
@@ -66,9 +84,7 @@ namespace UI
                 treeViewPermisosPorRol,
                 treeViewRolesPermisosUsuario
             };
-            const int margen = 20;
-            const int separacion = 10;
-            const int superior = 298;
+            var superior = Math.Max(groupBox1.Bottom, groupBox13.Bottom) + 16;
             var ancho = Math.Max(180, (Width - (margen * 2) - (separacion * 4)) / 5);
             var alto = Math.Max(300, Height - superior - 20);
 
@@ -111,8 +127,6 @@ namespace UI
             }
         }
 
-        // ==================== CARGAR TREEVIEWS ====================
-
         private void CargarTreeViewUsuarios()
         {
             treeViewUsuarios.Nodes.Clear();
@@ -143,26 +157,33 @@ namespace UI
             treeViewPermisos.Nodes.Clear();
             var permisos = _ctrlPermisos.ObtenerPermisos();
 
+            var nodoPermisos = treeViewPermisos.Nodes.Add("Permisos simples");
             foreach (var permiso in permisos.OrderBy(p => p.Nombre))
             {
-                var nodo = treeViewPermisos.Nodes.Add($"{permiso.Nombre} (ID:{permiso.Id})");
+                var nodo = nodoPermisos.Nodes.Add($"{permiso.Nombre} (ID:{permiso.Id})");
                 nodo.Tag = permiso;
             }
+
+            nodoPermisos.Expand();
         }
 
         private void CargarPermisosPorRol()
         {
             treeViewPermisosPorRol.Nodes.Clear();
-            if (_rolSeleccionado == null) return;
+            if (_rolSeleccionado == null)
+                return;
 
             foreach (var permiso in _ctrlPermisos.ObtenerPermisosPorRol(_rolSeleccionado.Id))
                 AgregarNodoPermiso(treeViewPermisosPorRol.Nodes, permiso);
+
+            treeViewPermisosPorRol.ExpandAll();
         }
 
         private void CargarRolesPermisosDelUsuario()
         {
             treeViewRolesPermisosUsuario.Nodes.Clear();
-            if (_usuarioSeleccionado == null) return;
+            if (_usuarioSeleccionado == null)
+                return;
 
             foreach (var permiso in _ctrlPermisos.ObtenerRolesPermisosDelUsuario(_usuarioSeleccionado.Id))
                 AgregarNodoPermiso(treeViewRolesPermisosUsuario.Nodes, permiso);
@@ -178,34 +199,31 @@ namespace UI
                 AgregarNodoPermiso(nodo.Nodes, hijo);
         }
 
-
-        // ==================== MOSTRAR DETALLES ====================
         private void MostrarDetallesUsuario()
         {
+            if (_usuarioSeleccionado == null)
+                return;
+
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
             textBoxTelefono.Text = _usuarioSeleccionado.Telefono;
-            MostrarMarcadorClave();
             checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
-
-            var esAdministradorBase = string.Equals(_usuarioSeleccionado.Nombre, "admin", StringComparison.OrdinalIgnoreCase);
-            var esUsuarioActual = _usuarioSeleccionado.Id == _usuarioAdmin.Id;
-            textBoxNombreUsuario.ReadOnly = esAdministradorBase;
-            checkBoxDeshabilitar.Enabled = !esAdministradorBase && !esUsuarioActual;
-            btnEliminarUsuario.Enabled = _usuarioSeleccionado.Activo && !esAdministradorBase && !esUsuarioActual;
-
+            checkBoxEnriptarDesencriptar.Enabled = true;
+            MostrarMarcadorClave();
             CargarRolesPermisosDelUsuario();
         }
 
         private void MostrarDetallesRol()
         {
+            if (_rolSeleccionado == null)
+                return;
+
             textBoxIdRol.Text = _rolSeleccionado.Id.ToString();
             textBoxNombreRol.Text = _rolSeleccionado.Nombre;
             CargarPermisosPorRol();
+            CargarRolesDisponiblesParaComposicion();
         }
 
-
-        // ======================== Usuarios ========================
         private void btnAgregarUsuario_Click(object sender, EventArgs e)
         {
             try
@@ -309,19 +327,18 @@ namespace UI
             return true;
         }
 
-        // ======================== Roles ========================
         private void btnAgregarRol_Click(object sender, EventArgs e)
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    MsgError("Validación", "El nombre del rol no puede estar vacío.");
+                    MsgError("Validacion", "El nombre del rol no puede estar vacio.");
                     return;
                 }
 
                 _ctrlPermisos.CrearRol(textBoxNombreRol.Text);
-                MsgInfo("Éxito", "Rol creado correctamente.");
+                MsgInfo("Exito", "Rol creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -342,7 +359,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarRol(_rolSeleccionado.Id, textBoxNombreRol.Text);
-                MsgInfo("Éxito", "Rol modificado correctamente.");
+                MsgInfo("Exito", "Rol modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -363,13 +380,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"¿Eliminas el rol '{_rolSeleccionado.Nombre}'?",
+                    $"Eliminas el rol '{_rolSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarRol(_rolSeleccionado.Id);
-                    MsgInfo("Éxito", "Rol eliminado correctamente.");
+                    MsgInfo("Exito", "Rol eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -379,6 +396,7 @@ namespace UI
                 MsgError("Error", $"Error al eliminar rol: {ex.Message}");
             }
         }
+
         private void btnAgregarRolAUsuario_Click(object sender, EventArgs e)
         {
             try
@@ -390,7 +408,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.AsignarRolAUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
-                MsgInfo("Éxito", $"Rol asignado correctamente.");
+                MsgInfo("Exito", "Rol asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -411,7 +429,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.EliminarRolDeUsuario(_usuarioSeleccionado.Id, _rolSeleccionado.Id);
-                MsgInfo("Éxito", "Rol quitado correctamente.");
+                MsgInfo("Exito", "Rol quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -421,20 +439,18 @@ namespace UI
             }
         }
 
-        // ======================== Permisos ========================
-
         private void btnAgregarPermiso_Click(object sender, EventArgs e)
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
                 {
-                    MsgError("Validación", "El nombre del permiso no puede estar vacío.");
+                    MsgError("Validacion", "El nombre del permiso no puede estar vacio.");
                     return;
                 }
 
                 _ctrlPermisos.CrearPermiso(textBoxNombrePermiso.Text);
-                MsgInfo("Éxito", "Permiso creado correctamente.");
+                MsgInfo("Exito", "Permiso creado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -455,7 +471,7 @@ namespace UI
                 }
 
                 _ctrlPermisos.ActualizarPermiso(_permisoSeleccionado.Id, textBoxNombrePermiso.Text);
-                MsgInfo("Éxito", "Permiso modificado correctamente.");
+                MsgInfo("Exito", "Permiso modificado correctamente.");
                 CargarDatos();
                 LimpiarCampos();
             }
@@ -476,13 +492,13 @@ namespace UI
                 }
 
                 if (MessageBox.Show(
-                    $"¿Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
+                    $"Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
                     "Confirmar",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     _ctrlPermisos.EliminarPermiso(_permisoSeleccionado.Id);
-                    MsgInfo("Éxito", "Permiso eliminado correctamente.");
+                    MsgInfo("Exito", "Permiso eliminado correctamente.");
                     CargarDatos();
                     LimpiarCampos();
                 }
@@ -497,14 +513,14 @@ namespace UI
         {
             try
             {
-                if (_usuarioSeleccionado == null || _permisoSeleccionado == null)
+                if (_usuarioSeleccionado == null || _permisoSeleccionado == null || !_permisoSeleccionado.EsPermiso)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un permiso simple.");
                     return;
                 }
 
                 _ctrlPermisos.AsignarPermisoAUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("Éxito", "Permiso asignado correctamente.");
+                MsgInfo("Exito", "Permiso asignado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -518,14 +534,14 @@ namespace UI
         {
             try
             {
-                if (_usuarioSeleccionado == null || _permisoSeleccionado == null)
+                if (_usuarioSeleccionado == null || _permisoSeleccionado == null || !_permisoSeleccionado.EsPermiso)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un usuario y un permiso simple.");
                     return;
                 }
 
                 _ctrlPermisos.EliminarPermisoDeUsuario(_usuarioSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("Éxito", "Permiso quitado correctamente.");
+                MsgInfo("Exito", "Permiso quitado correctamente.");
                 CargarDatos();
                 CargarRolesPermisosDelUsuario();
             }
@@ -539,20 +555,36 @@ namespace UI
         {
             try
             {
-                if (_rolSeleccionado == null || _permisoSeleccionado == null)
+                if (_rolSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un rol y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un rol.");
                     return;
                 }
 
-                _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("Éxito", "Permiso asociado correctamente.");
+                var rolIdSeleccionado = _rolSeleccionado.Id;
+
+                if (_rolDisponibleParaComposicion != null)
+                {
+                    _ctrlPermisos.AgregarRolARol(_rolSeleccionado.Id, _rolDisponibleParaComposicion.Id);
+                    MsgInfo("Exito", "Rol asociado correctamente.");
+                }
+                else if (_permisoSeleccionado != null && _permisoSeleccionado.EsPermiso)
+                {
+                    _ctrlPermisos.AgregarPermisoARol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
+                    MsgInfo("Exito", "Permiso asociado correctamente.");
+                }
+                else
+                {
+                    MsgWarning("Aviso", "Selecciona un permiso simple o un rol anidado.");
+                    return;
+                }
+
                 CargarDatos();
-                CargarPermisosPorRol();
+                RecargarRolSeleccionado(rolIdSeleccionado);
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al asociar permiso: {ex.Message}");
+                MsgError("Error", $"Error al asociar componente: {ex.Message}");
             }
         }
 
@@ -560,30 +592,57 @@ namespace UI
         {
             try
             {
-                if (_rolSeleccionado == null || _permisoSeleccionado == null)
+                if (_rolSeleccionado == null || _componenteSeleccionadoParaRol == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un rol y un permiso.");
+                    MsgWarning("Aviso", "Selecciona un componente dentro de 'Permisos por Rol'.");
                     return;
                 }
 
-                _ctrlPermisos.EliminarPermisoDeRol(_rolSeleccionado.Id, _permisoSeleccionado.Id);
-                MsgInfo("Éxito", "Permiso quitado correctamente.");
+                var rolIdSeleccionado = _rolSeleccionado.Id;
+                var rolContenedorId = ObtenerRolContenedorDelComponenteSeleccionado();
+
+                if (_componenteSeleccionadoParaRol.EsRol)
+                {
+                    _ctrlPermisos.EliminarRolDeRol(rolContenedorId, _componenteSeleccionadoParaRol.Id);
+                    MsgInfo("Exito", "Rol quitado correctamente.");
+                }
+                else
+                {
+                    _ctrlPermisos.EliminarPermisoDeRol(rolContenedorId, _componenteSeleccionadoParaRol.Id);
+                    MsgInfo("Exito", "Permiso quitado correctamente.");
+                }
+
                 CargarDatos();
-                CargarPermisosPorRol();
+                RecargarRolSeleccionado(rolIdSeleccionado);
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al quitar permiso: {ex.Message}");
+                MsgError("Error", $"Error al quitar componente: {ex.Message}");
             }
         }
 
-
-        // ======================== Opciones ========================
         private void ConfigurarCampoClave()
         {
             textBoxClaveUsuario.UseSystemPasswordChar = true;
+            textBoxClaveUsuario.ReadOnly = true;
             textBoxClaveUsuario.TextChanged += textBoxClaveUsuario_TextChanged;
             textBoxClaveUsuario.Enter += textBoxClaveUsuario_Enter;
+        }
+
+        private void ConfigurarVistaSoloGestionPermisos()
+        {
+            groupBox1.Text = "Usuario seleccionado";
+            groupBox6.Text = "Permisos simples";
+            groupBox11.Text = "Composicion de rol";
+            textBoxNombreUsuario.ReadOnly = true;
+            textBoxTelefono.ReadOnly = true;
+            textBoxClaveUsuario.ReadOnly = true;
+            checkBoxDeshabilitar.Enabled = false;
+            checkBoxEnriptarDesencriptar.Enabled = false;
+            btnAgregarUsuario.Visible = false;
+            btnModificarUsuario.Visible = false;
+            btnEliminarUsuario.Visible = false;
+            CargarRolesDisponiblesParaComposicion();
         }
 
         private void MostrarMarcadorClave()
@@ -613,7 +672,8 @@ namespace UI
         {
             _usuarioSeleccionado = null;
             _rolSeleccionado = null;
-            _permisoSeleccionado = null;
+            _componenteSeleccionadoParaRol = null;
+            _rolDisponibleParaComposicion = null;
 
             textBoxIdUsuario.Clear();
             textBoxNombreUsuario.Clear();
@@ -629,21 +689,19 @@ namespace UI
             {
                 _actualizandoCampoClave = false;
             }
+
             textBoxTelefono.Clear();
             checkBoxDeshabilitar.Checked = false;
-            textBoxNombreUsuario.ReadOnly = false;
-            checkBoxDeshabilitar.Enabled = true;
-            btnEliminarUsuario.Enabled = true;
+            checkBoxEnriptarDesencriptar.Enabled = false;
 
             textBoxIdRol.Clear();
             textBoxNombreRol.Clear();
 
-            textBoxIdPermiso.Clear();
-            textBoxNombrePermiso.Clear();
+            LimpiarSeleccionPermisoSimple();
 
             treeViewPermisosPorRol.Nodes.Clear();
             treeViewRolesPermisosUsuario.Nodes.Clear();
-
+            ConfigurarVistaSoloGestionPermisos();
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
@@ -678,6 +736,7 @@ namespace UI
                     {
                         _actualizandoCampoClave = false;
                     }
+
                     _mostrandoClaveGuardada = true;
                 }
 
@@ -688,7 +747,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MsgError("Error", $"Error al mostrar contraseña: {ex.Message}");
+                MsgError("Error", $"Error al mostrar contrasena: {ex.Message}");
                 MostrarMarcadorClave();
             }
         }
@@ -701,6 +760,9 @@ namespace UI
 
         private void textBoxClaveUsuario_Enter(object sender, EventArgs e)
         {
+            if (textBoxClaveUsuario.ReadOnly)
+                return;
+
             if (_usuarioSeleccionado == null
                 || !string.Equals(textBoxClaveUsuario.Text, ClaveOculta, StringComparison.Ordinal))
                 return;
@@ -714,10 +776,10 @@ namespace UI
             {
                 _actualizandoCampoClave = false;
             }
+
             _mostrandoClaveGuardada = false;
         }
 
-        // ======================== TreeViews ========================
         private void treeViewUsuarios_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
             if (e.Node.Tag is UsuarioBE usuario)
@@ -729,12 +791,15 @@ namespace UI
 
         private void treeViewPermisos_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Node.Tag is PermisoNodoDTO permiso)
+            if (e.Node.Tag is not PermisoNodoDTO componente || !componente.EsPermiso)
             {
-                _permisoSeleccionado = permiso;
-                textBoxIdPermiso.Text = permiso.Id.ToString();
-                textBoxNombrePermiso.Text = permiso.Nombre;
+                LimpiarSeleccionPermisoSimple();
+                return;
             }
+
+            _permisoSeleccionado = componente;
+            textBoxIdPermiso.Text = componente.Id.ToString();
+            textBoxNombrePermiso.Text = componente.Nombre;
         }
 
         private void treeViewRoles_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
@@ -745,6 +810,86 @@ namespace UI
                 MostrarDetallesRol();
             }
         }
+
+        private void treeViewPermisosPorRol_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Node.Tag is not PermisoNodoDTO componente)
+                return;
+
+            treeViewPermisosPorRol.SelectedNode = e.Node;
+            _componenteSeleccionadoParaRol = componente;
+        }
+
+        private void comboBoxRolComponente_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _rolDisponibleParaComposicion = comboBoxRolComponente.SelectedItem is PermisoNodoDTO rol && rol.Id > 0
+                ? rol
+                : null;
+        }
+
+        private void CargarRolesDisponiblesParaComposicion()
+        {
+            if (comboBoxRolComponente == null)
+                return;
+
+            var rolesDisponibles = _ctrlPermisos == null
+                ? Enumerable.Empty<PermisoNodoDTO>()
+                : _ctrlPermisos.ObtenerRoles()
+                    .Where(r => _rolSeleccionado == null || r.Id != _rolSeleccionado.Id)
+                    .OrderBy(r => r.Nombre);
+
+            var opciones = rolesDisponibles.ToList();
+            opciones.Insert(0, new PermisoNodoDTO
+            {
+                Id = 0,
+                Nombre = "(sin rol anidado)",
+                Tipo = string.Empty
+            });
+
+            comboBoxRolComponente.DataSource = null;
+            comboBoxRolComponente.DisplayMember = nameof(PermisoNodoDTO.Nombre);
+            comboBoxRolComponente.ValueMember = nameof(PermisoNodoDTO.Id);
+            comboBoxRolComponente.DataSource = opciones;
+            comboBoxRolComponente.SelectedIndex = 0;
+            _rolDisponibleParaComposicion = null;
+        }
+
+        private void LimpiarSeleccionPermisoSimple()
+        {
+            _permisoSeleccionado = null;
+            textBoxIdPermiso.Clear();
+            textBoxNombrePermiso.Clear();
+        }
+
+        private int ObtenerRolContenedorDelComponenteSeleccionado()
+        {
+            var nodoSeleccionado = treeViewPermisosPorRol.SelectedNode;
+            if (nodoSeleccionado?.Parent?.Tag is PermisoNodoDTO rolContenedor && rolContenedor.EsRol)
+                return rolContenedor.Id;
+
+            return _rolSeleccionado.Id;
+        }
+
+        private void RecargarRolSeleccionado(int rolId)
+        {
+            if (_ctrlPermisos == null)
+                return;
+
+            _rolSeleccionado = _ctrlPermisos.ObtenerRoles().FirstOrDefault(r => r.Id == rolId);
+            if (_rolSeleccionado == null)
+                return;
+
+            MostrarDetallesRol();
+        }
+
+        private void btnGestionarUsuarios_Click(object sender, EventArgs e)
+        {
+            using (var formUsuarios = new FormUsuarios(_usuarioAdmin))
+            {
+                formUsuarios.ShowDialog(FindForm());
+            }
+
+            CargarDatos();
+        }
     }
 }
-

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
+using Services;
 
 namespace UI
 {
@@ -26,6 +27,7 @@ namespace UI
             InitializeComponent();
             ConfigurarGrid();
             CargarProveedores();
+            AplicarPermisosVista();
         }
 
         private void ConfigurarGrid()
@@ -164,10 +166,44 @@ namespace UI
             txtNombre.Focus();
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e) => RegistrarProveedor();
-        private void BtnModificar_Click(object sender, EventArgs e) => ModificarProveedor();
-        private void BtnEliminar_Click(object sender, EventArgs e) => EliminarProveedor();
-        private void BtnLimpiar_Click(object sender, EventArgs e) => LimpiarCampos();
-        private void GridProveedores_SelectionChanged(object sender, EventArgs e) => SeleccionarProveedor();
+        private void BtnRegistrar_Click(object sender, EventArgs e)
+        {
+            RegistrarProveedor();
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            ModificarProveedor();
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            EliminarProveedor();
+        }
+
+        private void BtnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        private void GridProveedores_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionarProveedor();
+        }
+        private void AplicarPermisosVista()
+        {
+            if (_controlador == null)
+                return;
+
+            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistema.GestionarProveedores, PermisosSistema.RegistrarProveedor);
+            var puedeModificar = _controlador.TieneAlguno(PermisosSistema.GestionarProveedores, PermisosSistema.ModificarProveedor);
+            var puedeEliminar = _controlador.TieneAlguno(PermisosSistema.GestionarProveedores, PermisosSistema.EliminarProveedor);
+            var puedeEditar = puedeRegistrar || puedeModificar;
+
+            AplicarPermisoEdicion(puedeEditar, txtNombre, txtTelefono, txtEmail);
+            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
+            AplicarPermisoAccion(puedeModificar, btnModificar);
+            AplicarPermisoAccion(puedeEliminar, btnEliminar);
+        }
     }
 }

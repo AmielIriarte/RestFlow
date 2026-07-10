@@ -9,7 +9,6 @@ namespace BLL
     public class PedidoBLL
     {
         private readonly PedidoMPP _pedidoMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
         private readonly MesaBLL _mesaBLL;
         private readonly InsumoBLL _insumoBLL;
         private readonly RecetaBLL _recetaBLL;
@@ -18,7 +17,6 @@ namespace BLL
         public PedidoBLL()
         {
             _pedidoMPP = new PedidoMPP();
-            _bitacoraBLL = new BitacoraBLL();
             _mesaBLL = new MesaBLL();
             _insumoBLL = new InsumoBLL();
             _recetaBLL = new RecetaBLL();
@@ -39,7 +37,6 @@ namespace BLL
                 _mesaBLL.AsignarMozo(pedido.Mesa.Id, pedido.Mozo, usuarioId);
 
             _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Pedido", $"Pedido Nro {pedido.Id} creado");
         }
 
         private void ValidarMesaDisponible(PedidoBE pedido)
@@ -110,7 +107,6 @@ namespace BLL
                 LiberarMesaCancelada(pedido, usuarioId);
 
             _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Pedido", $"Pedido Nro {pedidoId} cambio a {nuevoEstado}");
         }
 
         public decimal CalcularTotal(int pedidoId)
@@ -225,12 +221,6 @@ namespace BLL
 
             foreach (var consumo in consumos)
                 _insumoBLL.ReducirStock(consumo.Insumo.Id, consumo.Cantidad, usuarioId);
-
-            if (consumos.Count > 0)
-            {
-                var detalle = string.Join(", ", consumos.Select(c => $"{c.Cantidad} {c.Insumo.UnidadMedida} de {c.Insumo.Nombre}"));
-                _bitacoraBLL.RegistrarModificacion(usuarioId, "Stock", $"Pedido Nro {pedido.Id}: {detalle}");
-            }
         }
 
         private List<ConsumoInsumo> CalcularConsumosPorReceta(PedidoBE pedido, List<InsumoBE> insumos, out List<DetallePedidoBE> detallesSinReceta)

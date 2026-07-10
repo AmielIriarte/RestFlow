@@ -15,16 +15,6 @@ namespace BE
 
         public FacturaBE() { }
 
-        public FacturaBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Numero = pO[1].ToString();
-            Fecha = DateTime.Parse(pO[2].ToString());
-            Subtotal = decimal.Parse(pO[3].ToString());
-            DescuentoAplicado = decimal.Parse(pO[4].ToString());
-            Total = decimal.Parse(pO[5].ToString());
-        }
-
         public FacturaBE(int id, string numero, DateTime fecha, decimal subtotal, decimal descuento, decimal total)
         {
             Id = id;

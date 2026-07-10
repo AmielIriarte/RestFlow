@@ -9,12 +9,10 @@ namespace BLL
     public class RecetaBLL
     {
         private readonly RecetaMPP _recetaMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public RecetaBLL()
         {
             _recetaMPP = new RecetaMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public List<RecetaBE> ObtenerTodas()
@@ -53,7 +51,6 @@ namespace BLL
             NormalizarDetalle(receta);
 
             _recetaMPP.Crear(receta);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Receta", receta.NombreItem);
         }
 
         public void ActualizarReceta(RecetaBE receta, int usuarioId)
@@ -63,7 +60,6 @@ namespace BLL
             NormalizarDetalle(receta);
 
             _recetaMPP.Actualizar(receta);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Receta", receta.NombreItem);
         }
 
         public void EliminarReceta(int recetaId, int usuarioId)
@@ -73,7 +69,6 @@ namespace BLL
                 throw new InvalidOperationException("Receta no encontrada.");
 
             _recetaMPP.Eliminar(recetaId);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "Receta", receta.NombreItem);
         }
 
         public void GuardarReceta(RecetaBE receta)

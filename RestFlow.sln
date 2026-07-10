@@ -15,8 +15,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CTRL_UI", "CTRL_UI\CTRL_UI.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Services", "Services\Services.csproj", "{456AA639-F9B7-4841-B824-FF4B2422590D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security", "Security\Security.csproj", "{F71ED081-3406-48F1-B729-FA4803F0DE68}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Templates", "Templates", "{ABB27401-59EA-4141-978B-6FA21A2BC2C3}"
 	ProjectSection(SolutionItems) = preProject
 		Factura.html = Factura.html
@@ -52,11 +50,7 @@ Global
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F71ED081-3406-48F1-B729-FA4803F0DE68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F71ED081-3406-48F1-B729-FA4803F0DE68}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F71ED081-3406-48F1-B729-FA4803F0DE68}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F71ED081-3406-48F1-B729-FA4803F0DE68}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
+EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection

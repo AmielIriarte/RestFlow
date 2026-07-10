@@ -7,13 +7,6 @@ namespace BE
     {
         public PagoBE() { }
 
-        public PagoBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Monto = decimal.Parse(pO[1].ToString());
-            Fecha = pO.Length > 2 ? DateTime.Parse(pO[2].ToString()) : DateTime.Now;
-        }
-
         public PagoBE(int pId, decimal pMonto, MetodoPagoBE pMetodo, ComprobantePagoBE pComp)
         {
             Id = pId;
@@ -44,14 +37,6 @@ namespace BE
             public string Detalle { get; set; }
 
             public ComprobantePagoBE() { }
-
-            public ComprobantePagoBE(object[] pO)
-            {
-                Id = int.Parse(pO[0].ToString());
-                FechaEmision = DateTime.Parse(pO[1].ToString());
-                Monto = decimal.Parse(pO[2].ToString());
-                Detalle = pO[3].ToString();
-            }
 
             public ComprobantePagoBE(int pId, DateTime pFecha, decimal pMonto, string pDetalle)
             {

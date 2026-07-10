@@ -151,9 +151,19 @@ namespace CTRL_UI
             _usuarioBLL.AgregarPermisoARol(rolId, permisoId, _usuarioAdmin.Id);
         }
 
+        public void AgregarRolARol(int rolPadreId, int rolHijoId)
+        {
+            _usuarioBLL.AgregarRolARol(rolPadreId, rolHijoId, _usuarioAdmin.Id);
+        }
+
         public void EliminarPermisoDeRol(int rolId, int permisoId)
         {
             _usuarioBLL.EliminarPermisoDeRol(rolId, permisoId, _usuarioAdmin.Id);
+        }
+
+        public void EliminarRolDeRol(int rolPadreId, int rolHijoId)
+        {
+            _usuarioBLL.EliminarRolDeRol(rolPadreId, rolHijoId, _usuarioAdmin.Id);
         }
 
         private PermisoNodoDTO MapearComponente(PermisoComponent componente)

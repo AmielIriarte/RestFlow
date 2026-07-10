@@ -12,7 +12,6 @@ namespace BLL
         private readonly ReservaMPP _reservaMPP;
         private readonly PedidoMPP _pedidoMPP;
         private readonly FacturaMPP _facturaMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public ClienteBLL()
         {
@@ -20,7 +19,6 @@ namespace BLL
             _reservaMPP = new ReservaMPP();
             _pedidoMPP = new PedidoMPP();
             _facturaMPP = new FacturaMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public List<ClienteBE> ObtenerTodos()
@@ -50,7 +48,6 @@ namespace BLL
             ValidarDuplicado(cliente);
             AsegurarHistorial(cliente);
             _clienteMPP.Crear(cliente);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Cliente", cliente.Nombre);
         }
 
         public void Actualizar(ClienteBE cliente, int usuarioId)
@@ -63,7 +60,6 @@ namespace BLL
                 cliente.Historial = existente?.Historial ?? new ClienteBE.HistorialClienteBE();
 
             _clienteMPP.Actualizar(cliente);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Cliente", cliente.Nombre);
         }
 
         public void Eliminar(int clienteId, int usuarioId)
@@ -72,7 +68,6 @@ namespace BLL
                 throw new InvalidOperationException("No se puede eliminar un cliente con reservas, pedidos o facturas. Puede modificar sus datos para conservar el historial.");
 
             _clienteMPP.Eliminar(clienteId);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "Cliente", $"Id {clienteId}");
         }
 
         public void SincronizarHistorial(int clienteId)

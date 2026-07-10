@@ -21,12 +21,35 @@ namespace CTRL_UI
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
             var puedeReservarMesa = TienePermiso(PermisosSistema.ReservarMesa);
-            var puedeVerMesas = puedeReservarMesa || TienePermiso(PermisosSistema.VerMesas);
+            var puedeVerReservas = TieneAlguno(
+                PermisosSistema.ReservarMesa,
+                PermisosSistema.VerReservas,
+                PermisosSistema.RegistrarReserva,
+                PermisosSistema.ModificarReserva,
+                PermisosSistema.CancelarReserva,
+                PermisosSistema.ConfirmarReserva);
+            var puedeVerClientes = TieneAlguno(
+                PermisosSistema.GestionarClientes,
+                PermisosSistema.VerClientes,
+                PermisosSistema.RegistrarCliente,
+                PermisosSistema.ModificarCliente,
+                PermisosSistema.EliminarCliente);
+            var puedeVerMesas = puedeReservarMesa
+                || TienePermiso(PermisosSistema.VerMesas)
+                || TienePermiso(PermisosSistema.RegistrarMesa)
+                || TienePermiso(PermisosSistema.ModificarMesa);
             var puedeGestionarStock = TienePermiso(PermisosSistema.GestionarStock);
             var puedeGestionarInsumos = puedeGestionarStock || TienePermiso(PermisosSistema.GestionarInsumos);
             var puedeGestionarRecetas = puedeGestionarInsumos || TienePermiso(PermisosSistema.GestionarRecetas);
             var puedeGestionarMenu = puedeGestionarRecetas || TienePermiso(PermisosSistema.GestionarMenu);
             var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionarPermisos);
+            var puedeGestionarUsuarios = TieneRol("Administrador") || TieneRol("Gerente");
+            var puedeVerProveedores = TieneAlguno(
+                PermisosSistema.GestionarProveedores,
+                PermisosSistema.VerProveedores,
+                PermisosSistema.RegistrarProveedor,
+                PermisosSistema.ModificarProveedor,
+                PermisosSistema.EliminarProveedor);
 
             var roles = _usuarioLogueado.Permisos
             .OfType<Rol>()
@@ -44,8 +67,8 @@ namespace CTRL_UI
                 TextoFijoBienvenida = "Bienvenido ",
                 NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
                 DetalleRolesBienvenida = detalleRoles,
-                MostrarReservas = puedeReservarMesa,
-                MostrarClientes = TienePermiso(PermisosSistema.GestionarClientes),
+                MostrarReservas = puedeVerReservas,
+                MostrarClientes = puedeVerClientes,
                 MostrarFacturacion = TienePermiso(PermisosSistema.GenerarFactura),
                 MostrarPagos = TienePermiso(PermisosSistema.GenerarFactura),
                 MostrarMesas = puedeVerMesas,
@@ -55,11 +78,11 @@ namespace CTRL_UI
                 MostrarStock = puedeGestionarInsumos,
                 MostrarInsumos = puedeGestionarInsumos,
                 MostrarRecetas = puedeGestionarRecetas,
-                MostrarProveedores = TienePermiso(PermisosSistema.GestionarProveedores),
+                MostrarProveedores = puedeVerProveedores,
                 MostrarOrdenesCompra = TienePermiso(PermisosSistema.GestionarProveedores),
                 MostrarReportes = TienePermiso(PermisosSistema.GenerarDashboard),
                 MostrarBitacora = TienePermiso(PermisosSistema.VerBitacora),
-                MostrarAdministracion = puedeGestionarPermisos,
+                MostrarAdministracion = puedeGestionarPermisos || puedeGestionarUsuarios,
                 MostrarPermisos = puedeGestionarPermisos,
                 MostrarBackups = puedeGestionarPermisos || TienePermiso(PermisosSistema.RealizarBackup)
             };
@@ -72,8 +95,22 @@ namespace CTRL_UI
         {
             var menus = new List<MenuItem>();
 
-            if (TienePermiso(PermisosSistema.ReservarMesa))
+            if (TieneAlguno(
+                PermisosSistema.ReservarMesa,
+                PermisosSistema.VerReservas,
+                PermisosSistema.RegistrarReserva,
+                PermisosSistema.ModificarReserva,
+                PermisosSistema.CancelarReserva,
+                PermisosSistema.ConfirmarReserva))
                 menus.Add(new MenuItem { Nombre = "Reservas", Permiso = PermisosSistema.ReservarMesa });
+
+            if (TieneAlguno(
+                PermisosSistema.GestionarClientes,
+                PermisosSistema.VerClientes,
+                PermisosSistema.RegistrarCliente,
+                PermisosSistema.ModificarCliente,
+                PermisosSistema.EliminarCliente))
+                menus.Add(new MenuItem { Nombre = "Clientes", Permiso = PermisosSistema.GestionarClientes });
 
             if (TienePermiso(PermisosSistema.TomarPedido))
                 menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = PermisosSistema.TomarPedido });
@@ -93,7 +130,12 @@ namespace CTRL_UI
             if (TienePermiso(PermisosSistema.GestionarRecetas))
                 menus.Add(new MenuItem { Nombre = "Recetas", Permiso = PermisosSistema.GestionarRecetas });
 
-            if (TienePermiso(PermisosSistema.GestionarProveedores))
+            if (TieneAlguno(
+                PermisosSistema.GestionarProveedores,
+                PermisosSistema.VerProveedores,
+                PermisosSistema.RegistrarProveedor,
+                PermisosSistema.ModificarProveedor,
+                PermisosSistema.EliminarProveedor))
                 menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = PermisosSistema.GestionarProveedores });
 
             if (TienePermiso(PermisosSistema.GenerarDashboard))
@@ -123,6 +165,16 @@ namespace CTRL_UI
         private bool TienePermiso(string permiso)
         {
             return _usuarioLogueado.TienePermiso(permiso);
+        }
+
+        private bool TieneAlguno(params string[] permisos)
+        {
+            return permisos.Any(TienePermiso);
+        }
+
+        private bool TieneRol(string nombreRol)
+        {
+            return _usuarioLogueado.TieneRol(nombreRol);
         }
 
         //private string ConstruirMensajeBienvenida()

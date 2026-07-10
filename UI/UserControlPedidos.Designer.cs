@@ -446,11 +446,11 @@ namespace UI
             this.comboCliente.FormattingEnabled = true;
             this.comboCliente.IntegralHeight = false;
             this.comboCliente.ItemHeight = 43;
-            this.comboCliente.Location = new System.Drawing.Point(235, 25);
+            this.comboCliente.Location = new System.Drawing.Point(285, 25);
             this.comboCliente.MaxDropDownItems = 4;
             this.comboCliente.MouseState = MaterialSkin.MouseState.OUT;
             this.comboCliente.Name = "comboCliente";
-            this.comboCliente.Size = new System.Drawing.Size(230, 49);
+            this.comboCliente.Size = new System.Drawing.Size(260, 49);
             this.comboCliente.StartIndex = 0;
             this.comboCliente.TabIndex = 3;
             // 
@@ -461,7 +461,7 @@ namespace UI
             this.lblCliente.Depth = 0;
             this.lblCliente.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCliente.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblCliente.Location = new System.Drawing.Point(180, 28);
+            this.lblCliente.Location = new System.Drawing.Point(225, 28);
             this.lblCliente.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCliente.Name = "lblCliente";
             this.lblCliente.Size = new System.Drawing.Size(49, 19);
@@ -476,7 +476,7 @@ namespace UI
             this.comboMesa.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
             this.comboMesa.DropDownHeight = 174;
             this.comboMesa.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboMesa.DropDownWidth = 121;
+            this.comboMesa.DropDownWidth = 190;
             this.comboMesa.Font = new System.Drawing.Font("Roboto Medium", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
             this.comboMesa.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.comboMesa.FormattingEnabled = true;
@@ -486,7 +486,7 @@ namespace UI
             this.comboMesa.MaxDropDownItems = 4;
             this.comboMesa.MouseState = MaterialSkin.MouseState.OUT;
             this.comboMesa.Name = "comboMesa";
-            this.comboMesa.Size = new System.Drawing.Size(100, 49);
+            this.comboMesa.Size = new System.Drawing.Size(145, 49);
             this.comboMesa.StartIndex = 0;
             this.comboMesa.TabIndex = 1;
             // 

@@ -10,11 +10,6 @@ namespace BE
     {
         public UsuarioBE() { }
 
-        public UsuarioBE(object[] pO) : base(pO)
-        {
-            Clave = pO[3].ToString();
-        }
-
         public UsuarioBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono)
         {
             Clave = pClave;
@@ -78,6 +73,14 @@ namespace BE
             return ObtenerTodosPermisosSimples().Any(p => p == nombrePermiso);
         }
 
+        public bool TieneRol(string nombreRol)
+        {
+            if (string.IsNullOrWhiteSpace(nombreRol) || Permisos == null)
+                return false;
+
+            return Permisos.OfType<Rol>().Any(rol => RolCoincideORolAnidado(rol, nombreRol));
+        }
+
         /// <summary>
         /// Obtiene todos los permisos simples del usuario (recursivamente desde roles y permisos directos).
         /// </summary>
@@ -118,6 +121,23 @@ namespace BE
             }
         }
 
+        private static bool RolCoincideORolAnidado(Rol rol, string nombreRol)
+        {
+            if (rol == null)
+                return false;
+
+            if (string.Equals(rol.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            foreach (var permiso in rol.ObtenerPermisos())
+            {
+                if (permiso is Rol rolAnidado && RolCoincideORolAnidado(rolAnidado, nombreRol))
+                    return true;
+            }
+
+            return false;
+        }
+
         public void AgregarPermiso(PermisoComponent permiso)
         {
             if (!Permisos.Any(x => x.Id == permiso.Id && x.GetType() == permiso.GetType()))
@@ -135,14 +155,12 @@ namespace BE
     public class RecepcionistaBE : UsuarioBE
     {
         public RecepcionistaBE() : base() { }
-        public RecepcionistaBE(object[] pO) : base(pO) { }
         public RecepcionistaBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<ReservaBE> Reservas { get; set; } = [];
     }
     public class MozoBE : UsuarioBE
     {
         public MozoBE() : base() { }
-        public MozoBE(object[] pO) : base(pO) { }
         public MozoBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<MesaBE> Mesas { get; set; } = [];
         public List<PedidoBE> Pedidos { get; set; } = [];
@@ -151,21 +169,18 @@ namespace BE
     public class CajeroBE : UsuarioBE
     {
         public CajeroBE() : base() { }
-        public CajeroBE(object[] pO) : base(pO) { }
         public CajeroBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<FacturaBE> Facturas { get; set; } = [];
     }
     public class CocineroBE : UsuarioBE
     {
         public CocineroBE() : base() { }
-        public CocineroBE(object[] pO) : base(pO) { }
         public CocineroBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
         public List<PedidoBE> Pedidos { get; set; } = [];
     }
     public class AdministradorBE : UsuarioBE
     {
         public AdministradorBE() : base() { }
-        public AdministradorBE(object[] pO) : base(pO) { }
         public AdministradorBE(int pId, string pNombre, string pTelefono, string pClave) : base(pId, pNombre, pTelefono, pClave) { }
     }
 }

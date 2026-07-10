@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BE;
 using BLL;
+using Services;
 
 namespace CTRL_UI
 {
@@ -33,17 +34,37 @@ namespace CTRL_UI
 
         public void Crear(ClienteBE cliente)
         {
+            ValidarPermiso(PermisosSistema.RegistrarCliente, PermisosSistema.GestionarClientes, "No tienes permiso para registrar clientes.");
             _clienteBLL.Crear(cliente, _usuarioLogueado.Id);
         }
 
         public void Actualizar(ClienteBE cliente)
         {
+            ValidarPermiso(PermisosSistema.ModificarCliente, PermisosSistema.GestionarClientes, "No tienes permiso para modificar clientes.");
             _clienteBLL.Actualizar(cliente, _usuarioLogueado.Id);
         }
 
         public void Eliminar(int clienteId)
         {
+            ValidarPermiso(PermisosSistema.EliminarCliente, PermisosSistema.GestionarClientes, "No tienes permiso para eliminar clientes.");
             _clienteBLL.Eliminar(clienteId, _usuarioLogueado.Id);
+        }
+
+        public bool TieneAlguno(params string[] permisos)
+        {
+            foreach (var permiso in permisos)
+            {
+                if (_usuarioLogueado.TienePermiso(permiso))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private void ValidarPermiso(string permisoSimple, string permisoCompatibilidad, string mensajeError)
+        {
+            if (!TieneAlguno(permisoCompatibilidad, permisoSimple))
+                throw new InvalidOperationException(mensajeError);
         }
     }
 }

@@ -8,15 +8,6 @@ namespace BE
         public const string EstadoOcupada = "Ocupada";
 
         public MesaBE() { }
-        public MesaBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            NroMesa = int.Parse(pO[1].ToString());
-            Capacidad = int.Parse(pO[2].ToString());
-            Estado = pO[3].ToString();
-            Comentarios = pO.Length > 4 ? pO[4]?.ToString() : string.Empty;
-            Habilitada = pO.Length <= 5 || !bool.TryParse(pO[5]?.ToString(), out var habilitada) || habilitada;
-        }
         public MesaBE(int pId, int pNro, int pCapacidad, string pEstado, MozoBE pMozo, string pComentarios = null, bool pHabilitada = true)
         {
             Id = pId;

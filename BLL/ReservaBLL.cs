@@ -14,7 +14,6 @@ namespace BLL
         private readonly ReservaMPP _reservaMPP;
         private readonly MesaBLL _mesaBLL;
         private readonly ClienteBLL _clienteBLL;
-        private readonly BitacoraBLL _bitacoraBLL;
         private readonly EmailService _emailService;
 
         public ReservaBLL()
@@ -22,7 +21,6 @@ namespace BLL
             _reservaMPP = new ReservaMPP();
             _mesaBLL = new MesaBLL();
             _clienteBLL = new ClienteBLL();
-            _bitacoraBLL = new BitacoraBLL();
             _emailService = new EmailService();
         }
 
@@ -87,7 +85,6 @@ namespace BLL
             _reservaMPP.Crear(reserva);
             _clienteBLL.SincronizarHistorial(reserva.Cliente.Id);
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} creada");
         }
 
         public void ModificarReserva(ReservaBE reserva, int usuarioId)
@@ -109,7 +106,6 @@ namespace BLL
             if (anterior.Mesa?.Id > 0)
                 RecalcularEstadoActualMesa(anterior.Mesa.Id);
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} modificada");
         }
 
         public ResultadoEmail ConfirmarReserva(int reservaId, int usuarioId)
@@ -130,10 +126,6 @@ namespace BLL
 
             _reservaMPP.Actualizar(reserva);
             RecalcularEstadoActualMesa(reserva.Mesa?.Id ?? 0);
-            _bitacoraBLL.RegistrarModificacion(
-                usuarioId,
-                "Reserva",
-                $"Reserva Nro {reserva.Id} confirmada. Correo: {(resultado.Enviado ? "enviado" : "no enviado")}");
             return resultado;
         }
 
@@ -149,7 +141,6 @@ namespace BLL
             _reservaMPP.Actualizar(reserva);
             _clienteBLL.SincronizarHistorial(reserva.Cliente?.Id ?? 0);
             RecalcularEstadoActualMesa(reserva.Mesa?.Id ?? 0);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Reserva", $"Reserva Nro {reserva.Id} cancelada");
         }
 
         private void ValidarReserva(ReservaBE reserva)

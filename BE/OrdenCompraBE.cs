@@ -13,12 +13,6 @@ namespace BE
         public const int EstadoEnviada = 3;
 
         public OrdenCompraBE() { }
-        public OrdenCompraBE(object[] pO)
-        {
-            Id = int.Parse(pO[0].ToString());
-            Fecha = DateTime.Parse(pO[1].ToString());
-            Estado = int.Parse(pO[2].ToString());
-        }
         public OrdenCompraBE(int pId, DateTime pFecha, int pEstado, AdministradorBE pAdmin, ProveedorBE pProv)
         {
             Id = pId;
@@ -61,12 +55,6 @@ namespace BE
         public InsumoBE Insumo { get; set; }
 
         public DetalleOrdenCompraBE() { }
-        public DetalleOrdenCompraBE(object[] o)
-        {
-            Id = int.Parse(o[0].ToString());
-            Cantidad = int.Parse(o[1].ToString());
-            PrecioTotal = float.Parse(o[2].ToString());
-        }
         public DetalleOrdenCompraBE(int id, int cant, float precio, OrdenCompraBE pOrden, InsumoBE insumo)
         {
             Id = id;

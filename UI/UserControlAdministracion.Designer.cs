@@ -26,6 +26,7 @@ namespace UI
             this.lblPedidos = new MaterialSkin.Controls.MaterialLabel();
             this.lblOrdenes = new MaterialSkin.Controls.MaterialLabel();
             this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
+            this.btnGestionarUsuarios = new MaterialSkin.Controls.MaterialButton();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -160,7 +161,7 @@ namespace UI
             this.lblOrdenes.Name = "lblOrdenes";
             this.lblOrdenes.Size = new System.Drawing.Size(158, 19);
             this.lblOrdenes.TabIndex = 11;
-            this.lblOrdenes.Text = "Órdenes de compra: 0";
+            this.lblOrdenes.Text = "Reposiciones: 0";
             // 
             // btnActualizar
             // 
@@ -183,10 +184,32 @@ namespace UI
             this.btnActualizar.UseVisualStyleBackColor = true;
             this.btnActualizar.Click += new System.EventHandler(this.BtnActualizar_Click);
             // 
+            // btnGestionarUsuarios
+            // 
+            this.btnGestionarUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnGestionarUsuarios.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnGestionarUsuarios.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnGestionarUsuarios.Depth = 0;
+            this.btnGestionarUsuarios.HighEmphasis = true;
+            this.btnGestionarUsuarios.Icon = null;
+            this.btnGestionarUsuarios.Location = new System.Drawing.Point(1088, 72);
+            this.btnGestionarUsuarios.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnGestionarUsuarios.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnGestionarUsuarios.Name = "btnGestionarUsuarios";
+            this.btnGestionarUsuarios.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnGestionarUsuarios.Size = new System.Drawing.Size(154, 36);
+            this.btnGestionarUsuarios.TabIndex = 13;
+            this.btnGestionarUsuarios.Text = "ABM usuarios";
+            this.btnGestionarUsuarios.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnGestionarUsuarios.UseAccentColor = false;
+            this.btnGestionarUsuarios.UseVisualStyleBackColor = true;
+            this.btnGestionarUsuarios.Click += new System.EventHandler(this.BtnGestionarUsuarios_Click);
+            // 
             // UserControlAdministracion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.btnGestionarUsuarios);
             this.Controls.Add(this.btnActualizar);
             this.Controls.Add(this.lblOrdenes);
             this.Controls.Add(this.lblPedidos);
@@ -219,5 +242,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblPedidos;
         private MaterialSkin.Controls.MaterialLabel lblOrdenes;
         private MaterialSkin.Controls.MaterialButton btnActualizar;
+        private MaterialSkin.Controls.MaterialButton btnGestionarUsuarios;
     }
 }

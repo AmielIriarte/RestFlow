@@ -7,11 +7,18 @@ using Services;
 namespace Mapper
 {
     /// <summary>
-    /// Mapper para persistencia de Bitácora en XML.
-    /// Gestiona el registro de eventos del sistema.
+    /// Persistencia XML de bitacora.
     /// </summary>
     public class BitacoraMPP
     {
+        private static readonly HashSet<string> AccionesPermitidas = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "LOGIN",
+            "LOGOUT",
+            "BACKUP",
+            "RESTORE"
+        };
+
         private readonly XmlRepository<BitacoraBE> _repository;
 
         public BitacoraMPP()
@@ -19,79 +26,81 @@ namespace Mapper
             _repository = new XmlRepository<BitacoraBE>();
         }
 
-        /// <summary>
-        /// Registra un evento en la bitácora.
-        /// </summary>
         public void RegistrarEvento(string accion, string detalle, int usuarioId)
         {
+            if (!EsAccionPermitida(accion))
+                return;
+
+            var eventos = ObtenerEventosPermitidos();
             var evento = new BitacoraBE
             {
-                Id = ObtenerUltimoId() + 1,
+                Id = eventos.Count == 0 ? 1 : eventos.Max(b => b.Id) + 1,
                 FechaHora = DateTime.Now,
                 Accion = accion,
                 Detalle = detalle,
                 UsuarioId = usuarioId.ToString()
             };
 
-            _repository.Add(evento);
+            eventos.Add(evento);
+            _repository.SaveAll(eventos);
         }
 
-        /// <summary>
-        /// Obtiene todos los eventos de la bitácora.
-        /// </summary>
         public List<BitacoraBE> ObtenerTodos()
         {
-            return _repository.GetAll();
+            return ObtenerEventosPermitidos();
         }
 
-        /// <summary>
-        /// Obtiene eventos filtrando por acción.
-        /// </summary>
         public List<BitacoraBE> ObtenerPorAccion(string accion)
         {
-            return _repository.GetAll().Where(b => b.Accion == accion).ToList();
+            if (!EsAccionPermitida(accion))
+                return new List<BitacoraBE>();
+
+            return ObtenerEventosPermitidos()
+                .Where(b => string.Equals(b.Accion, accion, StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
 
-        /// <summary>
-        /// Obtiene eventos de un usuario específico.
-        /// </summary>
         public List<BitacoraBE> ObtenerPorUsuario(int usuarioId)
         {
-            return _repository.GetAll().Where(b => b.UsuarioId == usuarioId.ToString()).ToList();
+            return ObtenerEventosPermitidos()
+                .Where(b => b.UsuarioId == usuarioId.ToString())
+                .ToList();
         }
 
-        /// <summary>
-        /// Obtiene eventos en un rango de fechas.
-        /// </summary>
         public List<BitacoraBE> ObtenerPorFechas(DateTime desde, DateTime hasta)
         {
-            return _repository.GetAll()
+            return ObtenerEventosPermitidos()
                 .Where(b => b.FechaHora >= desde && b.FechaHora <= hasta)
                 .OrderByDescending(b => b.FechaHora)
                 .ToList();
         }
 
-        /// <summary>
-        /// Obtiene el Último ID registrado en bitácora.
-        /// </summary>
-        private int ObtenerUltimoId()
-        {
-            var eventos = _repository.GetAll();
-            return eventos.Count == 0 ? 0 : eventos.Max(b => b.Id);
-        }
-
-        /// <summary>
-        /// Limpia eventos antiguos (opcional para mantenimiento).
-        /// </summary>
         public void LimpiarEventosAntiguos(int diasAntiguedad)
         {
             var fecha = DateTime.Now.AddDays(-diasAntiguedad);
-            var eventosAEliminar = _repository.GetAll().Where(b => b.FechaHora < fecha).ToList();
+            var eventosVigentes = ObtenerEventosPermitidos()
+                .Where(b => b.FechaHora >= fecha)
+                .ToList();
 
-            foreach (var evento in eventosAEliminar)
-            {
-                _repository.Delete(evento.Id);
-            }
+            _repository.SaveAll(eventosVigentes);
+        }
+
+        private List<BitacoraBE> ObtenerEventosPermitidos()
+        {
+            var eventos = _repository.GetAll();
+            var filtrados = eventos
+                .Where(b => EsAccionPermitida(b.Accion))
+                .ToList();
+
+            if (filtrados.Count != eventos.Count)
+                _repository.SaveAll(filtrados);
+
+            return filtrados;
+        }
+
+        private static bool EsAccionPermitida(string accion)
+        {
+            return !string.IsNullOrWhiteSpace(accion) && AccionesPermitidas.Contains(accion);
         }
     }
 }

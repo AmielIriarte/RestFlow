@@ -26,6 +26,7 @@ namespace Services
 
                 var directorio = DirectoryManager.getDataDirectory();
                 Directory.CreateDirectory(directorio);
+                SembrarArchivosInicialesSiNoExisten(directorio);
 
                 MigrarArchivoProveedor(directorio);
 
@@ -33,6 +34,22 @@ namespace Services
                     ReemplazarNombresEnArchivo(archivo);
 
                 _migracionCompletada = true;
+            }
+        }
+
+        private static void SembrarArchivosInicialesSiNoExisten(string directorioDatos)
+        {
+            var directorioSemilla = Path.Combine(DirectoryManager.getRootDirectory(), "seed_data");
+            if (!Directory.Exists(directorioSemilla))
+                return;
+
+            foreach (var archivoSemilla in Directory.GetFiles(directorioSemilla, "*.xml", SearchOption.TopDirectoryOnly))
+            {
+                var destino = Path.Combine(directorioDatos, Path.GetFileName(archivoSemilla));
+                if (File.Exists(destino))
+                    continue;
+
+                File.Copy(archivoSemilla, destino, false);
             }
         }
 

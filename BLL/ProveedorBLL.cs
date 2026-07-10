@@ -8,12 +8,10 @@ namespace BLL
     public class ProveedorBLL
     {
         private readonly ProveedorMPP _proveedorMPP;
-        private readonly BitacoraBLL _bitacoraBLL;
 
         public ProveedorBLL()
         {
             _proveedorMPP = new ProveedorMPP();
-            _bitacoraBLL = new BitacoraBLL();
         }
 
         public List<ProveedorBE> ObtenerTodos()
@@ -30,20 +28,17 @@ namespace BLL
         {
             Validar(proveedor);
             _proveedorMPP.Crear(proveedor);
-            _bitacoraBLL.RegistrarAlta(usuarioId, "Proveedor", proveedor.Nombre);
         }
 
         public void Actualizar(ProveedorBE proveedor, int usuarioId)
         {
             Validar(proveedor);
             _proveedorMPP.Actualizar(proveedor);
-            _bitacoraBLL.RegistrarModificacion(usuarioId, "Proveedor", proveedor.Nombre);
         }
 
         public void Eliminar(int proveedorId, int usuarioId)
         {
             _proveedorMPP.Eliminar(proveedorId);
-            _bitacoraBLL.RegistrarBaja(usuarioId, "Proveedor", $"Id {proveedorId}");
         }
 
         private static void Validar(ProveedorBE proveedor)

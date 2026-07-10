@@ -65,7 +65,7 @@ namespace UI
             gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 70 });
             gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 150 });
             gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Accion", DataPropertyName = "Accion", Width = 120 });
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Usuario", DataPropertyName = "Usuario", Width = 90 });
+            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id Usuario", DataPropertyName = "IdUsuario", Width = 90 });
             gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Detalle", DataPropertyName = "Detalle", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
         }
 
@@ -95,7 +95,7 @@ namespace UI
                 b.Id,
                 Fecha = b.FechaHora.ToString("dd/MM/yyyy HH:mm:ss"),
                 b.Accion,
-                Usuario = b.UsuarioId,
+                IdUsuario = b.UsuarioId,
                 b.Detalle
             }).ToList();
 
