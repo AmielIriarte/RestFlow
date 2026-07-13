@@ -264,12 +264,15 @@ namespace UI
             this.BackColor = RestFlowTheme.FormBackColor;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.Name = "UserControlReportes";
             this.Size = new System.Drawing.Size(1691, 802);
 
             layoutPrincipal.ColumnCount = 1;
             layoutPrincipal.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            layoutPrincipal.Dock = System.Windows.Forms.DockStyle.Fill;
+            layoutPrincipal.Location = new System.Drawing.Point(0, 0);
+            layoutPrincipal.MinimumSize = new System.Drawing.Size(1651, 766);
+            layoutPrincipal.Size = new System.Drawing.Size(1651, 766);
             layoutPrincipal.Padding = new System.Windows.Forms.Padding(20, 18, 20, 18);
             layoutPrincipal.RowCount = 3;
             layoutPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
@@ -401,7 +404,7 @@ namespace UI
             panelFiltros.Margin = System.Windows.Forms.Padding.Empty;
             panelFiltros.Padding = System.Windows.Forms.Padding.Empty;
             panelFiltros.Tag = "SkipResponsive";
-            panelFiltros.WrapContents = true;
+            panelFiltros.WrapContents = false;
 
             panelFiltroOrden.Margin = new System.Windows.Forms.Padding(0, 0, 12, 8);
             panelFiltroOrden.Size = new System.Drawing.Size(280, 36);
@@ -551,6 +554,7 @@ namespace UI
             layoutDashboardRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             layoutDashboardRoot.Dock = System.Windows.Forms.DockStyle.Top;
             layoutDashboardRoot.Margin = System.Windows.Forms.Padding.Empty;
+            layoutDashboardRoot.MinimumSize = new System.Drawing.Size(1580, 0);
             layoutDashboardRoot.Padding = new System.Windows.Forms.Padding(4);
             layoutDashboardRoot.RowCount = 2;
             layoutDashboardRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));

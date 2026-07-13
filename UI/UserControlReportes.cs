@@ -45,52 +45,16 @@ namespace UI
 
             ConfigurarFiltroFechas();
             ConfigurarFiltrosAvanzados();
-            ConfigurarContenedoresYTitulos();
             ConfigurarCharts();
         }
 
         private void ConfigurarFiltroFechas()
         {
-            lblRango.Text = "Rango";
-            lblDesde.Text = "Desde";
-            lblHasta.Text = "Hasta";
-            lblRango.Name = nameof(lblRango);
-            lblDesde.Name = nameof(lblDesde);
-            lblHasta.Name = nameof(lblHasta);
-            lblRango.Depth = 0;
-            lblDesde.Depth = 0;
-            lblHasta.Depth = 0;
-            lblRango.MouseState = MaterialSkin.MouseState.HOVER;
-            lblDesde.MouseState = MaterialSkin.MouseState.HOVER;
-            lblHasta.MouseState = MaterialSkin.MouseState.HOVER;
-
-            comboRango.AutoResize = false;
-            comboRango.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboRango.DrawMode = DrawMode.OwnerDrawVariable;
-            comboRango.FormattingEnabled = true;
-            comboRango.IntegralHeight = false;
-            comboRango.ItemHeight = 29;
-            comboRango.Size = new Size(170, 35);
-            comboRango.UseTallSize = false;
             comboRango.Items.Clear();
             comboRango.Items.AddRange(new object[] { "Hoy", "Ultimos 7 dias", "Ultimos 30 dias", "Personalizado" });
             comboRango.SelectedIndex = 2;
             comboRango.SelectedIndexChanged -= ComboRango_SelectedIndexChanged;
             comboRango.SelectedIndexChanged += ComboRango_SelectedIndexChanged;
-            comboRango.Name = nameof(comboRango);
-
-            dtpDesde.Format = DateTimePickerFormat.Short;
-            dtpDesde.Size = new Size(110, 22);
-            dtpDesde.Name = nameof(dtpDesde);
-            dtpHasta.Format = DateTimePickerFormat.Short;
-            dtpHasta.Size = new Size(110, 22);
-            dtpHasta.Name = nameof(dtpHasta);
-
-            btnAplicarFiltro.Text = "Aplicar";
-            btnAplicarFiltro.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            btnAplicarFiltro.Type = MaterialButton.MaterialButtonType.Contained;
-            btnAplicarFiltro.Size = new Size(78, 36);
-            btnAplicarFiltro.Name = nameof(btnAplicarFiltro);
             btnAplicarFiltro.Click -= BtnAplicarFiltro_Click;
             btnAplicarFiltro.Click += BtnAplicarFiltro_Click;
 
@@ -99,46 +63,20 @@ namespace UI
 
         private void ConfigurarFiltrosAvanzados()
         {
-            lblOrden.AutoSize = true;
-            lblEstado.AutoSize = true;
-            lblMetodo.AutoSize = true;
-            lblLimite.AutoSize = true;
-            lblClienteFiltro.AutoSize = true;
-            lblOrden.Text = "Orden";
-            lblEstado.Text = "Estado";
-            lblMetodo.Text = "Medio de pago";
-            lblLimite.Text = "Mostrar";
-            lblClienteFiltro.Text = "Cliente";
-            lblOrden.Name = nameof(lblOrden);
-            lblEstado.Name = nameof(lblEstado);
-            lblMetodo.Name = nameof(lblMetodo);
-            lblLimite.Name = nameof(lblLimite);
-            lblClienteFiltro.Name = nameof(lblClienteFiltro);
-            lblOrden.Depth = 0;
-            lblEstado.Depth = 0;
-            lblMetodo.Depth = 0;
-            lblLimite.Depth = 0;
-            lblClienteFiltro.Depth = 0;
-            lblOrden.MouseState = MaterialSkin.MouseState.HOVER;
-            lblEstado.MouseState = MaterialSkin.MouseState.HOVER;
-            lblMetodo.MouseState = MaterialSkin.MouseState.HOVER;
-            lblLimite.MouseState = MaterialSkin.MouseState.HOVER;
-            lblClienteFiltro.MouseState = MaterialSkin.MouseState.HOVER;
-
-            ConfigurarComboFiltro(comboOrden, 180, new[]
+            ConfigurarComboFiltro(comboOrden, new[]
             {
                 "Mayor a menor", "Menor a mayor", "Alfabetico A-Z", "Alfabetico Z-A"
             });
-            ConfigurarComboFiltro(comboEstado, 135, new[]
+            ConfigurarComboFiltro(comboEstado, new[]
             {
                 "Todos", FacturaBE.EstadoPendiente, FacturaBE.EstadoParcial, FacturaBE.EstadoPagada
             });
-            ConfigurarComboFiltro(comboMetodo, 145, new[]
+            ConfigurarComboFiltro(comboMetodo, new[]
             {
                 "Todos", "Efectivo", "Tarjeta", "Transferencia"
             });
-            ConfigurarComboFiltro(comboLimite, 95, new[] { "Top 5", "Top 10", "Top 20", "Todos" });
-            ConfigurarComboFiltro(comboClienteFiltro, 220, Array.Empty<string>());
+            ConfigurarComboFiltro(comboLimite, new[] { "Top 5", "Top 10", "Top 20", "Todos" });
+            ConfigurarComboFiltro(comboClienteFiltro, Array.Empty<string>());
 
             comboOrden.SelectedIndex = 0;
             comboEstado.SelectedIndex = 0;
@@ -173,36 +111,10 @@ namespace UI
             comboClienteFiltro.SelectedIndex = 0;
         }
 
-        private static void ConfigurarComboFiltro(MaterialComboBox combo, int ancho, string[] opciones)
+        private static void ConfigurarComboFiltro(MaterialComboBox combo, string[] opciones)
         {
-            combo.AutoResize = false;
-            combo.DropDownStyle = ComboBoxStyle.DropDownList;
-            combo.DrawMode = DrawMode.OwnerDrawVariable;
-            combo.FormattingEnabled = true;
-            combo.IntegralHeight = false;
-            combo.ItemHeight = 29;
-            combo.Size = new Size(ancho, 35);
-            combo.UseTallSize = false;
             combo.Items.Clear();
             combo.Items.AddRange(opciones);
-        }
-
-        private void ConfigurarContenedoresYTitulos()
-        {
-            tabDashboard.BackColor = RestFlowTheme.FormBackColor;
-            tabDetalle.BackColor = RestFlowTheme.FormBackColor;
-            tabsReportes.Tag = "SkipResponsive";
-            tabsDetalle.Tag = "SkipResponsive";
-            lblFacturacionTitulo.Text = "Facturacion detallada";
-            lblPagosMetodoTitulo.Text = "Cobros por medio de pago";
-            lblProductosTitulo.Text = "Platos mas consumidos";
-            lblClientesDetalleTitulo.Text = "Comportamiento de clientes";
-            lblRentabilidadTitulo.Text = "Margen estimado segun ventas, recetas y costos actuales";
-            lblPedidosTitulo.Text = "Pedidos por estado";
-            lblHorariosTitulo.Text = "Actividad por horario";
-            lblStockTitulo.Text = "Estado valorizado del stock";
-            lblReservasPeriodoTitulo.Text = "Reservas por mes";
-            lblComprasTitulo.Text = "Reposicion";
         }
 
         private void ConfigurarCharts()
