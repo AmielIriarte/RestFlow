@@ -13,14 +13,16 @@ namespace UI
         private List<PedidoBE> _pedidos = new List<PedidoBE>();
         private PedidoBE _pedidoSeleccionado;
 
-        public UserControlCocina(UsuarioBE usuario)
+        public UserControlCocina()
+        {
+            InitializeComponent();
+            ConfigurarGrids();
+            AjustarLayoutResponsive(true);
+        }
+
+        public UserControlCocina(UsuarioBE usuario) : this()
         {
             _controlador = new CtrlPedidos(usuario);
-
-            InitializeComponent();
-            btnListo.Text = "Finalizar pedido";
-            ConfigurarGrids();
-            AjustarLayoutResponsive();
             CargarPedidos();
         }
 
@@ -36,18 +38,16 @@ namespace UI
             AjustarLayoutResponsive();
         }
 
-        private void AjustarLayoutResponsive()
+        private void AjustarLayoutResponsive(bool forzarEnDisenio = false)
         {
-            if (EnModoDisenio || gridPedidos == null || gridDetalle == null)
+            if ((!forzarEnDisenio && EnModoDisenio) || gridPedidos == null || gridDetalle == null)
                 return;
 
             var ancho = Math.Max(500, Width - 40);
             var altoPedidos = Math.Max(220, (Height - 200) * 45 / 100);
 
-            gridPedidos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             gridPedidos.SetBounds(20, 120, ancho, altoPedidos);
             lblPedido.SetBounds(20, gridPedidos.Bottom + 14, ancho, lblPedido.Height);
-            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             gridDetalle.SetBounds(20, lblPedido.Bottom + 10, ancho, Math.Max(160, Height - lblPedido.Bottom - 30));
         }
 
@@ -92,38 +92,21 @@ namespace UI
                 LimpiarDetalle();
         }
 
-        private void SeleccionarPedido()
+        private void LimpiarDetalle()
         {
-            if (gridPedidos.CurrentRow == null || gridPedidos.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(gridPedidos.CurrentRow.Cells["colId"].Value);
-            _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
-            btnPreparacion.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoPendiente;
-            btnListo.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoEnPreparacion;
-            CargarDetalle();
+            _pedidoSeleccionado = null;
+            lblPedido.Text = "Pedido seleccionado: ninguno";
+            gridDetalle.DataSource = new List<object>();
+            btnPreparacion.Enabled = false;
+            btnListo.Enabled = false;
         }
 
-        private void CargarDetalle()
+        private void BtnActualizar_Click(object sender, EventArgs e)
         {
-            if (_pedidoSeleccionado == null)
-            {
-                LimpiarDetalle();
-                return;
-            }
-
-            lblPedido.Text = $"Pedido Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
-            gridDetalle.DataSource = (_pedidoSeleccionado.Detalles ?? new List<DetallePedidoBE>())
-                .Select(d => new
-                {
-                    Item = d.Item?.Nombre ?? "N/A",
-                    d.Cantidad,
-                    Tiempo = d.TiempoEstimadoTotal
-                })
-                .ToList();
+            CargarPedidos();
         }
 
-        private void CambiarEstado(string estado)
+        private void BtnPreparacion_Click(object sender, EventArgs e)
         {
             if (_pedidoSeleccionado == null)
             {
@@ -133,9 +116,9 @@ namespace UI
 
             try
             {
-                _controlador.CambiarEstado(_pedidoSeleccionado.Id, estado);
+                _controlador.CambiarEstado(_pedidoSeleccionado.Id, PedidoBE.EstadoEnPreparacion);
                 CargarPedidos();
-                MsgInfo("Exito", $"Pedido actualizado a {estado}.");
+                MsgInfo("Exito", $"Pedido actualizado a {PedidoBE.EstadoEnPreparacion}.");
             }
             catch (Exception ex)
             {
@@ -143,7 +126,7 @@ namespace UI
             }
         }
 
-        private void CompletarPedido()
+        private void BtnListo_Click(object sender, EventArgs e)
         {
             if (_pedidoSeleccionado == null)
             {
@@ -164,33 +147,31 @@ namespace UI
             }
         }
 
-        private void LimpiarDetalle()
-        {
-            _pedidoSeleccionado = null;
-            lblPedido.Text = "Pedido seleccionado: ninguno";
-            gridDetalle.DataSource = new List<object>();
-            btnPreparacion.Enabled = false;
-            btnListo.Enabled = false;
-        }
-
-        private void BtnActualizar_Click(object sender, EventArgs e)
-        {
-            CargarPedidos();
-        }
-
-        private void BtnPreparacion_Click(object sender, EventArgs e)
-        {
-            CambiarEstado(PedidoBE.EstadoEnPreparacion);
-        }
-
-        private void BtnListo_Click(object sender, EventArgs e)
-        {
-            CompletarPedido();
-        }
-
         private void GridPedidos_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarPedido();
+            if (gridPedidos.CurrentRow == null || gridPedidos.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(gridPedidos.CurrentRow.Cells["colId"].Value);
+            _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
+            btnPreparacion.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoPendiente;
+            btnListo.Enabled = _pedidoSeleccionado?.Estado == PedidoBE.EstadoEnPreparacion;
+
+            if (_pedidoSeleccionado == null)
+            {
+                LimpiarDetalle();
+                return;
+            }
+
+            lblPedido.Text = $"Pedido Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+            gridDetalle.DataSource = (_pedidoSeleccionado.Detalles ?? new List<DetallePedidoBE>())
+                .Select(d => new
+                {
+                    Item = d.Item?.Nombre ?? "N/A",
+                    d.Cantidad,
+                    Tiempo = d.TiempoEstimadoTotal
+                })
+                .ToList();
         }
     }
 }

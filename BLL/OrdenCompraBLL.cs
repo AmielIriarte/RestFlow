@@ -187,34 +187,6 @@ namespace BLL
             return string.Join(Environment.NewLine, lineas);
         }
 
-        private static List<string> ConstruirLineasPdf(OrdenCompraBE orden)
-        {
-            var lineas = new List<string>
-            {
-                "RESTFLOW",
-                "ORDEN DE COMPRA",
-                new string('-', 90),
-                $"Orden: {orden.Id}    Estado: {orden.EstadoDescripcion}",
-                $"Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}",
-                $"Proveedor: {orden.Proveedor?.Nombre ?? "N/A"}",
-                $"Email: {orden.Proveedor?.Email ?? "N/A"}",
-                new string('-', 90),
-                $"{"Insumo",-35} {"Solicitado",12} {"Recibido",12} {"Subtotal",15}"
-            };
-
-            foreach (var detalle in orden.Detalles ?? new List<DetalleOrdenCompraBE>())
-            {
-                var nombre = detalle.Insumo?.Nombre ?? "N/A";
-                if (nombre.Length > 35)
-                    nombre = nombre.Substring(0, 32) + "...";
-                lineas.Add($"{nombre,-35} {detalle.Cantidad,12} {detalle.CantidadRecibida,12} {detalle.PrecioTotal,15:N2}");
-            }
-
-            lineas.Add(new string('-', 90));
-            lineas.Add($"TOTAL: {(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0):N2}");
-            return lineas;
-        }
-
         private static List<string> ConstruirLineasPdfUniforme(OrdenCompraBE orden)
         {
             var total = (decimal)(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0);

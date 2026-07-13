@@ -32,6 +32,8 @@ namespace UI
             this.dtpPagoDesde = new System.Windows.Forms.DateTimePicker();
             this.lblHastaPago = new MaterialSkin.Controls.MaterialLabel();
             this.dtpPagoHasta = new System.Windows.Forms.DateTimePicker();
+            this.lblClientePago = new MaterialSkin.Controls.MaterialLabel();
+            this.comboClientePago = new MaterialSkin.Controls.MaterialComboBox();
             this.btnFiltrarPagos = new MaterialSkin.Controls.MaterialButton();
             this.btnTodosPagos = new MaterialSkin.Controls.MaterialButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridFacturas)).BeginInit();
@@ -75,6 +77,7 @@ namespace UI
             // lblFacturaInfo
             //
             this.lblFacturaInfo.AutoSize = true;
+            this.lblFacturaInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.lblFacturaInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblFacturaInfo.Depth = 0;
             this.lblFacturaInfo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -89,6 +92,7 @@ namespace UI
             // lblMetodoPago
             //
             this.lblMetodoPago.AutoSize = true;
+            this.lblMetodoPago.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.lblMetodoPago.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblMetodoPago.Depth = 0;
             this.lblMetodoPago.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -103,6 +107,7 @@ namespace UI
             // comboMetodoPago
             //
             this.comboMetodoPago.AutoResize = false;
+            this.comboMetodoPago.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.comboMetodoPago.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.comboMetodoPago.Depth = 0;
             this.comboMetodoPago.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
@@ -126,6 +131,7 @@ namespace UI
             // lblMonto
             //
             this.lblMonto.AutoSize = true;
+            this.lblMonto.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.lblMonto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblMonto.Depth = 0;
             this.lblMonto.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -140,6 +146,7 @@ namespace UI
             // txtMonto
             //
             this.txtMonto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtMonto.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.txtMonto.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtMonto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.txtMonto.Location = new System.Drawing.Point(278, 622);
@@ -150,6 +157,7 @@ namespace UI
             // btnValidar
             //
             this.btnValidar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnValidar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.btnValidar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnValidar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnValidar.Depth = 0;
@@ -172,6 +180,7 @@ namespace UI
             // btnLimpiar
             //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLimpiar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom)));
             this.btnLimpiar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnLimpiar.Depth = 0;
@@ -223,6 +232,8 @@ namespace UI
             this.tabHistorial.Controls.Add(this.dtpPagoDesde);
             this.tabHistorial.Controls.Add(this.lblHastaPago);
             this.tabHistorial.Controls.Add(this.dtpPagoHasta);
+            this.tabHistorial.Controls.Add(this.lblClientePago);
+            this.tabHistorial.Controls.Add(this.comboClientePago);
             this.tabHistorial.Controls.Add(this.btnFiltrarPagos);
             this.tabHistorial.Controls.Add(this.btnTodosPagos);
             this.tabHistorial.Location = new System.Drawing.Point(4, 25);
@@ -286,6 +297,40 @@ namespace UI
             this.dtpPagoHasta.Size = new System.Drawing.Size(120, 22);
             this.dtpPagoHasta.TabIndex = 4;
             //
+            // lblClientePago
+            //
+            this.lblClientePago.AutoSize = true;
+            this.lblClientePago.Depth = 0;
+            this.lblClientePago.Location = new System.Drawing.Point(575, 17);
+            this.lblClientePago.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblClientePago.Name = "lblClientePago";
+            this.lblClientePago.Size = new System.Drawing.Size(51, 19);
+            this.lblClientePago.TabIndex = 5;
+            this.lblClientePago.Text = "Cliente";
+            //
+            // comboClientePago
+            //
+            this.comboClientePago.AutoResize = false;
+            this.comboClientePago.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
+            this.comboClientePago.Depth = 0;
+            this.comboClientePago.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
+            this.comboClientePago.DropDownHeight = 118;
+            this.comboClientePago.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboClientePago.DropDownWidth = 121;
+            this.comboClientePago.Font = new System.Drawing.Font("Roboto Medium", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+            this.comboClientePago.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.comboClientePago.FormattingEnabled = true;
+            this.comboClientePago.IntegralHeight = false;
+            this.comboClientePago.ItemHeight = 29;
+            this.comboClientePago.Location = new System.Drawing.Point(635, 7);
+            this.comboClientePago.MaxDropDownItems = 4;
+            this.comboClientePago.MouseState = MaterialSkin.MouseState.OUT;
+            this.comboClientePago.Name = "comboClientePago";
+            this.comboClientePago.Size = new System.Drawing.Size(220, 35);
+            this.comboClientePago.StartIndex = 0;
+            this.comboClientePago.TabIndex = 6;
+            this.comboClientePago.UseTallSize = false;
+            //
             // btnFiltrarPagos
             //
             this.btnFiltrarPagos.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -293,13 +338,13 @@ namespace UI
             this.btnFiltrarPagos.Depth = 0;
             this.btnFiltrarPagos.HighEmphasis = true;
             this.btnFiltrarPagos.Icon = null;
-            this.btnFiltrarPagos.Location = new System.Drawing.Point(405, 7);
+            this.btnFiltrarPagos.Location = new System.Drawing.Point(870, 7);
             this.btnFiltrarPagos.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnFiltrarPagos.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnFiltrarPagos.Name = "btnFiltrarPagos";
             this.btnFiltrarPagos.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnFiltrarPagos.Size = new System.Drawing.Size(75, 36);
-            this.btnFiltrarPagos.TabIndex = 5;
+            this.btnFiltrarPagos.TabIndex = 7;
             this.btnFiltrarPagos.Text = "Filtrar";
             this.btnFiltrarPagos.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnFiltrarPagos.UseAccentColor = false;
@@ -313,13 +358,13 @@ namespace UI
             this.btnTodosPagos.Depth = 0;
             this.btnTodosPagos.HighEmphasis = true;
             this.btnTodosPagos.Icon = null;
-            this.btnTodosPagos.Location = new System.Drawing.Point(490, 7);
+            this.btnTodosPagos.Location = new System.Drawing.Point(955, 7);
             this.btnTodosPagos.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnTodosPagos.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnTodosPagos.Name = "btnTodosPagos";
             this.btnTodosPagos.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnTodosPagos.Size = new System.Drawing.Size(67, 36);
-            this.btnTodosPagos.TabIndex = 6;
+            this.btnTodosPagos.TabIndex = 8;
             this.btnTodosPagos.Text = "Todos";
             this.btnTodosPagos.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Outlined;
             this.btnTodosPagos.UseAccentColor = false;
@@ -369,6 +414,8 @@ namespace UI
         private System.Windows.Forms.DateTimePicker dtpPagoDesde;
         private MaterialSkin.Controls.MaterialLabel lblHastaPago;
         private System.Windows.Forms.DateTimePicker dtpPagoHasta;
+        private MaterialSkin.Controls.MaterialLabel lblClientePago;
+        private MaterialSkin.Controls.MaterialComboBox comboClientePago;
         private MaterialSkin.Controls.MaterialButton btnFiltrarPagos;
         private MaterialSkin.Controls.MaterialButton btnTodosPagos;
     }

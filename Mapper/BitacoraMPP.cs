@@ -11,7 +11,8 @@ namespace Mapper
     /// </summary>
     public class BitacoraMPP
     {
-        private static readonly HashSet<string> AccionesPermitidas = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        // Set de acciones que se pueden registrar en la bitácora
+        private static readonly HashSet<string> _acciones = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "LOGIN",
             "LOGOUT",
@@ -19,11 +20,11 @@ namespace Mapper
             "RESTORE"
         };
 
-        private readonly XmlRepository<BitacoraBE> _repository;
+        private readonly XmlManager<BitacoraBE> _repository;
 
         public BitacoraMPP()
         {
-            _repository = new XmlRepository<BitacoraBE>();
+            _repository = new XmlManager<BitacoraBE>();
         }
 
         public void RegistrarEvento(string accion, string detalle, int usuarioId)
@@ -42,7 +43,7 @@ namespace Mapper
             };
 
             eventos.Add(evento);
-            _repository.SaveAll(eventos);
+            _repository.GuardarTodos(eventos);
         }
 
         public List<BitacoraBE> ObtenerTodos()
@@ -50,57 +51,22 @@ namespace Mapper
             return ObtenerEventosPermitidos();
         }
 
-        public List<BitacoraBE> ObtenerPorAccion(string accion)
-        {
-            if (!EsAccionPermitida(accion))
-                return new List<BitacoraBE>();
-
-            return ObtenerEventosPermitidos()
-                .Where(b => string.Equals(b.Accion, accion, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-        }
-
-        public List<BitacoraBE> ObtenerPorUsuario(int usuarioId)
-        {
-            return ObtenerEventosPermitidos()
-                .Where(b => b.UsuarioId == usuarioId.ToString())
-                .ToList();
-        }
-
-        public List<BitacoraBE> ObtenerPorFechas(DateTime desde, DateTime hasta)
-        {
-            return ObtenerEventosPermitidos()
-                .Where(b => b.FechaHora >= desde && b.FechaHora <= hasta)
-                .OrderByDescending(b => b.FechaHora)
-                .ToList();
-        }
-
-        public void LimpiarEventosAntiguos(int diasAntiguedad)
-        {
-            var fecha = DateTime.Now.AddDays(-diasAntiguedad);
-            var eventosVigentes = ObtenerEventosPermitidos()
-                .Where(b => b.FechaHora >= fecha)
-                .ToList();
-
-            _repository.SaveAll(eventosVigentes);
-        }
-
         private List<BitacoraBE> ObtenerEventosPermitidos()
         {
-            var eventos = _repository.GetAll();
+            var eventos = _repository.ObtenerTodos();
             var filtrados = eventos
                 .Where(b => EsAccionPermitida(b.Accion))
                 .ToList();
 
             if (filtrados.Count != eventos.Count)
-                _repository.SaveAll(filtrados);
+                _repository.GuardarTodos(filtrados);
 
             return filtrados;
         }
 
         private static bool EsAccionPermitida(string accion)
         {
-            return !string.IsNullOrWhiteSpace(accion) && AccionesPermitidas.Contains(accion);
+            return !string.IsNullOrWhiteSpace(accion) && _acciones.Contains(accion);
         }
     }
 }

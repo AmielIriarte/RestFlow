@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
@@ -11,26 +10,23 @@ namespace UI
     public partial class UserControlPagos : RestFlowUserControl
     {
         private readonly CtrlFacturas _controlador;
-
-        private List<FacturaBE> _facturas = new List<FacturaBE>();
         private FacturaBE _facturaSeleccionada;
+        private List<FacturaBE> _facturas = new List<FacturaBE>();
 
-        public UserControlPagos(UsuarioBE usuario)
+        public UserControlPagos()
         {
-            _controlador = new CtrlFacturas(usuario);
-
             InitializeComponent();
             ConfigurarGrids();
             ConfigurarFiltroHistorial();
-            CargarMetodosPago();
-            CargarFacturas();
-            CargarHistorialPagos();
         }
 
-        protected override void OnSizeChanged(EventArgs e)
+        public UserControlPagos(UsuarioBE usuario) : this()
         {
-            base.OnSizeChanged(e);
-            AjustarLayout();
+            _controlador = new CtrlFacturas(usuario);
+            CargarMetodosPago();
+            CargarClientesHistorial();
+            CargarFacturas();
+            CargarHistorialPagos();
         }
 
         private void ConfigurarGrids()
@@ -64,6 +60,23 @@ namespace UI
         {
             dtpPagoHasta.Value = DateTime.Today;
             dtpPagoDesde.Value = DateTime.Today.AddDays(-29);
+        }
+
+        private void CargarClientesHistorial()
+        {
+            var opciones = new List<ClienteFiltroPagoOpcion>
+            {
+                new ClienteFiltroPagoOpcion(0, "Todos")
+            };
+
+            opciones.AddRange(_controlador.ObtenerClientes()
+                .OrderBy(c => c.Nombre)
+                .Select(c => new ClienteFiltroPagoOpcion(c.Id, c.Nombre)));
+
+            comboClientePago.DataSource = opciones;
+            comboClientePago.DisplayMember = "Nombre";
+            comboClientePago.ValueMember = "Id";
+            comboClientePago.SelectedIndex = 0;
         }
 
         private void CargarMetodosPago()
@@ -109,89 +122,14 @@ namespace UI
 
             gridHistorial.DataSource = _controlador.ObtenerHistorialPagos(
                 desde,
-                hasta);
+                hasta,
+                ObtenerClienteHistorialSeleccionadoId());
         }
 
-        private void AjustarLayout()
+        private int ObtenerClienteHistorialSeleccionadoId()
         {
-            if (tabsPagos == null || EnModoDisenio)
-                return;
-
-            var altoTabs = Math.Max(382, Height - 420);
-            tabsPagos.Height = altoTabs;
-
-            var yInfo = tabsPagos.Bottom + 28;
-            lblFacturaInfo.Top = yInfo;
-            lblMetodoPago.Top = yInfo + 46;
-            lblMonto.Top = yInfo + 46;
-            comboMetodoPago.Top = yInfo + 68;
-            txtMonto.Top = yInfo + 74;
-            btnValidar.Top = yInfo + 64;
-            btnLimpiar.Top = yInfo + 64;
-        }
-
-        private void SeleccionarFactura()
-        {
-            if (gridFacturas.CurrentRow == null || gridFacturas.CurrentRow.IsNewRow)
-                return;
-
-            var idValue = gridFacturas.CurrentRow.Cells["colId"].Value;
-            if (idValue == null)
-                return;
-
-            var id = Convert.ToInt32(idValue);
-            _facturaSeleccionada = _facturas.FirstOrDefault(f => f.Id == id);
-            if (_facturaSeleccionada == null)
-                return;
-
-            var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
-            var pagado = _controlador.CalcularTotalPagado(_facturaSeleccionada);
-            lblFacturaInfo.Text = $"Factura: {_facturaSeleccionada.Numero} | Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"} | Pagado: ${pagado:N2} | Saldo: ${saldo:N2}";
-
-            if (comboMetodoPago.Items.Count > 0 && comboMetodoPago.SelectedIndex < 0)
-                comboMetodoPago.SelectedIndex = 0;
-
-            txtMonto.Text = saldo.ToString("N2");
-        }
-
-        private void ValidarTransaccion()
-        {
-            if (_facturaSeleccionada == null)
-            {
-                MsgError("Seleccion", "Seleccione una factura.");
-                return;
-            }
-
-            if (!TryParseMonto(txtMonto.Text, out var monto) || monto <= 0)
-            {
-                MsgError("Validacion", "Monto invalido.");
-                return;
-            }
-
-            try
-            {
-                var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
-                var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
-                var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
-                var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
-
-                EmitirRecibo(facturaActualizada, pago);
-                MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
-
-                LimpiarCampos();
-                CargarFacturas();
-                CargarHistorialPagos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private bool TryParseMonto(string texto, out decimal monto)
-        {
-            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
-                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
+            var cliente = comboClientePago.SelectedItem as ClienteFiltroPagoOpcion;
+            return cliente?.Id ?? 0;
         }
 
         private int ObtenerMetodoPagoSeleccionadoId()
@@ -201,13 +139,6 @@ namespace UI
                 throw new InvalidOperationException("Seleccione un metodo de pago.");
 
             return metodo.Id;
-        }
-
-        private void EmitirRecibo(FacturaBE factura, PagoBE pago)
-        {
-            var pdfGenerado = GuardarReciboPdf(pago);
-            var recibo = _controlador.ConstruirResumenRecibo(factura, pago, pdfGenerado);
-            MsgInfo("Recibo", recibo);
         }
 
         private bool GuardarReciboPdf(PagoBE pago)
@@ -238,7 +169,37 @@ namespace UI
 
         private void BtnValidar_Click(object sender, EventArgs e)
         {
-            ValidarTransaccion();
+            if (_facturaSeleccionada == null)
+            {
+                MsgError("Seleccion", "Seleccione una factura.");
+                return;
+            }
+
+            if (!_controlador.TryParseMonto(txtMonto.Text, out var monto) || monto <= 0)
+            {
+                MsgError("Validacion", "Monto invalido.");
+                return;
+            }
+
+            try
+            {
+                var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
+                var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
+                var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
+                var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
+
+                var pdfGenerado = GuardarReciboPdf(pago);
+                var recibo = _controlador.ConstruirResumenRecibo(facturaActualizada, pago, pdfGenerado);
+                MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
+
+                LimpiarCampos();
+                CargarFacturas();
+                CargarHistorialPagos();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
         }
 
         private void BtnLimpiar_Click(object sender, EventArgs e)
@@ -248,7 +209,26 @@ namespace UI
 
         private void GridFacturas_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarFactura();
+            if (gridFacturas.CurrentRow == null || gridFacturas.CurrentRow.IsNewRow)
+                return;
+
+            var idValue = gridFacturas.CurrentRow.Cells["colId"].Value;
+            if (idValue == null)
+                return;
+
+            var id = Convert.ToInt32(idValue);
+            _facturaSeleccionada = _facturas.FirstOrDefault(f => f.Id == id);
+            if (_facturaSeleccionada == null)
+                return;
+
+            var saldo = _controlador.CalcularSaldoPendiente(_facturaSeleccionada);
+            var pagado = _controlador.CalcularTotalPagado(_facturaSeleccionada);
+            lblFacturaInfo.Text = $"Factura: {_facturaSeleccionada.Numero} | Cliente: {_facturaSeleccionada.Cliente?.Nombre ?? "N/A"} | Pagado: ${pagado:N2} | Saldo: ${saldo:N2}";
+
+            if (comboMetodoPago.Items.Count > 0 && comboMetodoPago.SelectedIndex < 0)
+                comboMetodoPago.SelectedIndex = 0;
+
+            txtMonto.Text = saldo.ToString("N2");
         }
 
         private void BtnFiltrarPagos_Click(object sender, EventArgs e)
@@ -260,7 +240,20 @@ namespace UI
         {
             dtpPagoDesde.Value = dtpPagoDesde.MinDate;
             dtpPagoHasta.Value = DateTime.Today;
+            comboClientePago.SelectedIndex = 0;
             CargarHistorialPagos();
+        }
+
+        private class ClienteFiltroPagoOpcion
+        {
+            public ClienteFiltroPagoOpcion(int id, string nombre)
+            {
+                Id = id;
+                Nombre = nombre;
+            }
+
+            public int Id { get; }
+            public string Nombre { get; }
         }
     }
 }

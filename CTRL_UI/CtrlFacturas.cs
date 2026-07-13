@@ -1,8 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using BE;
 using BLL;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace CTRL_UI
 {
@@ -48,6 +49,16 @@ namespace CTRL_UI
             return _clienteBLL.ObtenerTodos();
         }
 
+        public bool EsClienteFrecuente(ClienteBE cliente)
+        {
+            return _facturaBLL.EsClienteFrecuente(cliente);
+        }
+
+        public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
+        {
+            return _facturaBLL.CalcularDescuentoClienteFrecuente(cliente, montoBase);
+        }
+
         public List<PedidoBE> ObtenerPedidosFacturables()
         {
             return _facturaBLL.ObtenerPedidosFacturables();
@@ -58,7 +69,7 @@ namespace CTRL_UI
             return _facturaBLL.ObtenerPendientesDePago();
         }
 
-        public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta)
+        public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta, int clienteId = 0)
         {
             var inicio = desde.Date;
             var fin = hasta.Date.AddDays(1).AddTicks(-1);
@@ -68,6 +79,7 @@ namespace CTRL_UI
                 {
                     PagoId = p.Id,
                     FacturaId = f.Id,
+                    ClienteId = f.Cliente?.Id ?? 0,
                     Factura = f.Numero,
                     Cliente = f.Cliente?.Nombre ?? "Consumidor final",
                     Metodo = p.MetodoPago?.Nombre ?? "Sin especificar",
@@ -77,6 +89,7 @@ namespace CTRL_UI
                     EstadoFactura = _facturaBLL.ObtenerEstadoPago(f),
                     Comprobante = p.Comprobante?.Detalle ?? string.Empty
                 }))
+                .Where(p => clienteId <= 0 || p.ClienteId == clienteId)
                 .Where(p => p.FechaPago >= inicio && p.FechaPago <= fin)
                 .OrderByDescending(p => p.FechaPago)
                 .ToList();
@@ -112,12 +125,19 @@ namespace CTRL_UI
         {
             return _pagoBLL.ConstruirResumenRecibo(factura, pago, pdfGenerado);
         }
+
+        public bool TryParseMonto(string texto, out decimal monto)
+        {
+            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
+                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
+        }
     }
 
     public class PagoHistorialDTO
     {
         public int PagoId { get; set; }
         public int FacturaId { get; set; }
+        public int ClienteId { get; set; }
         public string Factura { get; set; }
         public string Cliente { get; set; }
         public string Metodo { get; set; }

@@ -20,8 +20,10 @@ namespace UI
             this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
             this.btnPreparacion = new MaterialSkin.Controls.MaterialButton();
             this.btnListo = new MaterialSkin.Controls.MaterialButton();
+            this.groupBoxControles = new System.Windows.Forms.GroupBox();
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalle)).BeginInit();
+            this.groupBoxControles.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -40,12 +42,12 @@ namespace UI
             // 
             // gridPedidos
             // 
-            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPedidos.AllowUserToAddRows = false;
             this.gridPedidos.AllowUserToDeleteRows = false;
+            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridPedidos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.gridPedidos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridPedidos.Location = new System.Drawing.Point(20, 120);
             this.gridPedidos.MultiSelect = false;
             this.gridPedidos.Name = "gridPedidos";
@@ -72,13 +74,13 @@ namespace UI
             // 
             // gridDetalle
             // 
+            this.gridDetalle.AllowUserToAddRows = false;
+            this.gridDetalle.AllowUserToDeleteRows = false;
             this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.gridDetalle.AllowUserToAddRows = false;
-            this.gridDetalle.AllowUserToDeleteRows = false;
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gridDetalle.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.gridDetalle.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridDetalle.Location = new System.Drawing.Point(20, 425);
             this.gridDetalle.MultiSelect = false;
             this.gridDetalle.Name = "gridDetalle";
@@ -98,7 +100,7 @@ namespace UI
             this.btnActualizar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnActualizar.HighEmphasis = true;
             this.btnActualizar.Icon = null;
-            this.btnActualizar.Location = new System.Drawing.Point(825, 68);
+            this.btnActualizar.Location = new System.Drawing.Point(19, 23);
             this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnActualizar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnActualizar.Name = "btnActualizar";
@@ -121,7 +123,7 @@ namespace UI
             this.btnPreparacion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnPreparacion.HighEmphasis = true;
             this.btnPreparacion.Icon = null;
-            this.btnPreparacion.Location = new System.Drawing.Point(950, 68);
+            this.btnPreparacion.Location = new System.Drawing.Point(144, 23);
             this.btnPreparacion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnPreparacion.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnPreparacion.Name = "btnPreparacion";
@@ -144,12 +146,12 @@ namespace UI
             this.btnListo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnListo.HighEmphasis = true;
             this.btnListo.Icon = null;
-            this.btnListo.Location = new System.Drawing.Point(1060, 68);
+            this.btnListo.Location = new System.Drawing.Point(252, 23);
             this.btnListo.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnListo.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnListo.Name = "btnListo";
             this.btnListo.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnListo.Size = new System.Drawing.Size(147, 36);
+            this.btnListo.Size = new System.Drawing.Size(149, 36);
             this.btnListo.TabIndex = 6;
             this.btnListo.Text = "Finalizar pedido";
             this.btnListo.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -157,22 +159,33 @@ namespace UI
             this.btnListo.UseVisualStyleBackColor = false;
             this.btnListo.Click += new System.EventHandler(this.BtnListo_Click);
             // 
-            // FormCocina
+            // groupBoxControles
+            // 
+            this.groupBoxControles.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxControles.Controls.Add(this.btnListo);
+            this.groupBoxControles.Controls.Add(this.btnActualizar);
+            this.groupBoxControles.Controls.Add(this.btnPreparacion);
+            this.groupBoxControles.Location = new System.Drawing.Point(942, 41);
+            this.groupBoxControles.Name = "groupBoxControles";
+            this.groupBoxControles.Size = new System.Drawing.Size(418, 73);
+            this.groupBoxControles.TabIndex = 7;
+            this.groupBoxControles.TabStop = false;
+            // 
+            // UserControlCocina
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Size = new System.Drawing.Size(1400, 802);
-            this.Controls.Add(this.btnListo);
-            this.Controls.Add(this.btnPreparacion);
-            this.Controls.Add(this.btnActualizar);
+            this.Controls.Add(this.groupBoxControles);
             this.Controls.Add(this.gridDetalle);
             this.Controls.Add(this.lblPedido);
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.lblTitulo);
             this.Name = "UserControlCocina";
-                        this.Text = "Gestion de Cocina";
+            this.Size = new System.Drawing.Size(1400, 802);
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalle)).EndInit();
+            this.groupBoxControles.ResumeLayout(false);
+            this.groupBoxControles.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -185,6 +198,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnActualizar;
         private MaterialSkin.Controls.MaterialButton btnPreparacion;
         private MaterialSkin.Controls.MaterialButton btnListo;
+        private System.Windows.Forms.GroupBox groupBoxControles;
     }
 }
 

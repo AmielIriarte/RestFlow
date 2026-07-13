@@ -11,8 +11,10 @@ namespace CTRL_UI
     {
         private readonly FacturaBLL _facturaBLL;
         private readonly PedidoBLL _pedidoBLL;
+        private readonly ClienteBLL _clienteBLL;
         private readonly InsumoBLL _insumoBLL;
         private readonly OrdenCompraBLL _ordenCompraBLL;
+        private readonly ReservaBLL _reservaBLL;
         private readonly RecetaBLL _recetaBLL;
         private readonly ItemMenuBLL _itemMenuBLL;
 
@@ -20,10 +22,19 @@ namespace CTRL_UI
         {
             _facturaBLL = new FacturaBLL();
             _pedidoBLL = new PedidoBLL();
+            _clienteBLL = new ClienteBLL();
             _insumoBLL = new InsumoBLL();
             _ordenCompraBLL = new OrdenCompraBLL();
+            _reservaBLL = new ReservaBLL();
             _recetaBLL = new RecetaBLL();
             _itemMenuBLL = new ItemMenuBLL();
+        }
+
+        public List<ClienteBE> ObtenerClientesDisponibles()
+        {
+            return _clienteBLL.ObtenerTodos()
+                .OrderBy(c => c.Nombre)
+                .ToList();
         }
 
         public ReporteResumenDTO ObtenerResumen()
@@ -40,7 +51,7 @@ namespace CTRL_UI
         {
             filtro = NormalizarFiltro(filtro);
             var facturas = ObtenerFacturasFiltradas(filtro);
-            var pedidos = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta);
+            var pedidos = ObtenerPedidosEnRango(filtro);
             var insumos = _insumoBLL.ObtenerTodos();
             var ordenes = ObtenerOrdenesEnRango(filtro.Desde, filtro.Hasta);
 
@@ -105,7 +116,7 @@ namespace CTRL_UI
         public List<ReporteFilaDTO> ObtenerPedidosPorEstado(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
-            var filas = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
+            var filas = ObtenerPedidosEnRango(filtro)
                 .GroupBy(p => p.Estado ?? "Sin estado")
                 .Select(g => new ReporteFilaDTO
                 {
@@ -315,6 +326,7 @@ namespace CTRL_UI
         {
             filtro = NormalizarFiltro(filtro);
             var pagos = _facturaBLL.ObtenerActivas()
+                .Where(f => CoincideCliente(f, filtro.ClienteId))
                 .Where(f => CoincideEstado(f, filtro.EstadoFactura))
                 .SelectMany(f => f.Pagos ?? new List<PagoBE>())
                 .Where(p => EstaEnRango(p.Fecha, filtro.Desde, filtro.Hasta))
@@ -340,7 +352,7 @@ namespace CTRL_UI
         public List<ReporteFilaDTO> ObtenerActividadHoraria(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
-            var filas = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
+            var filas = ObtenerPedidosEnRango(filtro)
                 .Where(p => p.Estado != PedidoBE.EstadoCancelado)
                 .GroupBy(p => p.FechaHora.Hour)
                 .Select(g =>
@@ -366,14 +378,26 @@ namespace CTRL_UI
             return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna5));
         }
 
-        public void ExportarCsv(string ruta)
+        public List<ReporteFilaDTO> ObtenerReservasPorPeriodo(ReporteFiltroDTO filtro)
         {
-            ExportarCsv(ruta, DateTime.MinValue, DateTime.MaxValue);
-        }
+            filtro = NormalizarFiltro(filtro);
+            var reservas = ObtenerReservasEnRango(filtro);
 
-        public void ExportarCsv(string ruta, DateTime desde, DateTime hasta)
-        {
-            ExportarCsv(ruta, CrearFiltro(desde, hasta));
+            var filas = reservas
+                .GroupBy(r => new { r.FechaHora.Year, r.FechaHora.Month })
+                .Select(g => new ReporteFilaDTO
+                {
+                    Columna1 = new DateTime(g.Key.Year, g.Key.Month, 1).ToString("MM/yyyy"),
+                    Columna2 = g.Count().ToString(),
+                    Columna3 = g.Count(r => string.Equals(r.Estado, ReservaBE.EstadoConfirmada, StringComparison.OrdinalIgnoreCase)).ToString(),
+                    Columna4 = g.Count(r => string.Equals(r.Estado, ReservaBE.EstadoPendiente, StringComparison.OrdinalIgnoreCase)).ToString(),
+                    Columna5 = g.Count(r => string.Equals(r.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase)).ToString(),
+                    Columna6 = g.Select(r => r.Cliente?.Id ?? 0).Where(id => id > 0).Distinct().Count().ToString(),
+                    Columna7 = (g.Any() ? g.Average(r => r.CantidadPersonas) : 0).ToString("N2")
+                })
+                .ToList();
+
+            return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna2));
         }
 
         public void ExportarCsv(string ruta, ReporteFiltroDTO filtro)
@@ -384,7 +408,7 @@ namespace CTRL_UI
             {
                 new[] { "Resumen" },
                 new[] { "Desde", filtro.Desde.ToString("dd/MM/yyyy"), "Hasta", filtro.Hasta.ToString("dd/MM/yyyy") },
-                new[] { "Estado", filtro.EstadoFactura, "Medio de pago", filtro.MetodoPago },
+                new[] { "Estado", filtro.EstadoFactura, "Medio de pago", filtro.MetodoPago, "Cliente", ObtenerDescripcionCliente(filtro.ClienteId) },
                 new[] { "Indicador", "Valor" },
                 new[] { "Total facturado", resumen.TotalFacturado.ToString("N2") },
                 new[] { "Total cobrado", resumen.TotalCobrado.ToString("N2") },
@@ -422,11 +446,12 @@ namespace CTRL_UI
             filas.Add(new[] { "Orden", "Proveedor", "Estado", "Total", "Unidades", "Insumos", "Fecha" });
             filas.AddRange(ObtenerCompras(filtro).Select(r => new[] { r.Columna1, r.Columna2, r.Columna3, r.Columna4, r.Columna5, r.Columna6, r.Columna7 }));
 
-            AgregarSeccion(filas, "Productos vendidos", new[] { "Producto", "Unidades", "Ingresos", "Precio promedio", "% ventas" }, ObtenerProductosVendidosDetalle(filtro));
+            AgregarSeccion(filas, "Platos mas consumidos", new[] { "Plato", "Unidades", "Ingresos", "Precio promedio", "% ventas" }, ObtenerProductosVendidosDetalle(filtro));
             AgregarSeccion(filas, "Rentabilidad estimada", new[] { "Producto", "Unidades", "Ingresos", "Costo unitario", "Costo total", "Margen", "% margen", "Estado" }, ObtenerRentabilidadProductos(filtro));
             AgregarSeccion(filas, "Clientes", new[] { "Cliente", "Facturas", "Comprado", "Cobrado", "Pendiente", "Ticket promedio", "Ultima compra", "Contacto" }, ObtenerClientesDetalle(filtro));
             AgregarSeccion(filas, "Cobros por medio", new[] { "Medio", "Operaciones", "Cobrado", "Promedio", "% cobros", "Ultimo pago" }, ObtenerPagosPorMetodo(filtro));
             AgregarSeccion(filas, "Actividad horaria", new[] { "Horario", "Clientes", "Pedidos", "Items", "Ventas", "Ticket promedio" }, ObtenerActividadHoraria(filtro));
+            AgregarSeccion(filas, "Reservas por mes", new[] { "Periodo", "Reservas", "Confirmadas", "Pendientes", "Canceladas", "Clientes", "Promedio personas" }, ObtenerReservasPorPeriodo(filtro));
 
             CsvExportador.Guardar(ruta, filas);
         }
@@ -540,7 +565,7 @@ namespace CTRL_UI
         public List<DashboardPuntoDTO> ObtenerClientesPorHorario(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
-            var puntos = ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
+            var puntos = ObtenerPedidosEnRango(filtro)
                 .Where(p => p.Estado != PedidoBE.EstadoCancelado)
                 .GroupBy(p => p.FechaHora.Hour)
                 .Select(g =>
@@ -660,10 +685,16 @@ namespace CTRL_UI
         {
             return _facturaBLL.ObtenerActivas()
                 .Where(f => EstaEnRango(f.Fecha, filtro.Desde, filtro.Hasta))
+                .Where(f => CoincideCliente(f, filtro.ClienteId))
                 .Where(f => CoincideEstado(f, filtro.EstadoFactura))
                 .Where(f => string.Equals(filtro.MetodoPago, "Todos", StringComparison.OrdinalIgnoreCase)
                     || (f.Pagos?.Any(p => CoincideMetodo(p, filtro.MetodoPago)) ?? false))
                 .ToList();
+        }
+
+        private static bool CoincideCliente(FacturaBE factura, int clienteId)
+        {
+            return clienteId <= 0 || factura?.Cliente?.Id == clienteId;
         }
 
         private bool CoincideEstado(FacturaBE factura, string estado)
@@ -791,6 +822,7 @@ namespace CTRL_UI
             {
                 Desde = desde,
                 Hasta = hasta,
+                ClienteId = 0,
                 EstadoFactura = "Todos",
                 MetodoPago = "Todos",
                 Orden = ReporteOrden.MayorAMenor,
@@ -815,17 +847,17 @@ namespace CTRL_UI
             return filtro;
         }
 
-        private List<FacturaBE> ObtenerFacturasEnRango(DateTime desde, DateTime hasta)
-        {
-            return _facturaBLL.ObtenerActivas()
-                .Where(f => EstaEnRango(f.Fecha, desde, hasta))
-                .ToList();
-        }
-
         private List<PedidoBE> ObtenerPedidosEnRango(DateTime desde, DateTime hasta)
         {
             return _pedidoBLL.ObtenerTodos()
                 .Where(p => EstaEnRango(p.FechaHora, desde, hasta))
+                .ToList();
+        }
+
+        private List<PedidoBE> ObtenerPedidosEnRango(ReporteFiltroDTO filtro)
+        {
+            return ObtenerPedidosEnRango(filtro.Desde, filtro.Hasta)
+                .Where(p => filtro.ClienteId <= 0 || p.Cliente?.Id == filtro.ClienteId)
                 .ToList();
         }
 
@@ -834,6 +866,23 @@ namespace CTRL_UI
             return _ordenCompraBLL.ObtenerTodos()
                 .Where(o => EstaEnRango(o.Fecha, desde, hasta))
                 .ToList();
+        }
+
+        private List<ReservaBE> ObtenerReservasEnRango(ReporteFiltroDTO filtro)
+        {
+            return _reservaBLL.ObtenerTodas()
+                .Where(r => EstaEnRango(r.FechaHora, filtro.Desde, filtro.Hasta))
+                .Where(r => filtro.ClienteId <= 0 || r.Cliente?.Id == filtro.ClienteId)
+                .ToList();
+        }
+
+        private string ObtenerDescripcionCliente(int clienteId)
+        {
+            if (clienteId <= 0)
+                return "Todos";
+
+            return _clienteBLL.ObtenerTodos()
+                .FirstOrDefault(c => c.Id == clienteId)?.Nombre ?? "N/D";
         }
 
         private static bool EstaEnRango(DateTime fecha, DateTime desde, DateTime hasta)
@@ -899,6 +948,7 @@ namespace CTRL_UI
     {
         public DateTime Desde { get; set; }
         public DateTime Hasta { get; set; }
+        public int ClienteId { get; set; }
         public string EstadoFactura { get; set; }
         public string MetodoPago { get; set; }
         public ReporteOrden Orden { get; set; }

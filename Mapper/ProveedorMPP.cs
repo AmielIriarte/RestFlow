@@ -6,17 +6,17 @@ namespace Mapper
 {
     public class ProveedorMPP
     {
-        private readonly XmlRepository<ProveedorBE> _repository;
+        private readonly XmlManager<ProveedorBE> _repository;
 
         public ProveedorMPP()
         {
-            _repository = new XmlRepository<ProveedorBE>();
+            _repository = new XmlManager<ProveedorBE>();
         }
 
-        public void Crear(ProveedorBE proveedor) => _repository.Add(proveedor);
-        public void Actualizar(ProveedorBE proveedor) => _repository.Update(proveedor);
-        public void Eliminar(int id) => _repository.Delete(id);
-        public ProveedorBE ObtenerPorId(int id) => _repository.GetById(id);
-        public List<ProveedorBE> ObtenerTodos() => _repository.GetAll();
+        public void Crear(ProveedorBE proveedor) => _repository.Alta(proveedor);
+        public void Actualizar(ProveedorBE proveedor) => _repository.Modificacion(proveedor);
+        public void Eliminar(int id) => _repository.Baja(id);
+        public ProveedorBE ObtenerPorId(int id) => _repository.ObtenerPorId(id);
+        public List<ProveedorBE> ObtenerTodos() => _repository.ObtenerTodos();
     }
 }

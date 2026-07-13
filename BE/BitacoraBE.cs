@@ -16,14 +16,5 @@ namespace BE
         public string Accion { get; set; } = string.Empty; // LOGIN, LOGOUT, BACKUP, RESTORE
 
         public BitacoraBE() { }
-
-        public BitacoraBE(int id, DateTime fechaHora, string detalle, string usuarioId, string accion)
-        {
-            Id = id;
-            FechaHora = fechaHora;
-            Detalle = detalle;
-            UsuarioId = usuarioId;
-            Accion = accion;
-        }
     }
 }

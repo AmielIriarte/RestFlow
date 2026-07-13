@@ -6,36 +6,36 @@ namespace Mapper
 {
     public class ItemMenuMPP
     {
-        private readonly XmlRepository<ItemMenuBE> _repository;
+        private readonly XmlManager<ItemMenuBE> _repository;
 
         public ItemMenuMPP()
         {
-            _repository = new XmlRepository<ItemMenuBE>();
+            _repository = new XmlManager<ItemMenuBE>();
         }
 
         public void Crear(ItemMenuBE item)
         {
-            _repository.Add(item);
+            _repository.Alta(item);
         }
 
         public ItemMenuBE ObtenerPorId(int id)
         {
-            return _repository.GetById(id);
+            return _repository.ObtenerPorId(id);
         }
 
         public List<ItemMenuBE> ObtenerTodos()
         {
-            return _repository.GetAll();
+            return _repository.ObtenerTodos();
         }
 
         public void Actualizar(ItemMenuBE item)
         {
-            _repository.Update(item);
+            _repository.Modificacion(item);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Delete(id);
+            _repository.Baja(id);
         }
     }
 }

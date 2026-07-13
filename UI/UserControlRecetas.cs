@@ -61,7 +61,6 @@ namespace UI
             btnQuitarDetalle.Location = new System.Drawing.Point(950, 86);
 
             lblDetalle.Location = new System.Drawing.Point(20, 136);
-            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             gridDetalle.SetBounds(20, 160, Math.Max(500, Width - 40), 140);
 
             btnRegistrar.Location = new System.Drawing.Point(20, 314);
@@ -69,7 +68,6 @@ namespace UI
             btnEliminar.Location = new System.Drawing.Point(240, 314);
             btnLimpiar.Location = new System.Drawing.Point(340, 314);
             lblRecetas.Location = new System.Drawing.Point(20, 366);
-            gridRecetas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             gridRecetas.SetBounds(20, 390, Math.Max(500, Width - 40), Math.Max(220, Height - 410));
         }
 

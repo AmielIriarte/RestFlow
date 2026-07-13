@@ -6,17 +6,17 @@ namespace Mapper
 {
     public class OrdenCompraMPP
     {
-        private readonly XmlRepository<OrdenCompraBE> _repository;
+        private readonly XmlManager<OrdenCompraBE> _repository;
 
         public OrdenCompraMPP()
         {
-            _repository = new XmlRepository<OrdenCompraBE>();
+            _repository = new XmlManager<OrdenCompraBE>();
         }
 
-        public void Crear(OrdenCompraBE orden) => _repository.Add(orden);
-        public void Actualizar(OrdenCompraBE orden) => _repository.Update(orden);
-        public void Eliminar(int id) => _repository.Delete(id);
-        public OrdenCompraBE ObtenerPorId(int id) => _repository.GetById(id);
-        public List<OrdenCompraBE> ObtenerTodos() => _repository.GetAll();
+        public void Crear(OrdenCompraBE orden) => _repository.Alta(orden);
+        public void Actualizar(OrdenCompraBE orden) => _repository.Modificacion(orden);
+        public void Eliminar(int id) => _repository.Baja(id);
+        public OrdenCompraBE ObtenerPorId(int id) => _repository.ObtenerPorId(id);
+        public List<OrdenCompraBE> ObtenerTodos() => _repository.ObtenerTodos();
     }
 }

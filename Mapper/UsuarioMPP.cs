@@ -8,19 +8,19 @@ namespace Mapper
 {
     public class UsuarioMPP
     {
-        private readonly XmlRepository<UsuarioBE> _repo = new XmlRepository<UsuarioBE>();
+        private readonly XmlManager<UsuarioBE> _repo = new XmlManager<UsuarioBE>();
 
-        public List<UsuarioBE> ObtenerTodos() => _repo.GetAll();
+        public List<UsuarioBE> ObtenerTodos() => _repo.ObtenerTodos();
 
-        public void Guardar(UsuarioBE usuario) => _repo.Add(usuario);
+        public void Guardar(UsuarioBE usuario) => _repo.Alta(usuario);
 
-        public void Crear(UsuarioBE usuario) => _repo.Add(usuario);
+        public void Crear(UsuarioBE usuario) => _repo.Alta(usuario);
 
-        public void Actualizar(UsuarioBE usuario) => _repo.Update(usuario);
+        public void Actualizar(UsuarioBE usuario) => _repo.Modificacion(usuario);
 
-        public void Eliminar(int id) => _repo.Delete(id);
+        public void Eliminar(int id) => _repo.Baja(id);
 
-        public UsuarioBE ObtenerPorId(int id) => _repo.GetById(id);
+        public UsuarioBE ObtenerPorId(int id) => _repo.ObtenerPorId(id);
 
         public UsuarioBE BuscarPorNombreYClave(string nombre, string clave)
             => ObtenerTodos().Find(u => u.Nombre == nombre && u.ValidarClave(clave));

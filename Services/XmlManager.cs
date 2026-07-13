@@ -8,18 +8,20 @@ using System.Xml.Serialization;
 namespace Services
 {
     /// <summary>
-    /// Repositorio genérico para manejar persistencia en XML con operaciones CRUD
+    /// Clase genérica para manejar persistencia en XML con operaciones CRUD
     /// </summary>
-    public class XmlRepository<T> where T : class, IIdentificable, new()
+    public class XmlManager<T> where T : class, IIdentificable, new()
     {
+        // Variable de sincronización para acceso concurrente a los métodos
         private static readonly object SyncRoot = new object();
         private readonly string _rutaNombre = $"{typeof(T).Name}";
         private readonly string _rutaArchivo;
-        //private readonly XmlSerializer _serializer = new XmlSerializer(typeof(T));
+
+        // XmlSerializer para serializar y deserializar listas de objetos genéricos
         private readonly XmlSerializer _serializerList = new XmlSerializer(typeof(List<T>),
             new XmlRootAttribute($"{typeof(T).Name}s"));
 
-        public XmlRepository()
+        public XmlManager()
         {
             MigradorDatosXml.NormalizarNombresEntidades();
             string dataFolder = DirectoryManager.getDataDirectory();
@@ -35,7 +37,7 @@ namespace Services
         /// <summary>
         /// Obtiene todos los elementos del archivo XML
         /// </summary>
-        public List<T> GetAll()
+        public List<T> ObtenerTodos()
         {
             lock (SyncRoot)
             {
@@ -59,21 +61,21 @@ namespace Services
         /// <summary>
         /// Obtiene un elemento por ID
         /// </summary>
-        public T GetById(int id)
+        public T ObtenerPorId(int id)
         {
-            return GetAll().FirstOrDefault(x => x.Id == id);
+            return this.ObtenerTodos().FirstOrDefault(x => x.Id == id);
         }
 
         /// <summary>
         /// Agrega un nuevo elemento a la lista
         /// </summary>
-        public void Add(T objeto)
+        public void Alta(T objeto)
         {
             if (objeto == null) throw new ArgumentNullException(nameof(objeto));
 
             lock (SyncRoot)
             {
-                var lista = GetAll();
+                var lista = this.ObtenerTodos();
 
                 // Asignar ID automáticamente si es 0
                 if (objeto.Id == 0)
@@ -82,52 +84,52 @@ namespace Services
                 }
 
                 lista.Add(objeto);
-                SaveAll(lista);
+                this.GuardarTodos(lista);
             }
         }
 
         /// <summary>
         /// Actualiza un elemento existente
         /// </summary>
-        public void Update(T objeto)
+        public void Modificacion(T objeto)
         {
             if (objeto == null) throw new ArgumentNullException(nameof(objeto));
 
             lock (SyncRoot)
             {
-                var lista = GetAll();
+                var lista = ObtenerTodos();
                 var indice = lista.FindIndex(x => x.Id == objeto.Id);
 
                 if (indice == -1)
                     throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
 
                 lista[indice] = objeto;
-                SaveAll(lista);
+                GuardarTodos(lista);
             }
         }
 
         /// <summary>
         /// Elimina un elemento por ID
         /// </summary>
-        public void Delete(int id)
+        public void Baja(int id)
         {
             lock (SyncRoot)
             {
-                var lista = GetAll();
+                var lista = ObtenerTodos();
                 var elemento = lista.FirstOrDefault(x => x.Id == id);
 
                 if (elemento == null)
                     throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
                 lista.RemoveAll(x => x.Id == elemento.Id);
-                SaveAll(lista);
+                GuardarTodos(lista);
             }
         }
 
         /// <summary>
         /// Guarda la lista completa (sobrescribe el archivo)
         /// </summary>
-        public void SaveAll(List<T> lista)
+        public void GuardarTodos(List<T> lista)
         {
             if (lista == null) throw new ArgumentNullException(nameof(lista));
 
@@ -177,22 +179,6 @@ namespace Services
                     Thread.Sleep(75 * intento);
                 }
             }
-        }
-
-        /// <summary>
-        /// Verifica si existe un elemento con el ID especificado
-        /// </summary>
-        public bool Exists(int id)
-        {
-            return GetAll().Any(x => x.Id == id);
-        }
-
-        /// <summary>
-        /// Cuenta cuántos elementos hay
-        /// </summary>
-        public int Count()
-        {
-            return GetAll().Count;
         }
     }
 }

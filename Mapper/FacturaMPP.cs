@@ -8,36 +8,36 @@ namespace Mapper
 {
     public class FacturaMPP
     {
-        private readonly XmlRepository<FacturaBE> _repository;
+        private readonly XmlManager<FacturaBE> _repository;
 
         public FacturaMPP()
         {
-            _repository = new XmlRepository<FacturaBE>();
+            _repository = new XmlManager<FacturaBE>();
         }
 
         public void Crear(FacturaBE factura)
         {
-            _repository.Add(factura);
+            _repository.Alta(factura);
         }
 
         public FacturaBE ObtenerPorId(int id)
         {
-            return _repository.GetById(id);
+            return _repository.ObtenerPorId(id);
         }
 
         public List<FacturaBE> ObtenerTodos()
         {
-            return _repository.GetAll();
+            return _repository.ObtenerTodos();
         }
 
         public void Actualizar(FacturaBE factura)
         {
-            _repository.Update(factura);
+            _repository.Modificacion(factura);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Delete(id);
+            _repository.Baja(id);
         }
     }
 }

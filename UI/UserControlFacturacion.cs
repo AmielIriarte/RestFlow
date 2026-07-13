@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
@@ -18,17 +19,22 @@ namespace UI
         private decimal _subtotal = 0;
         private decimal _descuento = 0;
         private decimal _descuentoPromociones = 0;
+        private decimal _descuentoClienteFrecuente = 0;
         private decimal _descuentoManual = 0;
         private decimal _total = 0;
         private bool _cargandoCombos;
 
-        public UserControlFacturacion(UsuarioBE usuario)
+        public UserControlFacturacion()
         {
-            _ctrlFacturas = new CtrlFacturas(usuario);
-
             InitializeComponent();
             gridItems.AllowUserToAddRows = false;
             AjustarLayoutResponsive();
+            ActualizarTotal();
+        }
+
+        public UserControlFacturacion(UsuarioBE usuario) : this()
+        {
+            _ctrlFacturas = new CtrlFacturas(usuario);
             CargarClientes();
             CargarPedidosFacturables();
         }
@@ -44,7 +50,6 @@ namespace UI
             if (EnModoDisenio || gridItems == null)
                 return;
 
-            const int margen = 20;
             const int espacio = 12;
             const int anchoPrecio = 100;
             const int anchoCantidad = 80;
@@ -53,58 +58,40 @@ namespace UI
             var panelTotalesX = Math.Max(760, Width - (anchoPanelDerecho + 100));
             var anchoGrilla = Math.Max(600, panelTotalesX - gridItems.Left - 24);
             var anchoDescripcion = Math.Max(220,
-                panelTotalesX - margen - anchoPrecio - anchoCantidad - btnAgregar.Width - (espacio * 3));
+                panelTotalesX - txtDescripcion.Left - anchoPrecio - anchoCantidad - btnAgregar.Width - (espacio * 3));
 
             comboPedido.Width = Math.Max(320, panelTotalesX - comboPedido.Left - 24);
-            comboCliente.Top = 84;
-            lblCliente.Top = 92;
-            lblClienteInfo.Left = comboCliente.Right + espacio;
-            lblClienteInfo.Top = 92;
             lblClienteInfo.MaximumSize = new System.Drawing.Size(
                 Math.Max(180, panelTotalesX - lblClienteInfo.Left - 20),
                 0);
 
-            txtDescripcion.Left = margen;
-            txtDescripcion.Top = 142;
             txtDescripcion.Width = anchoDescripcion;
-            lblDescripcion.Left = txtDescripcion.Left;
-            lblDescripcion.Top = 120;
 
             txtPrecio.Left = txtDescripcion.Right + espacio;
-            txtPrecio.Top = 142;
             txtPrecio.Width = anchoPrecio;
             lblPrecio.Left = txtPrecio.Left;
-            lblPrecio.Top = 120;
 
             numCantidad.Left = txtPrecio.Right + espacio;
-            numCantidad.Top = 142;
             numCantidad.Width = anchoCantidad;
             lblCantidad.Left = numCantidad.Left;
-            lblCantidad.Top = 120;
 
             btnAgregar.Left = numCantidad.Right + espacio;
-            btnAgregar.Top = 136;
 
-            gridItems.Top = 190;
             gridItems.Width = anchoGrilla;
             gridItems.Height = Math.Max(350, Height - gridItems.Top - 36);
 
             lblDescuentoPorcentaje.Left = panelTotalesX;
-            lblDescuentoPorcentaje.Top = gridItems.Top;
             txtDescuentoPorcentaje.Left = panelTotalesX;
-            txtDescuentoPorcentaje.Top = lblDescuentoPorcentaje.Bottom + 8;
             txtDescuentoPorcentaje.Width = 90;
 
-            btnDescuento.SetBounds(panelTotalesX, txtDescuentoPorcentaje.Bottom + 12, anchoBoton, btnDescuento.Height);
+            btnDescuento.SetBounds(panelTotalesX, btnDescuento.Top, anchoBoton, btnDescuento.Height);
             lblSubtotal.Left = panelTotalesX;
-            lblSubtotal.Top = btnDescuento.Bottom + 20;
             lblDescuento.Left = panelTotalesX;
-            lblDescuento.Top = lblSubtotal.Bottom + 10;
             lblTotal.Left = panelTotalesX;
-            lblTotal.Top = lblDescuento.Bottom + 10;
 
-            btnGenerar.SetBounds(panelTotalesX, lblTotal.Bottom + 24, anchoBoton, btnGenerar.Height);
-            btnLimpiar.SetBounds(panelTotalesX, btnGenerar.Bottom + 12, anchoBoton, btnLimpiar.Height);
+            btnGenerar.SetBounds(panelTotalesX, btnGenerar.Top, anchoBoton, btnGenerar.Height);
+            btnLimpiar.SetBounds(panelTotalesX, btnLimpiar.Top, anchoBoton, btnLimpiar.Height);
+            TraerResumenAlFrente();
         }
 
         private void CargarClientes()
@@ -138,10 +125,8 @@ namespace UI
         private void SeleccionarCliente()
         {
             _clienteSeleccionado = comboCliente.SelectedItem as ClienteBE;
-            if (_clienteSeleccionado != null)
-            {
-                lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
-            }
+            ActualizarInformacionCliente();
+            ActualizarTotal();
         }
 
         private void SeleccionarPedido()
@@ -184,7 +169,8 @@ namespace UI
             }
 
             txtDescuentoPorcentaje.Text = "0";
-            _descuento = _descuentoPromociones;
+            _descuentoClienteFrecuente = 0;
+            _descuentoManual = 0;
             ActualizarTotal();
         }
 
@@ -203,7 +189,7 @@ namespace UI
             }
 
             _clienteSeleccionado = pedido.Cliente;
-            lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}";
+            ActualizarInformacionCliente();
         }
 
         private void AgregarItem()
@@ -249,23 +235,71 @@ namespace UI
 
         private void AplicarDescuento()
         {
-            if (!decimal.TryParse(txtDescuentoPorcentaje.Text, out decimal porcentaje) || porcentaje < 0 || porcentaje > 100)
+            if (!TryParsePorcentaje(txtDescuentoPorcentaje.Text, out var porcentaje) || porcentaje < 0 || porcentaje > 100)
             {
                 MsgError("Validacion", "Porcentaje de descuento invalido.");
                 return;
             }
 
-            _descuentoManual = (_subtotal - _descuentoPromociones) * (porcentaje / 100);
-            _descuento = _descuentoPromociones + _descuentoManual;
             ActualizarTotal();
         }
 
         private void ActualizarTotal()
         {
+            var porcentajeManual = ObtenerPorcentajeDescuentoManual();
+            var montoBaseFrecuente = Math.Max(0, _subtotal - _descuentoPromociones);
+            _descuentoClienteFrecuente = _ctrlFacturas == null
+                ? 0
+                : _ctrlFacturas.CalcularDescuentoClienteFrecuente(_clienteSeleccionado, montoBaseFrecuente);
+            var montoBaseManual = Math.Max(0, montoBaseFrecuente - _descuentoClienteFrecuente);
+            _descuentoManual = montoBaseManual * (porcentajeManual / 100m);
+            _descuento = _descuentoPromociones + _descuentoClienteFrecuente + _descuentoManual;
             _total = _subtotal - _descuento;
             lblSubtotal.Text = $"Subtotal: ${_subtotal:N2}";
-            lblDescuento.Text = $"Descuento: ${_descuento:N2}";
+            lblDescuento.Text = _descuentoClienteFrecuente > 0
+                ? $"Descuento: ${_descuento:N2} (incluye 5% frecuente)"
+                : $"Descuento: ${_descuento:N2}";
             lblTotal.Text = $"Total: ${_total:N2}";
+            TraerResumenAlFrente();
+        }
+
+        private void TraerResumenAlFrente()
+        {
+            lblDescuentoPorcentaje.BringToFront();
+            txtDescuentoPorcentaje.BringToFront();
+            btnDescuento.BringToFront();
+            lblSubtotal.BringToFront();
+            lblDescuento.BringToFront();
+            lblTotal.BringToFront();
+            btnGenerar.BringToFront();
+            btnLimpiar.BringToFront();
+        }
+
+        private void ActualizarInformacionCliente()
+        {
+            if (_clienteSeleccionado == null)
+            {
+                lblClienteInfo.Text = "Seleccione un cliente";
+                return;
+            }
+
+            var leyendaFrecuente = _ctrlFacturas.EsClienteFrecuente(_clienteSeleccionado)
+                ? " | Cliente frecuente: 5% desc."
+                : string.Empty;
+            lblClienteInfo.Text = $"Telefono: {_clienteSeleccionado.Telefono} | Email: {_clienteSeleccionado.Email}{leyendaFrecuente}";
+        }
+
+        private decimal ObtenerPorcentajeDescuentoManual()
+        {
+            return TryParsePorcentaje(txtDescuentoPorcentaje.Text, out var porcentaje) && porcentaje >= 0
+                ? porcentaje
+                : 0;
+        }
+
+        private static bool TryParsePorcentaje(string texto, out decimal porcentaje)
+        {
+            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out porcentaje)
+                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out porcentaje);
         }
 
         private void GenerarFactura()
@@ -384,6 +418,7 @@ namespace UI
             _subtotal = 0;
             _descuento = 0;
             _descuentoPromociones = 0;
+            _descuentoClienteFrecuente = 0;
             _descuentoManual = 0;
             _total = 0;
             gridItems.Rows.Clear();

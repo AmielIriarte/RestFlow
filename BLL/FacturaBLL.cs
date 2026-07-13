@@ -41,7 +41,7 @@ namespace BLL
 
             NormalizarDetallesFactura(factura);
             factura.Subtotal = factura.Detalles.Sum(d => d.Subtotal);
-            var descuentoAutomatico = CalcularDescuentoAutomatico(factura.Pedido);
+            var descuentoAutomatico = CalcularDescuentoAutomatico(factura);
             factura.DescuentoAplicado = Math.Max(factura.DescuentoAplicado, descuentoAutomatico);
 
             if (factura.DescuentoAplicado < 0 || factura.DescuentoAplicado > factura.Subtotal)
@@ -152,6 +152,23 @@ namespace BLL
 
             var saldo = factura.Total - CalcularTotalPagado(factura);
             return saldo < 0 ? 0 : saldo;
+        }
+
+        public bool EsClienteFrecuente(ClienteBE cliente)
+        {
+            if (cliente == null || cliente.Id <= 0)
+                return false;
+
+            return _facturaMPP.ObtenerTodos()
+                .Count(f => !EsCancelada(f) && f.Cliente?.Id == cliente.Id) > 8;
+        }
+
+        public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
+        {
+            if (!EsClienteFrecuente(cliente) || montoBase <= 0)
+                return 0;
+
+            return decimal.Round(montoBase * 0.05m, 2, MidpointRounding.AwayFromZero);
         }
 
         public PagoBE RegistrarPago(int facturaId, MetodoPagoBE metodoPago, decimal montoRecibido, int usuarioId)
@@ -311,7 +328,15 @@ namespace BLL
             }
         }
 
-        private static decimal CalcularDescuentoAutomatico(PedidoBE pedido)
+        private decimal CalcularDescuentoAutomatico(FacturaBE factura)
+        {
+            var descuentoPromociones = CalcularDescuentoPromociones(factura?.Pedido);
+            var montoBaseFrecuente = Math.Max(0, (factura?.Subtotal ?? 0) - descuentoPromociones);
+            var descuentoFrecuente = CalcularDescuentoClienteFrecuente(factura?.Cliente, montoBaseFrecuente);
+            return descuentoPromociones + descuentoFrecuente;
+        }
+
+        private static decimal CalcularDescuentoPromociones(PedidoBE pedido)
         {
             if (pedido?.Detalles == null)
                 return 0;

@@ -13,11 +13,11 @@ namespace Mapper
     /// </summary>
     public class BackupMPP
     {
-        private readonly XmlRepository<BackupBE> _repository;
+        private readonly XmlManager<BackupBE> _repository;
 
         public BackupMPP()
         {
-            _repository = new XmlRepository<BackupBE>();
+            _repository = new XmlManager<BackupBE>();
         }
 
         /// <summary>
@@ -35,7 +35,7 @@ namespace Mapper
                 Descripcion = descripcion
             };
 
-            _repository.Add(backup);
+            _repository.Alta(backup);
         }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Mapper
         /// </summary>
         public List<BackupBE> ObtenerTodos()
         {
-            return _repository.GetAll().OrderByDescending(b => b.FechaHora).ToList();
+            return _repository.ObtenerTodos().OrderByDescending(b => b.FechaHora).ToList();
         }
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace Mapper
         /// </summary>
         public BackupBE ObtenerPorId(int backupId)
         {
-            return _repository.GetById(backupId);
+            return _repository.ObtenerPorId(backupId);
         }
 
         /// <summary>
@@ -59,7 +59,7 @@ namespace Mapper
         /// </summary>
         public List<BackupBE> ObtenerPorUsuario(int usuarioId)
         {
-            return _repository.GetAll()
+            return _repository.ObtenerTodos()
                 .Where(b => b.UsuarioId == usuarioId.ToString())
                 .OrderByDescending(b => b.FechaHora)
                 .ToList();
@@ -70,7 +70,7 @@ namespace Mapper
         /// </summary>
         public List<BackupBE> ObtenerPorFechas(DateTime desde, DateTime hasta)
         {
-            return _repository.GetAll()
+            return _repository.ObtenerTodos()
                 .Where(b => b.FechaHora >= desde && b.FechaHora <= hasta)
                 .OrderByDescending(b => b.FechaHora)
                 .ToList();
@@ -89,7 +89,7 @@ namespace Mapper
         /// </summary>
         public void EliminarRegistro(int backupId)
         {
-            _repository.Delete(backupId);
+            _repository.Baja(backupId);
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Mapper
         /// </summary>
         private int ObtenerUltimoId()
         {
-            var backups = _repository.GetAll();
+            var backups = _repository.ObtenerTodos();
             return backups.Count == 0 ? 0 : backups.Max(b => b.Id);
         }
 
@@ -106,7 +106,7 @@ namespace Mapper
         /// </summary>
         public void LimpiarRegistrosOrfanos()
         {
-            var backups = _repository.GetAll();
+            var backups = _repository.ObtenerTodos();
             var backupsAEliminar = backups.Where(b => !ExisteBackup(b.Ruta)).ToList();
 
             foreach (var backup in backupsAEliminar)

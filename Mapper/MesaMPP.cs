@@ -6,32 +6,32 @@ namespace Mapper
 {
     public class MesaMPP
     {
-        private readonly XmlRepository<MesaBE> _repository;
+        private readonly XmlManager<MesaBE> _repository;
 
         public MesaMPP()
         {
-            _repository = new XmlRepository<MesaBE>();
+            _repository = new XmlManager<MesaBE>();
         }
 
         public void Crear(MesaBE mesa)
         {
-            _repository.Add(mesa);
+            _repository.Alta(mesa);
         }
         public void Actualizar(MesaBE mesa)
         {
-            _repository.Update(mesa);
+            _repository.Modificacion(mesa);
         }
         public void Eliminar(int id)
         {
-            _repository.Delete(id);
+            _repository.Baja(id);
         }
         public MesaBE ObtenerPorId(int id)
         {
-            return _repository.GetById(id);
+            return _repository.ObtenerPorId(id);
         }
         public List<MesaBE> ObtenerTodos()
         {
-            return _repository.GetAll();
+            return _repository.ObtenerTodos();
         }
     }
 }

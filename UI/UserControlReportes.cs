@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using BE;
@@ -14,6 +15,9 @@ namespace UI
         public UserControlReportes()
         {
             InitializeComponent();
+            ConfigurarDashboardUi();
+            ConfigurarGrids();
+            AjustarLayoutResponsive(true);
         }
 
         private readonly CtrlReportes _controlador;
@@ -37,36 +41,37 @@ namespace UI
         private readonly MaterialLabel lblEstado = new MaterialLabel();
         private readonly MaterialLabel lblMetodo = new MaterialLabel();
         private readonly MaterialLabel lblLimite = new MaterialLabel();
+        private readonly MaterialLabel lblClienteFiltro = new MaterialLabel();
         private readonly MaterialComboBox comboOrden = new MaterialComboBox();
         private readonly MaterialComboBox comboEstado = new MaterialComboBox();
         private readonly MaterialComboBox comboMetodo = new MaterialComboBox();
         private readonly MaterialComboBox comboLimite = new MaterialComboBox();
+        private readonly MaterialComboBox comboClienteFiltro = new MaterialComboBox();
         private readonly TabControl tabsDetalle = new TabControl();
         private readonly TabPage tabFinanzas = new TabPage("Finanzas");
         private readonly TabPage tabVentasDetalle = new TabPage("Ventas / Clientes");
         private readonly TabPage tabOperacion = new TabPage("Operacion");
         private readonly TabPage tabStock = new TabPage("Stock");
+        private readonly TabPage tabReservas = new TabPage("Reservas");
         private readonly TabPage tabRentabilidad = new TabPage("Rentabilidad");
         private readonly DataGridView gridProductos = new DataGridView();
         private readonly DataGridView gridClientesDetalle = new DataGridView();
         private readonly DataGridView gridPagosMetodo = new DataGridView();
         private readonly DataGridView gridHorarios = new DataGridView();
         private readonly DataGridView gridRentabilidad = new DataGridView();
+        private readonly DataGridView gridReservasPeriodo = new DataGridView();
         private readonly MaterialLabel lblProductosTitulo = new MaterialLabel();
         private readonly MaterialLabel lblClientesDetalleTitulo = new MaterialLabel();
         private readonly MaterialLabel lblPagosMetodoTitulo = new MaterialLabel();
         private readonly MaterialLabel lblHorariosTitulo = new MaterialLabel();
         private readonly MaterialLabel lblRentabilidadTitulo = new MaterialLabel();
+        private readonly MaterialLabel lblReservasPeriodoTitulo = new MaterialLabel();
         private bool _dashboardConfigurado;
 
-        public UserControlReportes(UsuarioBE usuario)
+        public UserControlReportes(UsuarioBE usuario) : this()
         {
             _controlador = new CtrlReportes();
-
-            InitializeComponent();
-            ConfigurarDashboardUi();
-            ConfigurarGrids();
-            AjustarLayoutResponsive();
+            CargarClientesFiltro();
             CargarReportes();
         }
 
@@ -135,10 +140,12 @@ namespace UI
             lblEstado.AutoSize = true;
             lblMetodo.AutoSize = true;
             lblLimite.AutoSize = true;
+            lblClienteFiltro.AutoSize = true;
             lblOrden.Text = "Orden";
             lblEstado.Text = "Estado";
             lblMetodo.Text = "Medio de pago";
             lblLimite.Text = "Mostrar";
+            lblClienteFiltro.Text = "Cliente";
 
             ConfigurarComboFiltro(comboOrden, 180, new[]
             {
@@ -153,6 +160,7 @@ namespace UI
                 "Todos", "Efectivo", "Tarjeta", "Transferencia"
             });
             ConfigurarComboFiltro(comboLimite, 95, new[] { "Top 5", "Top 10", "Top 20", "Todos" });
+            ConfigurarComboFiltro(comboClienteFiltro, 220, Array.Empty<string>());
 
             comboOrden.SelectedIndex = 0;
             comboEstado.SelectedIndex = 0;
@@ -163,6 +171,7 @@ namespace UI
             comboEstado.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
             comboMetodo.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
             comboLimite.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
+            comboClienteFiltro.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
 
             Controls.Add(lblOrden);
             Controls.Add(comboOrden);
@@ -172,6 +181,24 @@ namespace UI
             Controls.Add(comboMetodo);
             Controls.Add(lblLimite);
             Controls.Add(comboLimite);
+            Controls.Add(lblClienteFiltro);
+            Controls.Add(comboClienteFiltro);
+        }
+
+        private void CargarClientesFiltro()
+        {
+            var opciones = new List<ClienteFiltroReporteOpcion>
+            {
+                new ClienteFiltroReporteOpcion(0, "Todos")
+            };
+
+            opciones.AddRange(_controlador.ObtenerClientesDisponibles()
+                .Select(c => new ClienteFiltroReporteOpcion(c.Id, c.Nombre)));
+
+            comboClienteFiltro.DataSource = opciones;
+            comboClienteFiltro.DisplayMember = "Nombre";
+            comboClienteFiltro.ValueMember = "Id";
+            comboClienteFiltro.SelectedIndex = 0;
         }
 
         private static void ConfigurarComboFiltro(MaterialComboBox combo, int ancho, string[] opciones)
@@ -198,7 +225,7 @@ namespace UI
             tabDashboard.AutoScroll = true;
             tabDetalle.BackColor = RestFlowTheme.FormBackColor;
             tabsDetalle.Dock = DockStyle.Fill;
-            tabsDetalle.TabPages.AddRange(new[] { tabFinanzas, tabVentasDetalle, tabRentabilidad, tabOperacion, tabStock });
+            tabsDetalle.TabPages.AddRange(new[] { tabFinanzas, tabVentasDetalle, tabRentabilidad, tabOperacion, tabStock, tabReservas });
             tabDetalle.Controls.Add(tabsDetalle);
 
             ConfigurarPaginaDetalle(tabFinanzas, lblFacturacionTitulo, gridFacturacion, lblPagosMetodoTitulo, gridPagosMetodo);
@@ -206,15 +233,17 @@ namespace UI
             ConfigurarPaginaUnica(tabRentabilidad, lblRentabilidadTitulo, gridRentabilidad);
             ConfigurarPaginaDetalle(tabOperacion, lblPedidosTitulo, gridPedidos, lblHorariosTitulo, gridHorarios);
             ConfigurarPaginaDetalle(tabStock, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
+            ConfigurarPaginaUnica(tabReservas, lblReservasPeriodoTitulo, gridReservasPeriodo);
 
             lblFacturacionTitulo.Text = "Facturacion detallada";
             lblPagosMetodoTitulo.Text = "Cobros por medio de pago";
-            lblProductosTitulo.Text = "Productos vendidos";
+            lblProductosTitulo.Text = "Platos mas consumidos";
             lblClientesDetalleTitulo.Text = "Comportamiento de clientes";
             lblRentabilidadTitulo.Text = "Margen estimado según ventas, recetas y costos actuales";
             lblPedidosTitulo.Text = "Pedidos por estado";
             lblHorariosTitulo.Text = "Actividad por horario";
             lblStockTitulo.Text = "Estado valorizado del stock";
+            lblReservasPeriodoTitulo.Text = "Reservas por mes";
             lblComprasTitulo.Text = "Reposición";
         }
 
@@ -246,7 +275,7 @@ namespace UI
         {
             ConfigurarChart(chartVentas, "Ventas valorizadas", SeriesChartType.Column);
             ConfigurarChart(chartClientes, "Clientes que mas compraron", SeriesChartType.Pie);
-            ConfigurarChart(chartProductosMas, "Productos mas vendidos", SeriesChartType.Bar);
+            ConfigurarChart(chartProductosMas, "Platos mas consumidos", SeriesChartType.Bar);
             ConfigurarChart(chartProveedores, "Compras por proveedor", SeriesChartType.Column);
             ConfigurarChart(chartCategorias, "Distribución de ventas por categoría", SeriesChartType.Pie);
             ConfigurarChart(chartClientesHorario, "Clientes por horario", SeriesChartType.Column);
@@ -280,9 +309,9 @@ namespace UI
             chart.Titles.Add(titulo);
         }
 
-        private void AjustarLayoutResponsive()
+        private void AjustarLayoutResponsive(bool forzarEnDisenio = false)
         {
-            if (EnModoDisenio || !_dashboardConfigurado || gridFacturacion == null || gridPedidos == null || gridStock == null || gridCompras == null)
+            if ((!forzarEnDisenio && EnModoDisenio) || !_dashboardConfigurado || gridFacturacion == null || gridPedidos == null || gridStock == null || gridCompras == null)
                 return;
 
             const int margen = 20;
@@ -319,18 +348,18 @@ namespace UI
                 6);
 
             var botonesY = filaResumen2Bottom + 14;
-            btnActualizar.Location = new Point(margen, botonesY);
-            btnExportar.Location = new Point(btnActualizar.Right + separacion, botonesY);
+            btnExportar.Location = new Point(margen, botonesY);
 
-            var filtrosY = btnActualizar.Bottom + 16;
+            var filtrosY = btnExportar.Bottom + 16;
             var xFiltro = margen;
             PosicionarParFiltro(lblOrden, comboOrden, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
             PosicionarParFiltro(lblEstado, comboEstado, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
             PosicionarParFiltro(lblMetodo, comboMetodo, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
             PosicionarParFiltro(lblLimite, comboLimite, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
+            PosicionarParFiltro(lblClienteFiltro, comboClienteFiltro, ref xFiltro, ref filtrosY, margen, Width - margen, separacion, 12);
             var filtrosBottom = Math.Max(
                 Math.Max(comboOrden.Bottom, comboEstado.Bottom),
-                Math.Max(comboMetodo.Bottom, comboLimite.Bottom));
+                Math.Max(Math.Max(comboMetodo.Bottom, comboLimite.Bottom), comboClienteFiltro.Bottom));
 
             tabsReportes.Location = new Point(margen, filtrosBottom + 16);
             tabsReportes.Size = new Size(anchoDisponible, Math.Max(320, Height - tabsReportes.Top - 22));
@@ -383,7 +412,7 @@ namespace UI
             if (x > inicioX && x + anchoPar > limiteX)
             {
                 x = inicioX;
-                y = combo.Bottom + separacionVertical;
+                y += combo.Height + separacionVertical;
             }
 
             etiqueta.Location = new Point(x, y + 10);
@@ -423,6 +452,7 @@ namespace UI
             AjustarPaginaUnica(tabRentabilidad, lblRentabilidadTitulo, gridRentabilidad);
             AjustarPaginaDetalle(tabOperacion, lblPedidosTitulo, gridPedidos, lblHorariosTitulo, gridHorarios);
             AjustarPaginaDetalle(tabStock, lblStockTitulo, gridStock, lblComprasTitulo, gridCompras);
+            AjustarPaginaUnica(tabReservas, lblReservasPeriodoTitulo, gridReservasPeriodo);
         }
 
         private static void AjustarPaginaDetalle(
@@ -467,6 +497,7 @@ namespace UI
             ConfigurarGridPagosMetodo();
             ConfigurarGridHorarios();
             ConfigurarGridRentabilidad();
+            ConfigurarGridReservasPeriodo();
             AplicarEstiloGridsReportes();
         }
 
@@ -490,6 +521,7 @@ namespace UI
                 gridPagosMetodo.DataSource = _controlador.ObtenerPagosPorMetodo(filtro);
                 gridHorarios.DataSource = _controlador.ObtenerActividadHoraria(filtro);
                 gridRentabilidad.DataSource = _controlador.ObtenerRentabilidadProductos(filtro);
+                gridReservasPeriodo.DataSource = _controlador.ObtenerReservasPorPeriodo(filtro);
                 AjustarLayoutResponsive();
             }
             catch (Exception ex)
@@ -603,7 +635,7 @@ namespace UI
         private void ConfigurarGridProductos()
         {
             PrepararGrid(gridProductos);
-            gridProductos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Producto", DataPropertyName = "Columna1", Width = 220 });
+            gridProductos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Plato", DataPropertyName = "Columna1", Width = 220 });
             gridProductos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidades", DataPropertyName = "Columna2", Width = 90 });
             gridProductos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ingresos", DataPropertyName = "Columna3", Width = 110 });
             gridProductos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio promedio", DataPropertyName = "Columna4", Width = 120 });
@@ -658,6 +690,18 @@ namespace UI
             gridRentabilidad.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Columna8", Width = 130 });
         }
 
+        private void ConfigurarGridReservasPeriodo()
+        {
+            PrepararGrid(gridReservasPeriodo);
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Periodo", DataPropertyName = "Columna1", Width = 110 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Reservas", DataPropertyName = "Columna2", Width = 90 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Confirmadas", DataPropertyName = "Columna3", Width = 100 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pendientes", DataPropertyName = "Columna4", Width = 100 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Canceladas", DataPropertyName = "Columna5", Width = 100 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Clientes", DataPropertyName = "Columna6", Width = 90 });
+            gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Prom. personas", DataPropertyName = "Columna7", Width = 120 });
+        }
+
         private void AplicarEstiloGridsReportes()
         {
             foreach (var grid in ObtenerGridsReportes())
@@ -675,6 +719,7 @@ namespace UI
             yield return gridHorarios;
             yield return gridStock;
             yield return gridCompras;
+            yield return gridReservasPeriodo;
         }
 
         private static void PrepararGrid(DataGridView grid)
@@ -704,6 +749,7 @@ namespace UI
             {
                 Desde = dtpDesde.Value.Date,
                 Hasta = dtpHasta.Value.Date,
+                ClienteId = (comboClienteFiltro.SelectedItem as ClienteFiltroReporteOpcion)?.Id ?? 0,
                 EstadoFactura = comboEstado.SelectedItem?.ToString() ?? "Todos",
                 MetodoPago = comboMetodo.SelectedItem?.ToString() ?? "Todos",
                 Orden = orden,
@@ -747,11 +793,6 @@ namespace UI
             CargarReportes();
         }
 
-        private void BtnActualizar_Click(object sender, EventArgs e)
-        {
-            CargarReportes();
-        }
-
         private void BtnAplicarFiltro_Click(object sender, EventArgs e)
         {
             CargarReportes();
@@ -770,6 +811,21 @@ namespace UI
                 _controlador.ExportarCsv(dialog.FileName, ObtenerFiltroSeleccionado());
                 MsgInfo("Exportación completa", "Reporte exportado correctamente.");
             }
+        }
+
+        /// <summary>
+        /// Clase interna para representar una opción de cliente en el filtro de reportes.
+        /// </summary>
+        private class ClienteFiltroReporteOpcion
+        {
+            public ClienteFiltroReporteOpcion(int id, string nombre)
+            {
+                Id = id;
+                Nombre = nombre;
+            }
+
+            public int Id { get; }
+            public string Nombre { get; }
         }
     }
 }

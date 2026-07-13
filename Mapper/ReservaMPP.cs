@@ -6,32 +6,32 @@ namespace Mapper
 {
     public class ReservaMPP
     {
-        private readonly XmlRepository<ReservaBE> _repository;
+        private readonly XmlManager<ReservaBE> _repository;
 
         public ReservaMPP()
         {
-            _repository = new XmlRepository<ReservaBE>();
+            _repository = new XmlManager<ReservaBE>();
         }
 
         public void Crear(ReservaBE reserva)
         {
-            _repository.Add(reserva);
+            _repository.Alta(reserva);
         }
         public void Actualizar(ReservaBE reserva)
         {
-            _repository.Update(reserva);
+            _repository.Modificacion(reserva);
         }
         public void Eliminar(int id)
         {
-            _repository.Delete(id);
+            _repository.Baja(id);
         }
         public ReservaBE ObtenerPorId(int id)
         {
-            return _repository.GetById(id);
+            return _repository.ObtenerPorId(id);
         }
         public List<ReservaBE> ObtenerTodos()
         {
-            return _repository.GetAll();
+            return _repository.ObtenerTodos();
         }
     }
 }

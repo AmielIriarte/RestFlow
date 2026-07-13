@@ -21,7 +21,6 @@ namespace UI
             this.lblPedidos = new MaterialSkin.Controls.MaterialLabel();
             this.lblStock = new MaterialSkin.Controls.MaterialLabel();
             this.lblCompras = new MaterialSkin.Controls.MaterialLabel();
-            this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
             this.btnExportar = new MaterialSkin.Controls.MaterialButton();
             this.gridFacturacion = new System.Windows.Forms.DataGridView();
             this.gridPedidos = new System.Windows.Forms.DataGridView();
@@ -41,10 +40,11 @@ namespace UI
             // 
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Depth = 0;
+            this.lblTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblTitulo.Location = new System.Drawing.Point(20, 22);
             this.lblTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(190, 19);
+            this.lblTitulo.Size = new System.Drawing.Size(186, 19);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Tag = "Titulo";
             this.lblTitulo.Text = "Dashboard de indicadores";
@@ -53,10 +53,11 @@ namespace UI
             // 
             this.lblFacturado.AutoSize = true;
             this.lblFacturado.Depth = 0;
+            this.lblFacturado.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblFacturado.Location = new System.Drawing.Point(20, 64);
             this.lblFacturado.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblFacturado.Name = "lblFacturado";
-            this.lblFacturado.Size = new System.Drawing.Size(112, 19);
+            this.lblFacturado.Size = new System.Drawing.Size(99, 19);
             this.lblFacturado.TabIndex = 1;
             this.lblFacturado.Text = "Facturado: $0";
             // 
@@ -64,10 +65,11 @@ namespace UI
             // 
             this.lblCobrado.AutoSize = true;
             this.lblCobrado.Depth = 0;
+            this.lblCobrado.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCobrado.Location = new System.Drawing.Point(260, 64);
             this.lblCobrado.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCobrado.Name = "lblCobrado";
-            this.lblCobrado.Size = new System.Drawing.Size(95, 19);
+            this.lblCobrado.Size = new System.Drawing.Size(87, 19);
             this.lblCobrado.TabIndex = 2;
             this.lblCobrado.Text = "Cobrado: $0";
             // 
@@ -75,10 +77,11 @@ namespace UI
             // 
             this.lblPendiente.AutoSize = true;
             this.lblPendiente.Depth = 0;
+            this.lblPendiente.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPendiente.Location = new System.Drawing.Point(500, 64);
             this.lblPendiente.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPendiente.Name = "lblPendiente";
-            this.lblPendiente.Size = new System.Drawing.Size(112, 19);
+            this.lblPendiente.Size = new System.Drawing.Size(97, 19);
             this.lblPendiente.TabIndex = 3;
             this.lblPendiente.Text = "Pendiente: $0";
             // 
@@ -86,10 +89,11 @@ namespace UI
             // 
             this.lblFacturas.AutoSize = true;
             this.lblFacturas.Depth = 0;
+            this.lblFacturas.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblFacturas.Location = new System.Drawing.Point(20, 96);
             this.lblFacturas.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblFacturas.Name = "lblFacturas";
-            this.lblFacturas.Size = new System.Drawing.Size(76, 19);
+            this.lblFacturas.Size = new System.Drawing.Size(80, 19);
             this.lblFacturas.TabIndex = 4;
             this.lblFacturas.Text = "Facturas: 0";
             // 
@@ -97,10 +101,11 @@ namespace UI
             // 
             this.lblPedidos.AutoSize = true;
             this.lblPedidos.Depth = 0;
+            this.lblPedidos.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPedidos.Location = new System.Drawing.Point(360, 96);
             this.lblPedidos.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPedidos.Name = "lblPedidos";
-            this.lblPedidos.Size = new System.Drawing.Size(194, 19);
+            this.lblPedidos.Size = new System.Drawing.Size(212, 19);
             this.lblPedidos.TabIndex = 5;
             this.lblPedidos.Text = "Pedidos activos/completados";
             // 
@@ -108,10 +113,11 @@ namespace UI
             // 
             this.lblStock.AutoSize = true;
             this.lblStock.Depth = 0;
+            this.lblStock.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblStock.Location = new System.Drawing.Point(720, 96);
             this.lblStock.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblStock.Name = "lblStock";
-            this.lblStock.Size = new System.Drawing.Size(92, 19);
+            this.lblStock.Size = new System.Drawing.Size(93, 19);
             this.lblStock.TabIndex = 6;
             this.lblStock.Text = "Stock bajo: 0";
             // 
@@ -119,32 +125,13 @@ namespace UI
             // 
             this.lblCompras.AutoSize = true;
             this.lblCompras.Depth = 0;
+            this.lblCompras.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblCompras.Location = new System.Drawing.Point(900, 96);
             this.lblCompras.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCompras.Name = "lblCompras";
-            this.lblCompras.Size = new System.Drawing.Size(211, 19);
+            this.lblCompras.Size = new System.Drawing.Size(290, 19);
             this.lblCompras.TabIndex = 7;
             this.lblCompras.Text = "Órdenes de compra pendientes/recibidas";
-            // 
-            // btnActualizar
-            // 
-            this.btnActualizar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnActualizar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnActualizar.Depth = 0;
-            this.btnActualizar.HighEmphasis = true;
-            this.btnActualizar.Icon = null;
-            this.btnActualizar.Location = new System.Drawing.Point(20, 118);
-            this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnActualizar.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnActualizar.Size = new System.Drawing.Size(104, 36);
-            this.btnActualizar.TabIndex = 8;
-            this.btnActualizar.Text = "Actualizar";
-            this.btnActualizar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnActualizar.UseAccentColor = false;
-            this.btnActualizar.UseVisualStyleBackColor = true;
-            this.btnActualizar.Click += new System.EventHandler(this.BtnActualizar_Click);
             // 
             // btnExportar
             // 
@@ -153,12 +140,12 @@ namespace UI
             this.btnExportar.Depth = 0;
             this.btnExportar.HighEmphasis = true;
             this.btnExportar.Icon = null;
-            this.btnExportar.Location = new System.Drawing.Point(144, 118);
+            this.btnExportar.Location = new System.Drawing.Point(20, 121);
             this.btnExportar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnExportar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnExportar.Name = "btnExportar";
             this.btnExportar.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnExportar.Size = new System.Drawing.Size(91, 36);
+            this.btnExportar.Size = new System.Drawing.Size(95, 36);
             this.btnExportar.TabIndex = 17;
             this.btnExportar.Text = "Exportar";
             this.btnExportar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -210,10 +197,11 @@ namespace UI
             // 
             this.lblFacturacionTitulo.AutoSize = true;
             this.lblFacturacionTitulo.Depth = 0;
+            this.lblFacturacionTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblFacturacionTitulo.Location = new System.Drawing.Point(20, 172);
             this.lblFacturacionTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblFacturacionTitulo.Name = "lblFacturacionTitulo";
-            this.lblFacturacionTitulo.Size = new System.Drawing.Size(88, 19);
+            this.lblFacturacionTitulo.Size = new System.Drawing.Size(85, 19);
             this.lblFacturacionTitulo.TabIndex = 13;
             this.lblFacturacionTitulo.Text = "Facturación";
             // 
@@ -221,10 +209,11 @@ namespace UI
             // 
             this.lblPedidosTitulo.AutoSize = true;
             this.lblPedidosTitulo.Depth = 0;
+            this.lblPedidosTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblPedidosTitulo.Location = new System.Drawing.Point(760, 172);
             this.lblPedidosTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPedidosTitulo.Name = "lblPedidosTitulo";
-            this.lblPedidosTitulo.Size = new System.Drawing.Size(116, 19);
+            this.lblPedidosTitulo.Size = new System.Drawing.Size(113, 19);
             this.lblPedidosTitulo.TabIndex = 14;
             this.lblPedidosTitulo.Text = "Pedidos/estado";
             // 
@@ -232,10 +221,11 @@ namespace UI
             // 
             this.lblStockTitulo.AutoSize = true;
             this.lblStockTitulo.Depth = 0;
+            this.lblStockTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblStockTitulo.Location = new System.Drawing.Point(20, 436);
             this.lblStockTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblStockTitulo.Name = "lblStockTitulo";
-            this.lblStockTitulo.Size = new System.Drawing.Size(75, 19);
+            this.lblStockTitulo.Size = new System.Drawing.Size(76, 19);
             this.lblStockTitulo.TabIndex = 15;
             this.lblStockTitulo.Text = "Stock bajo";
             // 
@@ -243,10 +233,11 @@ namespace UI
             // 
             this.lblComprasTitulo.AutoSize = true;
             this.lblComprasTitulo.Depth = 0;
+            this.lblComprasTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.lblComprasTitulo.Location = new System.Drawing.Point(580, 436);
             this.lblComprasTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblComprasTitulo.Name = "lblComprasTitulo";
-            this.lblComprasTitulo.Size = new System.Drawing.Size(147, 19);
+            this.lblComprasTitulo.Size = new System.Drawing.Size(79, 19);
             this.lblComprasTitulo.TabIndex = 16;
             this.lblComprasTitulo.Text = "Reposición";
             // 
@@ -263,7 +254,6 @@ namespace UI
             this.Controls.Add(this.gridPedidos);
             this.Controls.Add(this.gridFacturacion);
             this.Controls.Add(this.btnExportar);
-            this.Controls.Add(this.btnActualizar);
             this.Controls.Add(this.lblCompras);
             this.Controls.Add(this.lblStock);
             this.Controls.Add(this.lblPedidos);
@@ -273,13 +263,14 @@ namespace UI
             this.Controls.Add(this.lblFacturado);
             this.Controls.Add(this.lblTitulo);
             this.Name = "UserControlReportes";
-            this.Size = new System.Drawing.Size(1400, 802);
+            this.Size = new System.Drawing.Size(1691, 802);
             ((System.ComponentModel.ISupportInitialize)(this.gridFacturacion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridPedidos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridCompras)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         private MaterialSkin.Controls.MaterialLabel lblTitulo;
@@ -290,7 +281,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblPedidos;
         private MaterialSkin.Controls.MaterialLabel lblStock;
         private MaterialSkin.Controls.MaterialLabel lblCompras;
-        private MaterialSkin.Controls.MaterialButton btnActualizar;
         private MaterialSkin.Controls.MaterialButton btnExportar;
         private System.Windows.Forms.DataGridView gridFacturacion;
         private System.Windows.Forms.DataGridView gridPedidos;

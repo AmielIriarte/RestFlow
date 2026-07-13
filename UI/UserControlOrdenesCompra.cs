@@ -13,6 +13,8 @@ namespace UI
         public UserControlOrdenesCompra()
         {
             InitializeComponent();
+            ConfigurarGrids();
+            AjustarLayoutResponsive(true);
         }
 
         private readonly CtrlOrdenesCompra _controlador;
@@ -25,13 +27,9 @@ namespace UI
         private OrdenCompraBE _ordenSeleccionada;
         private DetalleRecepcionVista _detalleRecepcionSeleccionado;
 
-        public UserControlOrdenesCompra(UsuarioBE usuario)
+        public UserControlOrdenesCompra(UsuarioBE usuario) : this()
         {
             _controlador = new CtrlOrdenesCompra(usuario);
-
-            InitializeComponent();
-            AjustarLayoutResponsive();
-            ConfigurarGrids();
             CargarCombos();
             CargarOrdenes();
             RefrescarDetalleNuevo();
@@ -50,15 +48,14 @@ namespace UI
             AjustarLayoutResponsive();
         }
 
-        private void AjustarLayoutResponsive()
+        private void AjustarLayoutResponsive(bool forzarEnDisenio = false)
         {
-            if (EnModoDisenio || gridDetalle == null || gridOrdenes == null || gridDetalleOrden == null)
+            if ((!forzarEnDisenio && EnModoDisenio) || gridDetalle == null || gridOrdenes == null || gridDetalleOrden == null)
                 return;
 
             SuspendLayout();
 
             var anchoDisponible = Math.Max(960, Width);
-            gridDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             gridDetalle.Width = Math.Max(710, anchoDisponible - gridDetalle.Left - 20);
             gridDetalle.Height = 180;
 
