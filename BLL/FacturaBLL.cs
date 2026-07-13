@@ -99,16 +99,6 @@ namespace BLL
             SimplePdfDocument.Save(ruta, $"Factura {factura.Numero}", ConstruirLineasFactura(factura), "Courier");
         }
 
-        public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta, int usuarioId)
-        {
-            var factura = _facturaMPP.ObtenerPorId(facturaId);
-            var pago = factura?.Pagos?.FirstOrDefault(p => p.Id == pagoId);
-            if (factura == null || pago == null)
-                throw new InvalidOperationException("Pago o factura no encontrados.");
-
-            SimplePdfDocument.Save(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasReciboUniforme(factura, pago), "Courier");
-        }
-
         public List<PedidoBE> ObtenerPedidosFacturables()
         {
             var pedidosFacturados = new HashSet<int>(_facturaMPP.ObtenerTodos()
@@ -221,37 +211,6 @@ namespace BLL
             _facturaMPP.Actualizar(factura);
 
             return pago;
-        }
-
-        public void MarcarPagada(int facturaId, int usuarioId)
-        {
-            var factura = _facturaMPP.ObtenerPorId(facturaId);
-            if (factura == null)
-                throw new InvalidOperationException("Factura no encontrada.");
-
-            if (CalcularSaldoPendiente(factura) > 0)
-                throw new InvalidOperationException("La factura todavia tiene saldo pendiente.");
-
-            factura.Estado = FacturaBE.EstadoPagada;
-            _facturaMPP.Actualizar(factura);
-        }
-
-        public void CancelarFactura(int facturaId, int usuarioId)
-        {
-            var factura = _facturaMPP.ObtenerPorId(facturaId);
-            if (factura == null)
-                throw new InvalidOperationException("Factura no encontrada.");
-
-            factura.Estado = FacturaBE.EstadoCancelada;
-            _facturaMPP.Actualizar(factura);
-            _clienteBLL.SincronizarHistorial(factura.Cliente?.Id ?? 0);
-        }
-
-        public decimal CalcularTotalPendiente()
-        {
-            return _facturaMPP.ObtenerTodos()
-                .Where(f => !EsCancelada(f))
-                .Sum(f => CalcularSaldoPendiente(f));
         }
 
         public string ObtenerEstadoPago(FacturaBE factura)
@@ -434,28 +393,6 @@ namespace BLL
             });
 
             return lineas;
-        }
-
-        private List<string> ConstruirLineasRecibo(FacturaBE factura, PagoBE pago)
-        {
-            return new List<string>
-            {
-                "RESTFLOW",
-                "RECIBO DE PAGO",
-                SeparadorLineasPdf(),
-                $"Factura: {factura.Numero}",
-                $"Recibo: {factura.Numero}-{pago.Id:000}",
-                $"Fecha: {pago.Fecha:dd/MM/yyyy HH:mm}",
-                $"Cliente: {factura.Cliente?.Nombre ?? "Consumidor final"}",
-                $"Método: {pago.MetodoPago?.Nombre ?? "No informado"}",
-                SeparadorLineasPdf(),
-                $"Monto recibido: {FormatearImporte(pago.MontoRecibido > 0 ? pago.MontoRecibido : pago.Monto)}",
-                $"Monto aplicado: {FormatearImporte(pago.Monto)}",
-                $"Cambio: {FormatearImporte(pago.Cambio)}",
-                $"Saldo pendiente: {FormatearImporte(CalcularSaldoPendiente(factura))}",
-                SeparadorLineasPdf(),
-                "Pago registrado correctamente."
-            };
         }
 
         private List<string> ConstruirLineasReciboUniforme(FacturaBE factura, PagoBE pago)

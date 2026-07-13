@@ -161,6 +161,9 @@ namespace UI
             if (control.Parent == null)
                 return;
 
+            if (TieneTag(control, "SkipResponsive"))
+                return;
+
             var anchoObjetivo = ObtenerAnchoConMargenSimetrico(control);
             var margenDerecho = control.Parent.ClientSize.Width - control.Right;
             var margenInferior = control.Parent.ClientSize.Height - control.Bottom;
@@ -355,14 +358,17 @@ namespace UI
         private static void ConfigurarLabel(MaterialLabel label)
         {
             label.Font = ObtenerFuente(label);
-            label.AutoSize = true;
+
+            if (!TieneTag(label, "PreserveLayout"))
+                label.AutoSize = true;
 
             if (TieneTag(label, "WelcomeName"))
                 label.ForeColor = RestFlowTheme.AccentTextColor;
             else if (TieneTag(label, "WelcomeText"))
                 label.ForeColor = RestFlowTheme.MutedTextColor;
 
-            AjustarLabelParaLectura(label);
+            if (!TieneTag(label, "PreserveLayout"))
+                AjustarLabelParaLectura(label);
         }
 
         private static void ConfigurarTreeView(TreeView treeView)
@@ -634,6 +640,9 @@ namespace UI
         private static void AjustarLabelParaLectura(MaterialLabel label)
         {
             if (label.Parent == null)
+                return;
+
+            if (TieneTag(label, "PreserveLayout"))
                 return;
 
             var anchoDisponible = Math.Max(80, label.Parent.ClientSize.Width - label.Left - 12);

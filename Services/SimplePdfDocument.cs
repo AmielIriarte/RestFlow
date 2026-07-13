@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
 
 namespace Services
 {
     public static class SimplePdfDocument
     {
-        private const int LinesPerPage = 42;
-
         public static void Save(string path, string title, IEnumerable<string> lines, string baseFont = "Helvetica")
         {
             if (string.IsNullOrWhiteSpace(path))
@@ -19,6 +18,7 @@ namespace Services
             if (!string.IsNullOrWhiteSpace(directory))
                 Directory.CreateDirectory(directory);
 
+            var normalizedTitle = NormalizeLine(title).Trim();
             var normalizedLines = (lines ?? Enumerable.Empty<string>())
                 .Select(NormalizeLine)
                 .ToList();
@@ -26,91 +26,52 @@ namespace Services
             if (normalizedLines.Count == 0)
                 normalizedLines.Add(string.Empty);
 
-            var pages = normalizedLines
-                .Select((line, index) => new { line, index })
-                .GroupBy(x => x.index / LinesPerPage)
-                .Select(g => g.Select(x => x.line).ToList())
-                .ToList();
-
-            WritePdf(path, NormalizeLine(title), pages, string.IsNullOrWhiteSpace(baseFont) ? "Helvetica" : baseFont.Trim());
-        }
-
-        private static void WritePdf(string path, string title, List<List<string>> pages, string baseFont)
-        {
-            var objects = new List<string>();
-            var kids = string.Join(" ", Enumerable.Range(0, pages.Count).Select(i => $"{4 + i * 2} 0 R"));
-
-            objects.Add("<< /Type /Catalog /Pages 2 0 R >>");
-            objects.Add($"<< /Type /Pages /Kids [{kids}] /Count {pages.Count} >>");
-            objects.Add($"<< /Type /Font /Subtype /Type1 /BaseFont /{baseFont} /Encoding /WinAnsiEncoding >>");
-
-            for (var i = 0; i < pages.Count; i++)
-            {
-                var pageObjectNumber = 4 + i * 2;
-                var contentObjectNumber = pageObjectNumber + 1;
-                var content = BuildContent(i == 0 ? title : $"{title} (cont.)", pages[i]);
-                var contentLength = Encoding.GetEncoding(1252).GetByteCount(content);
-
-                objects.Add($"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {contentObjectNumber} 0 R >>");
-                objects.Add($"<< /Length {contentLength} >>\nstream\n{content}\nendstream");
-            }
-
-            WriteObjects(path, objects);
-        }
-
-        private static string BuildContent(string title, List<string> lines)
-        {
-            var builder = new StringBuilder();
-            builder.AppendLine("BT");
-            builder.AppendLine("/F1 16 Tf");
-            builder.AppendLine("50 800 Td");
-            builder.AppendLine($"({Escape(title)}) Tj");
-            builder.AppendLine("/F1 10 Tf");
-            builder.AppendLine("0 -24 Td");
-
-            foreach (var line in lines)
-            {
-                builder.AppendLine($"({Escape(line)}) Tj");
-                builder.AppendLine("0 -14 Td");
-            }
-
-            builder.AppendLine("ET");
-            return builder.ToString();
-        }
-
-        private static void WriteObjects(string path, List<string> objects)
-        {
-            var encoding = Encoding.GetEncoding(1252);
-            var offsets = new List<int> { 0 };
-
             using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write))
-            using (var writer = new StreamWriter(stream, encoding))
+            using (var document = new Document(PageSize.A4, 40f, 40f, 48f, 40f))
             {
-                writer.NewLine = "\n";
-                writer.Write("%PDF-1.4\n");
+                PdfWriter.GetInstance(document, stream);
+                document.AddTitle(normalizedTitle);
+                document.Open();
 
-                for (var i = 0; i < objects.Count; i++)
+                var titleFont = CreateFont(baseFont, 15f, Font.BOLD);
+                var contentFont = CreateFont(baseFont, 9.5f, Font.NORMAL);
+
+                document.Add(new Paragraph(string.IsNullOrWhiteSpace(normalizedTitle) ? "Documento" : normalizedTitle, titleFont)
                 {
-                    writer.Flush();
-                    offsets.Add((int)stream.Position);
-                    writer.Write($"{i + 1} 0 obj\n");
-                    writer.Write(objects[i]);
-                    writer.Write("\nendobj\n");
+                    SpacingAfter = 14f
+                });
+
+                foreach (var line in normalizedLines)
+                {
+                    document.Add(new Paragraph(string.IsNullOrEmpty(line) ? " " : line, contentFont)
+                    {
+                        Leading = 12f,
+                        SpacingAfter = 0f
+                    });
                 }
 
-                writer.Flush();
-                var xrefPosition = stream.Position;
-                writer.Write($"xref\n0 {objects.Count + 1}\n");
-                writer.Write("0000000000 65535 f \n");
+                document.Close();
+            }
+        }
 
-                foreach (var offset in offsets.Skip(1))
-                    writer.Write($"{offset:0000000000} 00000 n \n");
+        private static Font CreateFont(string baseFont, float size, int style)
+        {
+            return new Font(MapFontFamily(baseFont), size, style, BaseColor.BLACK);
+        }
 
-                writer.Write("trailer\n");
-                writer.Write($"<< /Size {objects.Count + 1} /Root 1 0 R >>\n");
-                writer.Write("startxref\n");
-                writer.Write($"{xrefPosition}\n");
-                writer.Write("%%EOF");
+        private static Font.FontFamily MapFontFamily(string baseFont)
+        {
+            switch ((baseFont ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                case "courier":
+                case "courier new":
+                    return Font.FontFamily.COURIER;
+                case "times":
+                case "times new roman":
+                case "times-roman":
+                    return Font.FontFamily.TIMES_ROMAN;
+                default:
+                    return Font.FontFamily.HELVETICA;
             }
         }
 
@@ -119,15 +80,7 @@ namespace Services
             return (value ?? string.Empty)
                 .Replace("\r", " ")
                 .Replace("\n", " ")
-                .Trim();
-        }
-
-        private static string Escape(string value)
-        {
-            return NormalizeLine(value)
-                .Replace("\\", "\\\\")
-                .Replace("(", "\\(")
-                .Replace(")", "\\)");
+                .TrimEnd();
         }
     }
 }
