@@ -8,7 +8,7 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.DataGridView dgvBackups;
-        private System.Windows.Forms.TextBox textBoxDescripcion;
+        private MaterialSkin.Controls.MaterialTextBox2 textBoxDescripcion;
         private MaterialSkin.Controls.MaterialButton btnCrearBackup;
         private MaterialSkin.Controls.MaterialButton btnRestaurar;
         private MaterialSkin.Controls.MaterialButton btnEliminar;
@@ -37,7 +37,7 @@ namespace UI
         private void InitializeComponent()
         {
             this.dgvBackups = new System.Windows.Forms.DataGridView();
-            this.textBoxDescripcion = new System.Windows.Forms.TextBox();
+            this.textBoxDescripcion = new MaterialSkin.Controls.MaterialTextBox2();
             this.btnCrearBackup = new MaterialSkin.Controls.MaterialButton();
             this.btnRestaurar = new MaterialSkin.Controls.MaterialButton();
             this.btnEliminar = new MaterialSkin.Controls.MaterialButton();
@@ -75,13 +75,31 @@ namespace UI
             // 
             // textBoxDescripcion
             // 
-            this.textBoxDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.textBoxDescripcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.textBoxDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.textBoxDescripcion.AnimateReadOnly = false;
+            this.textBoxDescripcion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBoxDescripcion.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.textBoxDescripcion.Depth = 0;
+            this.textBoxDescripcion.HideSelection = true;
+            this.textBoxDescripcion.Hint = "";
+            this.textBoxDescripcion.LeadingIcon = null;
             this.textBoxDescripcion.Location = new System.Drawing.Point(11, 42);
+            this.textBoxDescripcion.MaxLength = 32767;
+            this.textBoxDescripcion.MouseState = MaterialSkin.MouseState.OUT;
             this.textBoxDescripcion.Name = "textBoxDescripcion";
-            this.textBoxDescripcion.Size = new System.Drawing.Size(329, 24);
+            this.textBoxDescripcion.PasswordChar = '\0';
+            this.textBoxDescripcion.PrefixSuffixText = null;
+            this.textBoxDescripcion.ReadOnly = false;
+            this.textBoxDescripcion.SelectedText = "";
+            this.textBoxDescripcion.SelectionLength = 0;
+            this.textBoxDescripcion.SelectionStart = 0;
+            this.textBoxDescripcion.ShortcutsEnabled = true;
+            this.textBoxDescripcion.Size = new System.Drawing.Size(329, 48);
             this.textBoxDescripcion.TabIndex = 1;
+            this.textBoxDescripcion.TabStop = true;
+            this.textBoxDescripcion.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.textBoxDescripcion.TrailingIcon = null;
+            this.textBoxDescripcion.UseSystemPasswordChar = false;
             // 
             // btnCrearBackup
             // 

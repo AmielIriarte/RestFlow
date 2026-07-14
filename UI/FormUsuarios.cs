@@ -36,7 +36,6 @@ namespace UI
             ConfigurarGrid();
             ConfigurarCampoClave();
             CargarUsuarios();
-            AjustarLayout();
         }
 
         private void ConfigurarGrid()
@@ -187,46 +186,6 @@ namespace UI
             dgvUsuarios.CurrentCell = null;
         }
 
-        private void AjustarLayout()
-        {
-            const int margen = 18;
-            const int separacion = 12;
-
-            if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
-                return;
-
-            groupBoxListado.SetBounds(
-                margen,
-                74,
-                Math.Max(360, (ClientSize.Width / 2) - (margen * 2)),
-                ClientSize.Height - 100);
-
-            groupBoxDatos.SetBounds(
-                groupBoxListado.Right + separacion,
-                groupBoxListado.Top,
-                ClientSize.Width - groupBoxListado.Right - margen - separacion,
-                groupBoxListado.Height);
-
-            dgvUsuarios.SetBounds(
-                10,
-                24,
-                groupBoxListado.ClientSize.Width - 20,
-                groupBoxListado.ClientSize.Height - 34);
-
-            var anchoCampo = Math.Max(180, groupBoxDatos.ClientSize.Width - 130);
-            txtId.Width = 80;
-            txtNombre.Width = anchoCampo;
-            txtClave.Width = anchoCampo;
-            txtTelefono.Width = anchoCampo;
-
-            var botonAncho = Math.Max(110, (groupBoxDatos.ClientSize.Width - 44) / 2);
-            btnAgregar.SetBounds(12, 182, botonAncho, 36);
-            btnModificar.SetBounds(btnAgregar.Right + 10, 182, botonAncho, 36);
-            btnDesactivar.SetBounds(12, 228, botonAncho, 36);
-            btnLimpiar.SetBounds(btnDesactivar.Right + 10, 228, botonAncho, 36);
-            btnCerrar.SetBounds(groupBoxDatos.ClientSize.Width - 122, groupBoxDatos.ClientSize.Height - 48, 110, 36);
-        }
-
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             try
@@ -352,13 +311,6 @@ namespace UI
         {
             base.OnLoad(e);
             RestFlowUserControl.AplicarEstilosFormulario(this);
-            AjustarLayout();
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            AjustarLayout();
         }
     }
 }

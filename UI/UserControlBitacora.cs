@@ -17,7 +17,6 @@ namespace UI
         public UserControlBitacora()
         {
             InitializeComponent();
-            AjustarLayoutResponsive();
         }
 
         public UserControlBitacora(UsuarioBE usuario) : this()
@@ -28,7 +27,6 @@ namespace UI
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            AjustarLayoutResponsive();
 
             if (EnModoDisenio || _cargaInicialRealizada)
                 return;
@@ -38,24 +36,6 @@ namespace UI
             CargarFiltros();
             CargarBitacora();
             _cargaInicialRealizada = true;
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            AjustarLayoutResponsive();
-        }
-
-        private void AjustarLayoutResponsive()
-        {
-            if (EnModoDisenio || gridBitacora == null)
-                return;
-
-            btnFiltrar.Location = new System.Drawing.Point(20, 105);
-            btnLimpiar.Location = new System.Drawing.Point(116, 105);
-            btnExportar.Location = new System.Drawing.Point(219, 105);
-            lblTotal.Location = new System.Drawing.Point(330, 114);
-            gridBitacora.SetBounds(20, 155, Math.Max(500, Width - 40), Math.Max(240, Height - 175));
         }
 
         private void ConfigurarGrid()

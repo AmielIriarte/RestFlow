@@ -17,7 +17,7 @@ namespace UI
             this.lblAccion = new MaterialSkin.Controls.MaterialLabel();
             this.comboAccion = new MaterialSkin.Controls.MaterialComboBox();
             this.lblUsuario = new MaterialSkin.Controls.MaterialLabel();
-            this.txtUsuarioId = new System.Windows.Forms.TextBox();
+            this.txtUsuarioId = new MaterialSkin.Controls.MaterialTextBox2();
             this.lblDesde = new MaterialSkin.Controls.MaterialLabel();
             this.dtpDesde = new System.Windows.Forms.DateTimePicker();
             this.lblHasta = new MaterialSkin.Controls.MaterialLabel();
@@ -89,10 +89,29 @@ namespace UI
             // 
             // txtUsuarioId
             // 
-            this.txtUsuarioId.Location = new System.Drawing.Point(352, 68);
+            this.txtUsuarioId.AnimateReadOnly = false;
+            this.txtUsuarioId.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.txtUsuarioId.Depth = 0;
+            this.txtUsuarioId.HideSelection = true;
+            this.txtUsuarioId.Hint = "";
+            this.txtUsuarioId.LeadingIcon = null;
+            this.txtUsuarioId.Location = new System.Drawing.Point(352, 53);
+            this.txtUsuarioId.MaxLength = 32767;
+            this.txtUsuarioId.MouseState = MaterialSkin.MouseState.OUT;
             this.txtUsuarioId.Name = "txtUsuarioId";
-            this.txtUsuarioId.Size = new System.Drawing.Size(110, 22);
+            this.txtUsuarioId.PasswordChar = '\0';
+            this.txtUsuarioId.PrefixSuffixText = null;
+            this.txtUsuarioId.ReadOnly = false;
+            this.txtUsuarioId.SelectedText = "";
+            this.txtUsuarioId.SelectionLength = 0;
+            this.txtUsuarioId.SelectionStart = 0;
+            this.txtUsuarioId.ShortcutsEnabled = true;
+            this.txtUsuarioId.Size = new System.Drawing.Size(110, 48);
             this.txtUsuarioId.TabIndex = 4;
+            this.txtUsuarioId.TabStop = true;
+            this.txtUsuarioId.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtUsuarioId.TrailingIcon = null;
+            this.txtUsuarioId.UseSystemPasswordChar = false;
             // 
             // lblDesde
             // 
@@ -245,7 +264,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblAccion;
         private MaterialSkin.Controls.MaterialComboBox comboAccion;
         private MaterialSkin.Controls.MaterialLabel lblUsuario;
-        private System.Windows.Forms.TextBox txtUsuarioId;
+        private MaterialSkin.Controls.MaterialTextBox2 txtUsuarioId;
         private MaterialSkin.Controls.MaterialLabel lblDesde;
         private System.Windows.Forms.DateTimePicker dtpDesde;
         private MaterialSkin.Controls.MaterialLabel lblHasta;

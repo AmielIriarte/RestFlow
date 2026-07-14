@@ -19,6 +19,7 @@ namespace UI
         public UserControlReportes()
         {
             InitializeComponent();
+            ConfigurarScrollDashboard();
             ConfigurarDashboardUi();
             ConfigurarGrids();
             AplicarPresentacionKpis();
@@ -38,6 +39,33 @@ namespace UI
         {
             base.OnLoad(e);
             AplicarPresentacionKpis();
+        }
+
+        private void ConfigurarScrollDashboard()
+        {
+            panelDashboardHost.AutoScroll = true;
+
+            layoutDashboard.AutoSize = true;
+            layoutDashboard.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            layoutDashboard.Dock = DockStyle.Top;
+            layoutDashboard.ColumnStyles.Clear();
+            layoutDashboard.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layoutDashboard.RowStyles.Clear();
+            layoutDashboard.RowStyles.Add(new RowStyle());
+            layoutDashboard.RowStyles.Add(new RowStyle());
+            layoutDashboard.RowStyles.Add(new RowStyle());
+
+            filaKpis1.AutoSize = true;
+            filaKpis1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            filaKpis1.WrapContents = false;
+
+            filaKpis2.AutoSize = true;
+            filaKpis2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            filaKpis2.WrapContents = false;
+
+            layoutGraficos.AutoSize = true;
+            layoutGraficos.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            layoutGraficos.Dock = DockStyle.Top;
         }
 
         private void ConfigurarDashboardUi()

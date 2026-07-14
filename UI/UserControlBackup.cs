@@ -16,7 +16,6 @@ namespace UI
             if (EnModoDisenio)
                 return;
 
-            AjustarLayoutResponsive();
             ConfigurarDataGridView();
             CargarBackups();
         }
@@ -24,25 +23,6 @@ namespace UI
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            AjustarLayoutResponsive();
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            AjustarLayoutResponsive();
-        }
-
-        private void AjustarLayoutResponsive()
-        {
-            if (EnModoDisenio || groupBoxNuevoBackup == null || dgvBackups == null)
-                return;
-
-            groupBoxNuevoBackup.SetBounds(18, 72, 451, 130);
-            groupBoxOpciones.SetBounds(475, 72, Math.Max(520, Width - 493), 130);
-            groupBoxInformacion.SetBounds(18, 219, Math.Max(600, Width - 40), 53);
-            labelInfoSeleccionado.Location = new System.Drawing.Point(18, 280);
-            dgvBackups.SetBounds(18, 305, Math.Max(600, Width - 40), Math.Max(260, Height - 325));
         }
 
         // ==================== CARGA INICIAL ====================

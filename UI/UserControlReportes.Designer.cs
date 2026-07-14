@@ -185,11 +185,11 @@ namespace UI
             // 
             // layoutPrincipal
             // 
+            this.layoutPrincipal.AutoScroll = true;
             this.layoutPrincipal.ColumnCount = 1;
             this.layoutPrincipal.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.layoutPrincipal.Controls.Add(this.layoutEncabezado, 0, 0);
             this.layoutPrincipal.Controls.Add(this.tabsReportes, 0, 2);
-            this.layoutPrincipal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutPrincipal.Location = new System.Drawing.Point(0, 0);
             this.layoutPrincipal.MinimumSize = new System.Drawing.Size(0, 766);
             this.layoutPrincipal.Name = "layoutPrincipal";
@@ -198,15 +198,15 @@ namespace UI
             this.layoutPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutPrincipal.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.layoutPrincipal.Size = new System.Drawing.Size(1519, 1196);
+            this.layoutPrincipal.Size = new System.Drawing.Size(1519, 1189);
             this.layoutPrincipal.TabIndex = 0;
             this.layoutPrincipal.Tag = "SkipResponsive";
             // 
             // layoutEncabezado
             // 
             this.layoutEncabezado.ColumnCount = 2;
-            this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.67208F));
-            this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 85.32793F));
+            this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.33401F));
+            this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 85.66599F));
             this.layoutEncabezado.Controls.Add(this.panelFiltros, 1, 1);
             this.layoutEncabezado.Controls.Add(this.btnExportar, 0, 1);
             this.layoutEncabezado.Controls.Add(this.lblTitulo, 0, 0);
@@ -232,7 +232,7 @@ namespace UI
             this.panelFiltros.Controls.Add(this.panelFiltroMetodo);
             this.panelFiltros.Controls.Add(this.panelFiltroLimite);
             this.panelFiltros.Controls.Add(this.panelFiltroCliente);
-            this.panelFiltros.Location = new System.Drawing.Point(217, 56);
+            this.panelFiltros.Location = new System.Drawing.Point(212, 56);
             this.panelFiltros.Margin = new System.Windows.Forms.Padding(0);
             this.panelFiltros.Name = "panelFiltros";
             this.panelFiltros.Size = new System.Drawing.Size(1256, 44);
@@ -478,7 +478,7 @@ namespace UI
             this.btnExportar.Depth = 0;
             this.btnExportar.HighEmphasis = true;
             this.btnExportar.Icon = null;
-            this.btnExportar.Location = new System.Drawing.Point(54, 52);
+            this.btnExportar.Location = new System.Drawing.Point(51, 52);
             this.btnExportar.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
             this.btnExportar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnExportar.Name = "btnExportar";
@@ -497,7 +497,7 @@ namespace UI
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Depth = 0;
             this.lblTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblTitulo.Location = new System.Drawing.Point(15, 14);
+            this.lblTitulo.Location = new System.Drawing.Point(13, 14);
             this.lblTitulo.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             this.lblTitulo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTitulo.Name = "lblTitulo";
@@ -508,7 +508,6 @@ namespace UI
             // 
             // panelRango
             // 
-            this.panelRango.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panelRango.AutoSize = true;
             this.panelRango.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panelRango.Controls.Add(this.lblRango);
@@ -518,10 +517,11 @@ namespace UI
             this.panelRango.Controls.Add(this.lblHasta);
             this.panelRango.Controls.Add(this.dtpHasta);
             this.panelRango.Controls.Add(this.btnAplicarFiltro);
-            this.panelRango.Location = new System.Drawing.Point(683, 0);
+            this.panelRango.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelRango.Location = new System.Drawing.Point(217, 0);
             this.panelRango.Margin = new System.Windows.Forms.Padding(5, 0, 15, 0);
             this.panelRango.Name = "panelRango";
-            this.panelRango.Size = new System.Drawing.Size(781, 36);
+            this.panelRango.Size = new System.Drawing.Size(781, 40);
             this.panelRango.TabIndex = 1;
             this.panelRango.Tag = "SkipResponsive";
             this.panelRango.WrapContents = false;
@@ -1846,7 +1846,7 @@ namespace UI
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.Controls.Add(this.layoutPrincipal);
             this.Name = "UserControlReportes";
-            this.Size = new System.Drawing.Size(1519, 1196);
+            this.Size = new System.Drawing.Size(1519, 1220);
             this.layoutPrincipal.ResumeLayout(false);
             this.layoutEncabezado.ResumeLayout(false);
             this.layoutEncabezado.PerformLayout();

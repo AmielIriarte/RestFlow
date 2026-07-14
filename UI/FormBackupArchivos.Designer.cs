@@ -38,6 +38,9 @@ namespace UI
             // 
             // dgvArchivos
             // 
+            this.dgvArchivos.Anchor = ((AnchorStyles)((((AnchorStyles.Top | AnchorStyles.Bottom)
+            | AnchorStyles.Left)
+            | AnchorStyles.Right)));
             this.dgvArchivos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvArchivos.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
             this.dgvArchivos.Location = new Point(14, 220);
@@ -48,7 +51,10 @@ namespace UI
             // 
             // labelTotalArchivos
             // 
-            this.labelTotalArchivos.AutoSize = true;
+            this.labelTotalArchivos.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
+            | AnchorStyles.Right)));
+            this.labelTotalArchivos.AutoEllipsis = true;
+            this.labelTotalArchivos.AutoSize = false;
             this.labelTotalArchivos.BackColor = Color.FromArgb(242, 242, 242);
             this.labelTotalArchivos.Depth = 0;
             this.labelTotalArchivos.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -56,13 +62,16 @@ namespace UI
             this.labelTotalArchivos.Location = new Point(14, 78);
             this.labelTotalArchivos.MouseState = MaterialSkin.MouseState.HOVER;
             this.labelTotalArchivos.Name = "labelTotalArchivos";
-            this.labelTotalArchivos.Size = new Size(131, 19);
+            this.labelTotalArchivos.Size = new Size(726, 19);
             this.labelTotalArchivos.TabIndex = 2;
             this.labelTotalArchivos.Text = "Total de archivos: ";
             // 
             // labelTamanioTotal
             // 
-            this.labelTamanioTotal.AutoSize = true;
+            this.labelTamanioTotal.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
+            | AnchorStyles.Right)));
+            this.labelTamanioTotal.AutoEllipsis = true;
+            this.labelTamanioTotal.AutoSize = false;
             this.labelTamanioTotal.BackColor = Color.FromArgb(242, 242, 242);
             this.labelTamanioTotal.Depth = 0;
             this.labelTamanioTotal.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -70,13 +79,16 @@ namespace UI
             this.labelTamanioTotal.Location = new Point(14, 103);
             this.labelTamanioTotal.MouseState = MaterialSkin.MouseState.HOVER;
             this.labelTamanioTotal.Name = "labelTamanioTotal";
-            this.labelTamanioTotal.Size = new Size(98, 19);
+            this.labelTamanioTotal.Size = new Size(726, 19);
             this.labelTamanioTotal.TabIndex = 3;
             this.labelTamanioTotal.Text = "Tamaño total: ";
             // 
             // labelBackupNombre
             // 
-            this.labelBackupNombre.AutoSize = true;
+            this.labelBackupNombre.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
+            | AnchorStyles.Right)));
+            this.labelBackupNombre.AutoEllipsis = true;
+            this.labelBackupNombre.AutoSize = false;
             this.labelBackupNombre.BackColor = Color.FromArgb(242, 242, 242);
             this.labelBackupNombre.Depth = 0;
             this.labelBackupNombre.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -84,13 +96,16 @@ namespace UI
             this.labelBackupNombre.Location = new Point(14, 24);
             this.labelBackupNombre.MouseState = MaterialSkin.MouseState.HOVER;
             this.labelBackupNombre.Name = "labelBackupNombre";
-            this.labelBackupNombre.Size = new Size(62, 19);
+            this.labelBackupNombre.Size = new Size(726, 19);
             this.labelBackupNombre.TabIndex = 0;
             this.labelBackupNombre.Text = "Backup: ";
             // 
             // labelFechaBackup
             // 
-            this.labelFechaBackup.AutoSize = true;
+            this.labelFechaBackup.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
+            | AnchorStyles.Right)));
+            this.labelFechaBackup.AutoEllipsis = true;
+            this.labelFechaBackup.AutoSize = false;
             this.labelFechaBackup.BackColor = Color.FromArgb(242, 242, 242);
             this.labelFechaBackup.Depth = 0;
             this.labelFechaBackup.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -98,12 +113,14 @@ namespace UI
             this.labelFechaBackup.Location = new Point(14, 49);
             this.labelFechaBackup.MouseState = MaterialSkin.MouseState.HOVER;
             this.labelFechaBackup.Name = "labelFechaBackup";
-            this.labelFechaBackup.Size = new Size(52, 19);
+            this.labelFechaBackup.Size = new Size(726, 19);
             this.labelFechaBackup.TabIndex = 1;
             this.labelFechaBackup.Text = "Fecha: ";
             // 
             // groupBoxInfo
             // 
+            this.groupBoxInfo.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
+            | AnchorStyles.Right)));
             this.groupBoxInfo.BackColor = Color.FromArgb(245, 247, 250);
             this.groupBoxInfo.Controls.Add(this.labelBackupNombre);
             this.groupBoxInfo.Controls.Add(this.labelFechaBackup);
@@ -120,6 +137,7 @@ namespace UI
             // 
             // btnCerrar
             // 
+            this.btnCerrar.Anchor = ((AnchorStyles)((AnchorStyles.Bottom | AnchorStyles.Right)));
             this.btnCerrar.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             this.btnCerrar.BackColor = Color.FromArgb(242, 242, 242);
             this.btnCerrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;

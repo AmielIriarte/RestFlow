@@ -34,8 +34,8 @@ namespace UI
         {
             this.label1 = new MaterialSkin.Controls.MaterialLabel();
             this.label2 = new MaterialSkin.Controls.MaterialLabel();
-            this.textBoxUsuario = new System.Windows.Forms.TextBox();
-            this.textBoxClave = new System.Windows.Forms.TextBox();
+            this.textBoxUsuario = new MaterialSkin.Controls.MaterialTextBox2();
+            this.textBoxClave = new MaterialSkin.Controls.MaterialTextBox2();
             this.btnIngresar = new MaterialSkin.Controls.MaterialButton();
             this.SuspendLayout();
             // 
@@ -69,26 +69,61 @@ namespace UI
             // 
             // textBoxUsuario
             // 
-            this.textBoxUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.textBoxUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxUsuario.Location = new System.Drawing.Point(209, 126);
-            this.textBoxUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.textBoxUsuario.AnimateReadOnly = false;
+            this.textBoxUsuario.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.textBoxUsuario.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.textBoxUsuario.Depth = 0;
+            this.textBoxUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxUsuario.HideSelection = true;
+            this.textBoxUsuario.Hint = "";
+            this.textBoxUsuario.LeadingIcon = null;
+            this.textBoxUsuario.Location = new System.Drawing.Point(209, 123);
+            this.textBoxUsuario.MaxLength = 32767;
+            this.textBoxUsuario.MouseState = MaterialSkin.MouseState.OUT;
             this.textBoxUsuario.Name = "textBoxUsuario";
-            this.textBoxUsuario.Size = new System.Drawing.Size(220, 24);
+            this.textBoxUsuario.PasswordChar = '\0';
+            this.textBoxUsuario.PrefixSuffixText = null;
+            this.textBoxUsuario.ReadOnly = false;
+            this.textBoxUsuario.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.textBoxUsuario.SelectedText = "";
+            this.textBoxUsuario.SelectionLength = 0;
+            this.textBoxUsuario.SelectionStart = 0;
+            this.textBoxUsuario.ShortcutsEnabled = true;
+            this.textBoxUsuario.Size = new System.Drawing.Size(220, 48);
             this.textBoxUsuario.TabIndex = 2;
+            this.textBoxUsuario.TabStop = true;
+            this.textBoxUsuario.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.textBoxUsuario.TrailingIcon = null;
+            this.textBoxUsuario.UseSystemPasswordChar = false;
             // 
             // textBoxClave
             // 
-            this.textBoxClave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.textBoxClave.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.textBoxClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxClave.Location = new System.Drawing.Point(209, 182);
-            this.textBoxClave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.textBoxClave.AnimateReadOnly = false;
+            this.textBoxClave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.textBoxClave.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.textBoxClave.Depth = 0;
+            this.textBoxClave.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxClave.HideSelection = true;
+            this.textBoxClave.Hint = "";
+            this.textBoxClave.LeadingIcon = null;
+            this.textBoxClave.Location = new System.Drawing.Point(209, 179);
+            this.textBoxClave.MaxLength = 32767;
+            this.textBoxClave.MouseState = MaterialSkin.MouseState.OUT;
             this.textBoxClave.Name = "textBoxClave";
-            this.textBoxClave.PasswordChar = '*';
-            this.textBoxClave.Size = new System.Drawing.Size(220, 24);
+            this.textBoxClave.PasswordChar = '\0';
+            this.textBoxClave.PrefixSuffixText = null;
+            this.textBoxClave.ReadOnly = false;
+            this.textBoxClave.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.textBoxClave.SelectedText = "";
+            this.textBoxClave.SelectionLength = 0;
+            this.textBoxClave.SelectionStart = 0;
+            this.textBoxClave.ShortcutsEnabled = true;
+            this.textBoxClave.Size = new System.Drawing.Size(220, 48);
             this.textBoxClave.TabIndex = 3;
+            this.textBoxClave.TabStop = true;
+            this.textBoxClave.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.textBoxClave.TrailingIcon = null;
+            this.textBoxClave.UseSystemPasswordChar = true;
             // 
             // btnIngresar
             // 
@@ -100,7 +135,7 @@ namespace UI
             this.btnIngresar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnIngresar.HighEmphasis = true;
             this.btnIngresar.Icon = null;
-            this.btnIngresar.Location = new System.Drawing.Point(153, 226);
+            this.btnIngresar.Location = new System.Drawing.Point(153, 246);
             this.btnIngresar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnIngresar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnIngresar.Name = "btnIngresar";
@@ -117,7 +152,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(646, 313);
+            this.ClientSize = new System.Drawing.Size(646, 336);
             this.Controls.Add(this.btnIngresar);
             this.Controls.Add(this.textBoxClave);
             this.Controls.Add(this.textBoxUsuario);
@@ -136,8 +171,8 @@ namespace UI
 
         private MaterialSkin.Controls.MaterialLabel label1;
         private MaterialSkin.Controls.MaterialLabel label2;
-        private TextBox textBoxUsuario;
-        private TextBox textBoxClave;
+        private MaterialSkin.Controls.MaterialTextBox2 textBoxUsuario;
+        private MaterialSkin.Controls.MaterialTextBox2 textBoxClave;
         private MaterialSkin.Controls.MaterialButton btnIngresar;
     }
 }

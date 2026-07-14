@@ -266,7 +266,17 @@ namespace UI
                     ConfigurarBoton(button, preservarLayoutDelDesigner);
                     break;
                 case MaterialComboBox combo:
-                    ConfigurarCombo(combo, preservarLayoutDelDesigner);
+                    combo.Font = RestFlowTheme.ControlFont;
+                    combo.UseTallSize = false;
+                    break;
+                case MaterialTextBox2 textBox2:
+                    ConfigurarMaterialTextBox2(textBox2, preservarLayoutDelDesigner);
+                    break;
+                case MaterialTextBox textBoxMaterial:
+                    ConfigurarMaterialTextBox(textBoxMaterial, preservarLayoutDelDesigner);
+                    break;
+                case MaterialMaskedTextBox maskedTextBox:
+                    ConfigurarMaterialMaskedTextBox(maskedTextBox, preservarLayoutDelDesigner);
                     break;
                 case ComboBox combo:
                     ConfigurarComboNativo(combo, preservarLayoutDelDesigner);
@@ -330,15 +340,6 @@ namespace UI
                 button.Margin = new Padding(SeparacionBotones / 2, 6, SeparacionBotones / 2, 6);
         }
 
-        private static void ConfigurarCombo(MaterialComboBox combo, bool preservarLayoutDelDesigner)
-        {
-            combo.Font = RestFlowTheme.ControlFont;
-            combo.UseTallSize = false;
-
-            if (!preservarLayoutDelDesigner)
-                AplicarAltoInput(combo);
-        }
-
         private static void ConfigurarComboNativo(ComboBox combo, bool preservarLayoutDelDesigner)
         {
             combo.Font = RestFlowTheme.ControlFont;
@@ -352,6 +353,33 @@ namespace UI
                 combo.ItemHeight = Math.Max(1, RestFlowTheme.InputHeight - 6);
                 AplicarAltoInput(combo);
             }
+        }
+
+        private static void ConfigurarMaterialTextBox2(MaterialTextBox2 textBox, bool preservarLayoutDelDesigner)
+        {
+            textBox.Font = RestFlowTheme.ControlFont;
+            textBox.UseTallSize = false;
+
+            if (!preservarLayoutDelDesigner)
+                AplicarAltoInput(textBox);
+        }
+
+        private static void ConfigurarMaterialTextBox(MaterialTextBox textBox, bool preservarLayoutDelDesigner)
+        {
+            textBox.Font = RestFlowTheme.ControlFont;
+            textBox.UseTallSize = false;
+
+            if (!preservarLayoutDelDesigner)
+                AplicarAltoInput(textBox);
+        }
+
+        private static void ConfigurarMaterialMaskedTextBox(MaterialMaskedTextBox textBox, bool preservarLayoutDelDesigner)
+        {
+            textBox.Font = RestFlowTheme.ControlFont;
+            textBox.UseTallSize = false;
+
+            if (!preservarLayoutDelDesigner)
+                AplicarAltoInput(textBox);
         }
 
         private static void ConfigurarTextBox(TextBoxBase textBox, bool preservarLayoutDelDesigner)
@@ -422,6 +450,7 @@ namespace UI
 
         private static void AplicarAltoInput(Control control)
         {
+            //return;
             control.MinimumSize = new Size(control.MinimumSize.Width, RestFlowTheme.InputHeight);
             control.Height = RestFlowTheme.InputHeight;
         }
