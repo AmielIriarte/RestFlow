@@ -18,6 +18,10 @@ namespace UI
         private static readonly ConditionalWeakTable<DataGridView, EstadoOrdenGrilla> OrdenesGrilla =
             new ConditionalWeakTable<DataGridView, EstadoOrdenGrilla>();
 
+        protected virtual bool AplicarLayoutResponsivoEnRuntime => true;
+        protected virtual bool AjustarLabelsEnRuntime => true;
+        protected virtual bool PreservarLayoutDelDesigner => false;
+
         protected bool EnModoDisenio
         {
             get
@@ -30,10 +34,13 @@ namespace UI
         {
             base.OnLoad(e);
             BackColor = RestFlowTheme.FormBackColor;
-            AplicarEstilos(Controls);
-            OcultarBotonesSalir(Controls);
-            AplicarLayoutResponsivo();
-            AjustarLabelsParaLectura(Controls);
+            AplicarEstilos(Controls, PreservarLayoutDelDesigner);
+
+            if (AplicarLayoutResponsivoEnRuntime)
+                AplicarLayoutResponsivo();
+
+            if (AjustarLabelsEnRuntime)
+                AjustarLabelsParaLectura(Controls);
         }
 
         protected override void OnSizeChanged(EventArgs e)
@@ -42,8 +49,11 @@ namespace UI
 
             if (IsHandleCreated && !EnModoDisenio)
             {
-                AplicarLayoutResponsivo();
-                AjustarLabelsParaLectura(Controls);
+                if (AplicarLayoutResponsivoEnRuntime)
+                    AplicarLayoutResponsivo();
+
+                if (AjustarLabelsEnRuntime)
+                    AjustarLabelsParaLectura(Controls);
             }
         }
 
@@ -118,18 +128,6 @@ namespace UI
                         control.Enabled = permitido;
                         break;
                 }
-            }
-        }
-
-        private void OcultarBotonesSalir(Control.ControlCollection controles)
-        {
-            foreach (Control control in controles)
-            {
-                if (string.Equals(control.Name, "btnSalir", StringComparison.OrdinalIgnoreCase))
-                    control.Visible = false;
-
-                if (control.HasChildren)
-                    OcultarBotonesSalir(control.Controls);
             }
         }
 
@@ -241,16 +239,21 @@ namespace UI
 
         public static void AplicarEstilos(Control.ControlCollection controles)
         {
+            AplicarEstilos(controles, false);
+        }
+
+        private static void AplicarEstilos(Control.ControlCollection controles, bool preservarLayoutDelDesigner)
+        {
             foreach (Control control in controles)
             {
-                AplicarEstilo(control);
+                AplicarEstilo(control, preservarLayoutDelDesigner);
 
                 if (control.HasChildren)
-                    AplicarEstilos(control.Controls);
+                    AplicarEstilos(control.Controls, preservarLayoutDelDesigner);
             }
         }
 
-        private static void AplicarEstilo(Control control)
+        private static void AplicarEstilo(Control control, bool preservarLayoutDelDesigner)
         {
             AplicarFuente(control);
 
@@ -260,19 +263,19 @@ namespace UI
                     ConfigurarGrilla(dgv);
                     break;
                 case MaterialButton button:
-                    ConfigurarBoton(button);
+                    ConfigurarBoton(button, preservarLayoutDelDesigner);
                     break;
                 case MaterialComboBox combo:
-                    ConfigurarCombo(combo);
+                    ConfigurarCombo(combo, preservarLayoutDelDesigner);
                     break;
                 case ComboBox combo:
-                    ConfigurarComboNativo(combo);
+                    ConfigurarComboNativo(combo, preservarLayoutDelDesigner);
                     break;
                 case MaterialLabel label:
-                    ConfigurarLabel(label);
+                    ConfigurarLabel(label, preservarLayoutDelDesigner);
                     break;
                 case TextBoxBase textBox:
-                    ConfigurarTextBox(textBox);
+                    ConfigurarTextBox(textBox, preservarLayoutDelDesigner);
                     break;
                 case MaterialCheckbox check:
                     check.Ripple = true;
@@ -281,10 +284,10 @@ namespace UI
                     ConfigurarTreeView(treeView);
                     break;
                 case NumericUpDown numeric:
-                    ConfigurarNumeric(numeric);
+                    ConfigurarNumeric(numeric, preservarLayoutDelDesigner);
                     break;
                 case DateTimePicker datePicker:
-                    ConfigurarDateTime(datePicker);
+                    ConfigurarDateTime(datePicker, preservarLayoutDelDesigner);
                     break;
             }
         }
@@ -318,48 +321,58 @@ namespace UI
             return string.Equals(control.Tag as string, valor, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static void ConfigurarBoton(MaterialButton button)
+        private static void ConfigurarBoton(MaterialButton button, bool preservarLayoutDelDesigner)
         {
             button.Font = RestFlowTheme.ControlFont;
             button.Density = RestFlowTheme.ButtonDensity;
-            button.Margin = new Padding(SeparacionBotones / 2, 6, SeparacionBotones / 2, 6);
+
+            if (!preservarLayoutDelDesigner)
+                button.Margin = new Padding(SeparacionBotones / 2, 6, SeparacionBotones / 2, 6);
         }
 
-        private static void ConfigurarCombo(MaterialComboBox combo)
+        private static void ConfigurarCombo(MaterialComboBox combo, bool preservarLayoutDelDesigner)
         {
             combo.Font = RestFlowTheme.ControlFont;
             combo.UseTallSize = false;
-            AplicarAltoInput(combo);
+
+            if (!preservarLayoutDelDesigner)
+                AplicarAltoInput(combo);
         }
 
-        private static void ConfigurarComboNativo(ComboBox combo)
+        private static void ConfigurarComboNativo(ComboBox combo, bool preservarLayoutDelDesigner)
         {
             combo.Font = RestFlowTheme.ControlFont;
             combo.BackColor = RestFlowTheme.InputBackColor;
             combo.ForeColor = RestFlowTheme.TextColor;
             combo.FlatStyle = FlatStyle.Flat;
             combo.IntegralHeight = false;
-            combo.ItemHeight = Math.Max(1, RestFlowTheme.InputHeight - 6);
-            AplicarAltoInput(combo);
+
+            if (!preservarLayoutDelDesigner)
+            {
+                combo.ItemHeight = Math.Max(1, RestFlowTheme.InputHeight - 6);
+                AplicarAltoInput(combo);
+            }
         }
 
-        private static void ConfigurarTextBox(TextBoxBase textBox)
+        private static void ConfigurarTextBox(TextBoxBase textBox, bool preservarLayoutDelDesigner)
         {
             textBox.Font = RestFlowTheme.ControlFont;
             textBox.BorderStyle = BorderStyle.FixedSingle;
             textBox.BackColor = RestFlowTheme.InputBackColor;
             textBox.ForeColor = RestFlowTheme.TextColor;
-            textBox.Margin = new Padding(3, 4, 3, 4);
 
-            if (!textBox.Multiline)
+            if (!preservarLayoutDelDesigner)
+                textBox.Margin = new Padding(3, 4, 3, 4);
+
+            if (!preservarLayoutDelDesigner && !textBox.Multiline)
                 AplicarAltoInput(textBox);
         }
 
-        private static void ConfigurarLabel(MaterialLabel label)
+        private static void ConfigurarLabel(MaterialLabel label, bool preservarLayoutDelDesigner)
         {
             label.Font = ObtenerFuente(label);
 
-            if (!TieneTag(label, "PreserveLayout"))
+            if (!preservarLayoutDelDesigner && !TieneTag(label, "PreserveLayout"))
                 label.AutoSize = true;
 
             if (TieneTag(label, "WelcomeName"))
@@ -367,7 +380,7 @@ namespace UI
             else if (TieneTag(label, "WelcomeText"))
                 label.ForeColor = RestFlowTheme.MutedTextColor;
 
-            if (!TieneTag(label, "PreserveLayout"))
+            if (!preservarLayoutDelDesigner && !TieneTag(label, "PreserveLayout"))
                 AjustarLabelParaLectura(label);
         }
 
@@ -377,17 +390,21 @@ namespace UI
             treeView.ForeColor = RestFlowTheme.TextColor;
         }
 
-        private static void ConfigurarNumeric(NumericUpDown numeric)
+        private static void ConfigurarNumeric(NumericUpDown numeric, bool preservarLayoutDelDesigner)
         {
             numeric.Font = RestFlowTheme.ControlFont;
             numeric.BorderStyle = BorderStyle.FixedSingle;
             numeric.BackColor = RestFlowTheme.InputBackColor;
             numeric.ForeColor = RestFlowTheme.TextColor;
-            numeric.Margin = new Padding(3, 4, 3, 4);
-            AplicarAltoInput(numeric);
+
+            if (!preservarLayoutDelDesigner)
+            {
+                numeric.Margin = new Padding(3, 4, 3, 4);
+                AplicarAltoInput(numeric);
+            }
         }
 
-        private static void ConfigurarDateTime(DateTimePicker datePicker)
+        private static void ConfigurarDateTime(DateTimePicker datePicker, bool preservarLayoutDelDesigner)
         {
             datePicker.Font = RestFlowTheme.ControlFont;
             datePicker.BackColor = RestFlowTheme.InputBackColor;
@@ -395,8 +412,12 @@ namespace UI
             datePicker.CalendarForeColor = RestFlowTheme.TextColor;
             datePicker.CalendarTitleBackColor = RestFlowTheme.GridHeaderBackColor;
             datePicker.CalendarTitleForeColor = Color.White;
-            datePicker.Margin = new Padding(3, 4, 3, 4);
-            AplicarAltoInput(datePicker);
+
+            if (!preservarLayoutDelDesigner)
+            {
+                datePicker.Margin = new Padding(3, 4, 3, 4);
+                AplicarAltoInput(datePicker);
+            }
         }
 
         private static void AplicarAltoInput(Control control)

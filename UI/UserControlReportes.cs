@@ -12,6 +12,10 @@ namespace UI
 {
     public partial class UserControlReportes : RestFlowUserControl
     {
+        protected override bool AplicarLayoutResponsivoEnRuntime => false;
+        protected override bool AjustarLabelsEnRuntime => false;
+        protected override bool PreservarLayoutDelDesigner => true;
+
         public UserControlReportes()
         {
             InitializeComponent();
@@ -593,5 +597,6 @@ namespace UI
             public int Id { get; }
             public string Nombre { get; }
         }
+
     }
 }
