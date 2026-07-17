@@ -9,11 +9,11 @@ namespace UI
         private GroupBox groupBoxListado;
         private DataGridView dgvUsuarios;
         private GroupBox groupBoxDatos;
-        private System.Windows.Forms.TextBox txtId;
-        private System.Windows.Forms.TextBox txtNombre;
-        private System.Windows.Forms.TextBox txtClave;
-        private System.Windows.Forms.TextBox txtTelefono;
-        private MaterialSkin.Controls.MaterialCheckbox chkDeshabilitar;
+        private TextBox txtId;
+        private TextBox txtNombre;
+        private TextBox txtClave;
+        private TextBox txtTelefono;
+        private MaterialSkin.Controls.MaterialCheckbox chkMostrarClave;
         private MaterialSkin.Controls.MaterialLabel lblId;
         private MaterialSkin.Controls.MaterialLabel lblNombre;
         private MaterialSkin.Controls.MaterialLabel lblClave;
@@ -42,7 +42,7 @@ namespace UI
             this.btnDesactivar = new MaterialSkin.Controls.MaterialButton();
             this.btnModificar = new MaterialSkin.Controls.MaterialButton();
             this.btnAgregar = new MaterialSkin.Controls.MaterialButton();
-            this.chkDeshabilitar = new MaterialSkin.Controls.MaterialCheckbox();
+            this.chkMostrarClave = new MaterialSkin.Controls.MaterialCheckbox();
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.txtClave = new System.Windows.Forms.TextBox();
             this.txtNombre = new System.Windows.Forms.TextBox();
@@ -58,7 +58,7 @@ namespace UI
             // 
             // groupBoxListado
             // 
-            this.groupBoxListado.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.groupBoxListado.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.groupBoxListado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBoxListado.Controls.Add(this.dgvUsuarios);
@@ -73,8 +73,8 @@ namespace UI
             // 
             // dgvUsuarios
             // 
-            this.dgvUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvUsuarios.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUsuarios.Location = new System.Drawing.Point(10, 24);
@@ -86,8 +86,8 @@ namespace UI
             // 
             // groupBoxDatos
             // 
-            this.groupBoxDatos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.groupBoxDatos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxDatos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBoxDatos.Controls.Add(this.btnCerrar);
@@ -95,7 +95,7 @@ namespace UI
             this.groupBoxDatos.Controls.Add(this.btnDesactivar);
             this.groupBoxDatos.Controls.Add(this.btnModificar);
             this.groupBoxDatos.Controls.Add(this.btnAgregar);
-            this.groupBoxDatos.Controls.Add(this.chkDeshabilitar);
+            this.groupBoxDatos.Controls.Add(this.chkMostrarClave);
             this.groupBoxDatos.Controls.Add(this.txtTelefono);
             this.groupBoxDatos.Controls.Add(this.txtClave);
             this.groupBoxDatos.Controls.Add(this.txtNombre);
@@ -143,7 +143,7 @@ namespace UI
             this.btnLimpiar.Depth = 0;
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(208, 328);
+            this.btnLimpiar.Location = new System.Drawing.Point(208, 298);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -164,7 +164,7 @@ namespace UI
             this.btnDesactivar.Depth = 0;
             this.btnDesactivar.HighEmphasis = true;
             this.btnDesactivar.Icon = null;
-            this.btnDesactivar.Location = new System.Drawing.Point(18, 328);
+            this.btnDesactivar.Location = new System.Drawing.Point(18, 298);
             this.btnDesactivar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnDesactivar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnDesactivar.Name = "btnDesactivar";
@@ -185,7 +185,7 @@ namespace UI
             this.btnModificar.Depth = 0;
             this.btnModificar.HighEmphasis = true;
             this.btnModificar.Icon = null;
-            this.btnModificar.Location = new System.Drawing.Point(208, 282);
+            this.btnModificar.Location = new System.Drawing.Point(208, 252);
             this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnModificar.Name = "btnModificar";
@@ -206,7 +206,7 @@ namespace UI
             this.btnAgregar.Depth = 0;
             this.btnAgregar.HighEmphasis = true;
             this.btnAgregar.Icon = null;
-            this.btnAgregar.Location = new System.Drawing.Point(18, 282);
+            this.btnAgregar.Location = new System.Drawing.Point(18, 252);
             this.btnAgregar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregar.Name = "btnAgregar";
@@ -219,25 +219,27 @@ namespace UI
             this.btnAgregar.UseVisualStyleBackColor = true;
             this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
             // 
-            // chkDeshabilitar
+            // chkMostrarClave
             // 
-            this.chkDeshabilitar.AutoSize = true;
-            this.chkDeshabilitar.Depth = 0;
-            this.chkDeshabilitar.Location = new System.Drawing.Point(18, 229);
-            this.chkDeshabilitar.Margin = new System.Windows.Forms.Padding(0);
-            this.chkDeshabilitar.MouseLocation = new System.Drawing.Point(-1, -1);
-            this.chkDeshabilitar.MouseState = MaterialSkin.MouseState.HOVER;
-            this.chkDeshabilitar.Name = "chkDeshabilitar";
-            this.chkDeshabilitar.ReadOnly = false;
-            this.chkDeshabilitar.Ripple = true;
-            this.chkDeshabilitar.Size = new System.Drawing.Size(120, 37);
-            this.chkDeshabilitar.TabIndex = 8;
-            this.chkDeshabilitar.Text = "Deshabilitar";
-            this.chkDeshabilitar.UseVisualStyleBackColor = true;
+            this.chkMostrarClave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkMostrarClave.AutoSize = true;
+            this.chkMostrarClave.Depth = 0;
+            this.chkMostrarClave.Location = new System.Drawing.Point(280, 136);
+            this.chkMostrarClave.Margin = new System.Windows.Forms.Padding(0);
+            this.chkMostrarClave.MouseLocation = new System.Drawing.Point(-1, -1);
+            this.chkMostrarClave.MouseState = MaterialSkin.MouseState.HOVER;
+            this.chkMostrarClave.Name = "chkMostrarClave";
+            this.chkMostrarClave.ReadOnly = false;
+            this.chkMostrarClave.Ripple = true;
+            this.chkMostrarClave.Size = new System.Drawing.Size(98, 37);
+            this.chkMostrarClave.TabIndex = 8;
+            this.chkMostrarClave.Text = "Mostrar";
+            this.chkMostrarClave.UseVisualStyleBackColor = true;
+            this.chkMostrarClave.CheckedChanged += new System.EventHandler(this.chkMostrarClave_CheckedChanged);
             // 
             // txtTelefono
             // 
-            this.txtTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTelefono.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtTelefono.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -250,7 +252,7 @@ namespace UI
             // 
             // txtClave
             // 
-            this.txtClave.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtClave.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtClave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtClave.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -258,13 +260,13 @@ namespace UI
             this.txtClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.txtClave.Location = new System.Drawing.Point(118, 142);
             this.txtClave.Name = "txtClave";
-            this.txtClave.Size = new System.Drawing.Size(260, 24);
+            this.txtClave.Size = new System.Drawing.Size(154, 24);
             this.txtClave.TabIndex = 6;
             this.txtClave.UseSystemPasswordChar = true;
             // 
             // txtNombre
             // 
-            this.txtNombre.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtNombre.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtNombre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -307,9 +309,9 @@ namespace UI
             this.lblClave.Location = new System.Drawing.Point(18, 145);
             this.lblClave.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblClave.Name = "lblClave";
-            this.lblClave.Size = new System.Drawing.Size(82, 19);
+            this.lblClave.Size = new System.Drawing.Size(38, 19);
             this.lblClave.TabIndex = 2;
-            this.lblClave.Text = "Contrasena";
+            this.lblClave.Text = "Clave";
             // 
             // lblNombre
             // 
@@ -328,7 +330,7 @@ namespace UI
             this.lblId.AutoSize = true;
             this.lblId.Depth = 0;
             this.lblId.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblId.Location = new System.Drawing.Point(18, 25);
+            this.lblId.Location = new System.Drawing.Point(18, 37);
             this.lblId.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblId.Name = "lblId";
             this.lblId.Size = new System.Drawing.Size(16, 19);
@@ -349,7 +351,6 @@ namespace UI
             this.groupBoxDatos.ResumeLayout(false);
             this.groupBoxDatos.PerformLayout();
             this.ResumeLayout(false);
-
         }
     }
 }

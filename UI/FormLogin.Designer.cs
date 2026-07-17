@@ -6,35 +6,27 @@ namespace UI
 {
     partial class FormLogin
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
-            /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.label1 = new MaterialSkin.Controls.MaterialLabel();
             this.label2 = new MaterialSkin.Controls.MaterialLabel();
             this.textBoxUsuario = new System.Windows.Forms.TextBox();
             this.textBoxClave = new System.Windows.Forms.TextBox();
+            this.chkMostrarClave = new MaterialSkin.Controls.MaterialCheckbox();
             this.btnIngresar = new MaterialSkin.Controls.MaterialButton();
             this.SuspendLayout();
             // 
@@ -62,9 +54,9 @@ namespace UI
             this.label2.Location = new System.Drawing.Point(209, 166);
             this.label2.MouseState = MaterialSkin.MouseState.HOVER;
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(82, 19);
+            this.label2.Size = new System.Drawing.Size(38, 19);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Contrasena";
+            this.label2.Text = "Clave";
             // 
             // textBoxUsuario
             // 
@@ -89,6 +81,23 @@ namespace UI
             this.textBoxClave.TabIndex = 3;
             this.textBoxClave.UseSystemPasswordChar = true;
             // 
+            // chkMostrarClave
+            // 
+            this.chkMostrarClave.AutoSize = true;
+            this.chkMostrarClave.Depth = 0;
+            this.chkMostrarClave.Location = new System.Drawing.Point(435, 180);
+            this.chkMostrarClave.Margin = new System.Windows.Forms.Padding(0);
+            this.chkMostrarClave.MouseLocation = new System.Drawing.Point(-1, -1);
+            this.chkMostrarClave.MouseState = MaterialSkin.MouseState.HOVER;
+            this.chkMostrarClave.Name = "chkMostrarClave";
+            this.chkMostrarClave.ReadOnly = false;
+            this.chkMostrarClave.Ripple = true;
+            this.chkMostrarClave.Size = new System.Drawing.Size(139, 37);
+            this.chkMostrarClave.TabIndex = 4;
+            this.chkMostrarClave.Text = "Mostrar clave";
+            this.chkMostrarClave.UseVisualStyleBackColor = true;
+            this.chkMostrarClave.CheckedChanged += new System.EventHandler(this.chkMostrarClave_CheckedChanged);
+            // 
             // btnIngresar
             // 
             this.btnIngresar.AutoSize = false;
@@ -105,7 +114,7 @@ namespace UI
             this.btnIngresar.Name = "btnIngresar";
             this.btnIngresar.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnIngresar.Size = new System.Drawing.Size(334, 42);
-            this.btnIngresar.TabIndex = 4;
+            this.btnIngresar.TabIndex = 5;
             this.btnIngresar.Text = "Ingresar";
             this.btnIngresar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnIngresar.UseAccentColor = false;
@@ -117,6 +126,7 @@ namespace UI
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(646, 336);
+            this.Controls.Add(this.chkMostrarClave);
             this.Controls.Add(this.btnIngresar);
             this.Controls.Add(this.textBoxClave);
             this.Controls.Add(this.textBoxUsuario);
@@ -128,7 +138,6 @@ namespace UI
             this.Text = "Login";
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
@@ -137,6 +146,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel label2;
         private System.Windows.Forms.TextBox textBoxUsuario;
         private System.Windows.Forms.TextBox textBoxClave;
+        private MaterialSkin.Controls.MaterialCheckbox chkMostrarClave;
         private MaterialSkin.Controls.MaterialButton btnIngresar;
     }
 }

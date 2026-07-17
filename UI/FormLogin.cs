@@ -54,5 +54,10 @@ namespace UI
             base.OnLoad(e);
             RestFlowUserControl.AplicarEstilosFormulario(this);
         }
+
+        private void chkMostrarClave_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxClave.UseSystemPasswordChar = !chkMostrarClave.Checked;
+        }
     }
 }

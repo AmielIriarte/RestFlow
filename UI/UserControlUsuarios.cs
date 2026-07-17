@@ -9,13 +9,11 @@ namespace UI
 {
     public partial class UserControlUsuarios : RestFlowUserControl
     {
-        private const string ClaveOculta = "********";
-
         private readonly CtrlUsuarios _controlador;
         private readonly UsuarioBE _usuarioAdmin;
         private List<UsuarioBE> _usuarios = new List<UsuarioBE>();
         private UsuarioBE _usuarioSeleccionado;
-        private bool _actualizandoClave;
+        private string _claveOriginalSeleccionada = string.Empty;
 
         public UserControlUsuarios()
         {
@@ -83,9 +81,7 @@ namespace UI
 
         private void ConfigurarCampoClave()
         {
-            txtClave.UseSystemPasswordChar = true;
-            txtClave.Enter += txtClave_Enter;
-            txtClave.TextChanged += txtClave_TextChanged;
+            ActualizarVisibilidadClave();
         }
 
         private void CargarUsuarios()
@@ -119,32 +115,24 @@ namespace UI
             txtId.Text = _usuarioSeleccionado.Id.ToString();
             txtNombre.Text = _usuarioSeleccionado.Nombre;
             txtTelefono.Text = _usuarioSeleccionado.Telefono;
-            chkDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
-            MostrarMarcadorClave();
+            _claveOriginalSeleccionada = _controlador.ObtenerClaveDesencriptada(_usuarioSeleccionado.Id) ?? string.Empty;
+            txtClave.Text = _claveOriginalSeleccionada;
+            ActualizarVisibilidadClave();
 
             var esAdministradorBase = string.Equals(_usuarioSeleccionado.Nombre, "admin", StringComparison.OrdinalIgnoreCase);
             var esUsuarioActual = _usuarioSeleccionado.Id == _usuarioAdmin.Id;
-            chkDeshabilitar.Enabled = !esAdministradorBase && !esUsuarioActual;
             btnDesactivar.Enabled = _usuarioSeleccionado.Activo && !esAdministradorBase && !esUsuarioActual;
         }
 
-        private void MostrarMarcadorClave()
+        private void ActualizarVisibilidadClave()
         {
-            _actualizandoClave = true;
-            try
-            {
-                txtClave.Text = ClaveOculta;
-                txtClave.UseSystemPasswordChar = true;
-            }
-            finally
-            {
-                _actualizandoClave = false;
-            }
+            txtClave.UseSystemPasswordChar = !chkMostrarClave.Checked;
         }
 
         private string ObtenerNuevaClave()
         {
-            return string.Equals(txtClave.Text, ClaveOculta, StringComparison.Ordinal)
+            return _usuarioSeleccionado != null
+                && string.Equals(txtClave.Text, _claveOriginalSeleccionada, StringComparison.Ordinal)
                 ? null
                 : txtClave.Text;
         }
@@ -171,22 +159,14 @@ namespace UI
         private void LimpiarCampos()
         {
             _usuarioSeleccionado = null;
+            _claveOriginalSeleccionada = string.Empty;
             txtId.Clear();
             txtNombre.Clear();
             txtTelefono.Clear();
-            chkDeshabilitar.Checked = false;
-            chkDeshabilitar.Enabled = true;
             btnDesactivar.Enabled = false;
-            _actualizandoClave = true;
-            try
-            {
-                txtClave.Clear();
-                txtClave.UseSystemPasswordChar = true;
-            }
-            finally
-            {
-                _actualizandoClave = false;
-            }
+            chkMostrarClave.Checked = false;
+            txtClave.Clear();
+            ActualizarVisibilidadClave();
 
             dgvUsuarios.ClearSelection();
             dgvUsuarios.CurrentCell = null;
@@ -205,7 +185,7 @@ namespace UI
                 if (!ValidarCampos(true))
                     return;
 
-                _controlador.CrearUsuario(txtNombre.Text, txtTelefono.Text, txtClave.Text, !chkDeshabilitar.Checked);
+                _controlador.CrearUsuario(txtNombre.Text, txtTelefono.Text, txtClave.Text, true);
                 MsgInfo("Exito", "Usuario creado correctamente.");
                 CargarUsuarios();
             }
@@ -233,7 +213,7 @@ namespace UI
                     txtNombre.Text,
                     txtTelefono.Text,
                     ObtenerNuevaClave(),
-                    !chkDeshabilitar.Checked);
+                    _usuarioSeleccionado.Activo);
 
                 MsgInfo("Exito", "Usuario actualizado correctamente.");
                 CargarUsuarios();
@@ -303,26 +283,9 @@ namespace UI
             MostrarUsuarioSeleccionado();
         }
 
-        private void txtClave_Enter(object sender, EventArgs e)
+        private void chkMostrarClave_CheckedChanged(object sender, EventArgs e)
         {
-            if (_usuarioSeleccionado == null || !string.Equals(txtClave.Text, ClaveOculta, StringComparison.Ordinal))
-                return;
-
-            _actualizandoClave = true;
-            try
-            {
-                txtClave.Clear();
-            }
-            finally
-            {
-                _actualizandoClave = false;
-            }
-        }
-
-        private void txtClave_TextChanged(object sender, EventArgs e)
-        {
-            if (_actualizandoClave)
-                return;
+            ActualizarVisibilidadClave();
         }
     }
 }
