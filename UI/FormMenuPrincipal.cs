@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
@@ -14,19 +15,24 @@ namespace UI
         private readonly MenuPrincipalConfig _config;
         private readonly UsuarioBE _usuarioLogueado;
 
-        private readonly MaterialTabControl _tabControl = new MaterialTabControl();
         private readonly FlowLayoutPanel panelMenuLateral = new FlowLayoutPanel();
         private readonly Panel panelContenido = new Panel();
         private readonly Panel panelPantallaBlanca = new Panel();
         private readonly Dictionary<TabPage, Button> _botonesMenu = new Dictionary<TabPage, Button>();
+        private readonly Dictionary<string, Button> _botonesSeccion = new Dictionary<string, Button>(StringComparer.Ordinal);
+        private readonly Dictionary<string, FlowLayoutPanel> _submenusPorSeccion = new Dictionary<string, FlowLayoutPanel>(StringComparer.Ordinal);
+        private readonly Dictionary<TabPage, string> _seccionPorTab = new Dictionary<TabPage, string>();
 
         private Control _vistaActual;
         private TabPage _tabSeleccionada;
+        private TabPage _ultimaVistaContenido;
         private bool _logoutRegistrado;
+        private string _seccionExpandida;
 
         private readonly TabPage tabInicio = new TabPage("Inicio");
+        private readonly TabPage tabUsuarios = new TabPage("ABM Usuarios");
         private readonly TabPage tabReservas = new TabPage("Reservas");
-        private readonly TabPage tabClientes = new TabPage("Clientes");
+        private readonly TabPage tabClientes = new TabPage("ABM Clientes");
         private readonly TabPage tabFacturacion = new TabPage("Facturación");
         private readonly TabPage tabPagos = new TabPage("Pagos");
         private readonly TabPage tabMesas = new TabPage("Mesas");
@@ -36,12 +42,12 @@ namespace UI
         private readonly TabPage tabStock = new TabPage("Stock");
         private readonly TabPage tabInsumos = new TabPage("Insumos");
         private readonly TabPage tabRecetas = new TabPage("Recetas");
-        private readonly TabPage tabProveedores = new TabPage("Proveedores");
+        private readonly TabPage tabProveedores = new TabPage("ABM Proveedores");
         private readonly TabPage tabOrdenesCompra = new TabPage("Reposición");
-        private readonly TabPage tabReportes = new TabPage("Reportes");
+        private readonly TabPage tabDashboard = new TabPage("Dashboard");
+        private readonly TabPage tabDetalleReportes = new TabPage("Detalle");
         private readonly TabPage tabBitacora = new TabPage("Bitácora");
-        private readonly TabPage tabAdministracion = new TabPage("Administración");
-        private readonly TabPage tabPermisos = new TabPage("Permisos");
+        private readonly TabPage tabPermisos = new TabPage("Gestión Roles/Permisos");
         private readonly TabPage tabBackups = new TabPage("Backups");
         private readonly TabPage tabLogout = new TabPage("Cerrar sesión");
         private readonly TabPage tabSalir = new TabPage("Salir");
@@ -54,7 +60,8 @@ namespace UI
         private readonly MaterialLabel lblRoles = new MaterialLabel();
 
         private const int AltoBotonMenu = 34;
-        private const int AnchoMenu = 164;
+        private const int AltoBotonSeccion = 38;
+        private const int AnchoMenu = 220;
         private const int WmSysCommand = 0x0112;
         private const int ScMinimize = 0xF020;
         private const int ScRestore = 0xF120;
@@ -67,7 +74,6 @@ namespace UI
             _config = _controlador.ObtenerConfiguracion();
 
             InitializeComponentDinamico();
-            ConfigurarMenuSegunPermisos();
             ConstruirMenuLateral();
             SeleccionarTab(tabInicio);
         }
@@ -117,13 +123,6 @@ namespace UI
         {
             SuspendLayout();
 
-            _tabControl.TabPages.AddRange(new[]
-            {
-                tabInicio, tabReservas, tabClientes, tabFacturacion, tabPagos, tabMesas,
-                tabPedidos, tabMenu, tabCocina, tabStock, tabInsumos, tabRecetas, tabProveedores, tabOrdenesCompra,
-                tabReportes, tabBitacora, tabAdministracion, tabPermisos, tabBackups, tabLogout, tabSalir
-            });
-
             panelMenuLateral.Dock = DockStyle.Left;
             panelMenuLateral.Width = AnchoMenu;
             panelMenuLateral.BackColor = Color.White;
@@ -148,15 +147,14 @@ namespace UI
 
             ConstruirLabelBienvenida();
 
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(1220, 700);
-            this.MinimumSize = new Size(1220, 700);
-            this.WindowState = FormWindowState.Maximized;
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1220, 700);
+            MinimumSize = new Size(1220, 700);
+            WindowState = FormWindowState.Maximized;
+            StartPosition = FormStartPosition.CenterScreen;
 
-            this.Controls.Add(panelContenido);
-            this.Controls.Add(panelMenuLateral);
-
-            this.StartPosition = FormStartPosition.CenterScreen;
+            Controls.Add(panelContenido);
+            Controls.Add(panelMenuLateral);
 
             ResumeLayout(false);
             PerformLayout();
@@ -239,27 +237,157 @@ namespace UI
             panelMenuLateral.SuspendLayout();
             panelMenuLateral.Controls.Clear();
             _botonesMenu.Clear();
+            _botonesSeccion.Clear();
+            _submenusPorSeccion.Clear();
+            _seccionPorTab.Clear();
+            _seccionExpandida = null;
 
-            foreach (TabPage tab in _tabControl.TabPages)
-            {
-                var boton = CrearBotonMenu(tab);
-                _botonesMenu.Add(tab, boton);
-                panelMenuLateral.Controls.Add(boton);
-            }
+            AgregarBotonMenu(tabInicio);
+            AgregarSeparadorMenu(10);
 
+            AgregarSeccionMenu(
+                "Usuario",
+                (_config.MostrarUsuarios, tabUsuarios),
+                (_config.MostrarPermisos, tabPermisos));
+
+            AgregarSeccionMenu(
+                "Servicio",
+                (_config.MostrarClientes, tabClientes),
+                (_config.MostrarReservas, tabReservas),
+                (_config.MostrarMesas, tabMesas),
+                (_config.MostrarPedidos, tabPedidos));
+
+            AgregarSeccionMenu(
+                "Facturación",
+                (_config.MostrarFacturacion, tabFacturacion),
+                (_config.MostrarPagos, tabPagos));
+
+            AgregarSeccionMenu(
+                "Cocina",
+                (_config.MostrarCocina, tabCocina),
+                (_config.MostrarMenu, tabMenu),
+                (_config.MostrarRecetas, tabRecetas),
+                (_config.MostrarInsumos, tabInsumos));
+
+            AgregarSeccionMenu(
+                "Suministro",
+                (_config.MostrarProveedores, tabProveedores),
+                (_config.MostrarOrdenesCompra, tabOrdenesCompra),
+                (_config.MostrarStock, tabStock));
+
+            AgregarSeccionMenu(
+                "Reportes",
+                (_config.MostrarDashboard, tabDashboard),
+                (_config.MostrarDetalleReportes, tabDetalleReportes));
+
+            AgregarSeccionMenu(
+                "Sistema",
+                (_config.MostrarBitacora, tabBitacora),
+                (_config.MostrarBackups, tabBackups));
+
+            AgregarSeparadorMenu(8);
+            AgregarBotonMenu(tabLogout);
+            AgregarBotonMenu(tabSalir);
+
+            ActualizarEstadoSecciones();
             panelMenuLateral.ResumeLayout(true);
         }
 
-        private Button CrearBotonMenu(TabPage tab)
+        private void AgregarSeccionMenu(string titulo, params (bool Visible, TabPage Tab)[] items)
+        {
+            var visibles = items.Where(item => item.Visible).ToList();
+            if (visibles.Count == 0)
+                return;
+
+            var botonSeccion = CrearBotonSeccion(titulo);
+            var panelSubmenu = CrearPanelSubmenu();
+
+            _botonesSeccion[titulo] = botonSeccion;
+            _submenusPorSeccion[titulo] = panelSubmenu;
+
+            panelMenuLateral.Controls.Add(botonSeccion);
+            foreach (var item in visibles)
+            {
+                var botonSubitem = CrearBotonMenu(item.Tab, true);
+                _botonesMenu[item.Tab] = botonSubitem;
+                _seccionPorTab[item.Tab] = titulo;
+                panelSubmenu.Controls.Add(botonSubitem);
+            }
+
+            panelMenuLateral.Controls.Add(panelSubmenu);
+        }
+
+        private void AgregarBotonMenu(TabPage tab, bool esSubitem = false)
+        {
+            var boton = CrearBotonMenu(tab, esSubitem);
+            _botonesMenu[tab] = boton;
+            panelMenuLateral.Controls.Add(boton);
+        }
+
+        private Button CrearBotonSeccion(string texto)
+        {
+            var boton = new Button
+            {
+                Text = $"+ {texto}",
+                Tag = texto,
+                Width = AnchoMenu - 16,
+                Height = AltoBotonSeccion,
+                Margin = new Padding(2, 1, 2, 1),
+                Padding = new Padding(10, 0, 4, 0),
+                FlatStyle = FlatStyle.Flat,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = RestFlowTheme.ControlFontBold,
+                BackColor = Color.White,
+                ForeColor = RestFlowTheme.TextColor,
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
+            };
+
+            boton.FlatAppearance.BorderSize = 0;
+            boton.FlatAppearance.MouseOverBackColor = RestFlowTheme.GridSelectionBackColor;
+            boton.FlatAppearance.MouseDownBackColor = RestFlowTheme.GridSelectionBackColor;
+            boton.Click += BotonSeccion_Click;
+
+            return boton;
+        }
+
+        private FlowLayoutPanel CrearPanelSubmenu()
+        {
+            return new FlowLayoutPanel
+            {
+                Width = AnchoMenu - 12,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                Visible = false,
+                Margin = new Padding(0, 0, 0, 6),
+                Padding = new Padding(0, 0, 0, 0),
+                BackColor = Color.White
+            };
+        }
+
+        private void AgregarSeparadorMenu(int alto)
+        {
+            panelMenuLateral.Controls.Add(new Panel
+            {
+                Width = AnchoMenu - 16,
+                Height = alto,
+                Margin = Padding.Empty,
+                BackColor = Color.White
+            });
+        }
+
+        private Button CrearBotonMenu(TabPage tab, bool esSubitem)
         {
             var boton = new Button
             {
                 Text = tab.Text,
                 Tag = tab,
-                Width = AnchoMenu - 16,
+                Width = AnchoMenu - (esSubitem ? 28 : 16),
                 Height = AltoBotonMenu,
-                Margin = new Padding(2, 1, 2, 1),
-                Padding = new Padding(10, 0, 4, 0),
+                Margin = new Padding(esSubitem ? 12 : 2, 1, 2, 1),
+                Padding = new Padding(esSubitem ? 16 : 10, 0, 4, 0),
                 FlatStyle = FlatStyle.Flat,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Font = RestFlowTheme.ControlFont,
@@ -272,24 +400,107 @@ namespace UI
             boton.FlatAppearance.BorderSize = 0;
             boton.FlatAppearance.MouseOverBackColor = RestFlowTheme.GridSelectionBackColor;
             boton.FlatAppearance.MouseDownBackColor = RestFlowTheme.GridSelectionBackColor;
-            boton.Click += (s, e) => SeleccionarTab(tab);
+            boton.Click += BotonMenu_Click;
 
             return boton;
         }
 
+        private void BotonMenu_Click(object sender, EventArgs e)
+        {
+            if (sender is Button boton && boton.Tag is TabPage tab)
+                SeleccionarTab(tab);
+        }
+
+        private void BotonSeccion_Click(object sender, EventArgs e)
+        {
+            if (sender is Button botonSeccion && botonSeccion.Tag is string nombreSeccion)
+                AlternarSeccion(nombreSeccion);
+        }
+
+        private void AlternarSeccion(string nombreSeccion)
+        {
+            if (string.Equals(_seccionExpandida, nombreSeccion, StringComparison.Ordinal))
+                _seccionExpandida = null;
+            else
+                _seccionExpandida = nombreSeccion;
+
+            ActualizarEstadoSecciones();
+        }
+
+        private void ExpandirSeccionDeTab(TabPage tab)
+        {
+            if (tab != null && _seccionPorTab.TryGetValue(tab, out var seccion))
+                _seccionExpandida = seccion;
+        }
+
+        private void ActualizarEstadoSecciones()
+        {
+            foreach (var item in _submenusPorSeccion)
+            {
+                var expandida = string.Equals(item.Key, _seccionExpandida, StringComparison.Ordinal);
+                item.Value.Visible = expandida;
+            }
+
+            foreach (var item in _botonesSeccion)
+            {
+                var expandida = string.Equals(item.Key, _seccionExpandida, StringComparison.Ordinal);
+                var contieneSeleccionActual = _tabSeleccionada != null
+                    && _seccionPorTab.TryGetValue(_tabSeleccionada, out var seccionActual)
+                    && string.Equals(item.Key, seccionActual, StringComparison.Ordinal);
+
+                item.Value.Text = $"{(expandida ? "-" : "+")} {item.Key}";
+                item.Value.BackColor = expandida || contieneSeleccionActual
+                    ? RestFlowTheme.GridSelectionBackColor
+                    : Color.White;
+                item.Value.ForeColor = RestFlowTheme.TextColor;
+            }
+        }
+
         private void SeleccionarTab(TabPage tabSeleccionada)
         {
+            if (tabSeleccionada == null)
+                return;
+
+            if (tabSeleccionada == tabSalir)
+            {
+                MarcarAccionTemporal(tabSalir);
+                RegistrarLogoutSeguro();
+                Close();
+                return;
+            }
+
+            if (tabSeleccionada == tabLogout)
+            {
+                MarcarAccionTemporal(tabLogout);
+                var resultado = MessageBox.Show("¿Está seguro de cerrar sesión?", "Cerrar sesión", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+                if (resultado == DialogResult.OK)
+                    CerrarSesion();
+                else
+                    RestaurarSeleccionContenido();
+
+                return;
+            }
+
+            if (tabSeleccionada == tabInicio)
+                _seccionExpandida = null;
+            else
+                ExpandirSeccionDeTab(tabSeleccionada);
+
             _tabSeleccionada = tabSeleccionada;
+            _ultimaVistaContenido = tabSeleccionada;
+            ActualizarEstadoSecciones();
             ActualizarEstadoMenu();
 
             if (tabSeleccionada == tabInicio)
             {
-                this.Text = "RestFlow - Inicio";
+                Text = "RestFlow - Inicio";
                 MostrarControl(panelInicio);
                 return;
             }
 
-            if (tabSeleccionada == tabReservas)
+            if (tabSeleccionada == tabUsuarios)
+                AbrirControlEnTab(tabUsuarios, () => new UserControlUsuarios(_usuarioLogueado));
+            else if (tabSeleccionada == tabReservas)
                 AbrirControlEnTab(tabReservas, () => new UserControlReservas(_usuarioLogueado));
             else if (tabSeleccionada == tabClientes)
                 AbrirControlEnTab(tabClientes, () => new UserControlClientes(_usuarioLogueado));
@@ -315,29 +526,35 @@ namespace UI
                 AbrirControlEnTab(tabProveedores, () => new UserControlProveedores(_usuarioLogueado));
             else if (tabSeleccionada == tabOrdenesCompra)
                 AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra(_usuarioLogueado));
-            else if (tabSeleccionada == tabReportes)
-                AbrirControlEnTab(tabReportes, () => new UserControlReportes(_usuarioLogueado));
+            else if (tabSeleccionada == tabDashboard)
+                AbrirControlEnTab(tabDashboard, () => new UserControlReportes(_usuarioLogueado, UserControlReportes.VistaInicialReportes.Dashboard));
+            else if (tabSeleccionada == tabDetalleReportes)
+                AbrirControlEnTab(tabDetalleReportes, () => new UserControlReportes(_usuarioLogueado, UserControlReportes.VistaInicialReportes.Detalle));
             else if (tabSeleccionada == tabBitacora)
                 AbrirControlEnTab(tabBitacora, () => new UserControlBitacora(_usuarioLogueado));
-            else if (tabSeleccionada == tabAdministracion)
-                AbrirControlEnTab(tabAdministracion, () => new UserControlAdministracion(_usuarioLogueado));
             else if (tabSeleccionada == tabPermisos)
                 AbrirControlEnTab(tabPermisos, () => new UserControlPermisos(_usuarioLogueado));
             else if (tabSeleccionada == tabBackups)
                 AbrirControlEnTab(tabBackups, () => new UserControlBackup());
-            else if (tabSeleccionada == tabSalir)
-            {
-                RegistrarLogoutSeguro();
-                Close();
-            }
-            else if (tabSeleccionada == tabLogout)
-            {
-                var resultado = MessageBox.Show("¿Está seguro de cerrar sesión?", "Cerrar sesión", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
-                if (resultado == DialogResult.OK)
-                    CerrarSesion();
-                else
-                    SeleccionarTab(tabInicio);
-            }
+        }
+
+        private void MarcarAccionTemporal(TabPage tabAccion)
+        {
+            _tabSeleccionada = tabAccion;
+            ActualizarEstadoSecciones();
+            ActualizarEstadoMenu();
+        }
+
+        private void RestaurarSeleccionContenido()
+        {
+            _tabSeleccionada = _ultimaVistaContenido ?? tabInicio;
+            if (_tabSeleccionada == tabInicio)
+                _seccionExpandida = null;
+            else
+                ExpandirSeccionDeTab(_tabSeleccionada);
+
+            ActualizarEstadoSecciones();
+            ActualizarEstadoMenu();
         }
 
         private void CerrarSesion()
@@ -372,7 +589,7 @@ namespace UI
             }
             catch
             {
-                // No bloquea el cierre de sesion si la bitacora no esta disponible.
+                // No bloquea el cierre de sesión si la bitácora no está disponible.
             }
         }
 
@@ -380,7 +597,7 @@ namespace UI
         {
             foreach (var item in _botonesMenu)
             {
-                bool seleccionado = item.Key == _tabSeleccionada;
+                var seleccionado = item.Key == _tabSeleccionada;
                 item.Value.BackColor = seleccionado ? RestFlowTheme.GridSelectionBackColor : Color.White;
                 item.Value.ForeColor = RestFlowTheme.TextColor;
                 item.Value.Font = seleccionado ? RestFlowTheme.ControlFontBold : RestFlowTheme.ControlFont;
@@ -393,7 +610,7 @@ namespace UI
             control.Dock = DockStyle.Fill;
             control.Margin = Padding.Empty;
             control.BackColor = RestFlowTheme.FormBackColor;
-            this.Text = "RestFlow - " + tab.Text;
+            Text = "RestFlow - " + tab.Text;
             MostrarControl(control);
         }
 
@@ -438,26 +655,9 @@ namespace UI
             Application.DoEvents();
         }
 
-        private void ConfigurarMenuSegunPermisos()
+        public void MostrarInicio()
         {
-            if (!_config.MostrarReservas) _tabControl.TabPages.Remove(tabReservas);
-            if (!_config.MostrarClientes) _tabControl.TabPages.Remove(tabClientes);
-            if (!_config.MostrarFacturacion) _tabControl.TabPages.Remove(tabFacturacion);
-            if (!_config.MostrarPagos) _tabControl.TabPages.Remove(tabPagos);
-            if (!_config.MostrarMesas) _tabControl.TabPages.Remove(tabMesas);
-            if (!_config.MostrarPedidos) _tabControl.TabPages.Remove(tabPedidos);
-            if (!_config.MostrarMenu) _tabControl.TabPages.Remove(tabMenu);
-            if (!_config.MostrarCocina) _tabControl.TabPages.Remove(tabCocina);
-            if (!_config.MostrarStock) _tabControl.TabPages.Remove(tabStock);
-            if (!_config.MostrarInsumos) _tabControl.TabPages.Remove(tabInsumos);
-            if (!_config.MostrarRecetas) _tabControl.TabPages.Remove(tabRecetas);
-            if (!_config.MostrarProveedores) _tabControl.TabPages.Remove(tabProveedores);
-            if (!_config.MostrarOrdenesCompra) _tabControl.TabPages.Remove(tabOrdenesCompra);
-            if (!_config.MostrarReportes) _tabControl.TabPages.Remove(tabReportes);
-            if (!_config.MostrarBitacora) _tabControl.TabPages.Remove(tabBitacora);
-            if (!_config.MostrarAdministracion) _tabControl.TabPages.Remove(tabAdministracion);
-            if (!_config.MostrarPermisos) _tabControl.TabPages.Remove(tabPermisos);
-            if (!_config.MostrarBackups) _tabControl.TabPages.Remove(tabBackups);
+            SeleccionarTab(tabInicio);
         }
 
         private void InitializeComponent()

@@ -17,7 +17,7 @@ namespace UI
             this.lblAccion = new MaterialSkin.Controls.MaterialLabel();
             this.comboAccion = new MaterialSkin.Controls.MaterialComboBox();
             this.lblUsuario = new MaterialSkin.Controls.MaterialLabel();
-            this.txtUsuarioId = new MaterialSkin.Controls.MaterialTextBox2();
+            this.txtUsuarioId = new System.Windows.Forms.TextBox();
             this.lblDesde = new MaterialSkin.Controls.MaterialLabel();
             this.dtpDesde = new System.Windows.Forms.DateTimePicker();
             this.lblHasta = new MaterialSkin.Controls.MaterialLabel();
@@ -40,7 +40,7 @@ namespace UI
             this.lblTitulo.Size = new System.Drawing.Size(152, 19);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Tag = "Titulo";
-            this.lblTitulo.Text = "Consulta de bitácora";
+            this.lblTitulo.Text = "Consulta de bitacora";
             // 
             // lblAccion
             // 
@@ -51,7 +51,7 @@ namespace UI
             this.lblAccion.Name = "lblAccion";
             this.lblAccion.Size = new System.Drawing.Size(52, 19);
             this.lblAccion.TabIndex = 1;
-            this.lblAccion.Text = "Acción";
+            this.lblAccion.Text = "Accion";
             // 
             // comboAccion
             // 
@@ -89,29 +89,14 @@ namespace UI
             // 
             // txtUsuarioId
             // 
-            this.txtUsuarioId.AnimateReadOnly = false;
-            this.txtUsuarioId.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.txtUsuarioId.Depth = 0;
-            this.txtUsuarioId.HideSelection = true;
-            this.txtUsuarioId.Hint = "";
-            this.txtUsuarioId.LeadingIcon = null;
-            this.txtUsuarioId.Location = new System.Drawing.Point(352, 53);
-            this.txtUsuarioId.MaxLength = 32767;
-            this.txtUsuarioId.MouseState = MaterialSkin.MouseState.OUT;
+            this.txtUsuarioId.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtUsuarioId.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtUsuarioId.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtUsuarioId.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtUsuarioId.Location = new System.Drawing.Point(352, 66);
             this.txtUsuarioId.Name = "txtUsuarioId";
-            this.txtUsuarioId.PasswordChar = '\0';
-            this.txtUsuarioId.PrefixSuffixText = null;
-            this.txtUsuarioId.ReadOnly = false;
-            this.txtUsuarioId.SelectedText = "";
-            this.txtUsuarioId.SelectionLength = 0;
-            this.txtUsuarioId.SelectionStart = 0;
-            this.txtUsuarioId.ShortcutsEnabled = true;
-            this.txtUsuarioId.Size = new System.Drawing.Size(110, 48);
+            this.txtUsuarioId.Size = new System.Drawing.Size(110, 24);
             this.txtUsuarioId.TabIndex = 4;
-            this.txtUsuarioId.TabStop = true;
-            this.txtUsuarioId.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.txtUsuarioId.TrailingIcon = null;
-            this.txtUsuarioId.UseSystemPasswordChar = false;
             // 
             // lblDesde
             // 
@@ -264,7 +249,7 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblAccion;
         private MaterialSkin.Controls.MaterialComboBox comboAccion;
         private MaterialSkin.Controls.MaterialLabel lblUsuario;
-        private MaterialSkin.Controls.MaterialTextBox2 txtUsuarioId;
+        private System.Windows.Forms.TextBox txtUsuarioId;
         private MaterialSkin.Controls.MaterialLabel lblDesde;
         private System.Windows.Forms.DateTimePicker dtpDesde;
         private MaterialSkin.Controls.MaterialLabel lblHasta;

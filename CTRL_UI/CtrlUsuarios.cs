@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BE;
 using BLL;
+using Services;
 
 namespace CTRL_UI
 {
@@ -65,7 +66,9 @@ namespace CTRL_UI
         public static bool PuedeGestionarUsuarios(UsuarioBE usuario)
         {
             return usuario != null
-                && (usuario.TieneRol("Administrador") || usuario.TieneRol("Gerente"));
+                && (usuario.TienePermiso(PermisosSistema.GestionarUsuarios)
+                    || usuario.TieneRol("Administrador")
+                    || usuario.TieneRol("Gerente"));
         }
 
         private void ValidarAcceso()

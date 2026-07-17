@@ -21,6 +21,9 @@ namespace UI
         protected virtual bool AplicarLayoutResponsivoEnRuntime => true;
         protected virtual bool AjustarLabelsEnRuntime => true;
         protected virtual bool PreservarLayoutDelDesigner => false;
+        protected virtual bool HabilitarScrollAutomatico => true;
+        protected virtual bool PermitirScrollHorizontal => true;
+        protected virtual bool PermitirScrollVertical => true;
 
         protected bool EnModoDisenio
         {
@@ -34,6 +37,7 @@ namespace UI
         {
             base.OnLoad(e);
             BackColor = RestFlowTheme.FormBackColor;
+            ConfigurarScroll();
             AplicarEstilos(Controls, PreservarLayoutDelDesigner);
 
             if (AplicarLayoutResponsivoEnRuntime)
@@ -41,6 +45,8 @@ namespace UI
 
             if (AjustarLabelsEnRuntime)
                 AjustarLabelsParaLectura(Controls);
+
+            ActualizarAreaScrollable();
         }
 
         protected override void OnSizeChanged(EventArgs e)
@@ -54,6 +60,8 @@ namespace UI
 
                 if (AjustarLabelsEnRuntime)
                     AjustarLabelsParaLectura(Controls);
+
+                ActualizarAreaScrollable();
             }
         }
 
@@ -141,6 +149,60 @@ namespace UI
             AcomodarBotonesEnContenedor(this);
             AcomodarBotones(Controls);
             ResumeLayout(false);
+        }
+
+        private void ConfigurarScroll()
+        {
+            AutoScroll = HabilitarScrollAutomatico;
+
+            if (!AutoScroll)
+            {
+                AutoScrollMinSize = Size.Empty;
+                return;
+            }
+
+            HorizontalScroll.Enabled = PermitirScrollHorizontal;
+            VerticalScroll.Enabled = PermitirScrollVertical;
+        }
+
+        private void ActualizarAreaScrollable()
+        {
+            if (EnModoDisenio || !HabilitarScrollAutomatico)
+                return;
+
+            var tamanoContenido = ObtenerTamanoContenido();
+            var anchoMinimo = PermitirScrollHorizontal
+                ? Math.Max(0, tamanoContenido.Width + MargenVisual)
+                : 0;
+            var altoMinimo = PermitirScrollVertical
+                ? Math.Max(0, tamanoContenido.Height + MargenVisual)
+                : 0;
+
+            AutoScrollMinSize = new Size(anchoMinimo, altoMinimo);
+        }
+
+        private Size ObtenerTamanoContenido()
+        {
+            var maxRight = 0;
+            var maxBottom = 0;
+            AcumularLimitesControles(this, this, ref maxRight, ref maxBottom);
+            return new Size(maxRight, maxBottom);
+        }
+
+        private static void AcumularLimitesControles(Control contenedor, Control referencia, ref int maxRight, ref int maxBottom)
+        {
+            foreach (Control control in contenedor.Controls)
+            {
+                if (!control.Visible)
+                    continue;
+
+                var rectangulo = referencia.RectangleToClient(control.Parent.RectangleToScreen(control.Bounds));
+                maxRight = Math.Max(maxRight, rectangulo.Right);
+                maxBottom = Math.Max(maxBottom, rectangulo.Bottom);
+
+                if (control.HasChildren)
+                    AcumularLimitesControles(control, referencia, ref maxRight, ref maxBottom);
+            }
         }
 
         private void AjustarControlesAlAncho(Control.ControlCollection controles)
@@ -269,15 +331,6 @@ namespace UI
                     combo.Font = RestFlowTheme.ControlFont;
                     combo.UseTallSize = false;
                     break;
-                case MaterialTextBox2 textBox2:
-                    ConfigurarMaterialTextBox2(textBox2, preservarLayoutDelDesigner);
-                    break;
-                case MaterialTextBox textBoxMaterial:
-                    ConfigurarMaterialTextBox(textBoxMaterial, preservarLayoutDelDesigner);
-                    break;
-                case MaterialMaskedTextBox maskedTextBox:
-                    ConfigurarMaterialMaskedTextBox(maskedTextBox, preservarLayoutDelDesigner);
-                    break;
                 case ComboBox combo:
                     ConfigurarComboNativo(combo, preservarLayoutDelDesigner);
                     break;
@@ -353,33 +406,6 @@ namespace UI
                 combo.ItemHeight = Math.Max(1, RestFlowTheme.InputHeight - 6);
                 AplicarAltoInput(combo);
             }
-        }
-
-        private static void ConfigurarMaterialTextBox2(MaterialTextBox2 textBox, bool preservarLayoutDelDesigner)
-        {
-            textBox.Font = RestFlowTheme.ControlFont;
-            textBox.UseTallSize = false;
-
-            if (!preservarLayoutDelDesigner)
-                AplicarAltoInput(textBox);
-        }
-
-        private static void ConfigurarMaterialTextBox(MaterialTextBox textBox, bool preservarLayoutDelDesigner)
-        {
-            textBox.Font = RestFlowTheme.ControlFont;
-            textBox.UseTallSize = false;
-
-            if (!preservarLayoutDelDesigner)
-                AplicarAltoInput(textBox);
-        }
-
-        private static void ConfigurarMaterialMaskedTextBox(MaterialMaskedTextBox textBox, bool preservarLayoutDelDesigner)
-        {
-            textBox.Font = RestFlowTheme.ControlFont;
-            textBox.UseTallSize = false;
-
-            if (!preservarLayoutDelDesigner)
-                AplicarAltoInput(textBox);
         }
 
         private static void ConfigurarTextBox(TextBoxBase textBox, bool preservarLayoutDelDesigner)

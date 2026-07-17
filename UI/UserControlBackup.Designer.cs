@@ -8,7 +8,7 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.DataGridView dgvBackups;
-        private MaterialSkin.Controls.MaterialTextBox2 textBoxDescripcion;
+        private System.Windows.Forms.TextBox textBoxDescripcion;
         private MaterialSkin.Controls.MaterialButton btnCrearBackup;
         private MaterialSkin.Controls.MaterialButton btnRestaurar;
         private MaterialSkin.Controls.MaterialButton btnEliminar;
@@ -37,7 +37,7 @@ namespace UI
         private void InitializeComponent()
         {
             this.dgvBackups = new System.Windows.Forms.DataGridView();
-            this.textBoxDescripcion = new MaterialSkin.Controls.MaterialTextBox2();
+            this.textBoxDescripcion = new System.Windows.Forms.TextBox();
             this.btnCrearBackup = new MaterialSkin.Controls.MaterialButton();
             this.btnRestaurar = new MaterialSkin.Controls.MaterialButton();
             this.btnEliminar = new MaterialSkin.Controls.MaterialButton();
@@ -75,31 +75,16 @@ namespace UI
             // 
             // textBoxDescripcion
             // 
-            this.textBoxDescripcion.AnimateReadOnly = false;
             this.textBoxDescripcion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBoxDescripcion.CharacterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.textBoxDescripcion.Depth = 0;
-            this.textBoxDescripcion.HideSelection = true;
-            this.textBoxDescripcion.Hint = "";
-            this.textBoxDescripcion.LeadingIcon = null;
+            this.textBoxDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.textBoxDescripcion.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBoxDescripcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.textBoxDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.textBoxDescripcion.Location = new System.Drawing.Point(11, 42);
-            this.textBoxDescripcion.MaxLength = 32767;
-            this.textBoxDescripcion.MouseState = MaterialSkin.MouseState.OUT;
             this.textBoxDescripcion.Name = "textBoxDescripcion";
-            this.textBoxDescripcion.PasswordChar = '\0';
-            this.textBoxDescripcion.PrefixSuffixText = null;
-            this.textBoxDescripcion.ReadOnly = false;
-            this.textBoxDescripcion.SelectedText = "";
-            this.textBoxDescripcion.SelectionLength = 0;
-            this.textBoxDescripcion.SelectionStart = 0;
-            this.textBoxDescripcion.ShortcutsEnabled = true;
-            this.textBoxDescripcion.Size = new System.Drawing.Size(329, 48);
+            this.textBoxDescripcion.Size = new System.Drawing.Size(329, 24);
             this.textBoxDescripcion.TabIndex = 1;
-            this.textBoxDescripcion.TabStop = true;
-            this.textBoxDescripcion.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.textBoxDescripcion.TrailingIcon = null;
-            this.textBoxDescripcion.UseSystemPasswordChar = false;
             // 
             // btnCrearBackup
             // 
@@ -274,7 +259,7 @@ namespace UI
             this.labelDescripcion.Name = "labelDescripcion";
             this.labelDescripcion.Size = new System.Drawing.Size(164, 19);
             this.labelDescripcion.TabIndex = 0;
-            this.labelDescripcion.Text = "Descripción (opcional):";
+            this.labelDescripcion.Text = "Descripcion (opcional):";
             // 
             // labelTotalBackups
             // 
@@ -302,7 +287,7 @@ namespace UI
             this.labelTamanioTotal.Name = "labelTamanioTotal";
             this.labelTamanioTotal.Size = new System.Drawing.Size(138, 19);
             this.labelTamanioTotal.TabIndex = 1;
-            this.labelTamanioTotal.Text = "Tamaño total: 0 KB";
+            this.labelTamanioTotal.Text = "Tamano total: 0 KB";
             // 
             // labelUltimoBackup
             // 
@@ -316,7 +301,7 @@ namespace UI
             this.labelUltimoBackup.Name = "labelUltimoBackup";
             this.labelUltimoBackup.Size = new System.Drawing.Size(208, 19);
             this.labelUltimoBackup.TabIndex = 2;
-            this.labelUltimoBackup.Text = "Último backup: No disponible";
+            this.labelUltimoBackup.Text = "Ultimo backup: No disponible";
             // 
             // labelInfoSeleccionado
             // 
@@ -330,7 +315,7 @@ namespace UI
             this.labelInfoSeleccionado.Name = "labelInfoSeleccionado";
             this.labelInfoSeleccionado.Size = new System.Drawing.Size(310, 19);
             this.labelInfoSeleccionado.TabIndex = 4;
-            this.labelInfoSeleccionado.Text = "Seleccione un backup para ver más detalles";
+            this.labelInfoSeleccionado.Text = "Seleccione un backup para ver mas detalles";
             // 
             // groupBoxNuevoBackup
             // 
@@ -406,7 +391,7 @@ namespace UI
             this.groupBoxInformacion.Size = new System.Drawing.Size(1340, 53);
             this.groupBoxInformacion.TabIndex = 3;
             this.groupBoxInformacion.TabStop = false;
-            this.groupBoxInformacion.Text = "Información";
+            this.groupBoxInformacion.Text = "Informacion";
             // 
             // FormBackup
             // 
@@ -420,7 +405,7 @@ namespace UI
             this.Controls.Add(this.dgvBackups);
             this.Name = "UserControlBackup";
             this.Padding = new System.Windows.Forms.Padding(3, 51, 3, 2);
-                        this.Text = "Gestión de Backups";
+            this.Text = "Gestion de Backups";
             ((System.ComponentModel.ISupportInitialize)(this.dgvBackups)).EndInit();
             this.groupBoxNuevoBackup.ResumeLayout(false);
             this.groupBoxNuevoBackup.PerformLayout();

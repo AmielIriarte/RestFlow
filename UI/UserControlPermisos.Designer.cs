@@ -915,7 +915,7 @@ namespace UI
             this.labelRolComponente.Location = new System.Drawing.Point(6, 23);
             this.labelRolComponente.MouseState = MaterialSkin.MouseState.HOVER;
             this.labelRolComponente.Name = "labelRolComponente";
-            this.labelRolComponente.Size = new System.Drawing.Size(82, 19);
+            this.labelRolComponente.Size = new System.Drawing.Size(86, 19);
             this.labelRolComponente.TabIndex = 11;
             this.labelRolComponente.Text = "Rol anidado";
             // 
@@ -1055,6 +1055,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.Controls.Add(this.groupBox13);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox11);
@@ -1069,7 +1070,7 @@ namespace UI
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "UserControlPermisos";
-            this.Size = new System.Drawing.Size(1195, 590);
+            this.Size = new System.Drawing.Size(1174, 590);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);

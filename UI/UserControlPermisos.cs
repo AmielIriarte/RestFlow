@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
+using Services;
 
 namespace UI
 {
@@ -102,7 +103,7 @@ namespace UI
 
         private bool ValidarAccesoAdmin()
         {
-            if (!_usuarioAdmin.TienePermiso("GestionarPermisos"))
+            if (!_usuarioAdmin.TienePermiso(PermisosSistema.GestionarPermisos))
             {
                 MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
                 CerrarVista();
@@ -157,14 +158,34 @@ namespace UI
             treeViewPermisos.Nodes.Clear();
             var permisos = _ctrlPermisos.ObtenerPermisos();
 
-            var nodoPermisos = treeViewPermisos.Nodes.Add("Permisos simples");
-            foreach (var permiso in permisos.OrderBy(p => p.Nombre))
+            var permisosAgrupados = permisos
+                .Select(permiso => new
+                {
+                    Permiso = permiso,
+                    Agrupacion = PermisosSistema.ObtenerAgrupacionPermiso(permiso.Nombre)
+                })
+                .GroupBy(item => new { item.Agrupacion.Seccion, item.Agrupacion.OrdenSeccion })
+                .OrderBy(grupo => grupo.Key.OrdenSeccion);
+
+            foreach (var seccion in permisosAgrupados)
             {
-                var nodo = nodoPermisos.Nodes.Add($"{permiso.Nombre} (ID:{permiso.Id})");
-                nodo.Tag = permiso;
+                var nodoSeccion = treeViewPermisos.Nodes.Add(seccion.Key.Seccion);
+                var vistas = seccion
+                    .GroupBy(item => new { item.Agrupacion.Vista, item.Agrupacion.OrdenVista })
+                    .OrderBy(grupo => grupo.Key.OrdenVista);
+
+                foreach (var vista in vistas)
+                {
+                    var nodoVista = nodoSeccion.Nodes.Add(vista.Key.Vista);
+                    foreach (var item in vista.OrderBy(p => p.Agrupacion.OrdenPermiso).ThenBy(p => p.Permiso.Nombre))
+                    {
+                        var nodoPermiso = nodoVista.Nodes.Add($"{item.Permiso.Nombre} (ID:{item.Permiso.Id})");
+                        nodoPermiso.Tag = item.Permiso;
+                    }
+                }
             }
 
-            nodoPermisos.Expand();
+            treeViewPermisos.ExpandAll();
         }
 
         private void CargarPermisosPorRol()
@@ -632,7 +653,7 @@ namespace UI
         private void ConfigurarVistaSoloGestionPermisos()
         {
             groupBox1.Text = "Usuario seleccionado";
-            groupBox6.Text = "Permisos simples";
+            groupBox6.Text = "Permisos simples por vista";
             groupBox11.Text = "Composicion de rol";
             textBoxNombreUsuario.ReadOnly = true;
             textBoxTelefono.ReadOnly = true;
@@ -642,6 +663,7 @@ namespace UI
             btnAgregarUsuario.Visible = false;
             btnModificarUsuario.Visible = false;
             btnEliminarUsuario.Visible = false;
+            btnGestionarUsuarios.Visible = _usuarioAdmin != null && CtrlUsuarios.PuedeGestionarUsuarios(_usuarioAdmin);
             CargarRolesDisponiblesParaComposicion();
         }
 

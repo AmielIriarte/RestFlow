@@ -20,7 +20,6 @@ namespace CTRL_UI
 
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
-            var puedeReservarMesa = TienePermiso(PermisosSistema.ReservarMesa);
             var puedeVerReservas = TieneAlguno(
                 PermisosSistema.ReservarMesa,
                 PermisosSistema.VerReservas,
@@ -34,16 +33,22 @@ namespace CTRL_UI
                 PermisosSistema.RegistrarCliente,
                 PermisosSistema.ModificarCliente,
                 PermisosSistema.EliminarCliente);
-            var puedeVerMesas = puedeReservarMesa
-                || TienePermiso(PermisosSistema.VerMesas)
-                || TienePermiso(PermisosSistema.RegistrarMesa)
-                || TienePermiso(PermisosSistema.ModificarMesa);
+            var puedeVerMesas = TieneAlguno(
+                PermisosSistema.VerMesas,
+                PermisosSistema.RegistrarMesa,
+                PermisosSistema.ModificarMesa);
             var puedeGestionarStock = TienePermiso(PermisosSistema.GestionarStock);
-            var puedeGestionarInsumos = puedeGestionarStock || TienePermiso(PermisosSistema.GestionarInsumos);
-            var puedeGestionarRecetas = puedeGestionarInsumos || TienePermiso(PermisosSistema.GestionarRecetas);
-            var puedeGestionarMenu = puedeGestionarRecetas || TienePermiso(PermisosSistema.GestionarMenu);
+            var puedeGestionarInsumos = TienePermiso(PermisosSistema.GestionarInsumos);
+            var puedeGestionarRecetas = TienePermiso(PermisosSistema.GestionarRecetas);
+            var puedeGestionarMenu = TienePermiso(PermisosSistema.GestionarMenu);
             var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionarPermisos);
-            var puedeGestionarUsuarios = TieneRol("Administrador") || TieneRol("Gerente");
+            var puedeGestionarUsuarios = TienePermiso(PermisosSistema.GestionarUsuarios)
+                || TieneRol("Administrador")
+                || TieneRol("Gerente");
+            var puedeGestionarPagos = TienePermiso(PermisosSistema.GestionarPagos);
+            var puedeGestionarReposicion = TienePermiso(PermisosSistema.GestionarReposicion);
+            var puedeVerDashboard = TienePermiso(PermisosSistema.GenerarDashboard);
+            var puedeVerDetalleReportes = TienePermiso(PermisosSistema.GenerarReporteFinanciero);
             var puedeVerProveedores = TieneAlguno(
                 PermisosSistema.GestionarProveedores,
                 PermisosSistema.VerProveedores,
@@ -69,22 +74,25 @@ namespace CTRL_UI
                 DetalleRolesBienvenida = detalleRoles,
                 MostrarReservas = puedeVerReservas,
                 MostrarClientes = puedeVerClientes,
+                MostrarUsuarios = puedeGestionarUsuarios,
                 MostrarFacturacion = TienePermiso(PermisosSistema.GenerarFactura),
-                MostrarPagos = TienePermiso(PermisosSistema.GenerarFactura),
+                MostrarPagos = puedeGestionarPagos,
                 MostrarMesas = puedeVerMesas,
                 MostrarPedidos = TienePermiso(PermisosSistema.TomarPedido),
                 MostrarMenu = puedeGestionarMenu,
                 MostrarCocina = TienePermiso(PermisosSistema.PrepararPedido),
-                MostrarStock = puedeGestionarInsumos,
+                MostrarStock = puedeGestionarStock,
                 MostrarInsumos = puedeGestionarInsumos,
                 MostrarRecetas = puedeGestionarRecetas,
                 MostrarProveedores = puedeVerProveedores,
-                MostrarOrdenesCompra = TienePermiso(PermisosSistema.GestionarProveedores),
-                MostrarReportes = TienePermiso(PermisosSistema.GenerarDashboard),
+                MostrarOrdenesCompra = puedeGestionarReposicion,
+                MostrarDashboard = puedeVerDashboard,
+                MostrarDetalleReportes = puedeVerDetalleReportes,
+                MostrarReportes = puedeVerDashboard || puedeVerDetalleReportes,
                 MostrarBitacora = TienePermiso(PermisosSistema.VerBitacora),
                 MostrarAdministracion = puedeGestionarPermisos || puedeGestionarUsuarios,
                 MostrarPermisos = puedeGestionarPermisos,
-                MostrarBackups = puedeGestionarPermisos || TienePermiso(PermisosSistema.RealizarBackup)
+                MostrarBackups = puedeGestionarPermisos || TieneAlguno(PermisosSistema.RealizarBackup, PermisosSistema.RealizarRestore)
             };
         }
 
@@ -199,6 +207,7 @@ namespace CTRL_UI
         public string TextoFijoBienvenida { get; set; } = string.Empty;
         public string NombreUsuarioBienvenida { get; set; } = string.Empty;
         public string DetalleRolesBienvenida { get; set; } = string.Empty;
+        public bool MostrarUsuarios { get; set; }
         public bool MostrarReservas { get; set; }
         public bool MostrarClientes { get; set; }
         public bool MostrarFacturacion { get; set; }
@@ -212,6 +221,8 @@ namespace CTRL_UI
         public bool MostrarRecetas { get; set; }
         public bool MostrarProveedores { get; set; }
         public bool MostrarOrdenesCompra { get; set; }
+        public bool MostrarDashboard { get; set; }
+        public bool MostrarDetalleReportes { get; set; }
         public bool MostrarReportes { get; set; }
         public bool MostrarBitacora { get; set; }
         public bool MostrarAdministracion { get; set; }

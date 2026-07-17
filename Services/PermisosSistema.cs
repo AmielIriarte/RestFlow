@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -26,13 +27,16 @@ namespace Services
         public const string GestionarRecetas = "GestionarRecetas";
         public const string GestionarStock = "GestionarStock";
         public const string GenerarFactura = "GenerarFactura";
+        public const string GestionarPagos = "GestionarPagos";
         public const string GenerarReporteFinanciero = "GenerarReporteFinanciero";
+        public const string GestionarUsuarios = "GestionarUsuarios";
         public const string GestionarPermisos = "GestionarPermisos";
         public const string GestionarProveedores = "GestionarProveedores";
         public const string VerProveedores = "VerProveedores";
         public const string RegistrarProveedor = "RegistrarProveedor";
         public const string ModificarProveedor = "ModificarProveedor";
         public const string EliminarProveedor = "EliminarProveedor";
+        public const string GestionarReposicion = "GestionarReposicion";
         public const string GenerarDashboard = "GenerarDashboard";
         public const string VerBitacora = "VerBitacora";
         public const string RealizarBackup = "RealizarBackup";
@@ -70,7 +74,10 @@ namespace Services
             new PermisoBaseDefinicion(70, VerProveedores),
             new PermisoBaseDefinicion(71, RegistrarProveedor),
             new PermisoBaseDefinicion(72, ModificarProveedor),
-            new PermisoBaseDefinicion(73, EliminarProveedor)
+            new PermisoBaseDefinicion(73, EliminarProveedor),
+            new PermisoBaseDefinicion(74, GestionarUsuarios),
+            new PermisoBaseDefinicion(75, GestionarPagos),
+            new PermisoBaseDefinicion(76, GestionarReposicion)
         };
 
         private static readonly IReadOnlyList<RolModuloDefinicion> RolesModuloBase = new List<RolModuloDefinicion>
@@ -85,11 +92,62 @@ namespace Services
             new RolModuloDefinicion(1070, "Insumos", GestionarInsumos),
             new RolModuloDefinicion(1080, "Recetas", GestionarRecetas),
             new RolModuloDefinicion(1090, "Facturación", GenerarFactura),
+            new RolModuloDefinicion(1095, "Pagos", GestionarPagos),
             new RolModuloDefinicion(1100, "Reportes", GenerarDashboard, GenerarReporteFinanciero),
             new RolModuloDefinicion(1110, "Proveedores", VerProveedores, RegistrarProveedor, ModificarProveedor, EliminarProveedor),
+            new RolModuloDefinicion(1115, "Reposición", GestionarReposicion),
+            new RolModuloDefinicion(1117, "Usuarios", GestionarUsuarios),
             new RolModuloDefinicion(1120, "Permisos", GestionarPermisos),
             new RolModuloDefinicion(1130, "Backups", RealizarBackup, RealizarRestore),
             new RolModuloDefinicion(1140, "Bitácora", VerBitacora)
+        };
+
+        private static readonly IReadOnlyList<PermisoAgrupacionDefinicion> PermisosAgrupados = new List<PermisoAgrupacionDefinicion>
+        {
+            new PermisoAgrupacionDefinicion(GestionarUsuarios, "Usuario", "ABM Usuarios", 10, 10, 10),
+            new PermisoAgrupacionDefinicion(GestionarPermisos, "Usuario", "Gestión Roles/Permisos", 10, 20, 10),
+
+            new PermisoAgrupacionDefinicion(GestionarClientes, "Servicio", "ABM Clientes", 20, 10, 10),
+            new PermisoAgrupacionDefinicion(VerClientes, "Servicio", "ABM Clientes", 20, 10, 20),
+            new PermisoAgrupacionDefinicion(RegistrarCliente, "Servicio", "ABM Clientes", 20, 10, 30),
+            new PermisoAgrupacionDefinicion(ModificarCliente, "Servicio", "ABM Clientes", 20, 10, 40),
+            new PermisoAgrupacionDefinicion(EliminarCliente, "Servicio", "ABM Clientes", 20, 10, 50),
+
+            new PermisoAgrupacionDefinicion(ReservarMesa, "Servicio", "Reservas", 20, 20, 10),
+            new PermisoAgrupacionDefinicion(VerReservas, "Servicio", "Reservas", 20, 20, 20),
+            new PermisoAgrupacionDefinicion(RegistrarReserva, "Servicio", "Reservas", 20, 20, 30),
+            new PermisoAgrupacionDefinicion(ModificarReserva, "Servicio", "Reservas", 20, 20, 40),
+            new PermisoAgrupacionDefinicion(CancelarReserva, "Servicio", "Reservas", 20, 20, 50),
+            new PermisoAgrupacionDefinicion(ConfirmarReserva, "Servicio", "Reservas", 20, 20, 60),
+
+            new PermisoAgrupacionDefinicion(VerMesas, "Servicio", "Mesas", 20, 30, 10),
+            new PermisoAgrupacionDefinicion(RegistrarMesa, "Servicio", "Mesas", 20, 30, 20),
+            new PermisoAgrupacionDefinicion(ModificarMesa, "Servicio", "Mesas", 20, 30, 30),
+
+            new PermisoAgrupacionDefinicion(TomarPedido, "Servicio", "Pedidos", 20, 40, 10),
+
+            new PermisoAgrupacionDefinicion(PrepararPedido, "Cocina", "Cocina", 30, 10, 10),
+            new PermisoAgrupacionDefinicion(GestionarMenu, "Cocina", "Menú", 30, 20, 10),
+            new PermisoAgrupacionDefinicion(GestionarRecetas, "Cocina", "Recetas", 30, 30, 10),
+            new PermisoAgrupacionDefinicion(GestionarInsumos, "Cocina", "Insumos", 30, 40, 10),
+
+            new PermisoAgrupacionDefinicion(GestionarProveedores, "Suministro", "ABM Proveedores", 40, 10, 10),
+            new PermisoAgrupacionDefinicion(VerProveedores, "Suministro", "ABM Proveedores", 40, 10, 20),
+            new PermisoAgrupacionDefinicion(RegistrarProveedor, "Suministro", "ABM Proveedores", 40, 10, 30),
+            new PermisoAgrupacionDefinicion(ModificarProveedor, "Suministro", "ABM Proveedores", 40, 10, 40),
+            new PermisoAgrupacionDefinicion(EliminarProveedor, "Suministro", "ABM Proveedores", 40, 10, 50),
+            new PermisoAgrupacionDefinicion(GestionarReposicion, "Suministro", "Reposición", 40, 20, 10),
+            new PermisoAgrupacionDefinicion(GestionarStock, "Suministro", "Stock", 40, 30, 10),
+
+            new PermisoAgrupacionDefinicion(GenerarFactura, "Facturación", "Facturación", 50, 10, 10),
+            new PermisoAgrupacionDefinicion(GestionarPagos, "Facturación", "Pagos", 50, 20, 10),
+
+            new PermisoAgrupacionDefinicion(GenerarDashboard, "Reportes", "Dashboard", 60, 10, 10),
+            new PermisoAgrupacionDefinicion(GenerarReporteFinanciero, "Reportes", "Detalle", 60, 20, 10),
+
+            new PermisoAgrupacionDefinicion(VerBitacora, "Sistema", "Bitácora", 70, 10, 10),
+            new PermisoAgrupacionDefinicion(RealizarBackup, "Sistema", "Backups", 70, 20, 10),
+            new PermisoAgrupacionDefinicion(RealizarRestore, "Sistema", "Backups", 70, 20, 20)
         };
 
         public static IEnumerable<(int Id, string Nombre)> ObtenerPermisosBase()
@@ -107,6 +165,21 @@ namespace Services
             var permiso = PermisosBase.FirstOrDefault(p => p.Nombre == nombre);
             var id = permiso == null ? 0 : permiso.Id;
             return new PermisoSimple(nombre) { Id = id };
+        }
+
+        public static PermisoAgrupacionInfo ObtenerAgrupacionPermiso(string nombrePermiso)
+        {
+            var definicion = PermisosAgrupados.FirstOrDefault(p =>
+                string.Equals(p.NombrePermiso, nombrePermiso, StringComparison.Ordinal));
+
+            return definicion == null
+                ? new PermisoAgrupacionInfo("Otros", "Otros", int.MaxValue, int.MaxValue, int.MaxValue)
+                : new PermisoAgrupacionInfo(
+                    definicion.Seccion,
+                    definicion.Vista,
+                    definicion.OrdenSeccion,
+                    definicion.OrdenVista,
+                    definicion.OrdenPermiso);
         }
 
         public static Rol CrearRolRecepcionista()
@@ -137,6 +210,7 @@ namespace Services
         {
             var rol = new Rol("Cajero") { Id = 500 };
             rol.AgregarPermiso(CrearRolModulo("Facturación"));
+            rol.AgregarPermiso(CrearRolModulo("Pagos"));
             return rol;
         }
 
@@ -145,6 +219,7 @@ namespace Services
             var rol = new Rol("Gerente") { Id = 600 };
             rol.AgregarPermiso(CrearRolModulo("Reportes"));
             rol.AgregarPermiso(CrearRolModulo("Bitácora"));
+            rol.AgregarPermiso(CrearRolModulo("Usuarios"));
             return rol;
         }
 
@@ -207,6 +282,44 @@ namespace Services
             public int Id { get; }
             public string Nombre { get; }
             public List<string> Permisos { get; }
+        }
+
+        public sealed class PermisoAgrupacionInfo
+        {
+            public PermisoAgrupacionInfo(string seccion, string vista, int ordenSeccion, int ordenVista, int ordenPermiso)
+            {
+                Seccion = seccion;
+                Vista = vista;
+                OrdenSeccion = ordenSeccion;
+                OrdenVista = ordenVista;
+                OrdenPermiso = ordenPermiso;
+            }
+
+            public string Seccion { get; }
+            public string Vista { get; }
+            public int OrdenSeccion { get; }
+            public int OrdenVista { get; }
+            public int OrdenPermiso { get; }
+        }
+
+        private sealed class PermisoAgrupacionDefinicion
+        {
+            public PermisoAgrupacionDefinicion(string nombrePermiso, string seccion, string vista, int ordenSeccion, int ordenVista, int ordenPermiso)
+            {
+                NombrePermiso = nombrePermiso;
+                Seccion = seccion;
+                Vista = vista;
+                OrdenSeccion = ordenSeccion;
+                OrdenVista = ordenVista;
+                OrdenPermiso = ordenPermiso;
+            }
+
+            public string NombrePermiso { get; }
+            public string Seccion { get; }
+            public string Vista { get; }
+            public int OrdenSeccion { get; }
+            public int OrdenVista { get; }
+            public int OrdenPermiso { get; }
         }
     }
 }

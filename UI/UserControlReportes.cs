@@ -7,38 +7,99 @@ using System.Windows.Forms.DataVisualization.Charting;
 using BE;
 using CTRL_UI;
 using MaterialSkin.Controls;
+using Services;
 
 namespace UI
 {
     public partial class UserControlReportes : RestFlowUserControl
     {
+        public enum VistaInicialReportes
+        {
+            Dashboard,
+            Detalle
+        }
+
         protected override bool AplicarLayoutResponsivoEnRuntime => false;
         protected override bool AjustarLabelsEnRuntime => false;
         protected override bool PreservarLayoutDelDesigner => true;
 
+        private readonly VistaInicialReportes _vistaInicial;
+        private readonly UsuarioBE _usuario;
+        private readonly CtrlReportes _controlador;
+        private bool _dashboardConfigurado;
+
         public UserControlReportes()
+            : this(VistaInicialReportes.Dashboard)
         {
+        }
+
+        private UserControlReportes(VistaInicialReportes vistaInicial)
+        {
+            _vistaInicial = vistaInicial;
             InitializeComponent();
             ConfigurarScrollDashboard();
             ConfigurarDashboardUi();
             ConfigurarGrids();
             AplicarPresentacionKpis();
+            AplicarVistaInicial();
         }
 
-        private readonly CtrlReportes _controlador;
-        private bool _dashboardConfigurado;
-
-        public UserControlReportes(UsuarioBE usuario) : this()
+        public UserControlReportes(UsuarioBE usuario, VistaInicialReportes vistaInicial = VistaInicialReportes.Dashboard)
+            : this(vistaInicial)
         {
+            _usuario = usuario ?? throw new ArgumentNullException(nameof(usuario));
             _controlador = new CtrlReportes();
+            ConfigurarTabsPorPermisos();
             CargarClientesFiltro();
             CargarReportes();
+            AplicarVistaInicial();
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
             AplicarPresentacionKpis();
+            AplicarVistaInicial();
+        }
+
+        private void ConfigurarTabsPorPermisos()
+        {
+            if (_usuario == null || tabsReportes == null)
+                return;
+
+            var puedeDashboard = _usuario.TienePermiso(PermisosSistema.GenerarDashboard);
+            var puedeDetalle = _usuario.TienePermiso(PermisosSistema.GenerarReporteFinanciero);
+
+            tabsReportes.SuspendLayout();
+            tabsReportes.TabPages.Clear();
+
+            if (puedeDashboard)
+                tabsReportes.TabPages.Add(tabDashboard);
+
+            if (puedeDetalle)
+                tabsReportes.TabPages.Add(tabDetalle);
+
+            if (tabsReportes.TabPages.Count == 0)
+            {
+                tabsReportes.TabPages.Add(tabDashboard);
+                tabsReportes.TabPages.Add(tabDetalle);
+            }
+
+            tabsReportes.ResumeLayout();
+        }
+
+        private void AplicarVistaInicial()
+        {
+            if (tabsReportes == null || tabsReportes.TabPages.Count == 0)
+                return;
+
+            var tabObjetivo = _vistaInicial == VistaInicialReportes.Detalle
+                ? tabDetalle
+                : tabDashboard;
+
+            tabsReportes.SelectedTab = tabsReportes.TabPages.IndexOf(tabObjetivo) >= 0
+                ? tabObjetivo
+                : tabsReportes.TabPages[0];
         }
 
         private void ConfigurarScrollDashboard()
