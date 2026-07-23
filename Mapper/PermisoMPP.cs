@@ -1,68 +1,67 @@
 using System.Collections.Generic;
 using BE;
-using Services;
 
 namespace Mapper
 {
     public class PermisoMPP
     {
-        private readonly XmlManager<Rol> _repoRoles;
-        private readonly XmlManager<PermisoSimple> _repoPermisos;
+        private readonly RolMPP _rolMPP;
+        private readonly PermisoSimpleMPP _permisoSimpleMPP;
 
         public PermisoMPP()
         {
-            _repoRoles = new XmlManager<Rol>();
-            _repoPermisos = new XmlManager<PermisoSimple>();
+            _rolMPP = new RolMPP();
+            _permisoSimpleMPP = new PermisoSimpleMPP();
         }
 
         public List<Rol> ObtenerRoles()
         {
-            return _repoRoles.ObtenerTodos();
+            return _rolMPP.ObtenerTodos();
         }
 
         public Rol ObtenerRolPorId(int id)
         {
-            return _repoRoles.ObtenerPorId(id);
+            return _rolMPP.ObtenerPorId(id);
         }
 
         public void GuardarRol(Rol rol)
         {
-            _repoRoles.Alta(rol);
+            _rolMPP.Crear(rol);
         }
 
         public void ActualizarRol(Rol rol)
         {
-            _repoRoles.Modificacion(rol);
+            _rolMPP.Actualizar(rol);
         }
 
         public void EliminarRol(int id)
         {
-            _repoRoles.Baja(id);
+            _rolMPP.Eliminar(id);
         }
 
         public List<PermisoSimple> ObtenerPermisos()
         {
-            return _repoPermisos.ObtenerTodos();
+            return _permisoSimpleMPP.ObtenerTodos();
         }
 
         public PermisoSimple ObtenerPermisoPorId(int id)
         {
-            return _repoPermisos.ObtenerPorId(id);
+            return _permisoSimpleMPP.ObtenerPorId(id);
         }
 
         public void GuardarPermiso(PermisoSimple permiso)
         {
-            _repoPermisos.Alta(permiso);
+            _permisoSimpleMPP.Crear(permiso);
         }
 
         public void ActualizarPermiso(PermisoSimple permiso)
         {
-            _repoPermisos.Modificacion(permiso);
+            _permisoSimpleMPP.Actualizar(permiso);
         }
 
         public void EliminarPermiso(int id)
         {
-            _repoPermisos.Baja(id);
+            _permisoSimpleMPP.Eliminar(id);
         }
     }
 }

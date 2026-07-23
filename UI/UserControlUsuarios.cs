@@ -18,19 +18,16 @@ namespace UI
         public UserControlUsuarios()
         {
             InitializeComponent();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlUsuarios(UsuarioBE usuarioAdmin)
-        {
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
+            _usuarioAdmin = SesionUsuario.UsuarioActual;
             var puedeGestionarUsuarios = CtrlUsuarios.PuedeGestionarUsuarios(_usuarioAdmin);
-            _controlador = puedeGestionarUsuarios ? new CtrlUsuarios(usuarioAdmin) : null;
-
-            InitializeComponent();
+            _controlador = puedeGestionarUsuarios ? new CtrlUsuarios() : null;
 
             if (!puedeGestionarUsuarios)
             {
-                MsgError("Acceso denegado", "Solo el Administrador y el Gerente pueden gestionar usuarios.");
+                MsgError("Acceso denegado", "El usuario no tiene permiso para gestionar usuarios.");
                 return;
             }
 

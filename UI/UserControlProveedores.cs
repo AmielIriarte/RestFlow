@@ -13,22 +13,19 @@ namespace UI
         public UserControlProveedores()
         {
             InitializeComponent();
+            if (EnModoDisenio)
+                return;
+
+            _controlador = new CtrlProveedores();
+            ConfigurarGrid();
+            CargarProveedores();
+            AplicarPermisosVista();
         }
 
         private readonly CtrlProveedores _controlador;
 
         private List<ProveedorBE> _proveedores = new List<ProveedorBE>();
         private ProveedorBE _proveedorSeleccionado;
-
-        public UserControlProveedores(UsuarioBE usuario)
-        {
-            _controlador = new CtrlProveedores(usuario);
-
-            InitializeComponent();
-            ConfigurarGrid();
-            CargarProveedores();
-            AplicarPermisosVista();
-        }
 
         private void ConfigurarGrid()
         {

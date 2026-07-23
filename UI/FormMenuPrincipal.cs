@@ -70,6 +70,7 @@ namespace UI
         {
             RestFlowUserControl.ConfigurarFormulario(this);
             _usuarioLogueado = usuario;
+            SesionUsuario.Iniciar(usuario);
             _controlador = new CtrlMenuPrincipal(usuario);
             _config = _controlador.ObtenerConfiguracion();
 
@@ -204,17 +205,17 @@ namespace UI
             panelLineaBienvenida.WrapContents = false;
 
             lblFijo.AutoSize = true;
-            lblFijo.Font = RestFlowTheme.WelcomeTextFont;
+            lblFijo.Font = RestFlowTheme.TextFontBienvenida;
             lblFijo.ForeColor = RestFlowTheme.MutedTextColor;
             lblFijo.Margin = new Padding(0, 0, 6, 0);
 
             lblNombre.AutoSize = true;
-            lblNombre.Font = RestFlowTheme.WelcomeNameFont;
-            lblNombre.ForeColor = RestFlowTheme.AccentTextColor;
+            lblNombre.Font = RestFlowTheme.NameFontBienvenida;
+            lblNombre.ForeColor = RestFlowTheme.TextColorRemarcado;
             lblNombre.Margin = Padding.Empty;
 
             lblRoles.AutoSize = true;
-            lblRoles.Font = RestFlowTheme.WelcomeTextFont;
+            lblRoles.Font = RestFlowTheme.TextFontBienvenida;
             lblRoles.ForeColor = RestFlowTheme.MutedTextColor;
             lblRoles.Margin = new Padding(0, 12, 0, 0);
             lblRoles.Anchor = AnchorStyles.None;
@@ -246,14 +247,17 @@ namespace UI
             AgregarSeparadorMenu(10);
 
             AgregarSeccionMenu(
-                "Usuario",
+                "Usuarios",
                 (_config.MostrarUsuarios, tabUsuarios),
                 (_config.MostrarPermisos, tabPermisos));
 
             AgregarSeccionMenu(
-                "Servicio",
+                "Reservación",
                 (_config.MostrarClientes, tabClientes),
-                (_config.MostrarReservas, tabReservas),
+                (_config.MostrarReservas, tabReservas));
+
+            AgregarSeccionMenu(
+                "Servicio",
                 (_config.MostrarMesas, tabMesas),
                 (_config.MostrarPedidos, tabPedidos));
 
@@ -263,7 +267,7 @@ namespace UI
                 (_config.MostrarPagos, tabPagos));
 
             AgregarSeccionMenu(
-                "Cocina",
+                "Operación",
                 (_config.MostrarCocina, tabCocina),
                 (_config.MostrarMenu, tabMenu),
                 (_config.MostrarRecetas, tabRecetas),
@@ -276,7 +280,7 @@ namespace UI
                 (_config.MostrarStock, tabStock));
 
             AgregarSeccionMenu(
-                "Reportes",
+                "Reporte",
                 (_config.MostrarDashboard, tabDashboard),
                 (_config.MostrarDetalleReportes, tabDetalleReportes));
 
@@ -336,9 +340,9 @@ namespace UI
                 Padding = new Padding(10, 0, 4, 0),
                 FlatStyle = FlatStyle.Flat,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Font = RestFlowTheme.ControlFontBold,
+                Font = RestFlowTheme.FontBoldControl,
                 BackColor = Color.White,
-                ForeColor = RestFlowTheme.TextColor,
+                ForeColor = RestFlowTheme.ColorTexto,
                 Cursor = Cursors.Hand,
                 UseVisualStyleBackColor = false
             };
@@ -390,9 +394,9 @@ namespace UI
                 Padding = new Padding(esSubitem ? 16 : 10, 0, 4, 0),
                 FlatStyle = FlatStyle.Flat,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Font = RestFlowTheme.ControlFont,
+                Font = RestFlowTheme.FontControl,
                 BackColor = Color.White,
-                ForeColor = RestFlowTheme.TextColor,
+                ForeColor = RestFlowTheme.ColorTexto,
                 Cursor = Cursors.Hand,
                 UseVisualStyleBackColor = false
             };
@@ -452,7 +456,7 @@ namespace UI
                 item.Value.BackColor = expandida || contieneSeleccionActual
                     ? RestFlowTheme.GridSelectionBackColor
                     : Color.White;
-                item.Value.ForeColor = RestFlowTheme.TextColor;
+                item.Value.ForeColor = RestFlowTheme.ColorTexto;
             }
         }
 
@@ -499,43 +503,50 @@ namespace UI
             }
 
             if (tabSeleccionada == tabUsuarios)
-                AbrirControlEnTab(tabUsuarios, () => new UserControlUsuarios(_usuarioLogueado));
+                AbrirControlEnTab(tabUsuarios, () => new UserControlUsuarios());
             else if (tabSeleccionada == tabReservas)
-                AbrirControlEnTab(tabReservas, () => new UserControlReservas(_usuarioLogueado));
+                AbrirControlEnTab(tabReservas, () => new UserControlReservas());
             else if (tabSeleccionada == tabClientes)
-                AbrirControlEnTab(tabClientes, () => new UserControlClientes(_usuarioLogueado));
+                AbrirControlEnTab(tabClientes, () => new UserControlClientes());
             else if (tabSeleccionada == tabFacturacion)
-                AbrirControlEnTab(tabFacturacion, () => new UserControlFacturacion(_usuarioLogueado));
+                AbrirControlEnTab(tabFacturacion, () => new UserControlFacturacion());
             else if (tabSeleccionada == tabPagos)
-                AbrirControlEnTab(tabPagos, () => new UserControlPagos(_usuarioLogueado));
+                AbrirControlEnTab(tabPagos, () => new UserControlPagos());
             else if (tabSeleccionada == tabMesas)
-                AbrirControlEnTab(tabMesas, () => new UserControlMesas(_usuarioLogueado));
+                AbrirControlEnTab(tabMesas, () => new UserControlMesas());
             else if (tabSeleccionada == tabPedidos)
-                AbrirControlEnTab(tabPedidos, () => new UserControlPedidos(_usuarioLogueado));
+                AbrirControlEnTab(tabPedidos, () => new UserControlPedidos());
             else if (tabSeleccionada == tabMenu)
-                AbrirControlEnTab(tabMenu, () => new UserControlItemsMenu(_usuarioLogueado));
+                AbrirControlEnTab(tabMenu, () => new UserControlItemsMenu());
             else if (tabSeleccionada == tabCocina)
-                AbrirControlEnTab(tabCocina, () => new UserControlCocina(_usuarioLogueado));
+                AbrirControlEnTab(tabCocina, () => new UserControlCocina());
             else if (tabSeleccionada == tabStock)
-                AbrirControlEnTab(tabStock, () => new UserControlStock(_usuarioLogueado));
+                AbrirControlEnTab(tabStock, () => new UserControlStock());
             else if (tabSeleccionada == tabInsumos)
-                AbrirControlEnTab(tabInsumos, () => new UserControlInsumos(_usuarioLogueado));
+                AbrirControlEnTab(tabInsumos, () => new UserControlInsumos());
             else if (tabSeleccionada == tabRecetas)
-                AbrirControlEnTab(tabRecetas, () => new UserControlRecetas(_usuarioLogueado));
+                AbrirControlEnTab(tabRecetas, () => new UserControlRecetas());
             else if (tabSeleccionada == tabProveedores)
-                AbrirControlEnTab(tabProveedores, () => new UserControlProveedores(_usuarioLogueado));
+                AbrirControlEnTab(tabProveedores, () => new UserControlProveedores());
             else if (tabSeleccionada == tabOrdenesCompra)
-                AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra(_usuarioLogueado));
+                AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra());
             else if (tabSeleccionada == tabDashboard)
-                AbrirControlEnTab(tabDashboard, () => new UserControlReportes(_usuarioLogueado, UserControlReportes.VistaInicialReportes.Dashboard));
+                AbrirControlEnTab(tabDashboard, () => CrearVistaReportes(UserControlReportes.VistaInicialReportes.Dashboard));
             else if (tabSeleccionada == tabDetalleReportes)
-                AbrirControlEnTab(tabDetalleReportes, () => new UserControlReportes(_usuarioLogueado, UserControlReportes.VistaInicialReportes.Detalle));
+                AbrirControlEnTab(tabDetalleReportes, () => CrearVistaReportes(UserControlReportes.VistaInicialReportes.Detalle));
             else if (tabSeleccionada == tabBitacora)
-                AbrirControlEnTab(tabBitacora, () => new UserControlBitacora(_usuarioLogueado));
+                AbrirControlEnTab(tabBitacora, () => new UserControlBitacora());
             else if (tabSeleccionada == tabPermisos)
-                AbrirControlEnTab(tabPermisos, () => new UserControlPermisos(_usuarioLogueado));
+                AbrirControlEnTab(tabPermisos, () => new UserControlPermisos());
             else if (tabSeleccionada == tabBackups)
                 AbrirControlEnTab(tabBackups, () => new UserControlBackup());
+        }
+
+        private UserControlReportes CrearVistaReportes(UserControlReportes.VistaInicialReportes vista)
+        {
+            var reportes = new UserControlReportes();
+            reportes.MostrarVista(vista);
+            return reportes;
         }
 
         private void MarcarAccionTemporal(TabPage tabAccion)
@@ -587,7 +598,7 @@ namespace UI
             {
                 _controlador.RegistrarLogout();
             }
-            catch
+            catch (Exception)
             {
                 // No bloquea el cierre de sesión si la bitácora no está disponible.
             }
@@ -599,8 +610,8 @@ namespace UI
             {
                 var seleccionado = item.Key == _tabSeleccionada;
                 item.Value.BackColor = seleccionado ? RestFlowTheme.GridSelectionBackColor : Color.White;
-                item.Value.ForeColor = RestFlowTheme.TextColor;
-                item.Value.Font = seleccionado ? RestFlowTheme.ControlFontBold : RestFlowTheme.ControlFont;
+                item.Value.ForeColor = RestFlowTheme.ColorTexto;
+                item.Value.Font = seleccionado ? RestFlowTheme.FontBoldControl : RestFlowTheme.FontControl;
             }
         }
 

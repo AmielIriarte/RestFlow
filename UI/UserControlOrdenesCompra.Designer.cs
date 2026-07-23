@@ -1,16 +1,31 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlOrdenesCompra
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.comboProveedor = new MaterialSkin.Controls.MaterialComboBox();
@@ -44,9 +59,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.gridOrdenes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalleOrden)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // comboProveedor
-            // 
+            //
             this.comboProveedor.AutoResize = false;
             this.comboProveedor.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboProveedor.Depth = 0;
@@ -67,9 +82,9 @@ namespace UI
             this.comboProveedor.StartIndex = 0;
             this.comboProveedor.TabIndex = 0;
             this.comboProveedor.UseTallSize = false;
-            // 
+            //
             // comboInsumo
-            // 
+            //
             this.comboInsumo.AutoResize = false;
             this.comboInsumo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboInsumo.Depth = 0;
@@ -91,9 +106,9 @@ namespace UI
             this.comboInsumo.TabIndex = 1;
             this.comboInsumo.UseTallSize = false;
             this.comboInsumo.SelectedIndexChanged += new System.EventHandler(this.ComboInsumo_SelectedIndexChanged);
-            // 
+            //
             // numCantidad
-            // 
+            //
             this.numCantidad.Location = new System.Drawing.Point(438, 112);
             this.numCantidad.Maximum = new decimal(new int[] {
             100,
@@ -113,16 +128,16 @@ namespace UI
             0,
             0,
             0});
-            // 
+            //
             // txtPrecioUnitario
-            // 
+            //
             this.txtPrecioUnitario.Location = new System.Drawing.Point(620, 112);
             this.txtPrecioUnitario.Name = "txtPrecioUnitario";
             this.txtPrecioUnitario.Size = new System.Drawing.Size(110, 22);
             this.txtPrecioUnitario.TabIndex = 3;
-            // 
+            //
             // gridDetalle
-            // 
+            //
             this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -132,9 +147,9 @@ namespace UI
             this.gridDetalle.RowHeadersWidth = 51;
             this.gridDetalle.Size = new System.Drawing.Size(1340, 180);
             this.gridDetalle.TabIndex = 9;
-            // 
+            //
             // gridOrdenes
-            // 
+            //
             this.gridOrdenes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.gridOrdenes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -145,9 +160,9 @@ namespace UI
             this.gridOrdenes.Size = new System.Drawing.Size(670, 300);
             this.gridOrdenes.TabIndex = 13;
             this.gridOrdenes.SelectionChanged += new System.EventHandler(this.GridOrdenes_SelectionChanged);
-            // 
+            //
             // gridDetalleOrden
-            // 
+            //
             this.gridDetalleOrden.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalleOrden.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -158,9 +173,9 @@ namespace UI
             this.gridDetalleOrden.Size = new System.Drawing.Size(670, 300);
             this.gridDetalleOrden.TabIndex = 15;
             this.gridDetalleOrden.SelectionChanged += new System.EventHandler(this.GridDetalleOrden_SelectionChanged);
-            // 
+            //
             // btnAgregarDetalle
-            // 
+            //
             this.btnAgregarDetalle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAgregarDetalle.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnAgregarDetalle.Depth = 0;
@@ -178,9 +193,9 @@ namespace UI
             this.btnAgregarDetalle.UseAccentColor = false;
             this.btnAgregarDetalle.UseVisualStyleBackColor = true;
             this.btnAgregarDetalle.Click += new System.EventHandler(this.BtnAgregarDetalle_Click);
-            // 
+            //
             // btnQuitarDetalle
-            // 
+            //
             this.btnQuitarDetalle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnQuitarDetalle.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnQuitarDetalle.Depth = 0;
@@ -198,9 +213,9 @@ namespace UI
             this.btnQuitarDetalle.UseAccentColor = false;
             this.btnQuitarDetalle.UseVisualStyleBackColor = true;
             this.btnQuitarDetalle.Click += new System.EventHandler(this.BtnQuitarDetalle_Click);
-            // 
+            //
             // btnAgregarBajoStock
-            // 
+            //
             this.btnAgregarBajoStock.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAgregarBajoStock.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnAgregarBajoStock.Depth = 0;
@@ -218,9 +233,9 @@ namespace UI
             this.btnAgregarBajoStock.UseAccentColor = false;
             this.btnAgregarBajoStock.UseVisualStyleBackColor = true;
             this.btnAgregarBajoStock.Click += new System.EventHandler(this.BtnAgregarBajoStock_Click);
-            // 
+            //
             // btnCrearOrden
-            // 
+            //
             this.btnCrearOrden.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnCrearOrden.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnCrearOrden.Depth = 0;
@@ -238,9 +253,9 @@ namespace UI
             this.btnCrearOrden.UseAccentColor = false;
             this.btnCrearOrden.UseVisualStyleBackColor = true;
             this.btnCrearOrden.Click += new System.EventHandler(this.BtnCrearOrden_Click);
-            // 
+            //
             // btnEnviar
-            // 
+            //
             this.btnEnviar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnEnviar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnEnviar.Depth = 0;
@@ -258,9 +273,9 @@ namespace UI
             this.btnEnviar.UseAccentColor = false;
             this.btnEnviar.UseVisualStyleBackColor = true;
             this.btnEnviar.Click += new System.EventHandler(this.BtnEnviar_Click);
-            // 
+            //
             // btnRecibir
-            // 
+            //
             this.btnRecibir.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRecibir.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnRecibir.Depth = 0;
@@ -278,9 +293,9 @@ namespace UI
             this.btnRecibir.UseAccentColor = false;
             this.btnRecibir.UseVisualStyleBackColor = true;
             this.btnRecibir.Click += new System.EventHandler(this.BtnRecibir_Click);
-            // 
+            //
             // btnGenerarPdf
-            // 
+            //
             this.btnGenerarPdf.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnGenerarPdf.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnGenerarPdf.Depth = 0;
@@ -298,9 +313,9 @@ namespace UI
             this.btnGenerarPdf.UseAccentColor = false;
             this.btnGenerarPdf.UseVisualStyleBackColor = true;
             this.btnGenerarPdf.Click += new System.EventHandler(this.BtnGenerarPdf_Click);
-            // 
+            //
             // btnCancelarOrden
-            // 
+            //
             this.btnCancelarOrden.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnCancelarOrden.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnCancelarOrden.Depth = 0;
@@ -318,9 +333,9 @@ namespace UI
             this.btnCancelarOrden.UseAccentColor = false;
             this.btnCancelarOrden.UseVisualStyleBackColor = true;
             this.btnCancelarOrden.Click += new System.EventHandler(this.BtnCancelarOrden_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnLimpiar.Depth = 0;
@@ -338,9 +353,9 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-            // 
+            //
             // lblProveedor
-            // 
+            //
             this.lblProveedor.AutoSize = true;
             this.lblProveedor.Depth = 0;
             this.lblProveedor.Location = new System.Drawing.Point(20, 70);
@@ -349,9 +364,9 @@ namespace UI
             this.lblProveedor.Size = new System.Drawing.Size(78, 19);
             this.lblProveedor.TabIndex = 17;
             this.lblProveedor.Text = "Proveedor";
-            // 
+            //
             // lblInsumo
-            // 
+            //
             this.lblInsumo.AutoSize = true;
             this.lblInsumo.Depth = 0;
             this.lblInsumo.Location = new System.Drawing.Point(20, 114);
@@ -360,9 +375,9 @@ namespace UI
             this.lblInsumo.Size = new System.Drawing.Size(56, 19);
             this.lblInsumo.TabIndex = 18;
             this.lblInsumo.Text = "Insumo";
-            // 
+            //
             // lblCantidad
-            // 
+            //
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.Depth = 0;
             this.lblCantidad.Location = new System.Drawing.Point(360, 114);
@@ -371,9 +386,9 @@ namespace UI
             this.lblCantidad.Size = new System.Drawing.Size(68, 19);
             this.lblCantidad.TabIndex = 19;
             this.lblCantidad.Text = "Cantidad";
-            // 
+            //
             // lblPrecio
-            // 
+            //
             this.lblPrecio.AutoSize = true;
             this.lblPrecio.Depth = 0;
             this.lblPrecio.Location = new System.Drawing.Point(540, 114);
@@ -382,9 +397,9 @@ namespace UI
             this.lblPrecio.Size = new System.Drawing.Size(45, 19);
             this.lblPrecio.TabIndex = 20;
             this.lblPrecio.Text = "Precio";
-            // 
+            //
             // lblTotal
-            // 
+            //
             this.lblTotal.AutoSize = true;
             this.lblTotal.Depth = 0;
             this.lblTotal.Location = new System.Drawing.Point(710, 488);
@@ -393,9 +408,9 @@ namespace UI
             this.lblTotal.Size = new System.Drawing.Size(83, 19);
             this.lblTotal.TabIndex = 21;
             this.lblTotal.Text = "Total: $0.00";
-            // 
+            //
             // lblOrdenSeleccionada
-            // 
+            //
             this.lblOrdenSeleccionada.AutoSize = true;
             this.lblOrdenSeleccionada.Depth = 0;
             this.lblOrdenSeleccionada.Location = new System.Drawing.Point(710, 410);
@@ -404,9 +419,9 @@ namespace UI
             this.lblOrdenSeleccionada.Size = new System.Drawing.Size(216, 19);
             this.lblOrdenSeleccionada.TabIndex = 22;
             this.lblOrdenSeleccionada.Text = "Órden de compra seleccionada: ninguna";
-            // 
+            //
             // lblDetalleRecepcion
-            // 
+            //
             this.lblDetalleRecepcion.AutoSize = true;
             this.lblDetalleRecepcion.Depth = 0;
             this.lblDetalleRecepcion.Location = new System.Drawing.Point(710, 433);
@@ -415,9 +430,9 @@ namespace UI
             this.lblDetalleRecepcion.Size = new System.Drawing.Size(177, 19);
             this.lblDetalleRecepcion.TabIndex = 23;
             this.lblDetalleRecepcion.Text = "Detalle seleccionado: ninguno";
-            // 
+            //
             // lblCantidadRecibidaRecepcion
-            // 
+            //
             this.lblCantidadRecibidaRecepcion.AutoSize = true;
             this.lblCantidadRecibidaRecepcion.Depth = 0;
             this.lblCantidadRecibidaRecepcion.Location = new System.Drawing.Point(710, 458);
@@ -426,17 +441,17 @@ namespace UI
             this.lblCantidadRecibidaRecepcion.Size = new System.Drawing.Size(121, 19);
             this.lblCantidadRecibidaRecepcion.TabIndex = 24;
             this.lblCantidadRecibidaRecepcion.Text = "Cantidad recibida";
-            // 
+            //
             // txtCantidadRecibidaRecepcion
-            // 
+            //
             this.txtCantidadRecibidaRecepcion.Enabled = false;
             this.txtCantidadRecibidaRecepcion.Location = new System.Drawing.Point(841, 456);
             this.txtCantidadRecibidaRecepcion.Name = "txtCantidadRecibidaRecepcion";
             this.txtCantidadRecibidaRecepcion.Size = new System.Drawing.Size(90, 22);
             this.txtCantidadRecibidaRecepcion.TabIndex = 25;
-            // 
+            //
             // btnAplicarRecepcion
-            // 
+            //
             this.btnAplicarRecepcion.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAplicarRecepcion.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnAplicarRecepcion.Depth = 0;
@@ -455,9 +470,9 @@ namespace UI
             this.btnAplicarRecepcion.UseAccentColor = false;
             this.btnAplicarRecepcion.UseVisualStyleBackColor = true;
             this.btnAplicarRecepcion.Click += new System.EventHandler(this.BtnAplicarRecepcion_Click);
-            // 
+            //
             // UserControlOrdenesCompra
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.btnAplicarRecepcion);
@@ -495,6 +510,8 @@ namespace UI
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        #endregion
 
         private MaterialSkin.Controls.MaterialComboBox comboProveedor;
         private MaterialSkin.Controls.MaterialComboBox comboInsumo;

@@ -1,16 +1,31 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlCocina
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.lblTitulo = new MaterialSkin.Controls.MaterialLabel();
@@ -25,9 +40,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.gridDetalle)).BeginInit();
             this.groupBoxControles.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // lblTitulo
-            // 
+            //
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblTitulo.Depth = 0;
@@ -39,12 +54,12 @@ namespace UI
             this.lblTitulo.Size = new System.Drawing.Size(129, 19);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Gestion de Cocina";
-            // 
+            //
             // gridPedidos
-            // 
+            //
             this.gridPedidos.AllowUserToAddRows = false;
             this.gridPedidos.AllowUserToDeleteRows = false;
-            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.gridPedidos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPedidos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -57,9 +72,9 @@ namespace UI
             this.gridPedidos.Size = new System.Drawing.Size(1340, 250);
             this.gridPedidos.TabIndex = 1;
             this.gridPedidos.SelectionChanged += new System.EventHandler(this.GridPedidos_SelectionChanged);
-            // 
+            //
             // lblPedido
-            // 
+            //
             this.lblPedido.AutoSize = true;
             this.lblPedido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblPedido.Depth = 0;
@@ -71,13 +86,13 @@ namespace UI
             this.lblPedido.Size = new System.Drawing.Size(213, 19);
             this.lblPedido.TabIndex = 2;
             this.lblPedido.Text = "Pedido seleccionado: ninguno";
-            // 
+            //
             // gridDetalle
-            // 
+            //
             this.gridDetalle.AllowUserToAddRows = false;
             this.gridDetalle.AllowUserToDeleteRows = false;
-            this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.gridDetalle.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridDetalle.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -89,9 +104,9 @@ namespace UI
             this.gridDetalle.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridDetalle.Size = new System.Drawing.Size(1340, 330);
             this.gridDetalle.TabIndex = 3;
-            // 
+            //
             // btnActualizar
-            // 
+            //
             this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnActualizar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnActualizar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -112,9 +127,9 @@ namespace UI
             this.btnActualizar.UseAccentColor = false;
             this.btnActualizar.UseVisualStyleBackColor = false;
             this.btnActualizar.Click += new System.EventHandler(this.BtnActualizar_Click);
-            // 
+            //
             // btnPreparacion
-            // 
+            //
             this.btnPreparacion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnPreparacion.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnPreparacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -135,9 +150,9 @@ namespace UI
             this.btnPreparacion.UseAccentColor = false;
             this.btnPreparacion.UseVisualStyleBackColor = false;
             this.btnPreparacion.Click += new System.EventHandler(this.BtnPreparacion_Click);
-            // 
+            //
             // btnListo
-            // 
+            //
             this.btnListo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnListo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnListo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -158,9 +173,9 @@ namespace UI
             this.btnListo.UseAccentColor = false;
             this.btnListo.UseVisualStyleBackColor = false;
             this.btnListo.Click += new System.EventHandler(this.BtnListo_Click);
-            // 
+            //
             // groupBoxControles
-            // 
+            //
             this.groupBoxControles.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxControles.Controls.Add(this.btnListo);
             this.groupBoxControles.Controls.Add(this.btnActualizar);
@@ -170,9 +185,9 @@ namespace UI
             this.groupBoxControles.Size = new System.Drawing.Size(418, 73);
             this.groupBoxControles.TabIndex = 7;
             this.groupBoxControles.TabStop = false;
-            // 
+            //
             // UserControlCocina
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.groupBoxControles);
@@ -191,6 +206,8 @@ namespace UI
 
         }
 
+        #endregion
+
         private MaterialSkin.Controls.MaterialLabel lblTitulo;
         private System.Windows.Forms.DataGridView gridPedidos;
         private MaterialSkin.Controls.MaterialLabel lblPedido;
@@ -201,5 +218,3 @@ namespace UI
         private System.Windows.Forms.GroupBox groupBoxControles;
     }
 }
-
-

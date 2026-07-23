@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Serialization;
 using Services;
 
 namespace BE
@@ -37,21 +35,6 @@ namespace BE
         public List<DetalleFacturaBE> Detalles { get; set; } = [];
         public List<PagoBE> Pagos { get; set; } = [];
 
-        [XmlIgnore]
-        public decimal TotalPagado => Pagos?.Sum(p => p.Monto) ?? 0;
-
-        [XmlIgnore]
-        public decimal SaldoPendiente
-        {
-            get
-            {
-                var saldo = Total - TotalPagado;
-                return saldo < 0 ? 0 : saldo;
-            }
-        }
-
-        [XmlIgnore]
-        public bool EstaCancelada => Estado == EstadoCancelada;
     }
 
     public class DetalleFacturaBE

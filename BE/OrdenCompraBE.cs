@@ -31,17 +31,6 @@ namespace BE
         public ProveedorBE Proveedor { get; set; }
         public List<DetalleOrdenCompraBE> Detalles { get; set; } = [];
 
-        [XmlIgnore]
-        public string EstadoDescripcion
-        {
-            get
-            {
-                if (Estado == EstadoRecibida) return "Recibida";
-                if (Estado == EstadoCancelada) return "Cancelada";
-                if (Estado == EstadoEnviada) return "Enviada";
-                return "Pendiente";
-            }
-        }
     }
 
     public class DetalleOrdenCompraBE

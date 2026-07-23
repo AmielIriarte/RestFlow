@@ -1,16 +1,31 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlReportes
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.layoutPrincipal = new System.Windows.Forms.TableLayoutPanel();
@@ -182,9 +197,9 @@ namespace UI
             this.layoutReservas.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridReservasPeriodo)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // layoutPrincipal
-            // 
+            //
             this.layoutPrincipal.AutoScroll = true;
             this.layoutPrincipal.ColumnCount = 1;
             this.layoutPrincipal.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -201,9 +216,9 @@ namespace UI
             this.layoutPrincipal.Size = new System.Drawing.Size(1519, 1189);
             this.layoutPrincipal.TabIndex = 0;
             this.layoutPrincipal.Tag = "SkipResponsive";
-            // 
+            //
             // layoutEncabezado
-            // 
+            //
             this.layoutEncabezado.ColumnCount = 2;
             this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.33401F));
             this.layoutEncabezado.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 85.66599F));
@@ -221,9 +236,9 @@ namespace UI
             this.layoutEncabezado.Size = new System.Drawing.Size(1479, 100);
             this.layoutEncabezado.TabIndex = 0;
             this.layoutEncabezado.Tag = "SkipResponsive";
-            // 
+            //
             // panelFiltros
-            // 
+            //
             this.panelFiltros.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.panelFiltros.AutoSize = true;
             this.panelFiltros.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -239,9 +254,9 @@ namespace UI
             this.panelFiltros.TabIndex = 1;
             this.panelFiltros.Tag = "SkipResponsive";
             this.panelFiltros.WrapContents = false;
-            // 
+            //
             // panelFiltroOrden
-            // 
+            //
             this.panelFiltroOrden.Controls.Add(this.lblOrden);
             this.panelFiltroOrden.Controls.Add(this.comboOrden);
             this.panelFiltroOrden.Location = new System.Drawing.Point(5, 0);
@@ -250,9 +265,9 @@ namespace UI
             this.panelFiltroOrden.Size = new System.Drawing.Size(230, 36);
             this.panelFiltroOrden.TabIndex = 0;
             this.panelFiltroOrden.Tag = "SkipResponsive";
-            // 
+            //
             // lblOrden
-            // 
+            //
             this.lblOrden.AutoSize = true;
             this.lblOrden.Depth = 0;
             this.lblOrden.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -262,9 +277,9 @@ namespace UI
             this.lblOrden.Size = new System.Drawing.Size(43, 19);
             this.lblOrden.TabIndex = 0;
             this.lblOrden.Text = "Orden";
-            // 
+            //
             // comboOrden
-            // 
+            //
             this.comboOrden.AutoResize = false;
             this.comboOrden.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboOrden.Depth = 0;
@@ -285,9 +300,9 @@ namespace UI
             this.comboOrden.StartIndex = 0;
             this.comboOrden.TabIndex = 1;
             this.comboOrden.UseTallSize = false;
-            // 
+            //
             // panelFiltroEstado
-            // 
+            //
             this.panelFiltroEstado.Controls.Add(this.lblEstado);
             this.panelFiltroEstado.Controls.Add(this.comboEstado);
             this.panelFiltroEstado.Location = new System.Drawing.Point(247, 0);
@@ -296,9 +311,9 @@ namespace UI
             this.panelFiltroEstado.Size = new System.Drawing.Size(211, 36);
             this.panelFiltroEstado.TabIndex = 1;
             this.panelFiltroEstado.Tag = "SkipResponsive";
-            // 
+            //
             // lblEstado
-            // 
+            //
             this.lblEstado.AutoSize = true;
             this.lblEstado.Depth = 0;
             this.lblEstado.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -308,9 +323,9 @@ namespace UI
             this.lblEstado.Size = new System.Drawing.Size(50, 19);
             this.lblEstado.TabIndex = 0;
             this.lblEstado.Text = "Estado";
-            // 
+            //
             // comboEstado
-            // 
+            //
             this.comboEstado.AutoResize = false;
             this.comboEstado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboEstado.Depth = 0;
@@ -331,9 +346,9 @@ namespace UI
             this.comboEstado.StartIndex = 0;
             this.comboEstado.TabIndex = 1;
             this.comboEstado.UseTallSize = false;
-            // 
+            //
             // panelFiltroMetodo
-            // 
+            //
             this.panelFiltroMetodo.Controls.Add(this.lblMetodo);
             this.panelFiltroMetodo.Controls.Add(this.comboMetodo);
             this.panelFiltroMetodo.Location = new System.Drawing.Point(470, 0);
@@ -342,9 +357,9 @@ namespace UI
             this.panelFiltroMetodo.Size = new System.Drawing.Size(264, 36);
             this.panelFiltroMetodo.TabIndex = 2;
             this.panelFiltroMetodo.Tag = "SkipResponsive";
-            // 
+            //
             // lblMetodo
-            // 
+            //
             this.lblMetodo.AutoSize = true;
             this.lblMetodo.Depth = 0;
             this.lblMetodo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -354,9 +369,9 @@ namespace UI
             this.lblMetodo.Size = new System.Drawing.Size(106, 19);
             this.lblMetodo.TabIndex = 0;
             this.lblMetodo.Text = "Medio de pago";
-            // 
+            //
             // comboMetodo
-            // 
+            //
             this.comboMetodo.AutoResize = false;
             this.comboMetodo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboMetodo.Depth = 0;
@@ -377,9 +392,9 @@ namespace UI
             this.comboMetodo.StartIndex = 0;
             this.comboMetodo.TabIndex = 1;
             this.comboMetodo.UseTallSize = false;
-            // 
+            //
             // panelFiltroLimite
-            // 
+            //
             this.panelFiltroLimite.Controls.Add(this.lblLimite);
             this.panelFiltroLimite.Controls.Add(this.comboLimite);
             this.panelFiltroLimite.Location = new System.Drawing.Point(746, 0);
@@ -388,9 +403,9 @@ namespace UI
             this.panelFiltroLimite.Size = new System.Drawing.Size(198, 36);
             this.panelFiltroLimite.TabIndex = 3;
             this.panelFiltroLimite.Tag = "SkipResponsive";
-            // 
+            //
             // lblLimite
-            // 
+            //
             this.lblLimite.AutoSize = true;
             this.lblLimite.Depth = 0;
             this.lblLimite.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -400,9 +415,9 @@ namespace UI
             this.lblLimite.Size = new System.Drawing.Size(56, 19);
             this.lblLimite.TabIndex = 0;
             this.lblLimite.Text = "Mostrar";
-            // 
+            //
             // comboLimite
-            // 
+            //
             this.comboLimite.AutoResize = false;
             this.comboLimite.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboLimite.Depth = 0;
@@ -423,9 +438,9 @@ namespace UI
             this.comboLimite.StartIndex = 0;
             this.comboLimite.TabIndex = 1;
             this.comboLimite.UseTallSize = false;
-            // 
+            //
             // panelFiltroCliente
-            // 
+            //
             this.panelFiltroCliente.Controls.Add(this.lblClienteFiltro);
             this.panelFiltroCliente.Controls.Add(this.comboClienteFiltro);
             this.panelFiltroCliente.Location = new System.Drawing.Point(956, 0);
@@ -434,9 +449,9 @@ namespace UI
             this.panelFiltroCliente.Size = new System.Drawing.Size(288, 36);
             this.panelFiltroCliente.TabIndex = 4;
             this.panelFiltroCliente.Tag = "SkipResponsive";
-            // 
+            //
             // lblClienteFiltro
-            // 
+            //
             this.lblClienteFiltro.AutoSize = true;
             this.lblClienteFiltro.Depth = 0;
             this.lblClienteFiltro.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -446,9 +461,9 @@ namespace UI
             this.lblClienteFiltro.Size = new System.Drawing.Size(49, 19);
             this.lblClienteFiltro.TabIndex = 0;
             this.lblClienteFiltro.Text = "Cliente";
-            // 
+            //
             // comboClienteFiltro
-            // 
+            //
             this.comboClienteFiltro.AutoResize = false;
             this.comboClienteFiltro.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboClienteFiltro.Depth = 0;
@@ -469,9 +484,9 @@ namespace UI
             this.comboClienteFiltro.StartIndex = 0;
             this.comboClienteFiltro.TabIndex = 1;
             this.comboClienteFiltro.UseTallSize = false;
-            // 
+            //
             // btnExportar
-            // 
+            //
             this.btnExportar.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.btnExportar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnExportar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -490,9 +505,9 @@ namespace UI
             this.btnExportar.UseAccentColor = false;
             this.btnExportar.UseVisualStyleBackColor = true;
             this.btnExportar.Click += new System.EventHandler(this.BtnExportar_Click);
-            // 
+            //
             // lblTitulo
-            // 
+            //
             this.lblTitulo.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Depth = 0;
@@ -505,9 +520,9 @@ namespace UI
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Tag = "Titulo";
             this.lblTitulo.Text = "Dashboard de indicadores";
-            // 
+            //
             // panelRango
-            // 
+            //
             this.panelRango.AutoSize = true;
             this.panelRango.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panelRango.Controls.Add(this.lblRango);
@@ -525,9 +540,9 @@ namespace UI
             this.panelRango.TabIndex = 1;
             this.panelRango.Tag = "SkipResponsive";
             this.panelRango.WrapContents = false;
-            // 
+            //
             // lblRango
-            // 
+            //
             this.lblRango.AutoSize = true;
             this.lblRango.Depth = 0;
             this.lblRango.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -538,9 +553,9 @@ namespace UI
             this.lblRango.Size = new System.Drawing.Size(47, 19);
             this.lblRango.TabIndex = 0;
             this.lblRango.Text = "Rango";
-            // 
+            //
             // comboRango
-            // 
+            //
             this.comboRango.AutoResize = false;
             this.comboRango.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.comboRango.Depth = 0;
@@ -562,9 +577,9 @@ namespace UI
             this.comboRango.StartIndex = 0;
             this.comboRango.TabIndex = 1;
             this.comboRango.UseTallSize = false;
-            // 
+            //
             // lblDesde
-            // 
+            //
             this.lblDesde.AutoSize = true;
             this.lblDesde.Depth = 0;
             this.lblDesde.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -575,18 +590,18 @@ namespace UI
             this.lblDesde.Size = new System.Drawing.Size(45, 19);
             this.lblDesde.TabIndex = 2;
             this.lblDesde.Text = "Desde";
-            // 
+            //
             // dtpDesde
-            // 
+            //
             this.dtpDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDesde.Location = new System.Drawing.Point(381, 8);
             this.dtpDesde.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
             this.dtpDesde.Name = "dtpDesde";
             this.dtpDesde.Size = new System.Drawing.Size(122, 22);
             this.dtpDesde.TabIndex = 3;
-            // 
+            //
             // lblHasta
-            // 
+            //
             this.lblHasta.AutoSize = true;
             this.lblHasta.Depth = 0;
             this.lblHasta.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -597,18 +612,18 @@ namespace UI
             this.lblHasta.Size = new System.Drawing.Size(43, 19);
             this.lblHasta.TabIndex = 4;
             this.lblHasta.Text = "Hasta";
-            // 
+            //
             // dtpHasta
-            // 
+            //
             this.dtpHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpHasta.Location = new System.Drawing.Point(562, 8);
             this.dtpHasta.Margin = new System.Windows.Forms.Padding(0, 8, 8, 0);
             this.dtpHasta.Name = "dtpHasta";
             this.dtpHasta.Size = new System.Drawing.Size(122, 22);
             this.dtpHasta.TabIndex = 5;
-            // 
+            //
             // btnAplicarFiltro
-            // 
+            //
             this.btnAplicarFiltro.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAplicarFiltro.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnAplicarFiltro.Depth = 0;
@@ -626,9 +641,9 @@ namespace UI
             this.btnAplicarFiltro.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnAplicarFiltro.UseAccentColor = false;
             this.btnAplicarFiltro.UseVisualStyleBackColor = true;
-            // 
+            //
             // tabsReportes
-            // 
+            //
             this.tabsReportes.Controls.Add(this.tabDashboard);
             this.tabsReportes.Controls.Add(this.tabDetalle);
             this.tabsReportes.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -640,9 +655,9 @@ namespace UI
             this.tabsReportes.Size = new System.Drawing.Size(1479, 1060);
             this.tabsReportes.TabIndex = 2;
             this.tabsReportes.Tag = "SkipResponsive";
-            // 
+            //
             // tabDashboard
-            // 
+            //
             this.tabDashboard.AutoScroll = true;
             this.tabDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabDashboard.Controls.Add(this.panelDashboardHost);
@@ -653,9 +668,9 @@ namespace UI
             this.tabDashboard.TabIndex = 0;
             this.tabDashboard.Text = "Dashboard";
             this.tabDashboard.UseVisualStyleBackColor = true;
-            // 
+            //
             // panelDashboardHost
-            // 
+            //
             this.panelDashboardHost.AutoScroll = true;
             this.panelDashboardHost.Controls.Add(this.layoutDashboard);
             this.panelDashboardHost.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -665,9 +680,9 @@ namespace UI
             this.panelDashboardHost.Size = new System.Drawing.Size(1465, 1025);
             this.panelDashboardHost.TabIndex = 0;
             this.panelDashboardHost.Tag = "SkipResponsive";
-            // 
+            //
             // layoutDashboard
-            // 
+            //
             this.layoutDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutDashboard.ColumnCount = 1;
             this.layoutDashboard.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
@@ -686,9 +701,9 @@ namespace UI
             this.layoutDashboard.Size = new System.Drawing.Size(1465, 1025);
             this.layoutDashboard.TabIndex = 0;
             this.layoutDashboard.Tag = "SkipResponsive";
-            // 
+            //
             // filaKpis2
-            // 
+            //
             this.filaKpis2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.filaKpis2.Controls.Add(this.tableLayoutPanel4);
             this.filaKpis2.Controls.Add(this.tableLayoutPanel5);
@@ -701,9 +716,9 @@ namespace UI
             this.filaKpis2.Size = new System.Drawing.Size(1458, 152);
             this.filaKpis2.TabIndex = 2;
             this.filaKpis2.Tag = "SkipResponsive";
-            // 
+            //
             // tableLayoutPanel4
-            // 
+            //
             this.tableLayoutPanel4.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tableLayoutPanel4.BackColor = System.Drawing.Color.Thistle;
             this.tableLayoutPanel4.ColumnCount = 1;
@@ -722,9 +737,9 @@ namespace UI
             this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.tableLayoutPanel4.Size = new System.Drawing.Size(378, 145);
             this.tableLayoutPanel4.TabIndex = 0;
-            // 
+            //
             // label7
-            // 
+            //
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -736,9 +751,9 @@ namespace UI
             this.label7.TabIndex = 0;
             this.label7.Text = "Pedidos";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblPedidos
-            // 
+            //
             this.lblPedidos.BackColor = System.Drawing.Color.Transparent;
             this.lblPedidos.Depth = 0;
             this.lblPedidos.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -754,9 +769,9 @@ namespace UI
             this.lblPedidos.Tag = "PreserveLayout";
             this.lblPedidos.Text = "0";
             this.lblPedidos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblPedidosDetalle
-            // 
+            //
             this.lblPedidosDetalle.AutoEllipsis = true;
             this.lblPedidosDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblPedidosDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -769,9 +784,9 @@ namespace UI
             this.lblPedidosDetalle.TabIndex = 2;
             this.lblPedidosDetalle.Text = "Activos 0 / Completados 0";
             this.lblPedidosDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // tableLayoutPanel5
-            // 
+            //
             this.tableLayoutPanel5.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tableLayoutPanel5.BackColor = System.Drawing.Color.Gainsboro;
             this.tableLayoutPanel5.ColumnCount = 1;
@@ -790,9 +805,9 @@ namespace UI
             this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.tableLayoutPanel5.Size = new System.Drawing.Size(313, 142);
             this.tableLayoutPanel5.TabIndex = 0;
-            // 
+            //
             // label9
-            // 
+            //
             this.label9.BackColor = System.Drawing.Color.Transparent;
             this.label9.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -804,9 +819,9 @@ namespace UI
             this.label9.TabIndex = 0;
             this.label9.Text = "Stock bajo";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblStock
-            // 
+            //
             this.lblStock.BackColor = System.Drawing.Color.Transparent;
             this.lblStock.Depth = 0;
             this.lblStock.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -822,9 +837,9 @@ namespace UI
             this.lblStock.Tag = "PreserveLayout";
             this.lblStock.Text = "0";
             this.lblStock.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblStockDetalle
-            // 
+            //
             this.lblStockDetalle.AutoEllipsis = true;
             this.lblStockDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblStockDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -837,9 +852,9 @@ namespace UI
             this.lblStockDetalle.TabIndex = 2;
             this.lblStockDetalle.Text = "Insumos por debajo del minimo";
             this.lblStockDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // tableLayoutPanel6
-            // 
+            //
             this.tableLayoutPanel6.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tableLayoutPanel6.BackColor = System.Drawing.Color.LightCyan;
             this.tableLayoutPanel6.ColumnCount = 1;
@@ -858,9 +873,9 @@ namespace UI
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.tableLayoutPanel6.Size = new System.Drawing.Size(349, 142);
             this.tableLayoutPanel6.TabIndex = 0;
-            // 
+            //
             // label11
-            // 
+            //
             this.label11.BackColor = System.Drawing.Color.Transparent;
             this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -872,9 +887,9 @@ namespace UI
             this.label11.TabIndex = 0;
             this.label11.Text = "Reposicion";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblCompras
-            // 
+            //
             this.lblCompras.BackColor = System.Drawing.Color.Transparent;
             this.lblCompras.Depth = 0;
             this.lblCompras.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -890,9 +905,9 @@ namespace UI
             this.lblCompras.Tag = "PreserveLayout";
             this.lblCompras.Text = "0";
             this.lblCompras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblComprasDetalle
-            // 
+            //
             this.lblComprasDetalle.AutoEllipsis = true;
             this.lblComprasDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblComprasDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -905,9 +920,9 @@ namespace UI
             this.lblComprasDetalle.TabIndex = 2;
             this.lblComprasDetalle.Text = "Pendientes 0 / Recibidas 0";
             this.lblComprasDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // tableLayoutPanel7
-            // 
+            //
             this.tableLayoutPanel7.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tableLayoutPanel7.BackColor = System.Drawing.Color.Bisque;
             this.tableLayoutPanel7.ColumnCount = 1;
@@ -926,9 +941,9 @@ namespace UI
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.tableLayoutPanel7.Size = new System.Drawing.Size(414, 142);
             this.tableLayoutPanel7.TabIndex = 0;
-            // 
+            //
             // label13
-            // 
+            //
             this.label13.BackColor = System.Drawing.Color.Transparent;
             this.label13.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -940,9 +955,9 @@ namespace UI
             this.label13.TabIndex = 0;
             this.label13.Text = "Cobrado";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblCobrado
-            // 
+            //
             this.lblCobrado.BackColor = System.Drawing.Color.Transparent;
             this.lblCobrado.Depth = 0;
             this.lblCobrado.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -958,9 +973,9 @@ namespace UI
             this.lblCobrado.Tag = "PreserveLayout";
             this.lblCobrado.Text = "$0.00";
             this.lblCobrado.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblCobradoDetalle
-            // 
+            //
             this.lblCobradoDetalle.AutoEllipsis = true;
             this.lblCobradoDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblCobradoDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -973,9 +988,9 @@ namespace UI
             this.lblCobradoDetalle.TabIndex = 2;
             this.lblCobradoDetalle.Text = "0 facturas pagadas";
             this.lblCobradoDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // filaKpis1
-            // 
+            //
             this.filaKpis1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.filaKpis1.Controls.Add(this.contenidoFacturas);
             this.filaKpis1.Controls.Add(this.contenidoFacturado);
@@ -987,9 +1002,9 @@ namespace UI
             this.filaKpis1.Size = new System.Drawing.Size(1458, 152);
             this.filaKpis1.TabIndex = 0;
             this.filaKpis1.Tag = "SkipResponsive";
-            // 
+            //
             // contenidoFacturas
-            // 
+            //
             this.contenidoFacturas.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.contenidoFacturas.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.contenidoFacturas.ColumnCount = 1;
@@ -1008,9 +1023,9 @@ namespace UI
             this.contenidoFacturas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.contenidoFacturas.Size = new System.Drawing.Size(396, 145);
             this.contenidoFacturas.TabIndex = 0;
-            // 
+            //
             // tituloFacturas
-            // 
+            //
             this.tituloFacturas.BackColor = System.Drawing.Color.Transparent;
             this.tituloFacturas.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tituloFacturas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1022,9 +1037,9 @@ namespace UI
             this.tituloFacturas.TabIndex = 0;
             this.tituloFacturas.Text = "Facturas";
             this.tituloFacturas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblFacturas
-            // 
+            //
             this.lblFacturas.BackColor = System.Drawing.Color.Transparent;
             this.lblFacturas.Depth = 0;
             this.lblFacturas.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1040,9 +1055,9 @@ namespace UI
             this.lblFacturas.Tag = "PreserveLayout";
             this.lblFacturas.Text = "0";
             this.lblFacturas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblFacturasDetalle
-            // 
+            //
             this.lblFacturasDetalle.AutoEllipsis = true;
             this.lblFacturasDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblFacturasDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1055,9 +1070,9 @@ namespace UI
             this.lblFacturasDetalle.TabIndex = 2;
             this.lblFacturasDetalle.Text = "Pagadas 0 / Pendientes 0";
             this.lblFacturasDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // contenidoFacturado
-            // 
+            //
             this.contenidoFacturado.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.contenidoFacturado.BackColor = System.Drawing.Color.MistyRose;
             this.contenidoFacturado.ColumnCount = 1;
@@ -1076,9 +1091,9 @@ namespace UI
             this.contenidoFacturado.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.contenidoFacturado.Size = new System.Drawing.Size(577, 145);
             this.contenidoFacturado.TabIndex = 0;
-            // 
+            //
             // tituloFacturado
-            // 
+            //
             this.tituloFacturado.BackColor = System.Drawing.Color.Transparent;
             this.tituloFacturado.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tituloFacturado.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1090,9 +1105,9 @@ namespace UI
             this.tituloFacturado.TabIndex = 0;
             this.tituloFacturado.Text = "Facturado";
             this.tituloFacturado.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblFacturado
-            // 
+            //
             this.lblFacturado.BackColor = System.Drawing.Color.Transparent;
             this.lblFacturado.Depth = 0;
             this.lblFacturado.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1108,9 +1123,9 @@ namespace UI
             this.lblFacturado.Tag = "PreserveLayout";
             this.lblFacturado.Text = "$0.00";
             this.lblFacturado.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblFacturadoDetalle
-            // 
+            //
             this.lblFacturadoDetalle.AutoEllipsis = true;
             this.lblFacturadoDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblFacturadoDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1123,9 +1138,9 @@ namespace UI
             this.lblFacturadoDetalle.TabIndex = 2;
             this.lblFacturadoDetalle.Text = "0 facturas en el rango";
             this.lblFacturadoDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // contenidoPendiente
-            // 
+            //
             this.contenidoPendiente.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.contenidoPendiente.BackColor = System.Drawing.Color.PowderBlue;
             this.contenidoPendiente.ColumnCount = 1;
@@ -1144,9 +1159,9 @@ namespace UI
             this.contenidoPendiente.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
             this.contenidoPendiente.Size = new System.Drawing.Size(479, 145);
             this.contenidoPendiente.TabIndex = 0;
-            // 
+            //
             // tituloPendiente
-            // 
+            //
             this.tituloPendiente.BackColor = System.Drawing.Color.Transparent;
             this.tituloPendiente.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tituloPendiente.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1158,9 +1173,9 @@ namespace UI
             this.tituloPendiente.TabIndex = 0;
             this.tituloPendiente.Text = "Pendiente";
             this.tituloPendiente.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblPendiente
-            // 
+            //
             this.lblPendiente.BackColor = System.Drawing.Color.Transparent;
             this.lblPendiente.Depth = 0;
             this.lblPendiente.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1176,9 +1191,9 @@ namespace UI
             this.lblPendiente.Tag = "PreserveLayout";
             this.lblPendiente.Text = "$0.00";
             this.lblPendiente.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // lblPendienteDetalle
-            // 
+            //
             this.lblPendienteDetalle.AutoEllipsis = true;
             this.lblPendienteDetalle.BackColor = System.Drawing.Color.Transparent;
             this.lblPendienteDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1191,9 +1206,9 @@ namespace UI
             this.lblPendienteDetalle.TabIndex = 2;
             this.lblPendienteDetalle.Text = "0 facturas pendientes";
             this.lblPendienteDetalle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // layoutGraficos
-            // 
+            //
             this.layoutGraficos.AutoSize = true;
             this.layoutGraficos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutGraficos.ColumnCount = 2;
@@ -1216,9 +1231,9 @@ namespace UI
             this.layoutGraficos.Size = new System.Drawing.Size(1458, 709);
             this.layoutGraficos.TabIndex = 1;
             this.layoutGraficos.Tag = "SkipResponsive";
-            // 
+            //
             // panelChartVentas
-            // 
+            //
             this.panelChartVentas.BackColor = System.Drawing.Color.White;
             this.panelChartVentas.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartVentas.Controls.Add(this.chartVentas);
@@ -1231,18 +1246,18 @@ namespace UI
             this.panelChartVentas.Size = new System.Drawing.Size(721, 292);
             this.panelChartVentas.TabIndex = 0;
             this.panelChartVentas.Tag = "SkipResponsive";
-            // 
+            //
             // chartVentas
-            // 
+            //
             this.chartVentas.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartVentas.Location = new System.Drawing.Point(8, 8);
             this.chartVentas.Margin = new System.Windows.Forms.Padding(0);
             this.chartVentas.Name = "chartVentas";
             this.chartVentas.Size = new System.Drawing.Size(703, 274);
             this.chartVentas.TabIndex = 0;
-            // 
+            //
             // panelChartCategorias
-            // 
+            //
             this.panelChartCategorias.BackColor = System.Drawing.Color.White;
             this.panelChartCategorias.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartCategorias.Controls.Add(this.chartCategorias);
@@ -1255,18 +1270,18 @@ namespace UI
             this.panelChartCategorias.Size = new System.Drawing.Size(721, 292);
             this.panelChartCategorias.TabIndex = 1;
             this.panelChartCategorias.Tag = "SkipResponsive";
-            // 
+            //
             // chartCategorias
-            // 
+            //
             this.chartCategorias.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartCategorias.Location = new System.Drawing.Point(8, 8);
             this.chartCategorias.Margin = new System.Windows.Forms.Padding(0);
             this.chartCategorias.Name = "chartCategorias";
             this.chartCategorias.Size = new System.Drawing.Size(703, 274);
             this.chartCategorias.TabIndex = 0;
-            // 
+            //
             // panelChartProveedores
-            // 
+            //
             this.panelChartProveedores.BackColor = System.Drawing.Color.White;
             this.panelChartProveedores.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartProveedores.Controls.Add(this.chartProveedores);
@@ -1279,18 +1294,18 @@ namespace UI
             this.panelChartProveedores.Size = new System.Drawing.Size(721, 292);
             this.panelChartProveedores.TabIndex = 4;
             this.panelChartProveedores.Tag = "SkipResponsive";
-            // 
+            //
             // chartProveedores
-            // 
+            //
             this.chartProveedores.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartProveedores.Location = new System.Drawing.Point(8, 8);
             this.chartProveedores.Margin = new System.Windows.Forms.Padding(0);
             this.chartProveedores.Name = "chartProveedores";
             this.chartProveedores.Size = new System.Drawing.Size(703, 274);
             this.chartProveedores.TabIndex = 0;
-            // 
+            //
             // panelChartHorarios
-            // 
+            //
             this.panelChartHorarios.BackColor = System.Drawing.Color.White;
             this.panelChartHorarios.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartHorarios.Controls.Add(this.chartClientesHorario);
@@ -1303,18 +1318,18 @@ namespace UI
             this.panelChartHorarios.Size = new System.Drawing.Size(721, 292);
             this.panelChartHorarios.TabIndex = 5;
             this.panelChartHorarios.Tag = "SkipResponsive";
-            // 
+            //
             // chartClientesHorario
-            // 
+            //
             this.chartClientesHorario.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartClientesHorario.Location = new System.Drawing.Point(8, 8);
             this.chartClientesHorario.Margin = new System.Windows.Forms.Padding(0);
             this.chartClientesHorario.Name = "chartClientesHorario";
             this.chartClientesHorario.Size = new System.Drawing.Size(703, 274);
             this.chartClientesHorario.TabIndex = 0;
-            // 
+            //
             // panelChartClientes
-            // 
+            //
             this.panelChartClientes.BackColor = System.Drawing.Color.White;
             this.panelChartClientes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartClientes.Controls.Add(this.chartClientes);
@@ -1327,18 +1342,18 @@ namespace UI
             this.panelChartClientes.Size = new System.Drawing.Size(721, 292);
             this.panelChartClientes.TabIndex = 2;
             this.panelChartClientes.Tag = "SkipResponsive";
-            // 
+            //
             // chartClientes
-            // 
+            //
             this.chartClientes.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartClientes.Location = new System.Drawing.Point(8, 8);
             this.chartClientes.Margin = new System.Windows.Forms.Padding(0);
             this.chartClientes.Name = "chartClientes";
             this.chartClientes.Size = new System.Drawing.Size(703, 274);
             this.chartClientes.TabIndex = 0;
-            // 
+            //
             // panelChartProductos
-            // 
+            //
             this.panelChartProductos.BackColor = System.Drawing.Color.White;
             this.panelChartProductos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelChartProductos.Controls.Add(this.chartProductosMas);
@@ -1351,18 +1366,18 @@ namespace UI
             this.panelChartProductos.Size = new System.Drawing.Size(721, 292);
             this.panelChartProductos.TabIndex = 3;
             this.panelChartProductos.Tag = "SkipResponsive";
-            // 
+            //
             // chartProductosMas
-            // 
+            //
             this.chartProductosMas.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartProductosMas.Location = new System.Drawing.Point(8, 8);
             this.chartProductosMas.Margin = new System.Windows.Forms.Padding(0);
             this.chartProductosMas.Name = "chartProductosMas";
             this.chartProductosMas.Size = new System.Drawing.Size(703, 274);
             this.chartProductosMas.TabIndex = 0;
-            // 
+            //
             // tabDetalle
-            // 
+            //
             this.tabDetalle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabDetalle.Controls.Add(this.tabsDetalle);
             this.tabDetalle.Location = new System.Drawing.Point(4, 25);
@@ -1372,9 +1387,9 @@ namespace UI
             this.tabDetalle.TabIndex = 1;
             this.tabDetalle.Text = "Detalle";
             this.tabDetalle.UseVisualStyleBackColor = true;
-            // 
+            //
             // tabsDetalle
-            // 
+            //
             this.tabsDetalle.Controls.Add(this.tabFinanzas);
             this.tabsDetalle.Controls.Add(this.tabVentasDetalle);
             this.tabsDetalle.Controls.Add(this.tabRentabilidad);
@@ -1388,9 +1403,9 @@ namespace UI
             this.tabsDetalle.Size = new System.Drawing.Size(1446, 976);
             this.tabsDetalle.TabIndex = 0;
             this.tabsDetalle.Tag = "SkipResponsive";
-            // 
+            //
             // tabFinanzas
-            // 
+            //
             this.tabFinanzas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabFinanzas.Controls.Add(this.layoutFinanzas);
             this.tabFinanzas.Location = new System.Drawing.Point(4, 25);
@@ -1399,9 +1414,9 @@ namespace UI
             this.tabFinanzas.TabIndex = 0;
             this.tabFinanzas.Text = "Finanzas";
             this.tabFinanzas.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutFinanzas
-            // 
+            //
             this.layoutFinanzas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutFinanzas.ColumnCount = 1;
             this.layoutFinanzas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1420,9 +1435,9 @@ namespace UI
             this.layoutFinanzas.Size = new System.Drawing.Size(1380, 947);
             this.layoutFinanzas.TabIndex = 0;
             this.layoutFinanzas.Tag = "SkipResponsive";
-            // 
+            //
             // lblFacturacionTitulo
-            // 
+            //
             this.lblFacturacionTitulo.AutoSize = true;
             this.lblFacturacionTitulo.Depth = 0;
             this.lblFacturacionTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1433,9 +1448,9 @@ namespace UI
             this.lblFacturacionTitulo.Size = new System.Drawing.Size(155, 19);
             this.lblFacturacionTitulo.TabIndex = 0;
             this.lblFacturacionTitulo.Text = "Facturacion detallada";
-            // 
+            //
             // gridFacturacion
-            // 
+            //
             this.gridFacturacion.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridFacturacion.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridFacturacion.Location = new System.Drawing.Point(12, 39);
@@ -1446,9 +1461,9 @@ namespace UI
             this.gridFacturacion.Size = new System.Drawing.Size(1356, 434);
             this.gridFacturacion.TabIndex = 1;
             this.gridFacturacion.Tag = "SkipResponsive";
-            // 
+            //
             // lblPagosMetodoTitulo
-            // 
+            //
             this.lblPagosMetodoTitulo.AutoSize = true;
             this.lblPagosMetodoTitulo.Depth = 0;
             this.lblPagosMetodoTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1459,9 +1474,9 @@ namespace UI
             this.lblPagosMetodoTitulo.Size = new System.Drawing.Size(187, 19);
             this.lblPagosMetodoTitulo.TabIndex = 2;
             this.lblPagosMetodoTitulo.Text = "Cobros por medio de pago";
-            // 
+            //
             // gridPagosMetodo
-            // 
+            //
             this.gridPagosMetodo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPagosMetodo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridPagosMetodo.Location = new System.Drawing.Point(12, 500);
@@ -1472,9 +1487,9 @@ namespace UI
             this.gridPagosMetodo.Size = new System.Drawing.Size(1356, 435);
             this.gridPagosMetodo.TabIndex = 3;
             this.gridPagosMetodo.Tag = "SkipResponsive";
-            // 
+            //
             // tabVentasDetalle
-            // 
+            //
             this.tabVentasDetalle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabVentasDetalle.Controls.Add(this.layoutVentasDetalle);
             this.tabVentasDetalle.Location = new System.Drawing.Point(4, 25);
@@ -1483,9 +1498,9 @@ namespace UI
             this.tabVentasDetalle.TabIndex = 1;
             this.tabVentasDetalle.Text = "Ventas y clientes";
             this.tabVentasDetalle.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutVentasDetalle
-            // 
+            //
             this.layoutVentasDetalle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutVentasDetalle.ColumnCount = 1;
             this.layoutVentasDetalle.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1505,9 +1520,9 @@ namespace UI
             this.layoutVentasDetalle.Size = new System.Drawing.Size(1438, 947);
             this.layoutVentasDetalle.TabIndex = 0;
             this.layoutVentasDetalle.Tag = "SkipResponsive";
-            // 
+            //
             // lblProductosTitulo
-            // 
+            //
             this.lblProductosTitulo.AutoSize = true;
             this.lblProductosTitulo.Depth = 0;
             this.lblProductosTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1518,9 +1533,9 @@ namespace UI
             this.lblProductosTitulo.Size = new System.Drawing.Size(172, 19);
             this.lblProductosTitulo.TabIndex = 0;
             this.lblProductosTitulo.Text = "Platos mas consumidos";
-            // 
+            //
             // gridProductos
-            // 
+            //
             this.gridProductos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridProductos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridProductos.Location = new System.Drawing.Point(12, 39);
@@ -1531,9 +1546,9 @@ namespace UI
             this.gridProductos.Size = new System.Drawing.Size(1414, 434);
             this.gridProductos.TabIndex = 1;
             this.gridProductos.Tag = "SkipResponsive";
-            // 
+            //
             // lblClientesDetalleTitulo
-            // 
+            //
             this.lblClientesDetalleTitulo.AutoSize = true;
             this.lblClientesDetalleTitulo.Depth = 0;
             this.lblClientesDetalleTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1544,9 +1559,9 @@ namespace UI
             this.lblClientesDetalleTitulo.Size = new System.Drawing.Size(199, 19);
             this.lblClientesDetalleTitulo.TabIndex = 2;
             this.lblClientesDetalleTitulo.Text = "Comportamiento de clientes";
-            // 
+            //
             // gridClientesDetalle
-            // 
+            //
             this.gridClientesDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridClientesDetalle.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridClientesDetalle.Location = new System.Drawing.Point(12, 500);
@@ -1557,9 +1572,9 @@ namespace UI
             this.gridClientesDetalle.Size = new System.Drawing.Size(1414, 435);
             this.gridClientesDetalle.TabIndex = 3;
             this.gridClientesDetalle.Tag = "SkipResponsive";
-            // 
+            //
             // tabRentabilidad
-            // 
+            //
             this.tabRentabilidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabRentabilidad.Controls.Add(this.layoutRentabilidad);
             this.tabRentabilidad.Location = new System.Drawing.Point(4, 25);
@@ -1568,9 +1583,9 @@ namespace UI
             this.tabRentabilidad.TabIndex = 2;
             this.tabRentabilidad.Text = "Rentabilidad";
             this.tabRentabilidad.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutRentabilidad
-            // 
+            //
             this.layoutRentabilidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutRentabilidad.ColumnCount = 1;
             this.layoutRentabilidad.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1586,9 +1601,9 @@ namespace UI
             this.layoutRentabilidad.Size = new System.Drawing.Size(1438, 947);
             this.layoutRentabilidad.TabIndex = 0;
             this.layoutRentabilidad.Tag = "SkipResponsive";
-            // 
+            //
             // lblRentabilidadTitulo
-            // 
+            //
             this.lblRentabilidadTitulo.AutoSize = true;
             this.lblRentabilidadTitulo.Depth = 0;
             this.lblRentabilidadTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1599,9 +1614,9 @@ namespace UI
             this.lblRentabilidadTitulo.Size = new System.Drawing.Size(408, 19);
             this.lblRentabilidadTitulo.TabIndex = 0;
             this.lblRentabilidadTitulo.Text = "Margen estimado segun ventas, recetas y costos actuales";
-            // 
+            //
             // gridRentabilidad
-            // 
+            //
             this.gridRentabilidad.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridRentabilidad.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridRentabilidad.Location = new System.Drawing.Point(12, 39);
@@ -1612,9 +1627,9 @@ namespace UI
             this.gridRentabilidad.Size = new System.Drawing.Size(1414, 896);
             this.gridRentabilidad.TabIndex = 1;
             this.gridRentabilidad.Tag = "SkipResponsive";
-            // 
+            //
             // tabOperacion
-            // 
+            //
             this.tabOperacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabOperacion.Controls.Add(this.layoutOperacion);
             this.tabOperacion.Location = new System.Drawing.Point(4, 25);
@@ -1623,9 +1638,9 @@ namespace UI
             this.tabOperacion.TabIndex = 3;
             this.tabOperacion.Text = "Operacion";
             this.tabOperacion.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutOperacion
-            // 
+            //
             this.layoutOperacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutOperacion.ColumnCount = 1;
             this.layoutOperacion.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1645,9 +1660,9 @@ namespace UI
             this.layoutOperacion.Size = new System.Drawing.Size(1438, 947);
             this.layoutOperacion.TabIndex = 0;
             this.layoutOperacion.Tag = "SkipResponsive";
-            // 
+            //
             // lblPedidosTitulo
-            // 
+            //
             this.lblPedidosTitulo.AutoSize = true;
             this.lblPedidosTitulo.Depth = 0;
             this.lblPedidosTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1658,9 +1673,9 @@ namespace UI
             this.lblPedidosTitulo.Size = new System.Drawing.Size(137, 19);
             this.lblPedidosTitulo.TabIndex = 0;
             this.lblPedidosTitulo.Text = "Pedidos por estado";
-            // 
+            //
             // gridPedidos
-            // 
+            //
             this.gridPedidos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPedidos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridPedidos.Location = new System.Drawing.Point(12, 39);
@@ -1671,9 +1686,9 @@ namespace UI
             this.gridPedidos.Size = new System.Drawing.Size(1414, 434);
             this.gridPedidos.TabIndex = 1;
             this.gridPedidos.Tag = "SkipResponsive";
-            // 
+            //
             // lblHorariosTitulo
-            // 
+            //
             this.lblHorariosTitulo.AutoSize = true;
             this.lblHorariosTitulo.Depth = 0;
             this.lblHorariosTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1684,9 +1699,9 @@ namespace UI
             this.lblHorariosTitulo.Size = new System.Drawing.Size(148, 19);
             this.lblHorariosTitulo.TabIndex = 2;
             this.lblHorariosTitulo.Text = "Actividad por horario";
-            // 
+            //
             // gridHorarios
-            // 
+            //
             this.gridHorarios.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridHorarios.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridHorarios.Location = new System.Drawing.Point(12, 500);
@@ -1697,9 +1712,9 @@ namespace UI
             this.gridHorarios.Size = new System.Drawing.Size(1414, 435);
             this.gridHorarios.TabIndex = 3;
             this.gridHorarios.Tag = "SkipResponsive";
-            // 
+            //
             // tabStock
-            // 
+            //
             this.tabStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabStock.Controls.Add(this.layoutStock);
             this.tabStock.Location = new System.Drawing.Point(4, 25);
@@ -1708,9 +1723,9 @@ namespace UI
             this.tabStock.TabIndex = 4;
             this.tabStock.Text = "Stock";
             this.tabStock.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutStock
-            // 
+            //
             this.layoutStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutStock.ColumnCount = 1;
             this.layoutStock.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1730,9 +1745,9 @@ namespace UI
             this.layoutStock.Size = new System.Drawing.Size(1438, 947);
             this.layoutStock.TabIndex = 0;
             this.layoutStock.Tag = "SkipResponsive";
-            // 
+            //
             // lblStockTitulo
-            // 
+            //
             this.lblStockTitulo.AutoSize = true;
             this.lblStockTitulo.Depth = 0;
             this.lblStockTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1743,9 +1758,9 @@ namespace UI
             this.lblStockTitulo.Size = new System.Drawing.Size(195, 19);
             this.lblStockTitulo.TabIndex = 0;
             this.lblStockTitulo.Text = "Estado valorizado del stock";
-            // 
+            //
             // gridStock
-            // 
+            //
             this.gridStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridStock.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridStock.Location = new System.Drawing.Point(12, 39);
@@ -1756,9 +1771,9 @@ namespace UI
             this.gridStock.Size = new System.Drawing.Size(1414, 434);
             this.gridStock.TabIndex = 1;
             this.gridStock.Tag = "SkipResponsive";
-            // 
+            //
             // lblComprasTitulo
-            // 
+            //
             this.lblComprasTitulo.AutoSize = true;
             this.lblComprasTitulo.Depth = 0;
             this.lblComprasTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1769,9 +1784,9 @@ namespace UI
             this.lblComprasTitulo.Size = new System.Drawing.Size(79, 19);
             this.lblComprasTitulo.TabIndex = 2;
             this.lblComprasTitulo.Text = "Reposicion";
-            // 
+            //
             // gridCompras
-            // 
+            //
             this.gridCompras.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridCompras.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridCompras.Location = new System.Drawing.Point(12, 500);
@@ -1782,9 +1797,9 @@ namespace UI
             this.gridCompras.Size = new System.Drawing.Size(1414, 435);
             this.gridCompras.TabIndex = 3;
             this.gridCompras.Tag = "SkipResponsive";
-            // 
+            //
             // tabReservas
-            // 
+            //
             this.tabReservas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.tabReservas.Controls.Add(this.layoutReservas);
             this.tabReservas.Location = new System.Drawing.Point(4, 25);
@@ -1793,9 +1808,9 @@ namespace UI
             this.tabReservas.TabIndex = 5;
             this.tabReservas.Text = "Reservas";
             this.tabReservas.UseVisualStyleBackColor = true;
-            // 
+            //
             // layoutReservas
-            // 
+            //
             this.layoutReservas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.layoutReservas.ColumnCount = 1;
             this.layoutReservas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -1811,9 +1826,9 @@ namespace UI
             this.layoutReservas.Size = new System.Drawing.Size(1438, 947);
             this.layoutReservas.TabIndex = 0;
             this.layoutReservas.Tag = "SkipResponsive";
-            // 
+            //
             // lblReservasPeriodoTitulo
-            // 
+            //
             this.lblReservasPeriodoTitulo.AutoSize = true;
             this.lblReservasPeriodoTitulo.Depth = 0;
             this.lblReservasPeriodoTitulo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -1824,9 +1839,9 @@ namespace UI
             this.lblReservasPeriodoTitulo.Size = new System.Drawing.Size(126, 19);
             this.lblReservasPeriodoTitulo.TabIndex = 0;
             this.lblReservasPeriodoTitulo.Text = "Reservas por mes";
-            // 
+            //
             // gridReservasPeriodo
-            // 
+            //
             this.gridReservasPeriodo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridReservasPeriodo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gridReservasPeriodo.Location = new System.Drawing.Point(12, 39);
@@ -1837,9 +1852,9 @@ namespace UI
             this.gridReservasPeriodo.Size = new System.Drawing.Size(1414, 896);
             this.gridReservasPeriodo.TabIndex = 1;
             this.gridReservasPeriodo.Tag = "SkipResponsive";
-            // 
+            //
             // UserControlReportes
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
@@ -1923,6 +1938,8 @@ namespace UI
             this.ResumeLayout(false);
 
         }
+
+        #endregion
 
         private System.Windows.Forms.TabControl tabsReportes;
         private System.Windows.Forms.TabPage tabDetalle;

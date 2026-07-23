@@ -15,6 +15,14 @@ namespace UI
             InitializeComponent();
             ConfigurarGrids();
             AjustarLayoutResponsive(true);
+            if (EnModoDisenio)
+                return;
+
+            _controlador = new CtrlOrdenesCompra();
+            CargarCombos();
+            CargarOrdenes();
+            RefrescarDetalleNuevo();
+            LimpiarDetalleOrden();
         }
 
         private readonly CtrlOrdenesCompra _controlador;
@@ -26,15 +34,6 @@ namespace UI
         private readonly List<DetalleRecepcionVista> _detallesRecepcion = new List<DetalleRecepcionVista>();
         private OrdenCompraBE _ordenSeleccionada;
         private DetalleRecepcionVista _detalleRecepcionSeleccionado;
-
-        public UserControlOrdenesCompra(UsuarioBE usuario) : this()
-        {
-            _controlador = new CtrlOrdenesCompra(usuario);
-            CargarCombos();
-            CargarOrdenes();
-            RefrescarDetalleNuevo();
-            LimpiarDetalleOrden();
-        }
 
         protected override void OnLoad(EventArgs e)
         {
@@ -163,7 +162,7 @@ namespace UI
             {
                 o.Id,
                 Proveedor = o.Proveedor?.Nombre ?? "N/A",
-                Estado = o.EstadoDescripcion,
+                Estado = _controlador.ObtenerDescripcionEstado(o),
                 Total = CalcularTotal(o).ToString("N2"),
                 Fecha = o.Fecha.ToString("dd/MM/yyyy HH:mm")
             }).ToList();
@@ -389,7 +388,7 @@ namespace UI
                 return;
             }
 
-            lblOrdenSeleccionada.Text = $"Órden de compra seleccionada: {_ordenSeleccionada.Id} - {_ordenSeleccionada.EstadoDescripcion}";
+            lblOrdenSeleccionada.Text = $"Orden de compra seleccionada: {_ordenSeleccionada.Id} - {_controlador.ObtenerDescripcionEstado(_ordenSeleccionada)}";
             _detallesRecepcion.Clear();
             _detallesRecepcion.AddRange((_ordenSeleccionada.Detalles ?? new List<DetalleOrdenCompraBE>())
                 .Select(d => new DetalleRecepcionVista

@@ -12,6 +12,11 @@ namespace CTRL_UI
         private readonly UsuarioBLL _usuarioBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlPermisos()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlPermisos(UsuarioBE usuarioAdmin)
         {
             _usuarioBLL = new UsuarioBLL();
@@ -26,24 +31,28 @@ namespace CTRL_UI
         public List<PermisoNodoDTO> ObtenerRoles()
         {
             return _usuarioBLL.ObtenerRoles()
-                .OrderBy(r => r.Nombre)
+                .Where(r => PermisosSistema.EsRolActor(r.Nombre))
+                .OrderBy(r => PermisosSistema.ObtenerOrdenRolActor(r.Nombre))
+                .ThenBy(r => r.Nombre)
                 .Select(MapearRol)
                 .ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerPermisos()
         {
-            return _usuarioBLL.ObtenerPermisos()
-                .OrderBy(p => p.Nombre)
+            return PermisosSistema.ObtenerPermisosBase()
+                .Select(p => new PermisoSimple(p.Nombre) { Id = p.Id })
+                .OrderBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
+                .ThenBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
                 .Select(MapearPermiso)
                 .ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerPermisosPorRol(int rolId)
         {
-            return _usuarioBLL.ObtenerPermisosDelRol(rolId)
-                .OrderBy(p => p.Nombre)
-                .Select(MapearComponente)
+            return ObtenerPermisosVista(_usuarioBLL.ObtenerPermisosDelRol(rolId))
+                .Select(MapearPermiso)
+                .Where(p => p != null)
                 .ToList();
         }
 
@@ -52,6 +61,7 @@ namespace CTRL_UI
             return _usuarioBLL.ObtenerPermisosDelUsuario(usuarioId)
                 .OrderBy(p => p.Nombre)
                 .Select(MapearComponente)
+                .Where(p => p != null)
                 .ToList();
         }
 
@@ -171,7 +181,10 @@ namespace CTRL_UI
             if (componente is Rol rol)
                 return MapearRol(rol);
 
-            return MapearPermiso((PermisoSimple)componente);
+            if (componente is PermisoSimple permiso)
+                return MapearPermiso(permiso);
+
+            return null;
         }
 
         private PermisoNodoDTO MapearRol(Rol rol)
@@ -181,21 +194,68 @@ namespace CTRL_UI
                 Id = rol.Id,
                 Nombre = rol.Nombre,
                 Tipo = "Rol",
-                Hijos = rol.ObtenerPermisos()
-                    .OrderBy(p => p.Nombre)
-                    .Select(MapearComponente)
+                Hijos = ObtenerPermisosVista(rol.ObtenerComponentes())
+                    .Select(MapearPermiso)
+                    .Where(p => p != null)
                     .ToList()
             };
         }
 
         private PermisoNodoDTO MapearPermiso(PermisoSimple permiso)
         {
+            var permisoVista = NormalizarPermiso(permiso);
+            if (permisoVista == null)
+                return null;
+
             return new PermisoNodoDTO
             {
-                Id = permiso.Id,
-                Nombre = permiso.Nombre,
+                Id = permisoVista.Id,
+                Nombre = permisoVista.Nombre,
                 Tipo = "Permiso"
             };
+        }
+
+        private static List<PermisoSimple> ObtenerPermisosVista(IEnumerable<PermisoComponent> componentes)
+        {
+            var permisos = new Dictionary<string, PermisoSimple>(StringComparer.Ordinal);
+
+            foreach (var componente in componentes ?? Enumerable.Empty<PermisoComponent>())
+                AgregarPermisosVista(componente, permisos);
+
+            return permisos.Values
+                .OrderBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
+                .ThenBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
+                .ThenBy(p => p.Nombre)
+                .ToList();
+        }
+
+        private static void AgregarPermisosVista(PermisoComponent componente, IDictionary<string, PermisoSimple> permisos)
+        {
+            if (componente is PermisoSimple permiso)
+            {
+                var permisoVista = NormalizarPermiso(permiso);
+                if (permisoVista != null && !permisos.ContainsKey(permisoVista.Nombre))
+                    permisos.Add(permisoVista.Nombre, permisoVista);
+
+                return;
+            }
+
+            if (componente is Rol rol)
+            {
+                foreach (var hijo in rol.ObtenerComponentes())
+                    AgregarPermisosVista(hijo, permisos);
+            }
+        }
+
+        private static PermisoSimple NormalizarPermiso(PermisoSimple permiso)
+        {
+            if (permiso == null)
+                return null;
+
+            var nombreVista = PermisosSistema.NormalizarPermiso(permiso.Nombre);
+            return PermisosSistema.EsPermisoBase(nombreVista)
+                ? PermisoSimpleBLL.Crear(nombreVista)
+                : null;
         }
     }
 }

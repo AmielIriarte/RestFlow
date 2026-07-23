@@ -9,19 +9,16 @@ namespace UI
         public UserControlAdministracion()
         {
             InitializeComponent();
+            if (EnModoDisenio)
+                return;
+
+            _usuario = SesionUsuario.UsuarioActual;
+            _controlador = new CtrlAdministracion();
+            CargarResumen();
         }
 
         private readonly UsuarioBE _usuario;
         private readonly CtrlAdministracion _controlador;
-
-        public UserControlAdministracion(UsuarioBE usuario)
-        {
-            _usuario = usuario;
-            _controlador = new CtrlAdministracion();
-
-            InitializeComponent();
-            CargarResumen();
-        }
 
         private void CargarResumen()
         {
@@ -59,7 +56,7 @@ namespace UI
         {
             try
             {
-                using (var formUsuarios = new FormUsuarios(_usuario))
+                using (var formUsuarios = new FormUsuarios())
                 {
                     formUsuarios.ShowDialog(FindForm());
                 }

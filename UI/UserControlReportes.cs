@@ -7,7 +7,6 @@ using System.Windows.Forms.DataVisualization.Charting;
 using BE;
 using CTRL_UI;
 using MaterialSkin.Controls;
-using Services;
 
 namespace UI
 {
@@ -23,36 +22,25 @@ namespace UI
         protected override bool AjustarLabelsEnRuntime => false;
         protected override bool PreservarLayoutDelDesigner => true;
 
-        private readonly VistaInicialReportes _vistaInicial;
-        private readonly UsuarioBE _usuario;
+        private VistaInicialReportes _vistaInicial = VistaInicialReportes.Dashboard;
         private readonly CtrlReportes _controlador;
         private bool _dashboardConfigurado;
 
         public UserControlReportes()
-            : this(VistaInicialReportes.Dashboard)
         {
-        }
-
-        private UserControlReportes(VistaInicialReportes vistaInicial)
-        {
-            _vistaInicial = vistaInicial;
             InitializeComponent();
             ConfigurarScrollDashboard();
             ConfigurarDashboardUi();
             ConfigurarGrids();
             AplicarPresentacionKpis();
-            AplicarVistaInicial();
-        }
+            MostrarVista(_vistaInicial);
 
-        public UserControlReportes(UsuarioBE usuario, VistaInicialReportes vistaInicial = VistaInicialReportes.Dashboard)
-            : this(vistaInicial)
-        {
-            _usuario = usuario ?? throw new ArgumentNullException(nameof(usuario));
+            if (EnModoDisenio)
+                return;
+
             _controlador = new CtrlReportes();
-            ConfigurarTabsPorPermisos();
             CargarClientesFiltro();
             CargarReportes();
-            AplicarVistaInicial();
         }
 
         protected override void OnLoad(EventArgs e)
@@ -62,29 +50,25 @@ namespace UI
             AplicarVistaInicial();
         }
 
-        private void ConfigurarTabsPorPermisos()
+        public void MostrarVista(VistaInicialReportes vista)
         {
-            if (_usuario == null || tabsReportes == null)
+            _vistaInicial = vista;
+            ConfigurarTabUnica(vista);
+            AplicarVistaInicial();
+        }
+
+        private void ConfigurarTabUnica(VistaInicialReportes vista)
+        {
+            if (tabsReportes == null)
                 return;
 
-            var puedeDashboard = _usuario.TienePermiso(PermisosSistema.GenerarDashboard);
-            var puedeDetalle = _usuario.TienePermiso(PermisosSistema.GenerarReporteFinanciero);
+            var tabObjetivo = vista == VistaInicialReportes.Detalle
+                ? tabDetalle
+                : tabDashboard;
 
             tabsReportes.SuspendLayout();
             tabsReportes.TabPages.Clear();
-
-            if (puedeDashboard)
-                tabsReportes.TabPages.Add(tabDashboard);
-
-            if (puedeDetalle)
-                tabsReportes.TabPages.Add(tabDetalle);
-
-            if (tabsReportes.TabPages.Count == 0)
-            {
-                tabsReportes.TabPages.Add(tabDashboard);
-                tabsReportes.TabPages.Add(tabDetalle);
-            }
-
+            tabsReportes.TabPages.Add(tabObjetivo);
             tabsReportes.ResumeLayout();
         }
 
@@ -277,7 +261,7 @@ namespace UI
                 Docking = Docking.Top,
                 Alignment = ContentAlignment.TopLeft,
                 Font = new Font("Roboto", 12F, FontStyle.Bold, GraphicsUnit.Pixel),
-                ForeColor = RestFlowTheme.TextColor
+                ForeColor = RestFlowTheme.ColorTexto
             });
         }
 
@@ -311,7 +295,7 @@ namespace UI
             label.Depth = 0;
             label.MouseState = MaterialSkin.MouseState.HOVER;
             label.BackColor = Color.White;
-            label.ForeColor = RestFlowTheme.TextColor;
+            label.ForeColor = RestFlowTheme.ColorTexto;
             label.TextAlign = ContentAlignment.MiddleLeft;
             label.Font = new Font("Roboto", 20F, FontStyle.Bold, GraphicsUnit.Pixel);
             label.Margin = Padding.Empty;

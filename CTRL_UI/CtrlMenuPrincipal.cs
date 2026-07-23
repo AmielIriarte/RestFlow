@@ -20,41 +20,8 @@ namespace CTRL_UI
 
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
-            var puedeVerReservas = TieneAlguno(
-                PermisosSistema.ReservarMesa,
-                PermisosSistema.VerReservas,
-                PermisosSistema.RegistrarReserva,
-                PermisosSistema.ModificarReserva,
-                PermisosSistema.CancelarReserva,
-                PermisosSistema.ConfirmarReserva);
-            var puedeVerClientes = TieneAlguno(
-                PermisosSistema.GestionarClientes,
-                PermisosSistema.VerClientes,
-                PermisosSistema.RegistrarCliente,
-                PermisosSistema.ModificarCliente,
-                PermisosSistema.EliminarCliente);
-            var puedeVerMesas = TieneAlguno(
-                PermisosSistema.VerMesas,
-                PermisosSistema.RegistrarMesa,
-                PermisosSistema.ModificarMesa);
-            var puedeGestionarStock = TienePermiso(PermisosSistema.GestionarStock);
-            var puedeGestionarInsumos = TienePermiso(PermisosSistema.GestionarInsumos);
-            var puedeGestionarRecetas = TienePermiso(PermisosSistema.GestionarRecetas);
-            var puedeGestionarMenu = TienePermiso(PermisosSistema.GestionarMenu);
-            var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionarPermisos);
-            var puedeGestionarUsuarios = TienePermiso(PermisosSistema.GestionarUsuarios)
-                || TieneRol("Administrador")
-                || TieneRol("Gerente");
-            var puedeGestionarPagos = TienePermiso(PermisosSistema.GestionarPagos);
-            var puedeGestionarReposicion = TienePermiso(PermisosSistema.GestionarReposicion);
-            var puedeVerDashboard = TienePermiso(PermisosSistema.GenerarDashboard);
-            var puedeVerDetalleReportes = TienePermiso(PermisosSistema.GenerarReporteFinanciero);
-            var puedeVerProveedores = TieneAlguno(
-                PermisosSistema.GestionarProveedores,
-                PermisosSistema.VerProveedores,
-                PermisosSistema.RegistrarProveedor,
-                PermisosSistema.ModificarProveedor,
-                PermisosSistema.EliminarProveedor);
+            var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionRolesPermisos);
+            var puedeGestionarUsuarios = TienePermiso(PermisosSistema.AbmUsuarios);
 
             var roles = _usuarioLogueado.Permisos
             .OfType<Rol>()
@@ -72,27 +39,27 @@ namespace CTRL_UI
                 TextoFijoBienvenida = "Bienvenido ",
                 NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
                 DetalleRolesBienvenida = detalleRoles,
-                MostrarReservas = puedeVerReservas,
-                MostrarClientes = puedeVerClientes,
+                MostrarReservas = TienePermiso(PermisosSistema.Reservas),
+                MostrarClientes = TienePermiso(PermisosSistema.AbmClientes),
                 MostrarUsuarios = puedeGestionarUsuarios,
-                MostrarFacturacion = TienePermiso(PermisosSistema.GenerarFactura),
-                MostrarPagos = puedeGestionarPagos,
-                MostrarMesas = puedeVerMesas,
-                MostrarPedidos = TienePermiso(PermisosSistema.TomarPedido),
-                MostrarMenu = puedeGestionarMenu,
-                MostrarCocina = TienePermiso(PermisosSistema.PrepararPedido),
-                MostrarStock = puedeGestionarStock,
-                MostrarInsumos = puedeGestionarInsumos,
-                MostrarRecetas = puedeGestionarRecetas,
-                MostrarProveedores = puedeVerProveedores,
-                MostrarOrdenesCompra = puedeGestionarReposicion,
-                MostrarDashboard = puedeVerDashboard,
-                MostrarDetalleReportes = puedeVerDetalleReportes,
-                MostrarReportes = puedeVerDashboard || puedeVerDetalleReportes,
-                MostrarBitacora = TienePermiso(PermisosSistema.VerBitacora),
+                MostrarFacturacion = TienePermiso(PermisosSistema.Facturacion),
+                MostrarPagos = TienePermiso(PermisosSistema.Pagos),
+                MostrarMesas = TienePermiso(PermisosSistema.Mesas),
+                MostrarPedidos = TienePermiso(PermisosSistema.Pedidos),
+                MostrarMenu = TienePermiso(PermisosSistema.Menu),
+                MostrarCocina = TienePermiso(PermisosSistema.Cocina),
+                MostrarStock = TienePermiso(PermisosSistema.Stock),
+                MostrarInsumos = TienePermiso(PermisosSistema.Insumos),
+                MostrarRecetas = TienePermiso(PermisosSistema.Recetas),
+                MostrarProveedores = TienePermiso(PermisosSistema.AbmProveedores),
+                MostrarOrdenesCompra = TienePermiso(PermisosSistema.Reposicion),
+                MostrarDashboard = TienePermiso(PermisosSistema.Dashboard),
+                MostrarDetalleReportes = TienePermiso(PermisosSistema.Detalle),
+                MostrarReportes = TienePermiso(PermisosSistema.Dashboard) || TienePermiso(PermisosSistema.Detalle),
+                MostrarBitacora = TienePermiso(PermisosSistema.Bitacora),
                 MostrarAdministracion = puedeGestionarPermisos || puedeGestionarUsuarios,
                 MostrarPermisos = puedeGestionarPermisos,
-                MostrarBackups = puedeGestionarPermisos || TieneAlguno(PermisosSistema.RealizarBackup, PermisosSistema.RealizarRestore)
+                MostrarBackups = TienePermiso(PermisosSistema.Backups)
             };
         }
 
@@ -101,62 +68,10 @@ namespace CTRL_UI
         /// </summary>
         public List<MenuItem> ObtenerMenusDinamicos()
         {
-            var menus = new List<MenuItem>();
-
-            if (TieneAlguno(
-                PermisosSistema.ReservarMesa,
-                PermisosSistema.VerReservas,
-                PermisosSistema.RegistrarReserva,
-                PermisosSistema.ModificarReserva,
-                PermisosSistema.CancelarReserva,
-                PermisosSistema.ConfirmarReserva))
-                menus.Add(new MenuItem { Nombre = "Reservas", Permiso = PermisosSistema.ReservarMesa });
-
-            if (TieneAlguno(
-                PermisosSistema.GestionarClientes,
-                PermisosSistema.VerClientes,
-                PermisosSistema.RegistrarCliente,
-                PermisosSistema.ModificarCliente,
-                PermisosSistema.EliminarCliente))
-                menus.Add(new MenuItem { Nombre = "Clientes", Permiso = PermisosSistema.GestionarClientes });
-
-            if (TienePermiso(PermisosSistema.TomarPedido))
-                menus.Add(new MenuItem { Nombre = "Pedidos", Permiso = PermisosSistema.TomarPedido });
-
-            if (TienePermiso(PermisosSistema.GestionarMenu))
-                menus.Add(new MenuItem { Nombre = "Menu", Permiso = PermisosSistema.GestionarMenu });
-
-            if (TienePermiso(PermisosSistema.GenerarFactura))
-                menus.Add(new MenuItem { Nombre = "Facturacion", Permiso = PermisosSistema.GenerarFactura });
-
-            if (TienePermiso(PermisosSistema.PrepararPedido))
-                menus.Add(new MenuItem { Nombre = "Cocina", Permiso = PermisosSistema.PrepararPedido });
-
-            if (TienePermiso(PermisosSistema.GestionarStock) || TienePermiso(PermisosSistema.GestionarInsumos))
-                menus.Add(new MenuItem { Nombre = "Stock", Permiso = PermisosSistema.GestionarStock });
-
-            if (TienePermiso(PermisosSistema.GestionarRecetas))
-                menus.Add(new MenuItem { Nombre = "Recetas", Permiso = PermisosSistema.GestionarRecetas });
-
-            if (TieneAlguno(
-                PermisosSistema.GestionarProveedores,
-                PermisosSistema.VerProveedores,
-                PermisosSistema.RegistrarProveedor,
-                PermisosSistema.ModificarProveedor,
-                PermisosSistema.EliminarProveedor))
-                menus.Add(new MenuItem { Nombre = "Proveedores", Permiso = PermisosSistema.GestionarProveedores });
-
-            if (TienePermiso(PermisosSistema.GenerarDashboard))
-                menus.Add(new MenuItem { Nombre = "Dashboard", Permiso = PermisosSistema.GenerarDashboard });
-
-            if (TienePermiso(PermisosSistema.VerBitacora))
-                menus.Add(new MenuItem { Nombre = "Bitacora", Permiso = PermisosSistema.VerBitacora });
-
-            if (TienePermiso(PermisosSistema.RealizarBackup))
-                menus.Add(new MenuItem { Nombre = "Backup", Permiso = PermisosSistema.RealizarBackup });
-
-            if (TienePermiso(PermisosSistema.GestionarPermisos))
-                menus.Add(new MenuItem { Nombre = "Permisos", Permiso = PermisosSistema.GestionarPermisos });
+            var menus = PermisosSistema.ObtenerNombresPermisosBase()
+                .Where(TienePermiso)
+                .Select(permiso => new MenuItem { Nombre = permiso, Permiso = permiso })
+                .ToList();
 
             return menus.OrderBy(m => m.Nombre).ToList();
         }
@@ -172,17 +87,7 @@ namespace CTRL_UI
 
         private bool TienePermiso(string permiso)
         {
-            return _usuarioLogueado.TienePermiso(permiso);
-        }
-
-        private bool TieneAlguno(params string[] permisos)
-        {
-            return permisos.Any(TienePermiso);
-        }
-
-        private bool TieneRol(string nombreRol)
-        {
-            return _usuarioLogueado.TieneRol(nombreRol);
+            return UsuarioBLL.TienePermiso(_usuarioLogueado, permiso);
         }
 
         //private string ConstruirMensajeBienvenida()

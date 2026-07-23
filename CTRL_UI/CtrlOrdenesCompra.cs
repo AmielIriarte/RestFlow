@@ -13,6 +13,11 @@ namespace CTRL_UI
         private readonly InsumoBLL _insumoBLL;
         private readonly UsuarioBE _usuarioLogueado;
 
+        public CtrlOrdenesCompra()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlOrdenesCompra(UsuarioBE usuarioLogueado)
         {
             _ordenCompraBLL = new OrdenCompraBLL();
@@ -24,6 +29,11 @@ namespace CTRL_UI
         public List<OrdenCompraBE> ObtenerTodos()
         {
             return _ordenCompraBLL.ObtenerTodos();
+        }
+
+        public string ObtenerDescripcionEstado(OrdenCompraBE orden)
+        {
+            return OrdenCompraBLL.ObtenerDescripcionEstado(orden);
         }
 
         public List<ProveedorBE> ObtenerProveedores()

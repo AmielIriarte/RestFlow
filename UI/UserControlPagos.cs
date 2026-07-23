@@ -18,11 +18,10 @@ namespace UI
             InitializeComponent();
             ConfigurarGrids();
             ConfigurarFiltroHistorial();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlPagos(UsuarioBE usuario) : this()
-        {
-            _controlador = new CtrlFacturas(usuario);
+            _controlador = new CtrlFacturas();
             CargarMetodosPago();
             CargarClientesHistorial();
             CargarFacturas();

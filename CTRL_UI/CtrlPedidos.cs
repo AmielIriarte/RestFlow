@@ -14,6 +14,11 @@ namespace CTRL_UI
         private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlPedidos()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlPedidos(UsuarioBE usuarioAdmin)
         {
             _pedidoBLL = new PedidoBLL();

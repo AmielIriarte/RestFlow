@@ -11,6 +11,11 @@ namespace CTRL_UI
         private readonly ClienteBLL _clienteBLL;
         private readonly UsuarioBE _usuarioLogueado;
 
+        public CtrlClientes()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlClientes(UsuarioBE usuarioLogueado)
         {
             _clienteBLL = new ClienteBLL();
@@ -54,7 +59,7 @@ namespace CTRL_UI
         {
             foreach (var permiso in permisos)
             {
-                if (_usuarioLogueado.TienePermiso(permiso))
+                if (UsuarioBLL.TienePermiso(_usuarioLogueado, permiso))
                     return true;
             }
 

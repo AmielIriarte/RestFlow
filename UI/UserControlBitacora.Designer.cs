@@ -1,16 +1,31 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlBitacora
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.lblTitulo = new MaterialSkin.Controls.MaterialLabel();
@@ -29,9 +44,9 @@ namespace UI
             this.gridBitacora = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.gridBitacora)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // lblTitulo
-            // 
+            //
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Depth = 0;
             this.lblTitulo.Location = new System.Drawing.Point(20, 22);
@@ -41,9 +56,9 @@ namespace UI
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Tag = "Titulo";
             this.lblTitulo.Text = "Consulta de bitacora";
-            // 
+            //
             // lblAccion
-            // 
+            //
             this.lblAccion.AutoSize = true;
             this.lblAccion.Depth = 0;
             this.lblAccion.Location = new System.Drawing.Point(20, 70);
@@ -52,9 +67,9 @@ namespace UI
             this.lblAccion.Size = new System.Drawing.Size(52, 19);
             this.lblAccion.TabIndex = 1;
             this.lblAccion.Text = "Accion";
-            // 
+            //
             // comboAccion
-            // 
+            //
             this.comboAccion.AutoResize = false;
             this.comboAccion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.comboAccion.Depth = 0;
@@ -75,9 +90,9 @@ namespace UI
             this.comboAccion.StartIndex = 0;
             this.comboAccion.TabIndex = 2;
             this.comboAccion.UseTallSize = false;
-            // 
+            //
             // lblUsuario
-            // 
+            //
             this.lblUsuario.AutoSize = true;
             this.lblUsuario.Depth = 0;
             this.lblUsuario.Location = new System.Drawing.Point(288, 70);
@@ -86,9 +101,9 @@ namespace UI
             this.lblUsuario.Size = new System.Drawing.Size(58, 19);
             this.lblUsuario.TabIndex = 3;
             this.lblUsuario.Text = "Id Usuario";
-            // 
+            //
             // txtUsuarioId
-            // 
+            //
             this.txtUsuarioId.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtUsuarioId.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtUsuarioId.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -97,9 +112,9 @@ namespace UI
             this.txtUsuarioId.Name = "txtUsuarioId";
             this.txtUsuarioId.Size = new System.Drawing.Size(110, 24);
             this.txtUsuarioId.TabIndex = 4;
-            // 
+            //
             // lblDesde
-            // 
+            //
             this.lblDesde.AutoSize = true;
             this.lblDesde.Depth = 0;
             this.lblDesde.Location = new System.Drawing.Point(492, 70);
@@ -108,17 +123,17 @@ namespace UI
             this.lblDesde.Size = new System.Drawing.Size(49, 19);
             this.lblDesde.TabIndex = 5;
             this.lblDesde.Text = "Desde";
-            // 
+            //
             // dtpDesde
-            // 
+            //
             this.dtpDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDesde.Location = new System.Drawing.Point(548, 68);
             this.dtpDesde.Name = "dtpDesde";
             this.dtpDesde.Size = new System.Drawing.Size(130, 22);
             this.dtpDesde.TabIndex = 6;
-            // 
+            //
             // lblHasta
-            // 
+            //
             this.lblHasta.AutoSize = true;
             this.lblHasta.Depth = 0;
             this.lblHasta.Location = new System.Drawing.Point(708, 70);
@@ -127,17 +142,17 @@ namespace UI
             this.lblHasta.Size = new System.Drawing.Size(45, 19);
             this.lblHasta.TabIndex = 7;
             this.lblHasta.Text = "Hasta";
-            // 
+            //
             // dtpHasta
-            // 
+            //
             this.dtpHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpHasta.Location = new System.Drawing.Point(760, 68);
             this.dtpHasta.Name = "dtpHasta";
             this.dtpHasta.Size = new System.Drawing.Size(130, 22);
             this.dtpHasta.TabIndex = 8;
-            // 
+            //
             // btnFiltrar
-            // 
+            //
             this.btnFiltrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnFiltrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnFiltrar.Depth = 0;
@@ -155,9 +170,9 @@ namespace UI
             this.btnFiltrar.UseAccentColor = false;
             this.btnFiltrar.UseVisualStyleBackColor = true;
             this.btnFiltrar.Click += new System.EventHandler(this.BtnFiltrar_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnLimpiar.Depth = 0;
@@ -175,9 +190,9 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-            // 
+            //
             // btnExportar
-            // 
+            //
             this.btnExportar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnExportar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnExportar.Depth = 0;
@@ -195,9 +210,9 @@ namespace UI
             this.btnExportar.UseAccentColor = false;
             this.btnExportar.UseVisualStyleBackColor = true;
             this.btnExportar.Click += new System.EventHandler(this.BtnExportar_Click);
-            // 
+            //
             // lblTotal
-            // 
+            //
             this.lblTotal.AutoSize = true;
             this.lblTotal.Depth = 0;
             this.lblTotal.Location = new System.Drawing.Point(330, 114);
@@ -206,11 +221,11 @@ namespace UI
             this.lblTotal.Size = new System.Drawing.Size(161, 19);
             this.lblTotal.TabIndex = 12;
             this.lblTotal.Text = "Eventos encontrados: 0";
-            // 
+            //
             // gridBitacora
-            // 
-            this.gridBitacora.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.gridBitacora.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridBitacora.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridBitacora.Location = new System.Drawing.Point(20, 155);
@@ -219,9 +234,9 @@ namespace UI
             this.gridBitacora.RowHeadersWidth = 51;
             this.gridBitacora.Size = new System.Drawing.Size(1348, 621);
             this.gridBitacora.TabIndex = 13;
-            // 
+            //
             // UserControlBitacora
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.gridBitacora);
@@ -244,6 +259,8 @@ namespace UI
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        #endregion
 
         private MaterialSkin.Controls.MaterialLabel lblTitulo;
         private MaterialSkin.Controls.MaterialLabel lblAccion;

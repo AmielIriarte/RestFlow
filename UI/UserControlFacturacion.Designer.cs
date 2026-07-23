@@ -1,9 +1,16 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlFacturacion
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -13,6 +20,12 @@ namespace UI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.comboPedido = new MaterialSkin.Controls.MaterialComboBox();
@@ -43,9 +56,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridItems)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // comboPedido
-            // 
+            //
             this.comboPedido.AutoResize = false;
             this.comboPedido.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -68,9 +81,9 @@ namespace UI
             this.comboPedido.StartIndex = 0;
             this.comboPedido.TabIndex = 20;
             this.comboPedido.SelectedIndexChanged += new System.EventHandler(this.ComboPedido_SelectedIndexChanged);
-            // 
+            //
             // lblPedido
-            // 
+            //
             this.lblPedido.AutoSize = true;
             this.lblPedido.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblPedido.Depth = 0;
@@ -82,9 +95,9 @@ namespace UI
             this.lblPedido.Size = new System.Drawing.Size(50, 19);
             this.lblPedido.TabIndex = 19;
             this.lblPedido.Text = "Pedido";
-            // 
+            //
             // comboCliente
-            // 
+            //
             this.comboCliente.AutoResize = false;
             this.comboCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.comboCliente.Depth = 0;
@@ -105,9 +118,9 @@ namespace UI
             this.comboCliente.StartIndex = 0;
             this.comboCliente.TabIndex = 0;
             this.comboCliente.SelectedIndexChanged += new System.EventHandler(this.ComboCliente_SelectedIndexChanged);
-            // 
+            //
             // lblClienteInfo
-            // 
+            //
             this.lblClienteInfo.AutoSize = true;
             this.lblClienteInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblClienteInfo.Depth = 0;
@@ -119,9 +132,9 @@ namespace UI
             this.lblClienteInfo.Size = new System.Drawing.Size(149, 19);
             this.lblClienteInfo.TabIndex = 1;
             this.lblClienteInfo.Text = "Seleccione un cliente";
-            // 
+            //
             // txtDescripcion
-            // 
+            //
             this.txtDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtDescripcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtDescripcion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -129,9 +142,9 @@ namespace UI
             this.txtDescripcion.Name = "txtDescripcion";
             this.txtDescripcion.Size = new System.Drawing.Size(796, 24);
             this.txtDescripcion.TabIndex = 2;
-            // 
+            //
             // txtPrecio
-            // 
+            //
             this.txtPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtPrecio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -139,9 +152,9 @@ namespace UI
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(100, 24);
             this.txtPrecio.TabIndex = 3;
-            // 
+            //
             // numCantidad
-            // 
+            //
             this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -164,9 +177,9 @@ namespace UI
             0,
             0,
             0});
-            // 
+            //
             // gridItems
-            // 
+            //
             this.gridItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -183,40 +196,40 @@ namespace UI
             this.gridItems.RowHeadersWidth = 51;
             this.gridItems.Size = new System.Drawing.Size(1076, 576);
             this.gridItems.TabIndex = 10;
-            // 
+            //
             // colDescripcion
-            // 
+            //
             this.colDescripcion.HeaderText = "Descripción";
             this.colDescripcion.MinimumWidth = 6;
             this.colDescripcion.Name = "colDescripcion";
             this.colDescripcion.ReadOnly = true;
             this.colDescripcion.Width = 250;
-            // 
+            //
             // colPrecio
-            // 
+            //
             this.colPrecio.HeaderText = "Precio";
             this.colPrecio.MinimumWidth = 6;
             this.colPrecio.Name = "colPrecio";
             this.colPrecio.ReadOnly = true;
             this.colPrecio.Width = 80;
-            // 
+            //
             // colCantidad
-            // 
+            //
             this.colCantidad.HeaderText = "Cantidad";
             this.colCantidad.MinimumWidth = 6;
             this.colCantidad.Name = "colCantidad";
             this.colCantidad.ReadOnly = true;
             this.colCantidad.Width = 80;
-            // 
+            //
             // colSubtotal
-            // 
+            //
             this.colSubtotal.HeaderText = "Subtotal";
             this.colSubtotal.MinimumWidth = 6;
             this.colSubtotal.Name = "colSubtotal";
             this.colSubtotal.ReadOnly = true;
-            // 
+            //
             // btnAgregar
-            // 
+            //
             this.btnAgregar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAgregar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnAgregar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -236,9 +249,9 @@ namespace UI
             this.btnAgregar.UseAccentColor = false;
             this.btnAgregar.UseVisualStyleBackColor = false;
             this.btnAgregar.Click += new System.EventHandler(this.BtnAgregar_Click);
-            // 
+            //
             // lblSubtotal
-            // 
+            //
             this.lblSubtotal.AutoSize = true;
             this.lblSubtotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSubtotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -251,9 +264,9 @@ namespace UI
             this.lblSubtotal.Size = new System.Drawing.Size(109, 19);
             this.lblSubtotal.TabIndex = 11;
             this.lblSubtotal.Text = "Subtotal: $0.00";
-            // 
+            //
             // lblDescuento
-            // 
+            //
             this.lblDescuento.AutoSize = true;
             this.lblDescuento.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescuento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -266,9 +279,9 @@ namespace UI
             this.lblDescuento.Size = new System.Drawing.Size(124, 19);
             this.lblDescuento.TabIndex = 12;
             this.lblDescuento.Text = "Descuento: $0.00";
-            // 
+            //
             // lblTotal
-            // 
+            //
             this.lblTotal.AutoSize = true;
             this.lblTotal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -281,9 +294,9 @@ namespace UI
             this.lblTotal.Size = new System.Drawing.Size(86, 19);
             this.lblTotal.TabIndex = 13;
             this.lblTotal.Text = "Total: $0.00";
-            // 
+            //
             // txtDescuentoPorcentaje
-            // 
+            //
             this.txtDescuentoPorcentaje.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtDescuentoPorcentaje.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDescuentoPorcentaje.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -293,9 +306,9 @@ namespace UI
             this.txtDescuentoPorcentaje.Size = new System.Drawing.Size(90, 24);
             this.txtDescuentoPorcentaje.TabIndex = 6;
             this.txtDescuentoPorcentaje.Text = "0";
-            // 
+            //
             // btnDescuento
-            // 
+            //
             this.btnDescuento.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDescuento.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnDescuento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -316,9 +329,9 @@ namespace UI
             this.btnDescuento.UseAccentColor = false;
             this.btnDescuento.UseVisualStyleBackColor = false;
             this.btnDescuento.Click += new System.EventHandler(this.BtnDescuento_Click);
-            // 
+            //
             // btnGenerar
-            // 
+            //
             this.btnGenerar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnGenerar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnGenerar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -339,9 +352,9 @@ namespace UI
             this.btnGenerar.UseAccentColor = false;
             this.btnGenerar.UseVisualStyleBackColor = false;
             this.btnGenerar.Click += new System.EventHandler(this.BtnGenerar_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLimpiar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -362,9 +375,9 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-            // 
+            //
             // lblCliente
-            // 
+            //
             this.lblCliente.AutoSize = true;
             this.lblCliente.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblCliente.Depth = 0;
@@ -376,9 +389,9 @@ namespace UI
             this.lblCliente.Size = new System.Drawing.Size(49, 19);
             this.lblCliente.TabIndex = 14;
             this.lblCliente.Text = "Cliente";
-            // 
+            //
             // lblDescripcion
-            // 
+            //
             this.lblDescripcion.AutoSize = true;
             this.lblDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblDescripcion.Depth = 0;
@@ -390,9 +403,9 @@ namespace UI
             this.lblDescripcion.Size = new System.Drawing.Size(84, 19);
             this.lblDescripcion.TabIndex = 15;
             this.lblDescripcion.Text = "Descripción";
-            // 
+            //
             // lblPrecio
-            // 
+            //
             this.lblPrecio.AutoSize = true;
             this.lblPrecio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblPrecio.Depth = 0;
@@ -404,9 +417,9 @@ namespace UI
             this.lblPrecio.Size = new System.Drawing.Size(45, 19);
             this.lblPrecio.TabIndex = 16;
             this.lblPrecio.Text = "Precio";
-            // 
+            //
             // lblCantidad
-            // 
+            //
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblCantidad.Depth = 0;
@@ -418,9 +431,9 @@ namespace UI
             this.lblCantidad.Size = new System.Drawing.Size(65, 19);
             this.lblCantidad.TabIndex = 17;
             this.lblCantidad.Text = "Cantidad";
-            // 
+            //
             // lblDescuentoPorcentaje
-            // 
+            //
             this.lblDescuentoPorcentaje.AutoSize = true;
             this.lblDescuentoPorcentaje.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescuentoPorcentaje.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -433,9 +446,9 @@ namespace UI
             this.lblDescuentoPorcentaje.Size = new System.Drawing.Size(92, 19);
             this.lblDescuentoPorcentaje.TabIndex = 18;
             this.lblDescuentoPorcentaje.Text = "Descuento %";
-            // 
+            //
             // FormFacturacion
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
@@ -469,6 +482,8 @@ namespace UI
 
         }
 
+        #endregion
+
         private MaterialSkin.Controls.MaterialComboBox comboPedido;
         private MaterialSkin.Controls.MaterialLabel lblPedido;
         private MaterialSkin.Controls.MaterialComboBox comboCliente;
@@ -496,5 +511,3 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblDescuentoPorcentaje;
     }
 }
-
-

@@ -9,7 +9,6 @@ namespace UI
 {
     public partial class UserControlReservas : RestFlowUserControl
     {
-        private UsuarioBE _usuario;
         private CtrlReservas _ctrlReservas;
 
         private List<ReservaBE> _reservas = new List<ReservaBE>();
@@ -26,18 +25,14 @@ namespace UI
 
         public UserControlReservas()
         {
-            InitializeComponent();
-        }
-
-        public UserControlReservas(UsuarioBE usuario)
-        {
-            _usuario = usuario;
-            _ctrlReservas = new CtrlReservas(usuario);
-
             _actualizandoFormulario = true;
             try
             {
                 InitializeComponent();
+                if (EnModoDisenio)
+                    return;
+
+                _ctrlReservas = new CtrlReservas();
                 if (dtpFecha.Value <= DateTime.Now)
                     dtpFecha.Value = DateTime.Now.AddHours(1);
                 CargarDatos();
@@ -251,7 +246,8 @@ namespace UI
 
         private RecepcionistaBE CrearRecepcionistaDesdeUsuario()
         {
-            return new RecepcionistaBE(_usuario.Id, _usuario.Nombre, _usuario.Telefono, _usuario.Clave);
+            var usuario = SesionUsuario.UsuarioActual;
+            return new RecepcionistaBE(usuario.Id, usuario.Nombre, usuario.Telefono, usuario.Clave);
         }
 
         private void FiltroDisponibilidad_Changed(object sender, EventArgs e)

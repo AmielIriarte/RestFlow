@@ -12,21 +12,18 @@ namespace UI
         public UserControlInsumos()
         {
             InitializeComponent();
+            if (EnModoDisenio)
+                return;
+
+            _controlador = new CtrlStock();
+            ConfigurarGrid();
+            CargarInsumos();
         }
 
         private readonly CtrlStock _controlador;
 
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
-
-        public UserControlInsumos(UsuarioBE usuario)
-        {
-            _controlador = new CtrlStock(usuario);
-
-            InitializeComponent();
-            ConfigurarGrid();
-            CargarInsumos();
-        }
 
         private void ConfigurarGrid()
         {

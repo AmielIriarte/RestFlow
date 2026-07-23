@@ -15,6 +15,15 @@ namespace BLL
             _itemMenuMPP = new ItemMenuMPP();
         }
 
+        public static bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
+        {
+            return descuento != null
+                && descuento.Condicion
+                && descuento.Valor > 0
+                && (!descuento.FechaDesde.HasValue || descuento.FechaDesde.Value.Date <= fecha.Date)
+                && (!descuento.FechaHasta.HasValue || descuento.FechaHasta.Value.Date >= fecha.Date);
+        }
+
         public List<ItemMenuBE> ObtenerTodos()
         {
             return _itemMenuMPP.ObtenerTodos();

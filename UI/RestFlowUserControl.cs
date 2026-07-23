@@ -11,6 +11,9 @@ using MaterialSkin.Controls;
 
 namespace UI
 {
+    /// <summary>
+    /// Clase base para todos los UserControl de la aplicación
+    /// </summary>
     public class RestFlowUserControl : UserControl
     {
         private const int MargenVisual = 20;
@@ -21,7 +24,7 @@ namespace UI
         protected virtual bool AplicarLayoutResponsivoEnRuntime => true;
         protected virtual bool AjustarLabelsEnRuntime => true;
         protected virtual bool PreservarLayoutDelDesigner => false;
-        protected virtual bool HabilitarScrollAutomatico => true;
+        protected virtual bool HabilitarScrollAutomatico => false;
         protected virtual bool PermitirScrollHorizontal => true;
         protected virtual bool PermitirScrollVertical => true;
 
@@ -81,7 +84,7 @@ namespace UI
         {
             var skinManager = MaterialSkinManager.Instance;
             skinManager.AddFormToManage(form);
-            skinManager.Theme = RestFlowTheme.Theme;
+            skinManager.Theme = RestFlowTheme.Tema;
             skinManager.ColorScheme = RestFlowTheme.ColorScheme;
             form.ShowIcon = false;
         }
@@ -108,6 +111,11 @@ namespace UI
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        /// <summary>
+        /// Aplico permisos 
+        /// </summary>
+        /// <param name="permitido"></param>
+        /// <param name="controles"></param>
         protected void AplicarPermisoAccion(bool permitido, params Control[] controles)
         {
             foreach (var control in controles.Where(c => c != null))
@@ -328,7 +336,7 @@ namespace UI
                     ConfigurarBoton(button, preservarLayoutDelDesigner);
                     break;
                 case MaterialComboBox combo:
-                    combo.Font = RestFlowTheme.ControlFont;
+                    combo.Font = RestFlowTheme.FontControl;
                     combo.UseTallSize = false;
                     break;
                 case ComboBox combo:
@@ -369,14 +377,14 @@ namespace UI
         private static Font ObtenerFuente(Control control)
         {
             if (TieneTag(control, "WelcomeName"))
-                return RestFlowTheme.WelcomeNameFont;
+                return RestFlowTheme.NameFontBienvenida;
 
             if (TieneTag(control, "WelcomeText"))
-                return RestFlowTheme.WelcomeTextFont;
+                return RestFlowTheme.TextFontBienvenida;
 
             return EsTituloPrincipal(control)
-                ? RestFlowTheme.TitleFont
-                : RestFlowTheme.ControlFont;
+                ? RestFlowTheme.FontTitulo
+                : RestFlowTheme.FontControl;
         }
 
         private static bool TieneTag(Control control, string valor)
@@ -386,7 +394,7 @@ namespace UI
 
         private static void ConfigurarBoton(MaterialButton button, bool preservarLayoutDelDesigner)
         {
-            button.Font = RestFlowTheme.ControlFont;
+            button.Font = RestFlowTheme.FontControl;
             button.Density = RestFlowTheme.ButtonDensity;
 
             if (!preservarLayoutDelDesigner)
@@ -395,9 +403,9 @@ namespace UI
 
         private static void ConfigurarComboNativo(ComboBox combo, bool preservarLayoutDelDesigner)
         {
-            combo.Font = RestFlowTheme.ControlFont;
-            combo.BackColor = RestFlowTheme.InputBackColor;
-            combo.ForeColor = RestFlowTheme.TextColor;
+            combo.Font = RestFlowTheme.FontControl;
+            combo.BackColor = RestFlowTheme.BackColorInput;
+            combo.ForeColor = RestFlowTheme.ColorTexto;
             combo.FlatStyle = FlatStyle.Flat;
             combo.IntegralHeight = false;
 
@@ -410,10 +418,10 @@ namespace UI
 
         private static void ConfigurarTextBox(TextBoxBase textBox, bool preservarLayoutDelDesigner)
         {
-            textBox.Font = RestFlowTheme.ControlFont;
+            textBox.Font = RestFlowTheme.FontControl;
             textBox.BorderStyle = BorderStyle.FixedSingle;
-            textBox.BackColor = RestFlowTheme.InputBackColor;
-            textBox.ForeColor = RestFlowTheme.TextColor;
+            textBox.BackColor = RestFlowTheme.BackColorInput;
+            textBox.ForeColor = RestFlowTheme.ColorTexto;
 
             if (!preservarLayoutDelDesigner)
                 textBox.Margin = new Padding(3, 4, 3, 4);
@@ -430,7 +438,7 @@ namespace UI
                 label.AutoSize = true;
 
             if (TieneTag(label, "WelcomeName"))
-                label.ForeColor = RestFlowTheme.AccentTextColor;
+                label.ForeColor = RestFlowTheme.TextColorRemarcado;
             else if (TieneTag(label, "WelcomeText"))
                 label.ForeColor = RestFlowTheme.MutedTextColor;
 
@@ -440,16 +448,16 @@ namespace UI
 
         private static void ConfigurarTreeView(TreeView treeView)
         {
-            treeView.Font = RestFlowTheme.ControlFont;
-            treeView.ForeColor = RestFlowTheme.TextColor;
+            treeView.Font = RestFlowTheme.FontControl;
+            treeView.ForeColor = RestFlowTheme.ColorTexto;
         }
 
         private static void ConfigurarNumeric(NumericUpDown numeric, bool preservarLayoutDelDesigner)
         {
-            numeric.Font = RestFlowTheme.ControlFont;
+            numeric.Font = RestFlowTheme.FontControl;
             numeric.BorderStyle = BorderStyle.FixedSingle;
-            numeric.BackColor = RestFlowTheme.InputBackColor;
-            numeric.ForeColor = RestFlowTheme.TextColor;
+            numeric.BackColor = RestFlowTheme.BackColorInput;
+            numeric.ForeColor = RestFlowTheme.ColorTexto;
 
             if (!preservarLayoutDelDesigner)
             {
@@ -460,11 +468,11 @@ namespace UI
 
         private static void ConfigurarDateTime(DateTimePicker datePicker, bool preservarLayoutDelDesigner)
         {
-            datePicker.Font = RestFlowTheme.ControlFont;
-            datePicker.BackColor = RestFlowTheme.InputBackColor;
-            datePicker.ForeColor = RestFlowTheme.TextColor;
-            datePicker.CalendarForeColor = RestFlowTheme.TextColor;
-            datePicker.CalendarTitleBackColor = RestFlowTheme.GridHeaderBackColor;
+            datePicker.Font = RestFlowTheme.FontControl;
+            datePicker.BackColor = RestFlowTheme.BackColorInput;
+            datePicker.ForeColor = RestFlowTheme.ColorTexto;
+            datePicker.CalendarForeColor = RestFlowTheme.ColorTexto;
+            datePicker.CalendarTitleBackColor = RestFlowTheme.BackColorDGVHeader;
             datePicker.CalendarTitleForeColor = Color.White;
 
             if (!preservarLayoutDelDesigner)
@@ -500,21 +508,21 @@ namespace UI
             dgv.BorderStyle = BorderStyle.None;
             dgv.BackgroundColor = Color.LightGray;
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.GridHeaderBackColor;
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = RestFlowTheme.BackColorDGVHeader;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = RestFlowTheme.GridHeaderBackColor;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = RestFlowTheme.BackColorDGVHeader;
             dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.GridHeaderFont;
+            dgv.ColumnHeadersDefaultCellStyle.Font = RestFlowTheme.FontDGVHeader;
             dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dgv.ColumnHeadersHeight = 30;
-            dgv.Font = RestFlowTheme.ControlFont;
-            dgv.DefaultCellStyle.Font = RestFlowTheme.ControlFont;
-            dgv.RowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
-            dgv.AlternatingRowsDefaultCellStyle.Font = RestFlowTheme.ControlFont;
-            dgv.DefaultCellStyle.ForeColor = RestFlowTheme.TextColor;
+            dgv.Font = RestFlowTheme.FontControl;
+            dgv.DefaultCellStyle.Font = RestFlowTheme.FontControl;
+            dgv.RowsDefaultCellStyle.Font = RestFlowTheme.FontControl;
+            dgv.AlternatingRowsDefaultCellStyle.Font = RestFlowTheme.FontControl;
+            dgv.DefaultCellStyle.ForeColor = RestFlowTheme.ColorTexto;
             dgv.DefaultCellStyle.SelectionBackColor = RestFlowTheme.GridSelectionBackColor;
-            dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.TextColor;
+            dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.ColorTexto;
             dgv.GridColor = Color.LightGray;
             dgv.EditMode = string.Equals(dgv.Tag?.ToString(), "Editable", StringComparison.OrdinalIgnoreCase)
                 ? DataGridViewEditMode.EditOnEnter
@@ -528,11 +536,11 @@ namespace UI
                 columna.SortMode = columna is DataGridViewButtonColumn || columna is DataGridViewImageColumn
                     ? DataGridViewColumnSortMode.NotSortable
                     : DataGridViewColumnSortMode.Programmatic;
-                columna.HeaderCell.Style.BackColor = RestFlowTheme.GridHeaderBackColor;
+                columna.HeaderCell.Style.BackColor = RestFlowTheme.BackColorDGVHeader;
                 columna.HeaderCell.Style.ForeColor = Color.White;
-                columna.HeaderCell.Style.SelectionBackColor = RestFlowTheme.GridHeaderBackColor;
+                columna.HeaderCell.Style.SelectionBackColor = RestFlowTheme.BackColorDGVHeader;
                 columna.HeaderCell.Style.SelectionForeColor = Color.White;
-                columna.HeaderCell.Style.Font = RestFlowTheme.GridHeaderFont;
+                columna.HeaderCell.Style.Font = RestFlowTheme.FontDGVHeader;
                 columna.HeaderCell.Style.WrapMode = DataGridViewTriState.False;
             }
 

@@ -146,7 +146,7 @@ namespace BLL
                 if (Directory.GetFiles(dataDir, "*.xml").Length > 0)
                     _backupManager.CrearBackup("Backup automático antes de restaurar datos de prueba");
             }
-            catch
+            catch (Exception)
             {
                 // Si no se puede respaldar, la restauración de sample_data puede continuar.
             }
@@ -258,7 +258,7 @@ namespace BLL
 
                 return tamanio;
             }
-            catch
+            catch (Exception)
             {
                 return 0;
             }

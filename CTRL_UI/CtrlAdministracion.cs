@@ -27,7 +27,7 @@ namespace CTRL_UI
 
         public AdministracionResumenDTO ObtenerResumen(UsuarioBE usuario)
         {
-            var permisos = usuario?.ObtenerTodosPermisosSimples() ?? new System.Collections.Generic.List<string>();
+            var permisos = UsuarioBLL.ObtenerTodosPermisosSimples(usuario);
 
             return new AdministracionResumenDTO
             {

@@ -38,17 +38,6 @@ namespace BE
         public DateTime? FechaEntrega { get; set; }
         public List<DetallePedidoBE> Detalles { get; set; } = [];
 
-        public static bool EsFinalizado(string estado)
-        {
-            return string.Equals(estado, EstadoFinalizado, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(estado, EstadoListo, StringComparison.OrdinalIgnoreCase);
-        }
-
-        public static bool EsEntregado(string estado)
-        {
-            return string.Equals(estado, EstadoEntregado, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(estado, EstadoCompletado, StringComparison.OrdinalIgnoreCase);
-        }
     }
 
     public class DetallePedidoBE

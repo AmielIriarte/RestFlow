@@ -10,6 +10,11 @@ namespace CTRL_UI
         private readonly InsumoBLL _insumoBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlStock()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlStock(UsuarioBE usuarioAdmin)
         {
             _insumoBLL = new InsumoBLL();

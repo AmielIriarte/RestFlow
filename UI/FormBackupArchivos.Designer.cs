@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,23 +6,30 @@ namespace UI
 {
     partial class FormBackupArchivos
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
-        private DataGridView dgvArchivos;
-        private MaterialSkin.Controls.MaterialLabel labelTotalArchivos;
-        private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
-        private MaterialSkin.Controls.MaterialLabel labelBackupNombre;
-        private MaterialSkin.Controls.MaterialLabel labelFechaBackup;
-        private GroupBox groupBoxInfo;
-        private MaterialSkin.Controls.MaterialButton btnCerrar;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
-
+            }
             base.Dispose(disposing);
         }
 
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.dgvArchivos = new DataGridView();
@@ -35,9 +42,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.dgvArchivos)).BeginInit();
             this.groupBoxInfo.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // dgvArchivos
-            // 
+            //
             this.dgvArchivos.Anchor = ((AnchorStyles)((((AnchorStyles.Top | AnchorStyles.Bottom)
             | AnchorStyles.Left)
             | AnchorStyles.Right)));
@@ -48,9 +55,9 @@ namespace UI
             this.dgvArchivos.RowHeadersWidth = 51;
             this.dgvArchivos.Size = new Size(754, 290);
             this.dgvArchivos.TabIndex = 0;
-            // 
+            //
             // labelTotalArchivos
-            // 
+            //
             this.labelTotalArchivos.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
             | AnchorStyles.Right)));
             this.labelTotalArchivos.AutoEllipsis = true;
@@ -65,9 +72,9 @@ namespace UI
             this.labelTotalArchivos.Size = new Size(726, 19);
             this.labelTotalArchivos.TabIndex = 2;
             this.labelTotalArchivos.Text = "Total de archivos: ";
-            // 
+            //
             // labelTamanioTotal
-            // 
+            //
             this.labelTamanioTotal.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
             | AnchorStyles.Right)));
             this.labelTamanioTotal.AutoEllipsis = true;
@@ -82,9 +89,9 @@ namespace UI
             this.labelTamanioTotal.Size = new Size(726, 19);
             this.labelTamanioTotal.TabIndex = 3;
             this.labelTamanioTotal.Text = "Tamaño total: ";
-            // 
+            //
             // labelBackupNombre
-            // 
+            //
             this.labelBackupNombre.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
             | AnchorStyles.Right)));
             this.labelBackupNombre.AutoEllipsis = true;
@@ -99,9 +106,9 @@ namespace UI
             this.labelBackupNombre.Size = new Size(726, 19);
             this.labelBackupNombre.TabIndex = 0;
             this.labelBackupNombre.Text = "Backup: ";
-            // 
+            //
             // labelFechaBackup
-            // 
+            //
             this.labelFechaBackup.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
             | AnchorStyles.Right)));
             this.labelFechaBackup.AutoEllipsis = true;
@@ -116,9 +123,9 @@ namespace UI
             this.labelFechaBackup.Size = new Size(726, 19);
             this.labelFechaBackup.TabIndex = 1;
             this.labelFechaBackup.Text = "Fecha: ";
-            // 
+            //
             // groupBoxInfo
-            // 
+            //
             this.groupBoxInfo.Anchor = ((AnchorStyles)(((AnchorStyles.Top | AnchorStyles.Left)
             | AnchorStyles.Right)));
             this.groupBoxInfo.BackColor = Color.FromArgb(245, 247, 250);
@@ -134,9 +141,9 @@ namespace UI
             this.groupBoxInfo.TabIndex = 1;
             this.groupBoxInfo.TabStop = false;
             this.groupBoxInfo.Text = "Información del Backup";
-            // 
+            //
             // btnCerrar
-            // 
+            //
             this.btnCerrar.Anchor = ((AnchorStyles)((AnchorStyles.Bottom | AnchorStyles.Right)));
             this.btnCerrar.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             this.btnCerrar.BackColor = Color.FromArgb(242, 242, 242);
@@ -156,9 +163,9 @@ namespace UI
             this.btnCerrar.UseAccentColor = false;
             this.btnCerrar.UseVisualStyleBackColor = false;
             this.btnCerrar.Click += new EventHandler(this.btnCerrar_Click);
-            // 
+            //
             // FormBackupArchivos
-            // 
+            //
             this.AutoScaleDimensions = new SizeF(8F, 16F);
             this.AutoScaleMode = AutoScaleMode.Font;
             this.ClientSize = new Size(782, 564);
@@ -175,5 +182,15 @@ namespace UI
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        #endregion
+
+        private DataGridView dgvArchivos;
+        private MaterialSkin.Controls.MaterialLabel labelTotalArchivos;
+        private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
+        private MaterialSkin.Controls.MaterialLabel labelBackupNombre;
+        private MaterialSkin.Controls.MaterialLabel labelFechaBackup;
+        private GroupBox groupBoxInfo;
+        private MaterialSkin.Controls.MaterialButton btnCerrar;
     }
 }

@@ -20,13 +20,10 @@ namespace UI
         {
             InitializeComponent();
             AjustarLayoutResponsive();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlRecetas(UsuarioBE usuario)
-        {
-            _controlador = new CtrlRecetas(usuario);
-
-            InitializeComponent();
+            _controlador = new CtrlRecetas();
             ConfigurarGrids();
             AjustarLayoutResponsive();
             CargarCombos();

@@ -1,9 +1,16 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlStock
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -13,6 +20,12 @@ namespace UI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.gridStock = new System.Windows.Forms.DataGridView();
@@ -25,11 +38,11 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.gridStock)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // gridStock
-            // 
-            this.gridStock.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.gridStock.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridStock.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -40,9 +53,9 @@ namespace UI
             this.gridStock.Size = new System.Drawing.Size(1340, 600);
             this.gridStock.TabIndex = 0;
             this.gridStock.SelectionChanged += new System.EventHandler(this.GridStock_SelectionChanged);
-            // 
+            //
             // lblInsumoInfo
-            // 
+            //
             this.lblInsumoInfo.AutoSize = true;
             this.lblInsumoInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblInsumoInfo.Depth = 0;
@@ -54,9 +67,9 @@ namespace UI
             this.lblInsumoInfo.Size = new System.Drawing.Size(156, 19);
             this.lblInsumoInfo.TabIndex = 1;
             this.lblInsumoInfo.Text = "Seleccione un insumo";
-            // 
+            //
             // numCantidad
-            // 
+            //
             this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numCantidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -79,9 +92,9 @@ namespace UI
             0,
             0,
             0});
-            // 
+            //
             // btnIngresar
-            // 
+            //
             this.btnIngresar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnIngresar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -101,9 +114,9 @@ namespace UI
             this.btnIngresar.UseAccentColor = false;
             this.btnIngresar.UseVisualStyleBackColor = false;
             this.btnIngresar.Click += new System.EventHandler(this.BtnIngresar_Click);
-            // 
+            //
             // btnDescontar
-            // 
+            //
             this.btnDescontar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDescontar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnDescontar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -123,9 +136,9 @@ namespace UI
             this.btnDescontar.UseAccentColor = false;
             this.btnDescontar.UseVisualStyleBackColor = false;
             this.btnDescontar.Click += new System.EventHandler(this.BtnDescontar_Click);
-            // 
+            //
             // btnChequearStock
-            // 
+            //
             this.btnChequearStock.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnChequearStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnChequearStock.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -145,9 +158,9 @@ namespace UI
             this.btnChequearStock.UseAccentColor = false;
             this.btnChequearStock.UseVisualStyleBackColor = false;
             this.btnChequearStock.Click += new System.EventHandler(this.BtnChequearStock_Click);
-            // 
+            //
             // lblCantidad
-            // 
+            //
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblCantidad.Depth = 0;
@@ -159,9 +172,9 @@ namespace UI
             this.lblCantidad.Size = new System.Drawing.Size(69, 19);
             this.lblCantidad.TabIndex = 7;
             this.lblCantidad.Text = "Cantidad:";
-            // 
+            //
             // FormStock
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
@@ -181,6 +194,8 @@ namespace UI
 
         }
 
+        #endregion
+
         private System.Windows.Forms.DataGridView gridStock;
         private MaterialSkin.Controls.MaterialLabel lblInsumoInfo;
         private System.Windows.Forms.NumericUpDown numCantidad;
@@ -190,6 +205,3 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel lblCantidad;
     }
 }
-
-
-

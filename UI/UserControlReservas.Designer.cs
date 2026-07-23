@@ -1,9 +1,16 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlReservas
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -15,6 +22,10 @@ namespace UI
 
         #region Component Designer generated code
 
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.comboClientes = new MaterialSkin.Controls.MaterialComboBox();
@@ -36,9 +47,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.numPersonas)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridReservas)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // comboClientes
-            // 
+            //
             this.comboClientes.AutoResize = false;
             this.comboClientes.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.comboClientes.Depth = 0;
@@ -59,9 +70,9 @@ namespace UI
             this.comboClientes.StartIndex = 0;
             this.comboClientes.TabIndex = 0;
             this.comboClientes.UseTallSize = false;
-            // 
+            //
             // comboMesas
-            // 
+            //
             this.comboMesas.AutoResize = false;
             this.comboMesas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.comboMesas.Depth = 0;
@@ -82,9 +93,9 @@ namespace UI
             this.comboMesas.StartIndex = 0;
             this.comboMesas.TabIndex = 1;
             this.comboMesas.UseTallSize = false;
-            // 
+            //
             // dtpFecha
-            // 
+            //
             this.dtpFecha.CustomFormat = "dd/MM/yyyy HH:mm";
             this.dtpFecha.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpFecha.Location = new System.Drawing.Point(669, 29);
@@ -93,9 +104,9 @@ namespace UI
             this.dtpFecha.Size = new System.Drawing.Size(200, 22);
             this.dtpFecha.TabIndex = 2;
             this.dtpFecha.ValueChanged += new System.EventHandler(this.FiltroDisponibilidad_Changed);
-            // 
+            //
             // numPersonas
-            // 
+            //
             this.numPersonas.Location = new System.Drawing.Point(377, 28);
             this.numPersonas.Maximum = new decimal(new int[] {
             20,
@@ -116,20 +127,20 @@ namespace UI
             0,
             0,
             0});
-            // 
+            //
             // txtObservaciones
-            // 
-            this.txtObservaciones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.txtObservaciones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtObservaciones.Location = new System.Drawing.Point(377, 71);
             this.txtObservaciones.Name = "txtObservaciones";
             this.txtObservaciones.Size = new System.Drawing.Size(783, 22);
             this.txtObservaciones.TabIndex = 4;
-            // 
+            //
             // gridReservas
-            // 
-            this.gridReservas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.gridReservas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridReservas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridReservas.Location = new System.Drawing.Point(30, 158);
@@ -139,9 +150,9 @@ namespace UI
             this.gridReservas.Size = new System.Drawing.Size(1130, 403);
             this.gridReservas.TabIndex = 10;
             this.gridReservas.SelectionChanged += new System.EventHandler(this.GridReservas_SelectionChanged);
-            // 
+            //
             // btnRegistrar
-            // 
+            //
             this.btnRegistrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRegistrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnRegistrar.Depth = 0;
@@ -159,9 +170,9 @@ namespace UI
             this.btnRegistrar.UseAccentColor = false;
             this.btnRegistrar.UseVisualStyleBackColor = true;
             this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
-            // 
+            //
             // btnModificar
-            // 
+            //
             this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnModificar.Depth = 0;
@@ -179,9 +190,9 @@ namespace UI
             this.btnModificar.UseAccentColor = false;
             this.btnModificar.UseVisualStyleBackColor = true;
             this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-            // 
+            //
             // btnCancelar
-            // 
+            //
             this.btnCancelar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnCancelar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnCancelar.Depth = 0;
@@ -199,9 +210,9 @@ namespace UI
             this.btnCancelar.UseAccentColor = false;
             this.btnCancelar.UseVisualStyleBackColor = true;
             this.btnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
-            // 
+            //
             // btnConfirmar
-            // 
+            //
             this.btnConfirmar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnConfirmar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnConfirmar.Depth = 0;
@@ -219,9 +230,9 @@ namespace UI
             this.btnConfirmar.UseAccentColor = false;
             this.btnConfirmar.UseVisualStyleBackColor = true;
             this.btnConfirmar.Click += new System.EventHandler(this.BtnConfirmar_Click);
-            // 
+            //
             // lblCliente
-            // 
+            //
             this.lblCliente.AutoSize = true;
             this.lblCliente.Depth = 0;
             this.lblCliente.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -231,9 +242,9 @@ namespace UI
             this.lblCliente.Size = new System.Drawing.Size(49, 19);
             this.lblCliente.TabIndex = 11;
             this.lblCliente.Text = "Cliente";
-            // 
+            //
             // lblMesa
-            // 
+            //
             this.lblMesa.AutoSize = true;
             this.lblMesa.Depth = 0;
             this.lblMesa.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -243,9 +254,9 @@ namespace UI
             this.lblMesa.Size = new System.Drawing.Size(40, 19);
             this.lblMesa.TabIndex = 12;
             this.lblMesa.Text = "Mesa";
-            // 
+            //
             // lblFecha
-            // 
+            //
             this.lblFecha.AutoSize = true;
             this.lblFecha.Depth = 0;
             this.lblFecha.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -255,9 +266,9 @@ namespace UI
             this.lblFecha.Size = new System.Drawing.Size(85, 19);
             this.lblFecha.TabIndex = 13;
             this.lblFecha.Text = "Fecha/Hora";
-            // 
+            //
             // lblPersonas
-            // 
+            //
             this.lblPersonas.AutoSize = true;
             this.lblPersonas.Depth = 0;
             this.lblPersonas.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -267,9 +278,9 @@ namespace UI
             this.lblPersonas.Size = new System.Drawing.Size(67, 19);
             this.lblPersonas.TabIndex = 14;
             this.lblPersonas.Text = "Personas";
-            // 
+            //
             // lblObs
-            // 
+            //
             this.lblObs.AutoSize = true;
             this.lblObs.Depth = 0;
             this.lblObs.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -279,7 +290,7 @@ namespace UI
             this.lblObs.Size = new System.Drawing.Size(105, 19);
             this.lblObs.TabIndex = 15;
             this.lblObs.Text = "Observaciones";
-            // 
+            //
             // lblDisponibilidad
             //
             this.lblDisponibilidad.AutoSize = false;
@@ -292,7 +303,7 @@ namespace UI
             this.lblDisponibilidad.Text = "Disponibilidad pendiente de consulta";
             //
             // UserControlReservas
-            // 
+            //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.lblDisponibilidad);
             this.Controls.Add(this.lblObs);

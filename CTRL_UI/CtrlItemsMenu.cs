@@ -10,6 +10,11 @@ namespace CTRL_UI
         private readonly ItemMenuBLL _itemMenuBLL;
         private readonly UsuarioBE _usuario;
 
+        public CtrlItemsMenu()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlItemsMenu(UsuarioBE usuario)
         {
             _usuario = usuario ?? throw new ArgumentNullException(nameof(usuario));
@@ -19,6 +24,11 @@ namespace CTRL_UI
         public List<ItemMenuBE> ObtenerTodos()
         {
             return _itemMenuBLL.ObtenerTodos();
+        }
+
+        public bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
+        {
+            return ItemMenuBLL.EsDescuentoVigente(descuento, fecha);
         }
 
         public void CrearItem(ItemMenuBE item)

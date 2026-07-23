@@ -23,6 +23,18 @@ namespace BLL
             _clienteBLL = new ClienteBLL();
         }
 
+        public static bool EsFinalizado(string estado)
+        {
+            return string.Equals(estado, PedidoBE.EstadoFinalizado, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(estado, PedidoBE.EstadoListo, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool EsEntregado(string estado)
+        {
+            return string.Equals(estado, PedidoBE.EstadoEntregado, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(estado, PedidoBE.EstadoCompletado, StringComparison.OrdinalIgnoreCase);
+        }
+
         public void CrearPedido(PedidoBE pedido, int usuarioId)
         {
             ValidarPedido(pedido);
@@ -51,7 +63,7 @@ namespace BLL
                 throw new InvalidOperationException("La mesa seleccionada no está libre.");
 
             var tienePedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Mesa?.Id == mesa.Id
-                && !PedidoBE.EsEntregado(p.Estado)
+                && !EsEntregado(p.Estado)
                 && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
             if (tienePedidoActivo)
                 throw new InvalidOperationException("La mesa ya tiene un pedido activo.");
@@ -70,7 +82,7 @@ namespace BLL
         public List<PedidoBE> ObtenerActivos()
         {
             return _pedidoMPP.ObtenerTodos()
-                .Where(p => !PedidoBE.EsEntregado(p.Estado)
+                .Where(p => !EsEntregado(p.Estado)
                     && p.Estado != PedidoBE.EstadoCancelado)
                 .ToList();
         }
@@ -88,7 +100,7 @@ namespace BLL
 
             ValidarTransicion(pedido.Estado, nuevoEstado);
 
-            var finalizaPedido = PedidoBE.EsFinalizado(nuevoEstado) || PedidoBE.EsEntregado(nuevoEstado);
+            var finalizaPedido = EsFinalizado(nuevoEstado) || EsEntregado(nuevoEstado);
             if (finalizaPedido && !pedido.StockDescontado)
             {
                 DescontarStockPorPedido(pedido, usuarioId);
@@ -96,7 +108,7 @@ namespace BLL
                 pedido.FechaFinalizacion = DateTime.Now;
             }
 
-            if (PedidoBE.EsEntregado(nuevoEstado))
+            if (EsEntregado(nuevoEstado))
                 pedido.FechaEntrega = DateTime.Now;
 
             pedido.Estado = nuevoEstado;
@@ -141,7 +153,7 @@ namespace BLL
         {
             var tieneOtroPedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Id != pedido.Id
                 && p.Mesa?.Id == pedido.Mesa.Id
-                && !PedidoBE.EsEntregado(p.Estado)
+                && !EsEntregado(p.Estado)
                 && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
             if (!tieneOtroPedidoActivo)
                 _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoLibre, usuarioId);
@@ -163,7 +175,7 @@ namespace BLL
         {
             if (string.Equals(estadoActual, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("No se puede modificar un pedido cancelado.");
-            if (PedidoBE.EsEntregado(estadoActual))
+            if (EsEntregado(estadoActual))
                 throw new InvalidOperationException("El pedido ya fue entregado.");
 
             if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
@@ -171,10 +183,10 @@ namespace BLL
             if (string.Equals(nuevoEstado, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(estadoActual, PedidoBE.EstadoPendiente, StringComparison.OrdinalIgnoreCase))
                 return;
-            if (PedidoBE.EsFinalizado(nuevoEstado)
+            if (EsFinalizado(nuevoEstado)
                 && string.Equals(estadoActual, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase))
                 return;
-            if (PedidoBE.EsEntregado(nuevoEstado) && PedidoBE.EsFinalizado(estadoActual))
+            if (EsEntregado(nuevoEstado) && EsFinalizado(estadoActual))
                 return;
 
             throw new InvalidOperationException($"Transición de estado inválida: {estadoActual} -> {nuevoEstado}.");

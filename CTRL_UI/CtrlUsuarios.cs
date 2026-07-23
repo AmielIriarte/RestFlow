@@ -11,6 +11,11 @@ namespace CTRL_UI
         private readonly UsuarioBLL _usuarioBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlUsuarios()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlUsuarios(UsuarioBE usuarioAdmin)
         {
             _usuarioBLL = new UsuarioBLL();
@@ -72,15 +77,13 @@ namespace CTRL_UI
         public static bool PuedeGestionarUsuarios(UsuarioBE usuario)
         {
             return usuario != null
-                && (usuario.TienePermiso(PermisosSistema.GestionarUsuarios)
-                    || usuario.TieneRol("Administrador")
-                    || usuario.TieneRol("Gerente"));
+                && UsuarioBLL.TienePermiso(usuario, PermisosSistema.AbmUsuarios);
         }
 
         private void ValidarAcceso()
         {
             if (!PuedeGestionarUsuarios(_usuarioAdmin))
-                throw new InvalidOperationException("Solo el Administrador y el Gerente pueden gestionar usuarios.");
+                throw new InvalidOperationException("El usuario no tiene permiso para gestionar usuarios.");
         }
     }
 }

@@ -11,6 +11,11 @@ namespace CTRL_UI
         private readonly ProveedorBLL _proveedorBLL;
         private readonly UsuarioBE _usuarioLogueado;
 
+        public CtrlProveedores()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlProveedores(UsuarioBE usuarioLogueado)
         {
             _proveedorBLL = new ProveedorBLL();
@@ -44,7 +49,7 @@ namespace CTRL_UI
         {
             foreach (var permiso in permisos)
             {
-                if (_usuarioLogueado.TienePermiso(permiso))
+                if (UsuarioBLL.TienePermiso(_usuarioLogueado, permiso))
                     return true;
             }
 

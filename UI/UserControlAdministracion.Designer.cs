@@ -1,16 +1,31 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlAdministracion
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.lblTitulo = new MaterialSkin.Controls.MaterialLabel();
@@ -28,9 +43,9 @@ namespace UI
             this.btnActualizar = new MaterialSkin.Controls.MaterialButton();
             this.btnGestionarUsuarios = new MaterialSkin.Controls.MaterialButton();
             this.SuspendLayout();
-            // 
+            //
             // lblTitulo
-            // 
+            //
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Depth = 0;
             this.lblTitulo.Location = new System.Drawing.Point(24, 28);
@@ -40,9 +55,9 @@ namespace UI
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Tag = "Titulo";
             this.lblTitulo.Text = "Panel de administración";
-            // 
+            //
             // lblUsuario
-            // 
+            //
             this.lblUsuario.AutoSize = true;
             this.lblUsuario.Depth = 0;
             this.lblUsuario.Location = new System.Drawing.Point(28, 78);
@@ -51,9 +66,9 @@ namespace UI
             this.lblUsuario.Size = new System.Drawing.Size(61, 19);
             this.lblUsuario.TabIndex = 1;
             this.lblUsuario.Text = "Usuario:";
-            // 
+            //
             // lblTelefono
-            // 
+            //
             this.lblTelefono.AutoSize = true;
             this.lblTelefono.Depth = 0;
             this.lblTelefono.Location = new System.Drawing.Point(28, 110);
@@ -62,9 +77,9 @@ namespace UI
             this.lblTelefono.Size = new System.Drawing.Size(70, 19);
             this.lblTelefono.TabIndex = 2;
             this.lblTelefono.Text = "Teléfono:";
-            // 
+            //
             // lblPermisos
-            // 
+            //
             this.lblPermisos.AutoSize = true;
             this.lblPermisos.Depth = 0;
             this.lblPermisos.Location = new System.Drawing.Point(28, 154);
@@ -73,9 +88,9 @@ namespace UI
             this.lblPermisos.Size = new System.Drawing.Size(140, 19);
             this.lblPermisos.TabIndex = 3;
             this.lblPermisos.Text = "Permisos efectivos:";
-            // 
+            //
             // txtPermisos
-            // 
+            //
             this.txtPermisos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtPermisos.Location = new System.Drawing.Point(28, 180);
@@ -85,9 +100,9 @@ namespace UI
             this.txtPermisos.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtPermisos.Size = new System.Drawing.Size(1330, 110);
             this.txtPermisos.TabIndex = 4;
-            // 
+            //
             // lblUsuarios
-            // 
+            //
             this.lblUsuarios.AutoSize = true;
             this.lblUsuarios.Depth = 0;
             this.lblUsuarios.Location = new System.Drawing.Point(28, 330);
@@ -96,9 +111,9 @@ namespace UI
             this.lblUsuarios.Size = new System.Drawing.Size(79, 19);
             this.lblUsuarios.TabIndex = 5;
             this.lblUsuarios.Text = "Usuarios: 0";
-            // 
+            //
             // lblClientes
-            // 
+            //
             this.lblClientes.AutoSize = true;
             this.lblClientes.Depth = 0;
             this.lblClientes.Location = new System.Drawing.Point(260, 330);
@@ -107,9 +122,9 @@ namespace UI
             this.lblClientes.Size = new System.Drawing.Size(76, 19);
             this.lblClientes.TabIndex = 6;
             this.lblClientes.Text = "Clientes: 0";
-            // 
+            //
             // lblProveedores
-            // 
+            //
             this.lblProveedores.AutoSize = true;
             this.lblProveedores.Depth = 0;
             this.lblProveedores.Location = new System.Drawing.Point(500, 330);
@@ -118,9 +133,9 @@ namespace UI
             this.lblProveedores.Size = new System.Drawing.Size(106, 19);
             this.lblProveedores.TabIndex = 7;
             this.lblProveedores.Text = "Proveedores: 0";
-            // 
+            //
             // lblInsumos
-            // 
+            //
             this.lblInsumos.AutoSize = true;
             this.lblInsumos.Depth = 0;
             this.lblInsumos.Location = new System.Drawing.Point(28, 374);
@@ -129,9 +144,9 @@ namespace UI
             this.lblInsumos.Size = new System.Drawing.Size(77, 19);
             this.lblInsumos.TabIndex = 8;
             this.lblInsumos.Text = "Insumos: 0";
-            // 
+            //
             // lblFacturas
-            // 
+            //
             this.lblFacturas.AutoSize = true;
             this.lblFacturas.Depth = 0;
             this.lblFacturas.Location = new System.Drawing.Point(260, 374);
@@ -140,9 +155,9 @@ namespace UI
             this.lblFacturas.Size = new System.Drawing.Size(76, 19);
             this.lblFacturas.TabIndex = 9;
             this.lblFacturas.Text = "Facturas: 0";
-            // 
+            //
             // lblPedidos
-            // 
+            //
             this.lblPedidos.AutoSize = true;
             this.lblPedidos.Depth = 0;
             this.lblPedidos.Location = new System.Drawing.Point(500, 374);
@@ -151,9 +166,9 @@ namespace UI
             this.lblPedidos.Size = new System.Drawing.Size(72, 19);
             this.lblPedidos.TabIndex = 10;
             this.lblPedidos.Text = "Pedidos: 0";
-            // 
+            //
             // lblOrdenes
-            // 
+            //
             this.lblOrdenes.AutoSize = true;
             this.lblOrdenes.Depth = 0;
             this.lblOrdenes.Location = new System.Drawing.Point(28, 418);
@@ -162,9 +177,9 @@ namespace UI
             this.lblOrdenes.Size = new System.Drawing.Size(158, 19);
             this.lblOrdenes.TabIndex = 11;
             this.lblOrdenes.Text = "Reposiciones: 0";
-            // 
+            //
             // btnActualizar
-            // 
+            //
             this.btnActualizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnActualizar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnActualizar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -183,9 +198,9 @@ namespace UI
             this.btnActualizar.UseAccentColor = false;
             this.btnActualizar.UseVisualStyleBackColor = true;
             this.btnActualizar.Click += new System.EventHandler(this.BtnActualizar_Click);
-            // 
+            //
             // btnGestionarUsuarios
-            // 
+            //
             this.btnGestionarUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnGestionarUsuarios.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnGestionarUsuarios.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -204,9 +219,9 @@ namespace UI
             this.btnGestionarUsuarios.UseAccentColor = false;
             this.btnGestionarUsuarios.UseVisualStyleBackColor = true;
             this.btnGestionarUsuarios.Click += new System.EventHandler(this.BtnGestionarUsuarios_Click);
-            // 
+            //
             // UserControlAdministracion
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.btnGestionarUsuarios);
@@ -228,6 +243,8 @@ namespace UI
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        #endregion
 
         private MaterialSkin.Controls.MaterialLabel lblTitulo;
         private MaterialSkin.Controls.MaterialLabel lblUsuario;

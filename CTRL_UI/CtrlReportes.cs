@@ -63,8 +63,8 @@ namespace CTRL_UI
                 CantidadFacturas = facturas.Count,
                 FacturasPagadas = facturas.Count(f => _facturaBLL.ObtenerEstadoPago(f) == FacturaBE.EstadoPagada),
                 FacturasPendientes = facturas.Count(f => _facturaBLL.CalcularSaldoPendiente(f) > 0),
-                PedidosActivos = pedidos.Count(p => !PedidoBE.EsEntregado(p.Estado) && p.Estado != PedidoBE.EstadoCancelado),
-                PedidosCompletados = pedidos.Count(p => PedidoBE.EsEntregado(p.Estado)),
+                PedidosActivos = pedidos.Count(p => !PedidoBLL.EsEntregado(p.Estado) && p.Estado != PedidoBE.EstadoCancelado),
+                PedidosCompletados = pedidos.Count(p => PedidoBLL.EsEntregado(p.Estado)),
                 StockBajo = insumos.Count(i => i.StockActual <= i.StockMinimo),
                 OrdenesPendientes = ordenes.Count(o => o.Estado == OrdenCompraBE.EstadoPendiente || o.Estado == OrdenCompraBE.EstadoEnviada),
                 OrdenesRecibidas = ordenes.Count(o => o.Estado == OrdenCompraBE.EstadoRecibida)
@@ -190,7 +190,7 @@ namespace CTRL_UI
                 {
                     Columna1 = o.Id.ToString(),
                     Columna2 = o.Proveedor?.Nombre ?? "N/A",
-                    Columna3 = o.EstadoDescripcion,
+                    Columna3 = OrdenCompraBLL.ObtenerDescripcionEstado(o),
                     Columna4 = (o.Detalles?.Sum(d => d.PrecioTotal) ?? 0).ToString("N2"),
                     Columna5 = (o.Detalles?.Sum(d => d.Cantidad) ?? 0).ToString(),
                     Columna6 = (o.Detalles?.Count ?? 0).ToString(),

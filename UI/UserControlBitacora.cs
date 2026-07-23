@@ -9,7 +9,6 @@ namespace UI
 {
     public partial class UserControlBitacora : RestFlowUserControl
     {
-        private UsuarioBE _usuario;
         private CtrlBitacora _controlador;
         private List<BitacoraBE> _eventos = new List<BitacoraBE>();
         private bool _cargaInicialRealizada;
@@ -17,11 +16,6 @@ namespace UI
         public UserControlBitacora()
         {
             InitializeComponent();
-        }
-
-        public UserControlBitacora(UsuarioBE usuario) : this()
-        {
-            _usuario = usuario;
         }
 
         protected override void OnLoad(EventArgs e)

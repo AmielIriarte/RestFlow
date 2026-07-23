@@ -25,7 +25,6 @@ namespace BE
         public int TiempoPreparacion { get; set; }
         public DescuentoBE Descuento { get; set; }
 
-        public override string ToString() => Nombre;
     }
 
     public class DescuentoBE
@@ -45,12 +44,5 @@ namespace BE
         public DateTime? FechaDesde { get; set; }
         public DateTime? FechaHasta { get; set; }
 
-        public bool EstaVigente(DateTime fecha)
-        {
-            return Condicion
-                && Valor > 0
-                && (!FechaDesde.HasValue || FechaDesde.Value.Date <= fecha.Date)
-                && (!FechaHasta.HasValue || FechaHasta.Value.Date >= fecha.Date);
-        }
     }
 }

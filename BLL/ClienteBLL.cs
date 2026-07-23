@@ -98,7 +98,7 @@ namespace BLL
             cliente.Historial.FacturasEmitidas = facturas.Count;
 
             var visitas = pedidos
-                .Where(p => PedidoBE.EsEntregado(p.Estado))
+                .Where(p => PedidoBLL.EsEntregado(p.Estado))
                 .OrderByDescending(p => p.FechaEntrega ?? p.FechaHora)
                 .ToList();
             cliente.Historial.FrecuenciaVisitas = visitas.Count;

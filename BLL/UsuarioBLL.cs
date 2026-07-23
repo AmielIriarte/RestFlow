@@ -15,14 +15,126 @@ namespace BLL
     {
         private const string NombreAdministradorBase = "admin";
         private readonly UsuarioMPP _usuarioMPP;
-        private readonly PermisoMPP _permisoMPP;
+        private readonly RolBLL _rolBLL;
+        private readonly PermisoSimpleBLL _permisoSimpleBLL;
         private readonly BitacoraBLL _bitacoraBLL;
 
         public UsuarioBLL()
         {
             _usuarioMPP = new UsuarioMPP();
-            _permisoMPP = new PermisoMPP();
+            _rolBLL = new RolBLL();
+            _permisoSimpleBLL = new PermisoSimpleBLL();
             _bitacoraBLL = new BitacoraBLL();
+        }
+
+        public static void EncriptarClave(UsuarioBE usuario)
+        {
+            if (usuario == null || string.IsNullOrEmpty(usuario.Clave))
+                return;
+
+            if (usuario.ClaveEncriptada && Encriptacion.EsFormatoActual(usuario.Clave))
+                return;
+
+            var clavePlana = usuario.ClaveEncriptada
+                ? Encriptacion.Desencriptar(usuario.Clave)
+                : usuario.Clave;
+
+            usuario.Clave = Encriptacion.Encriptar(clavePlana);
+            usuario.ClaveEncriptada = true;
+        }
+
+        public static string ObtenerClaveDesencriptada(UsuarioBE usuario)
+        {
+            if (usuario == null)
+                return string.Empty;
+
+            return usuario.ClaveEncriptada && !string.IsNullOrEmpty(usuario.Clave)
+                ? Encriptacion.Desencriptar(usuario.Clave)
+                : usuario.Clave;
+        }
+
+        public static bool ValidarClave(UsuarioBE usuario, string claveIntento)
+        {
+            if (usuario == null)
+                return false;
+
+            return usuario.ClaveEncriptada
+                ? ObtenerClaveDesencriptada(usuario) == claveIntento
+                : usuario.Clave == claveIntento;
+        }
+
+        public static bool TienePermiso(UsuarioBE usuario, string nombrePermiso)
+        {
+            return ObtenerTodosPermisosSimples(usuario)
+                .Any(p => PermisosSistema.PermisosEquivalentes(p, nombrePermiso));
+        }
+
+        public static bool TieneRol(UsuarioBE usuario, string nombreRol)
+        {
+            if (usuario?.Permisos == null || string.IsNullOrWhiteSpace(nombreRol))
+                return false;
+
+            return usuario.Permisos
+                .OfType<Rol>()
+                .Any(rol => RolCoincideORolAnidado(rol, nombreRol));
+        }
+
+        public static List<string> ObtenerTodosPermisosSimples(UsuarioBE usuario)
+        {
+            var permisosSimples = new List<string>();
+
+            foreach (var permiso in usuario?.Permisos ?? new List<PermisoComponent>())
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                    permisosSimples.Add(permisoSimple.Nombre);
+                else if (permiso is Rol rol)
+                    ObtenerPermisosSimplesDe(rol, permisosSimples);
+            }
+
+            return permisosSimples.Distinct().ToList();
+        }
+
+        public static void AgregarPermiso(UsuarioBE usuario, PermisoComponent permiso)
+        {
+            if (usuario == null || permiso == null)
+                return;
+
+            usuario.Permisos ??= new List<PermisoComponent>();
+
+            if (!usuario.Permisos.Any(x => x.Id == permiso.Id && x.GetType() == permiso.GetType()))
+                usuario.Permisos.Add(permiso);
+        }
+
+        public static void EliminarPermiso(UsuarioBE usuario, PermisoComponent permiso)
+        {
+            if (usuario?.Permisos == null || permiso == null)
+                return;
+
+            usuario.Permisos.RemoveAll(x => x.Id == permiso.Id && x.GetType() == permiso.GetType());
+        }
+
+        private static void ObtenerPermisosSimplesDe(Rol rol, List<string> permisosSimples)
+        {
+            foreach (var permiso in rol?.ObtenerComponentes() ?? new List<PermisoComponent>())
+            {
+                if (permiso is PermisoSimple permisoSimple)
+                    permisosSimples.Add(permisoSimple.Nombre);
+                else if (permiso is Rol rolAnidado)
+                    ObtenerPermisosSimplesDe(rolAnidado, permisosSimples);
+            }
+        }
+
+        private static bool RolCoincideORolAnidado(Rol rol, string nombreRol)
+        {
+            if (rol == null)
+                return false;
+
+            if (string.Equals(rol.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return rol.ObtenerComponentes()
+                .OfType<Rol>()
+                .Any(rolAnidado => RolCoincideORolAnidado(rolAnidado, nombreRol));
         }
 
         /// <summary>
@@ -39,7 +151,7 @@ namespace BLL
                 if (usuario == null)
                     return null;
 
-                if (usuario.ValidarClave(clave))
+                if (ValidarClave(usuario, clave))
                 {
                     SincronizarPermisosUsuario(usuario);
                     _bitacoraBLL.RegistrarLogin(usuario.Id, usuario.Nombre);
@@ -104,7 +216,7 @@ namespace BLL
             ValidarNombreDisponible(usuario.Nombre);
 
             usuario.ClaveEncriptada = false;
-            usuario.EncriptarClave();
+            EncriptarClave(usuario);
             _usuarioMPP.Crear(usuario);
         }
 
@@ -134,7 +246,7 @@ namespace BLL
                 usuario.ClaveEncriptada = usuarioActual.ClaveEncriptada;
             }
             else if (!usuario.ClaveEncriptada)
-                usuario.EncriptarClave();
+                EncriptarClave(usuario);
 
             _usuarioMPP.Actualizar(usuario);
         }
@@ -218,12 +330,12 @@ namespace BLL
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
 
-            if (!usuario.ValidarClave(claveActual))
+            if (!ValidarClave(usuario, claveActual))
                 throw new InvalidOperationException("La contraseña actual es incorrecta.");
 
             usuario.Clave = claveNueva;
             usuario.ClaveEncriptada = false;
-            usuario.EncriptarClave();
+            EncriptarClave(usuario);
             _usuarioMPP.Actualizar(usuario);
         }
 
@@ -238,7 +350,7 @@ namespace BLL
 
             usuario.Clave = claveNueva;
             usuario.ClaveEncriptada = false;
-            usuario.EncriptarClave();
+            EncriptarClave(usuario);
             _usuarioMPP.Actualizar(usuario);
         }
 
@@ -251,28 +363,22 @@ namespace BLL
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
 
-            return usuario.ObtenerClaveDesencriptada();
+            return ObtenerClaveDesencriptada(usuario);
         }
 
         public List<Rol> ObtenerRoles()
         {
-            var rolesCatalogo = _permisoMPP.ObtenerRoles();
-            var permisosCatalogo = _permisoMPP.ObtenerPermisos();
-
-            return rolesCatalogo
-                .Select(rol => ClonarRolResuelto(rol, rolesCatalogo, permisosCatalogo))
-                .ToList();
+            return _rolBLL.ObtenerRoles();
         }
 
         public List<PermisoSimple> ObtenerPermisos()
         {
-            return _permisoMPP.ObtenerPermisos();
+            return _permisoSimpleBLL.ObtenerTodos();
         }
 
         public List<PermisoComponent> ObtenerPermisosDelRol(int rolId)
         {
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
-            return SincronizarRolConCatalogo(rol)?.ObtenerPermisos() ?? new List<PermisoComponent>();
+            return _rolBLL.ObtenerPermisosDelRol(rolId);
         }
 
         public List<PermisoComponent> ObtenerPermisosDelUsuario(int usuarioId)
@@ -284,72 +390,37 @@ namespace BLL
 
         public void CrearRol(string nombreRol, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombreRol))
-                throw new InvalidOperationException("El nombre del rol es requerido.");
-
-            var roles = _permisoMPP.ObtenerRoles();
-            var rol = new Rol(nombreRol) { Id = roles.Any() ? roles.Max(r => r.Id) + 1 : 1 };
-            _permisoMPP.GuardarRol(rol);
+            _rolBLL.CrearRol(nombreRol, usuarioAdmin);
         }
 
         public void ActualizarRol(int rolId, string nombreRol, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombreRol))
-                throw new InvalidOperationException("El nombre del rol es requerido.");
-
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
-            if (rol == null)
-                throw new InvalidOperationException("Rol no encontrado.");
-
-            rol.Nombre = nombreRol;
-            _permisoMPP.ActualizarRol(rol);
+            _rolBLL.ActualizarRol(rolId, nombreRol, usuarioAdmin);
         }
 
         public void EliminarRol(int rolId, int usuarioAdmin)
         {
-            _permisoMPP.EliminarRol(rolId);
+            _rolBLL.EliminarRol(rolId, usuarioAdmin);
         }
 
         public void CrearPermiso(string nombrePermiso, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombrePermiso))
-                throw new InvalidOperationException("El nombre del permiso es requerido.");
-
-            var permisos = _permisoMPP.ObtenerPermisos();
-            var permiso = new PermisoSimple(nombrePermiso) { Id = permisos.Any() ? permisos.Max(p => p.Id) + 1 : 1 };
-            _permisoMPP.GuardarPermiso(permiso);
+            _permisoSimpleBLL.CrearPermiso(nombrePermiso, usuarioAdmin);
         }
 
         public void ActualizarPermiso(int permisoId, string nombrePermiso, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombrePermiso))
-                throw new InvalidOperationException("El nombre del permiso es requerido.");
-
-            var permiso = _permisoMPP.ObtenerPermisoPorId(permisoId);
-            if (permiso == null)
-                throw new InvalidOperationException("Permiso no encontrado.");
-
-            permiso.Nombre = nombrePermiso;
-            _permisoMPP.ActualizarPermiso(permiso);
+            _permisoSimpleBLL.ActualizarPermiso(permisoId, nombrePermiso, usuarioAdmin);
         }
 
         public void EliminarPermiso(int permisoId, int usuarioAdmin)
         {
-            _permisoMPP.EliminarPermiso(permisoId);
+            _permisoSimpleBLL.EliminarPermiso(permisoId, usuarioAdmin);
         }
 
         public void AgregarPermisoARol(int rolId, int permisoId, int usuarioAdmin)
         {
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
-            var permiso = _permisoMPP.ObtenerPermisoPorId(permisoId);
-
-            if (rol == null)
-                throw new InvalidOperationException("Rol no encontrado.");
-            if (permiso == null)
-                throw new InvalidOperationException("Permiso no encontrado.");
-
-            rol.AgregarPermiso(permiso);
-            _permisoMPP.ActualizarRol(rol);
+            _rolBLL.AgregarPermisoARol(rolId, permisoId, usuarioAdmin);
         }
 
         public void AgregarRolARol(int rolPadreId, int rolHijoId, int usuarioAdmin)
@@ -357,8 +428,8 @@ namespace BLL
             if (rolPadreId == rolHijoId)
                 throw new InvalidOperationException("Un rol no puede asociarse a sí mismo.");
 
-            var rolPadre = _permisoMPP.ObtenerRolPorId(rolPadreId);
-            var rolHijo = _permisoMPP.ObtenerRolPorId(rolHijoId);
+            var rolPadre = _rolBLL.ObtenerRolPorId(rolPadreId);
+            var rolHijo = _rolBLL.ObtenerRolPorId(rolHijoId);
 
             if (rolPadre == null)
                 throw new InvalidOperationException("Rol padre no encontrado.");
@@ -368,91 +439,91 @@ namespace BLL
             if (RolContieneRol(rolHijo, rolPadreId))
                 throw new InvalidOperationException("No se puede generar una relación circular entre roles.");
 
-            rolPadre.AgregarPermiso(rolHijo);
-            _permisoMPP.ActualizarRol(rolPadre);
+            rolPadre.AgregarComponente(rolHijo);
+            _rolBLL.ActualizarRolCompleto(rolPadre);
         }
 
         public void EliminarPermisoDeRol(int rolId, int permisoId, int usuarioAdmin)
         {
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
-            var permiso = _permisoMPP.ObtenerPermisoPorId(permisoId);
+            var rol = _rolBLL.ObtenerRolPorId(rolId);
+            var permiso = _permisoSimpleBLL.ObtenerPorIdOCatalogoSistema(permisoId);
 
             if (rol == null)
                 throw new InvalidOperationException("Rol no encontrado.");
             if (permiso == null)
                 throw new InvalidOperationException("Permiso no encontrado.");
 
-            rol.EliminarPermiso(permiso);
-            _permisoMPP.ActualizarRol(rol);
+            rol.EliminarComponente(permiso);
+            _rolBLL.ActualizarRolCompleto(rol);
         }
 
         public void EliminarRolDeRol(int rolPadreId, int rolHijoId, int usuarioAdmin)
         {
-            var rolPadre = _permisoMPP.ObtenerRolPorId(rolPadreId);
-            var rolHijo = _permisoMPP.ObtenerRolPorId(rolHijoId);
+            var rolPadre = _rolBLL.ObtenerRolPorId(rolPadreId);
+            var rolHijo = _rolBLL.ObtenerRolPorId(rolHijoId);
 
             if (rolPadre == null)
                 throw new InvalidOperationException("Rol padre no encontrado.");
             if (rolHijo == null)
                 throw new InvalidOperationException("Rol hijo no encontrado.");
 
-            rolPadre.EliminarPermiso(rolHijo);
-            _permisoMPP.ActualizarRol(rolPadre);
+            rolPadre.EliminarComponente(rolHijo);
+            _rolBLL.ActualizarRolCompleto(rolPadre);
         }
 
         public void AsignarRolAUsuario(int usuarioId, int rolId, int usuarioAdmin)
         {
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
+            var rol = _rolBLL.ObtenerRolPorId(rolId);
 
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
             if (rol == null)
                 throw new InvalidOperationException("Rol no encontrado.");
 
-            usuario.AgregarPermiso(rol);
+            AgregarPermiso(usuario, rol);
             _usuarioMPP.Actualizar(usuario);
         }
 
         public void EliminarRolDeUsuario(int usuarioId, int rolId, int usuarioAdmin)
         {
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
-            var rol = _permisoMPP.ObtenerRolPorId(rolId);
+            var rol = _rolBLL.ObtenerRolPorId(rolId);
 
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
             if (rol == null)
                 throw new InvalidOperationException("Rol no encontrado.");
 
-            usuario.EliminarPermiso(rol);
+            EliminarPermiso(usuario, rol);
             _usuarioMPP.Actualizar(usuario);
         }
 
         public void AsignarPermisoAUsuario(int usuarioId, int permisoId, int usuarioAdmin)
         {
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
-            var permiso = _permisoMPP.ObtenerPermisoPorId(permisoId);
+            var permiso = _permisoSimpleBLL.ObtenerPorIdOCatalogoSistema(permisoId);
 
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
             if (permiso == null)
                 throw new InvalidOperationException("Permiso no encontrado.");
 
-            usuario.AgregarPermiso(permiso);
+            AgregarPermiso(usuario, permiso);
             _usuarioMPP.Actualizar(usuario);
         }
 
         public void EliminarPermisoDeUsuario(int usuarioId, int permisoId, int usuarioAdmin)
         {
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
-            var permiso = _permisoMPP.ObtenerPermisoPorId(permisoId);
+            var permiso = _permisoSimpleBLL.ObtenerPorIdOCatalogoSistema(permisoId);
 
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
             if (permiso == null)
                 throw new InvalidOperationException("Permiso no encontrado.");
 
-            usuario.EliminarPermiso(permiso);
+            EliminarPermiso(usuario, permiso);
             _usuarioMPP.Actualizar(usuario);
         }
 
@@ -461,101 +532,10 @@ namespace BLL
             if (usuario?.Permisos == null)
                 return;
 
-            var rolesCatalogo = _permisoMPP.ObtenerRoles();
-            var permisosCatalogo = _permisoMPP.ObtenerPermisos();
             usuario.Permisos = usuario.Permisos
-                .Select(componente => ClonarComponenteResuelto(componente, rolesCatalogo, permisosCatalogo))
+                .Select(_rolBLL.SincronizarComponenteConCatalogo)
                 .Where(componente => componente != null)
                 .ToList();
-        }
-
-        private Rol SincronizarRolConCatalogo(Rol rol)
-        {
-            return ClonarRolResuelto(rol, _permisoMPP.ObtenerRoles(), _permisoMPP.ObtenerPermisos());
-        }
-
-        private PermisoComponent ClonarComponenteResuelto(
-            PermisoComponent componente,
-            List<Rol> rolesCatalogo,
-            List<PermisoSimple> permisosCatalogo)
-        {
-            if (componente is Rol rol)
-                return ClonarRolResuelto(rol, rolesCatalogo, permisosCatalogo);
-
-            if (componente is PermisoSimple permiso)
-                return ClonarPermisoResuelto(permiso, permisosCatalogo);
-
-            return null;
-        }
-
-        private Rol ClonarRolResuelto(Rol rol, List<Rol> rolesCatalogo, List<PermisoSimple> permisosCatalogo)
-        {
-            if (rol == null)
-                return null;
-
-            var rolCatalogo = rolesCatalogo
-                .FirstOrDefault(r => r.Id == rol.Id
-                    || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase));
-
-            var origen = rolCatalogo ?? rol;
-            var copia = new Rol(origen.Nombre) { Id = origen.Id };
-
-            foreach (var permiso in origen.ObtenerPermisos())
-            {
-                PermisoComponent componente = permiso is Rol rolHijo
-                    ? ClonarRolLocal(rolHijo, rolesCatalogo, permisosCatalogo, new HashSet<int> { copia.Id })
-                    : ClonarPermisoResuelto(permiso as PermisoSimple, permisosCatalogo);
-
-                if (componente != null)
-                    copia.AgregarPermiso(componente);
-            }
-
-            return copia;
-        }
-
-        private Rol ClonarRolLocal(
-            Rol rol,
-            List<Rol> rolesCatalogo,
-            List<PermisoSimple> permisosCatalogo,
-            HashSet<int> rolesVisitados)
-        {
-            if (rol == null)
-                return null;
-
-            if (rolesVisitados.Contains(rol.Id))
-                return new Rol(rol.Nombre) { Id = rol.Id };
-
-            var nuevaRuta = new HashSet<int>(rolesVisitados) { rol.Id };
-            var rolCatalogo = rolesCatalogo
-                .FirstOrDefault(r => r.Id == rol.Id
-                    || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase));
-            var origen = rolCatalogo ?? rol;
-            var copia = new Rol(origen.Nombre) { Id = origen.Id };
-
-            foreach (var permiso in origen.ObtenerPermisos())
-            {
-                PermisoComponent componente = permiso is Rol rolHijo
-                    ? ClonarRolLocal(rolHijo, rolesCatalogo, permisosCatalogo, nuevaRuta)
-                    : ClonarPermisoResuelto(permiso as PermisoSimple, permisosCatalogo);
-
-                if (componente != null)
-                    copia.AgregarPermiso(componente);
-            }
-
-            return copia;
-        }
-
-        private PermisoSimple ClonarPermisoResuelto(PermisoSimple permiso, List<PermisoSimple> permisosCatalogo)
-        {
-            if (permiso == null)
-                return null;
-
-            var permisoCatalogo = permisosCatalogo
-                .FirstOrDefault(p => p.Id == permiso.Id
-                    || string.Equals(p.Nombre, permiso.Nombre, StringComparison.OrdinalIgnoreCase));
-
-            var origen = permisoCatalogo ?? permiso;
-            return new PermisoSimple(origen.Nombre) { Id = origen.Id };
         }
 
         private static bool RolContieneRol(Rol rol, int rolBuscadoId)
@@ -563,7 +543,7 @@ namespace BLL
             if (rol == null)
                 return false;
 
-            foreach (var componente in rol.ObtenerPermisos())
+            foreach (var componente in rol.ObtenerComponentes())
             {
                 if (componente is not Rol rolHijo)
                     continue;

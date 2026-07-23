@@ -1,37 +1,34 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace UI
 {
     partial class UserControlUsuarios
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
-        private GroupBox groupBoxListado;
-        private DataGridView dgvUsuarios;
-        private GroupBox groupBoxDatos;
-        private TextBox txtId;
-        private TextBox txtNombre;
-        private TextBox txtClave;
-        private TextBox txtTelefono;
-        private MaterialSkin.Controls.MaterialCheckbox chkMostrarClave;
-        private MaterialSkin.Controls.MaterialLabel lblId;
-        private MaterialSkin.Controls.MaterialLabel lblNombre;
-        private MaterialSkin.Controls.MaterialLabel lblClave;
-        private MaterialSkin.Controls.MaterialLabel lblTelefono;
-        private MaterialSkin.Controls.MaterialButton btnAgregar;
-        private MaterialSkin.Controls.MaterialButton btnModificar;
-        private MaterialSkin.Controls.MaterialButton btnDesactivar;
-        private MaterialSkin.Controls.MaterialButton btnLimpiar;
-        private MaterialSkin.Controls.MaterialButton btnCerrar;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
-
+            }
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.groupBoxListado = new System.Windows.Forms.GroupBox();
@@ -55,9 +52,9 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsuarios)).BeginInit();
             this.groupBoxDatos.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // groupBoxListado
-            // 
+            //
             this.groupBoxListado.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.groupBoxListado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -70,9 +67,9 @@ namespace UI
             this.groupBoxListado.TabIndex = 0;
             this.groupBoxListado.TabStop = false;
             this.groupBoxListado.Text = "Usuarios existentes";
-            // 
+            //
             // dgvUsuarios
-            // 
+            //
             this.dgvUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -83,9 +80,9 @@ namespace UI
             this.dgvUsuarios.Size = new System.Drawing.Size(400, 436);
             this.dgvUsuarios.TabIndex = 0;
             this.dgvUsuarios.SelectionChanged += new System.EventHandler(this.dgvUsuarios_SelectionChanged);
-            // 
+            //
             // groupBoxDatos
-            // 
+            //
             this.groupBoxDatos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -112,9 +109,9 @@ namespace UI
             this.groupBoxDatos.TabIndex = 1;
             this.groupBoxDatos.TabStop = false;
             this.groupBoxDatos.Text = "ABM de usuarios";
-            // 
+            //
             // btnCerrar
-            // 
+            //
             this.btnCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCerrar.AutoSize = false;
             this.btnCerrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -134,9 +131,9 @@ namespace UI
             this.btnCerrar.UseAccentColor = false;
             this.btnCerrar.UseVisualStyleBackColor = true;
             this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSize = false;
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -155,9 +152,9 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
-            // 
+            //
             // btnDesactivar
-            // 
+            //
             this.btnDesactivar.AutoSize = false;
             this.btnDesactivar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDesactivar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -176,9 +173,9 @@ namespace UI
             this.btnDesactivar.UseAccentColor = false;
             this.btnDesactivar.UseVisualStyleBackColor = true;
             this.btnDesactivar.Click += new System.EventHandler(this.btnDesactivar_Click);
-            // 
+            //
             // btnModificar
-            // 
+            //
             this.btnModificar.AutoSize = false;
             this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -197,9 +194,9 @@ namespace UI
             this.btnModificar.UseAccentColor = false;
             this.btnModificar.UseVisualStyleBackColor = true;
             this.btnModificar.Click += new System.EventHandler(this.btnModificar_Click);
-            // 
+            //
             // btnAgregar
-            // 
+            //
             this.btnAgregar.AutoSize = false;
             this.btnAgregar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAgregar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -218,9 +215,9 @@ namespace UI
             this.btnAgregar.UseAccentColor = false;
             this.btnAgregar.UseVisualStyleBackColor = true;
             this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
-            // 
+            //
             // chkMostrarClave
-            // 
+            //
             this.chkMostrarClave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chkMostrarClave.AutoSize = true;
             this.chkMostrarClave.Depth = 0;
@@ -236,9 +233,9 @@ namespace UI
             this.chkMostrarClave.Text = "Mostrar";
             this.chkMostrarClave.UseVisualStyleBackColor = true;
             this.chkMostrarClave.CheckedChanged += new System.EventHandler(this.chkMostrarClave_CheckedChanged);
-            // 
+            //
             // txtTelefono
-            // 
+            //
             this.txtTelefono.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTelefono.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -249,9 +246,9 @@ namespace UI
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(260, 24);
             this.txtTelefono.TabIndex = 7;
-            // 
+            //
             // txtClave
-            // 
+            //
             this.txtClave.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtClave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -263,9 +260,9 @@ namespace UI
             this.txtClave.Size = new System.Drawing.Size(154, 24);
             this.txtClave.TabIndex = 6;
             this.txtClave.UseSystemPasswordChar = true;
-            // 
+            //
             // txtNombre
-            // 
+            //
             this.txtNombre.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -276,9 +273,9 @@ namespace UI
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(260, 24);
             this.txtNombre.TabIndex = 5;
-            // 
+            //
             // txtId
-            // 
+            //
             this.txtId.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.txtId.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtId.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -288,9 +285,9 @@ namespace UI
             this.txtId.ReadOnly = true;
             this.txtId.Size = new System.Drawing.Size(110, 24);
             this.txtId.TabIndex = 4;
-            // 
+            //
             // lblTelefono
-            // 
+            //
             this.lblTelefono.AutoSize = true;
             this.lblTelefono.Depth = 0;
             this.lblTelefono.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -300,9 +297,9 @@ namespace UI
             this.lblTelefono.Size = new System.Drawing.Size(64, 19);
             this.lblTelefono.TabIndex = 3;
             this.lblTelefono.Text = "Telefono";
-            // 
+            //
             // lblClave
-            // 
+            //
             this.lblClave.AutoSize = true;
             this.lblClave.Depth = 0;
             this.lblClave.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -312,9 +309,9 @@ namespace UI
             this.lblClave.Size = new System.Drawing.Size(38, 19);
             this.lblClave.TabIndex = 2;
             this.lblClave.Text = "Clave";
-            // 
+            //
             // lblNombre
-            // 
+            //
             this.lblNombre.AutoSize = true;
             this.lblNombre.Depth = 0;
             this.lblNombre.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -324,9 +321,9 @@ namespace UI
             this.lblNombre.Size = new System.Drawing.Size(57, 19);
             this.lblNombre.TabIndex = 1;
             this.lblNombre.Text = "Nombre";
-            // 
+            //
             // lblId
-            // 
+            //
             this.lblId.AutoSize = true;
             this.lblId.Depth = 0;
             this.lblId.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -336,9 +333,9 @@ namespace UI
             this.lblId.Size = new System.Drawing.Size(16, 19);
             this.lblId.TabIndex = 0;
             this.lblId.Text = "ID";
-            // 
+            //
             // UserControlUsuarios
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
@@ -352,5 +349,25 @@ namespace UI
             this.groupBoxDatos.PerformLayout();
             this.ResumeLayout(false);
         }
+
+        #endregion
+
+        private GroupBox groupBoxListado;
+        private DataGridView dgvUsuarios;
+        private GroupBox groupBoxDatos;
+        private TextBox txtId;
+        private TextBox txtNombre;
+        private TextBox txtClave;
+        private TextBox txtTelefono;
+        private MaterialSkin.Controls.MaterialCheckbox chkMostrarClave;
+        private MaterialSkin.Controls.MaterialLabel lblId;
+        private MaterialSkin.Controls.MaterialLabel lblNombre;
+        private MaterialSkin.Controls.MaterialLabel lblClave;
+        private MaterialSkin.Controls.MaterialLabel lblTelefono;
+        private MaterialSkin.Controls.MaterialButton btnAgregar;
+        private MaterialSkin.Controls.MaterialButton btnModificar;
+        private MaterialSkin.Controls.MaterialButton btnDesactivar;
+        private MaterialSkin.Controls.MaterialButton btnLimpiar;
+        private MaterialSkin.Controls.MaterialButton btnCerrar;
     }
 }

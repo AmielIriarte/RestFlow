@@ -36,7 +36,7 @@ namespace BLL
             if (factura.Pedido?.Id > 0 && YaExisteFacturaParaPedido(factura.Pedido.Id))
                 throw new InvalidOperationException("El pedido seleccionado ya fue facturado.");
 
-            if (factura.Pedido?.Id > 0 && !PedidoBE.EsEntregado(factura.Pedido.Estado))
+            if (factura.Pedido?.Id > 0 && !PedidoBLL.EsEntregado(factura.Pedido.Estado))
                 throw new InvalidOperationException("Solo se pueden facturar pedidos entregados.");
 
             NormalizarDetallesFactura(factura);
@@ -106,7 +106,7 @@ namespace BLL
                 .Select(f => f.Pedido.Id));
 
             return _pedidoBLL.ObtenerTodos()
-                .Where(p => PedidoBE.EsEntregado(p.Estado)
+                .Where(p => PedidoBLL.EsEntregado(p.Estado)
                     && p.Detalles?.Any() == true
                     && !pedidosFacturados.Contains(p.Id))
                 .OrderByDescending(p => p.FechaHora)
@@ -303,7 +303,7 @@ namespace BLL
             return pedido.Detalles.Sum(detalle =>
             {
                 var descuento = detalle.Item?.Descuento;
-                if (descuento?.EstaVigente(DateTime.Now) != true)
+                if (!ItemMenuBLL.EsDescuentoVigente(descuento, DateTime.Now))
                     return 0;
 
                 return (decimal)detalle.PrecioTotal * (decimal)descuento.Valor / 100m;

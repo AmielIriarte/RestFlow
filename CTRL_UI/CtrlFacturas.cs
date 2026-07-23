@@ -15,6 +15,11 @@ namespace CTRL_UI
         private readonly PagoBLL _pagoBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlFacturas()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlFacturas(UsuarioBE usuarioAdmin)
         {
             _facturaBLL = new FacturaBLL();
@@ -57,6 +62,11 @@ namespace CTRL_UI
         public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
         {
             return _facturaBLL.CalcularDescuentoClienteFrecuente(cliente, montoBase);
+        }
+
+        public bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
+        {
+            return ItemMenuBLL.EsDescuentoVigente(descuento, fecha);
         }
 
         public List<PedidoBE> ObtenerPedidosFacturables()

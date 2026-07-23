@@ -12,6 +12,11 @@ namespace CTRL_UI
         private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
+        public CtrlMesas()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlMesas(UsuarioBE usuarioAdmin)
         {
             _mesaBLL = new MesaBLL();
@@ -50,7 +55,7 @@ namespace CTRL_UI
 
         public bool TienePermiso(string permiso)
         {
-            return _usuarioAdmin.TienePermiso(permiso);
+            return UsuarioBLL.TienePermiso(_usuarioAdmin, permiso);
         }
 
         private void ValidarPermiso(string permiso, string mensajeError)

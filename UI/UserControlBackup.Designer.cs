@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,25 +6,15 @@ namespace UI
 {
     partial class UserControlBackup
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
-        private System.Windows.Forms.DataGridView dgvBackups;
-        private System.Windows.Forms.TextBox textBoxDescripcion;
-        private MaterialSkin.Controls.MaterialButton btnCrearBackup;
-        private MaterialSkin.Controls.MaterialButton btnRestaurar;
-        private MaterialSkin.Controls.MaterialButton btnEliminar;
-        private MaterialSkin.Controls.MaterialButton btnRecargar;
-        private MaterialSkin.Controls.MaterialButton btnVerArchivos;
-        private MaterialSkin.Controls.MaterialButton btnLimpiarAntiguos;
-        private MaterialSkin.Controls.MaterialButton btnRestaurarDatosPrueba;
-        private MaterialSkin.Controls.MaterialLabel labelDescripcion;
-        private MaterialSkin.Controls.MaterialLabel labelTotalBackups;
-        private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
-        private MaterialSkin.Controls.MaterialLabel labelUltimoBackup;
-        private MaterialSkin.Controls.MaterialLabel labelInfoSeleccionado;
-        private System.Windows.Forms.GroupBox groupBoxNuevoBackup;
-        private System.Windows.Forms.GroupBox groupBoxOpciones;
-        private System.Windows.Forms.GroupBox groupBoxInformacion;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -34,6 +24,12 @@ namespace UI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.dgvBackups = new System.Windows.Forms.DataGridView();
@@ -59,9 +55,9 @@ namespace UI
             this.groupBoxOpciones.SuspendLayout();
             this.groupBoxInformacion.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // dgvBackups
-            // 
+            //
             this.dgvBackups.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -72,9 +68,9 @@ namespace UI
             this.dgvBackups.RowHeadersWidth = 51;
             this.dgvBackups.Size = new System.Drawing.Size(1340, 470);
             this.dgvBackups.TabIndex = 0;
-            // 
+            //
             // textBoxDescripcion
-            // 
+            //
             this.textBoxDescripcion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
@@ -85,9 +81,9 @@ namespace UI
             this.textBoxDescripcion.Name = "textBoxDescripcion";
             this.textBoxDescripcion.Size = new System.Drawing.Size(329, 24);
             this.textBoxDescripcion.TabIndex = 1;
-            // 
+            //
             // btnCrearBackup
-            // 
+            //
             this.btnCrearBackup.AutoSize = false;
             this.btnCrearBackup.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnCrearBackup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -108,9 +104,9 @@ namespace UI
             this.btnCrearBackup.UseAccentColor = false;
             this.btnCrearBackup.UseVisualStyleBackColor = false;
             this.btnCrearBackup.Click += new System.EventHandler(this.btnCrearBackup_Click);
-            // 
+            //
             // btnRestaurar
-            // 
+            //
             this.btnRestaurar.AutoSize = false;
             this.btnRestaurar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRestaurar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -131,9 +127,9 @@ namespace UI
             this.btnRestaurar.UseAccentColor = false;
             this.btnRestaurar.UseVisualStyleBackColor = false;
             this.btnRestaurar.Click += new System.EventHandler(this.btnRestaurar_Click);
-            // 
+            //
             // btnEliminar
-            // 
+            //
             this.btnEliminar.AutoSize = false;
             this.btnEliminar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnEliminar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -154,9 +150,9 @@ namespace UI
             this.btnEliminar.UseAccentColor = false;
             this.btnEliminar.UseVisualStyleBackColor = false;
             this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
-            // 
+            //
             // btnRecargar
-            // 
+            //
             this.btnRecargar.AutoSize = false;
             this.btnRecargar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRecargar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -177,9 +173,9 @@ namespace UI
             this.btnRecargar.UseAccentColor = false;
             this.btnRecargar.UseVisualStyleBackColor = false;
             this.btnRecargar.Click += new System.EventHandler(this.btnRecargar_Click);
-            // 
+            //
             // btnVerArchivos
-            // 
+            //
             this.btnVerArchivos.AutoSize = false;
             this.btnVerArchivos.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnVerArchivos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -200,9 +196,9 @@ namespace UI
             this.btnVerArchivos.UseAccentColor = false;
             this.btnVerArchivos.UseVisualStyleBackColor = false;
             this.btnVerArchivos.Click += new System.EventHandler(this.btnVerArchivos_Click);
-            // 
+            //
             // btnLimpiarAntiguos
-            // 
+            //
             this.btnLimpiarAntiguos.AutoSize = false;
             this.btnLimpiarAntiguos.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiarAntiguos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -223,9 +219,9 @@ namespace UI
             this.btnLimpiarAntiguos.UseAccentColor = false;
             this.btnLimpiarAntiguos.UseVisualStyleBackColor = false;
             this.btnLimpiarAntiguos.Click += new System.EventHandler(this.btnLimpiarAntiguos_Click);
-            // 
+            //
             // btnRestaurarDatosPrueba
-            // 
+            //
             this.btnRestaurarDatosPrueba.AutoSize = false;
             this.btnRestaurarDatosPrueba.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRestaurarDatosPrueba.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -246,9 +242,9 @@ namespace UI
             this.btnRestaurarDatosPrueba.UseAccentColor = false;
             this.btnRestaurarDatosPrueba.UseVisualStyleBackColor = false;
             this.btnRestaurarDatosPrueba.Click += new System.EventHandler(this.btnRestaurarDatosPrueba_Click);
-            // 
+            //
             // labelDescripcion
-            // 
+            //
             this.labelDescripcion.AutoSize = true;
             this.labelDescripcion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.labelDescripcion.Depth = 0;
@@ -260,9 +256,9 @@ namespace UI
             this.labelDescripcion.Size = new System.Drawing.Size(164, 19);
             this.labelDescripcion.TabIndex = 0;
             this.labelDescripcion.Text = "Descripcion (opcional):";
-            // 
+            //
             // labelTotalBackups
-            // 
+            //
             this.labelTotalBackups.AutoSize = true;
             this.labelTotalBackups.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.labelTotalBackups.Depth = 0;
@@ -274,9 +270,9 @@ namespace UI
             this.labelTotalBackups.Size = new System.Drawing.Size(119, 19);
             this.labelTotalBackups.TabIndex = 0;
             this.labelTotalBackups.Text = "Total: 0 backups";
-            // 
+            //
             // labelTamanioTotal
-            // 
+            //
             this.labelTamanioTotal.AutoSize = true;
             this.labelTamanioTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.labelTamanioTotal.Depth = 0;
@@ -288,9 +284,9 @@ namespace UI
             this.labelTamanioTotal.Size = new System.Drawing.Size(138, 19);
             this.labelTamanioTotal.TabIndex = 1;
             this.labelTamanioTotal.Text = "Tamano total: 0 KB";
-            // 
+            //
             // labelUltimoBackup
-            // 
+            //
             this.labelUltimoBackup.AutoSize = true;
             this.labelUltimoBackup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.labelUltimoBackup.Depth = 0;
@@ -302,9 +298,9 @@ namespace UI
             this.labelUltimoBackup.Size = new System.Drawing.Size(208, 19);
             this.labelUltimoBackup.TabIndex = 2;
             this.labelUltimoBackup.Text = "Ultimo backup: No disponible";
-            // 
+            //
             // labelInfoSeleccionado
-            // 
+            //
             this.labelInfoSeleccionado.AutoSize = true;
             this.labelInfoSeleccionado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.labelInfoSeleccionado.Depth = 0;
@@ -316,9 +312,9 @@ namespace UI
             this.labelInfoSeleccionado.Size = new System.Drawing.Size(310, 19);
             this.labelInfoSeleccionado.TabIndex = 4;
             this.labelInfoSeleccionado.Text = "Seleccione un backup para ver mas detalles";
-            // 
+            //
             // groupBoxNuevoBackup
-            // 
+            //
             this.groupBoxNuevoBackup.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.groupBoxNuevoBackup.Controls.Add(this.labelDescripcion);
             this.groupBoxNuevoBackup.Controls.Add(this.textBoxDescripcion);
@@ -331,9 +327,9 @@ namespace UI
             this.groupBoxNuevoBackup.TabIndex = 1;
             this.groupBoxNuevoBackup.TabStop = false;
             this.groupBoxNuevoBackup.Text = "Crear Nuevo Backup";
-            // 
+            //
             // groupBoxOpciones
-            // 
+            //
             this.groupBoxOpciones.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxOpciones.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -352,9 +348,9 @@ namespace UI
             this.groupBoxOpciones.TabIndex = 2;
             this.groupBoxOpciones.TabStop = false;
             this.groupBoxOpciones.Text = "Opciones";
-            // 
+            //
             // btnSalir
-            // 
+            //
             this.btnSalir.AutoSize = false;
             this.btnSalir.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnSalir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -375,9 +371,9 @@ namespace UI
             this.btnSalir.UseAccentColor = false;
             this.btnSalir.UseVisualStyleBackColor = false;
             this.btnSalir.Click += new System.EventHandler(this.btnSalir_Click);
-            // 
+            //
             // groupBoxInformacion
-            // 
+            //
             this.groupBoxInformacion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxInformacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -392,9 +388,9 @@ namespace UI
             this.groupBoxInformacion.TabIndex = 3;
             this.groupBoxInformacion.TabStop = false;
             this.groupBoxInformacion.Text = "Informacion";
-            // 
+            //
             // FormBackup
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Size = new System.Drawing.Size(1400, 802);
@@ -416,8 +412,26 @@ namespace UI
             this.PerformLayout();
 
         }
+
+        #endregion
+
+        private System.Windows.Forms.DataGridView dgvBackups;
+        private System.Windows.Forms.TextBox textBoxDescripcion;
+        private MaterialSkin.Controls.MaterialButton btnCrearBackup;
+        private MaterialSkin.Controls.MaterialButton btnRestaurar;
+        private MaterialSkin.Controls.MaterialButton btnEliminar;
+        private MaterialSkin.Controls.MaterialButton btnRecargar;
+        private MaterialSkin.Controls.MaterialButton btnVerArchivos;
+        private MaterialSkin.Controls.MaterialButton btnLimpiarAntiguos;
+        private MaterialSkin.Controls.MaterialButton btnRestaurarDatosPrueba;
+        private MaterialSkin.Controls.MaterialLabel labelDescripcion;
+        private MaterialSkin.Controls.MaterialLabel labelTotalBackups;
+        private MaterialSkin.Controls.MaterialLabel labelTamanioTotal;
+        private MaterialSkin.Controls.MaterialLabel labelUltimoBackup;
+        private MaterialSkin.Controls.MaterialLabel labelInfoSeleccionado;
+        private System.Windows.Forms.GroupBox groupBoxNuevoBackup;
+        private System.Windows.Forms.GroupBox groupBoxOpciones;
+        private System.Windows.Forms.GroupBox groupBoxInformacion;
         private MaterialSkin.Controls.MaterialButton btnSalir;
     }
 }
-
-

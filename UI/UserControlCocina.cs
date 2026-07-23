@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
+using BLL;
 using CTRL_UI;
 
 namespace UI
@@ -18,11 +19,10 @@ namespace UI
             InitializeComponent();
             ConfigurarGrids();
             AjustarLayoutResponsive(true);
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlCocina(UsuarioBE usuario) : this()
-        {
-            _controlador = new CtrlPedidos(usuario);
+            _controlador = new CtrlPedidos();
             CargarPedidos();
         }
 
@@ -74,7 +74,7 @@ namespace UI
             _pedidos = _controlador.ObtenerActivos()
                 .Where(p => p.Estado == PedidoBE.EstadoPendiente
                     || p.Estado == PedidoBE.EstadoEnPreparacion
-                    || PedidoBE.EsFinalizado(p.Estado))
+                    || PedidoBLL.EsFinalizado(p.Estado))
                 .OrderBy(p => p.FechaHora)
                 .ToList();
 

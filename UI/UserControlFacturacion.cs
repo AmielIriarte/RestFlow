@@ -30,11 +30,10 @@ namespace UI
             gridItems.AllowUserToAddRows = false;
             AjustarLayoutResponsive();
             ActualizarTotal();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlFacturacion(UsuarioBE usuario) : this()
-        {
-            _ctrlFacturas = new CtrlFacturas(usuario);
+            _ctrlFacturas = new CtrlFacturas();
             CargarClientes();
             CargarPedidosFacturables();
         }
@@ -158,7 +157,7 @@ namespace UI
                 var precioUnitario = detalle.Cantidad == 0 ? 0 : (decimal)detalle.PrecioTotal / detalle.Cantidad;
                 var subtotalItem = (decimal)detalle.PrecioTotal;
                 _subtotal += subtotalItem;
-                if (detalle.Item?.Descuento?.EstaVigente(DateTime.Now) == true)
+                if (_ctrlFacturas.EsDescuentoVigente(detalle.Item?.Descuento, DateTime.Now))
                     _descuentoPromociones += subtotalItem * (decimal)detalle.Item.Descuento.Valor / 100m;
 
                 gridItems.Rows.Add(

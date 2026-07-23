@@ -31,7 +31,19 @@ namespace BLL
 
         private static MetodoPagoBE Clonar(MetodoPagoBE metodo)
         {
-            return metodo == null ? null : (MetodoPagoBE)metodo.Clone();
+            if (metodo == null)
+                return null;
+
+            if (metodo is PagoEfectivoBE)
+                return new PagoEfectivoBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
+
+            if (metodo is PagoTarjetaBE)
+                return new PagoTarjetaBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
+
+            if (metodo is PagoTransferenciaBE)
+                return new PagoTransferenciaBE(metodo.Id, metodo.Nombre, metodo.Descripcion);
+
+            return null;
         }
     }
 }

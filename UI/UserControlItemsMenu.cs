@@ -16,13 +16,10 @@ namespace UI
         public UserControlItemsMenu()
         {
             InitializeComponent();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlItemsMenu(UsuarioBE usuario)
-        {
-            _controlador = new CtrlItemsMenu(usuario);
-
-            InitializeComponent();
+            _controlador = new CtrlItemsMenu();
             ConfigurarGrid();
             CargarItems();
         }
@@ -36,7 +33,7 @@ namespace UI
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTipo", HeaderText = "Tipo", DataPropertyName = "Tipo", Width = 130 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio", DataPropertyName = "Precio", Width = 100 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTiempo", HeaderText = "Min.", DataPropertyName = "TiempoPreparacion", Width = 80 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPromocion", HeaderText = "Promoción", DataPropertyName = "Promocion", Width = 120 });
+            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPromocion", HeaderText = "Promocion", DataPropertyName = "Promocion", Width = 120 });
             gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDescripcion", HeaderText = "Descripcion", DataPropertyName = "Descripcion", Width = 420 });
         }
 
@@ -52,7 +49,7 @@ namespace UI
                     i.Tipo,
                     Precio = i.Precio.ToString("N2"),
                     i.TiempoPreparacion,
-                    Promocion = i.Descuento?.EstaVigente(DateTime.Now) == true ? $"{i.Descuento.Valor:N0}%" : "Sin promoción",
+                    Promocion = _controlador.EsDescuentoVigente(i.Descuento, DateTime.Now) ? $"{i.Descuento.Valor:N0}%" : "Sin promocion",
                     i.Descripcion
                 }).ToList();
             }

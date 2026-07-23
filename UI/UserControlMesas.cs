@@ -18,6 +18,14 @@ namespace UI
         {
             InitializeComponent();
             ConfigurarControles();
+            if (EnModoDisenio)
+                return;
+
+            _controlador = new CtrlMesas();
+            ConfigurarGrid();
+            CargarMesas();
+            ConfigurarActualizacionEstados();
+            AplicarPermisosVista();
         }
 
         private readonly CtrlMesas _controlador;
@@ -27,18 +35,6 @@ namespace UI
         private bool _actualizandoGrid;
         private bool _configurandoControles;
         private Timer _timerEstados;
-
-        public UserControlMesas(UsuarioBE usuario)
-        {
-            _controlador = new CtrlMesas(usuario);
-
-            InitializeComponent();
-            ConfigurarControles();
-            ConfigurarGrid();
-            CargarMesas();
-            ConfigurarActualizacionEstados();
-            AplicarPermisosVista();
-        }
 
         private void ConfigurarControles()
         {

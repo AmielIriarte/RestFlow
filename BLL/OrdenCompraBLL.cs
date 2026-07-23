@@ -22,6 +22,23 @@ namespace BLL
             _emailService = new EmailService();
         }
 
+        public static string ObtenerDescripcionEstado(OrdenCompraBE orden)
+        {
+            return ObtenerDescripcionEstado(orden?.Estado ?? OrdenCompraBE.EstadoPendiente);
+        }
+
+        public static string ObtenerDescripcionEstado(int estado)
+        {
+            if (estado == OrdenCompraBE.EstadoRecibida)
+                return "Recibida";
+            if (estado == OrdenCompraBE.EstadoCancelada)
+                return "Cancelada";
+            if (estado == OrdenCompraBE.EstadoEnviada)
+                return "Enviada";
+
+            return "Pendiente";
+        }
+
         public List<OrdenCompraBE> ObtenerTodos()
         {
             var ordenes = _ordenCompraMPP.ObtenerTodos();
@@ -196,7 +213,7 @@ namespace BLL
                 "Razon Social: RESTFLOW",
                 "Sistema de gestion gastronomica",
                 SeparadorLineasPdf(),
-                $"Reposicion: {orden.Id}     Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}     Estado: {orden.EstadoDescripcion}",
+                $"Reposicion: {orden.Id}     Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}     Estado: {ObtenerDescripcionEstado(orden)}",
                 string.Empty,
                 SeparadorLineasPdf(),
                 "DATOS DEL PROVEEDOR",

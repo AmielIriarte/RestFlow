@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -24,7 +24,7 @@ namespace UI
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Component Designer generated code
 
         /// <summary>
         /// Required method for Designer support - do not modify
@@ -41,11 +41,7 @@ namespace UI
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.textBoxTelefono = new System.Windows.Forms.TextBox();
             this.label7 = new MaterialSkin.Controls.MaterialLabel();
-            this.btnEliminarUsuario = new MaterialSkin.Controls.MaterialButton();
-            this.btnModificarUsuario = new MaterialSkin.Controls.MaterialButton();
-            this.btnAgregarUsuario = new MaterialSkin.Controls.MaterialButton();
             this.checkBoxEnriptarDesencriptar = new MaterialSkin.Controls.MaterialCheckbox();
-            this.checkBoxDeshabilitar = new MaterialSkin.Controls.MaterialCheckbox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btnEliminarRol = new MaterialSkin.Controls.MaterialButton();
             this.btnModificarRol = new MaterialSkin.Controls.MaterialButton();
@@ -55,9 +51,6 @@ namespace UI
             this.label6 = new MaterialSkin.Controls.MaterialLabel();
             this.textBoxNombreRol = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.btnModificarPermiso = new MaterialSkin.Controls.MaterialButton();
-            this.btnEliminarPermiso = new MaterialSkin.Controls.MaterialButton();
-            this.btnAgregarPermiso = new MaterialSkin.Controls.MaterialButton();
             this.textBoxIdPermiso = new System.Windows.Forms.TextBox();
             this.label4 = new MaterialSkin.Controls.MaterialLabel();
             this.label8 = new MaterialSkin.Controls.MaterialLabel();
@@ -83,10 +76,9 @@ namespace UI
             this.labelRolComponente = new MaterialSkin.Controls.MaterialLabel();
             this.btnQuitarPermisoARol = new MaterialSkin.Controls.MaterialButton();
             this.btnAsociarPermisoARol = new MaterialSkin.Controls.MaterialButton();
-            this.groupBox13 = new System.Windows.Forms.GroupBox();
-            this.btnGestionarUsuarios = new MaterialSkin.Controls.MaterialButton();
-            this.btnSalir = new MaterialSkin.Controls.MaterialButton();
             this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
+            this.groupBox13 = new System.Windows.Forms.GroupBox();
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6 = new UI.RestFlowUserControl();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -150,7 +142,8 @@ namespace UI
             this.textBoxNombreUsuario.Location = new System.Drawing.Point(97, 50);
             this.textBoxNombreUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxNombreUsuario.Name = "textBoxNombreUsuario";
-            this.textBoxNombreUsuario.Size = new System.Drawing.Size(162, 23);
+            this.textBoxNombreUsuario.ReadOnly = true;
+            this.textBoxNombreUsuario.Size = new System.Drawing.Size(182, 23);
             this.textBoxNombreUsuario.TabIndex = 2;
             // 
             // label3
@@ -175,7 +168,8 @@ namespace UI
             this.textBoxClaveUsuario.Location = new System.Drawing.Point(97, 79);
             this.textBoxClaveUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxClaveUsuario.Name = "textBoxClaveUsuario";
-            this.textBoxClaveUsuario.Size = new System.Drawing.Size(162, 23);
+            this.textBoxClaveUsuario.ReadOnly = true;
+            this.textBoxClaveUsuario.Size = new System.Drawing.Size(182, 23);
             this.textBoxClaveUsuario.TabIndex = 4;
             this.textBoxClaveUsuario.UseSystemPasswordChar = true;
             // 
@@ -184,11 +178,7 @@ namespace UI
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.groupBox1.Controls.Add(this.textBoxTelefono);
             this.groupBox1.Controls.Add(this.label7);
-            this.groupBox1.Controls.Add(this.btnEliminarUsuario);
-            this.groupBox1.Controls.Add(this.btnModificarUsuario);
-            this.groupBox1.Controls.Add(this.btnAgregarUsuario);
             this.groupBox1.Controls.Add(this.checkBoxEnriptarDesencriptar);
-            this.groupBox1.Controls.Add(this.checkBoxDeshabilitar);
             this.groupBox1.Controls.Add(this.textBoxClaveUsuario);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.textBoxIdUsuario);
@@ -197,11 +187,11 @@ namespace UI
             this.groupBox1.Controls.Add(this.textBoxNombreUsuario);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox1.Location = new System.Drawing.Point(26, 11);
+            this.groupBox1.Location = new System.Drawing.Point(68, 16);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox1.Size = new System.Drawing.Size(406, 249);
+            this.groupBox1.Size = new System.Drawing.Size(406, 147);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Usuario seleccionado";
@@ -214,7 +204,8 @@ namespace UI
             this.textBoxTelefono.Location = new System.Drawing.Point(97, 107);
             this.textBoxTelefono.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxTelefono.Name = "textBoxTelefono";
-            this.textBoxTelefono.Size = new System.Drawing.Size(162, 23);
+            this.textBoxTelefono.ReadOnly = true;
+            this.textBoxTelefono.Size = new System.Drawing.Size(182, 23);
             this.textBoxTelefono.TabIndex = 15;
             // 
             // label7
@@ -231,82 +222,14 @@ namespace UI
             this.label7.TabIndex = 16;
             this.label7.Text = "Teléfono";
             // 
-            // btnEliminarUsuario
-            // 
-            this.btnEliminarUsuario.AutoSize = false;
-            this.btnEliminarUsuario.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnEliminarUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnEliminarUsuario.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnEliminarUsuario.Depth = 0;
-            this.btnEliminarUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnEliminarUsuario.HighEmphasis = true;
-            this.btnEliminarUsuario.Icon = null;
-            this.btnEliminarUsuario.Location = new System.Drawing.Point(250, 149);
-            this.btnEliminarUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnEliminarUsuario.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnEliminarUsuario.Name = "btnEliminarUsuario";
-            this.btnEliminarUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnEliminarUsuario.Size = new System.Drawing.Size(88, 36);
-            this.btnEliminarUsuario.TabIndex = 14;
-            this.btnEliminarUsuario.Text = "Eliminar";
-            this.btnEliminarUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnEliminarUsuario.UseAccentColor = false;
-            this.btnEliminarUsuario.UseVisualStyleBackColor = false;
-            this.btnEliminarUsuario.Click += new System.EventHandler(this.btnEliminarUsuario_Click);
-            // 
-            // btnModificarUsuario
-            // 
-            this.btnModificarUsuario.AutoSize = false;
-            this.btnModificarUsuario.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnModificarUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnModificarUsuario.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnModificarUsuario.Depth = 0;
-            this.btnModificarUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnModificarUsuario.HighEmphasis = true;
-            this.btnModificarUsuario.Icon = null;
-            this.btnModificarUsuario.Location = new System.Drawing.Point(145, 149);
-            this.btnModificarUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnModificarUsuario.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnModificarUsuario.Name = "btnModificarUsuario";
-            this.btnModificarUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnModificarUsuario.Size = new System.Drawing.Size(99, 36);
-            this.btnModificarUsuario.TabIndex = 13;
-            this.btnModificarUsuario.Text = "Modificar";
-            this.btnModificarUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnModificarUsuario.UseAccentColor = false;
-            this.btnModificarUsuario.UseVisualStyleBackColor = false;
-            this.btnModificarUsuario.Click += new System.EventHandler(this.btnModificarUsuario_Click);
-            // 
-            // btnAgregarUsuario
-            // 
-            this.btnAgregarUsuario.AutoSize = false;
-            this.btnAgregarUsuario.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnAgregarUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnAgregarUsuario.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnAgregarUsuario.Depth = 0;
-            this.btnAgregarUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnAgregarUsuario.HighEmphasis = true;
-            this.btnAgregarUsuario.Icon = null;
-            this.btnAgregarUsuario.Location = new System.Drawing.Point(51, 149);
-            this.btnAgregarUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnAgregarUsuario.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnAgregarUsuario.Name = "btnAgregarUsuario";
-            this.btnAgregarUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnAgregarUsuario.Size = new System.Drawing.Size(88, 36);
-            this.btnAgregarUsuario.TabIndex = 12;
-            this.btnAgregarUsuario.Text = "Agregar";
-            this.btnAgregarUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnAgregarUsuario.UseAccentColor = false;
-            this.btnAgregarUsuario.UseVisualStyleBackColor = false;
-            this.btnAgregarUsuario.Click += new System.EventHandler(this.btnAgregarUsuario_Click);
-            // 
             // checkBoxEnriptarDesencriptar
             // 
             this.checkBoxEnriptarDesencriptar.AutoSize = true;
             this.checkBoxEnriptarDesencriptar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.checkBoxEnriptarDesencriptar.Depth = 0;
+            this.checkBoxEnriptarDesencriptar.Enabled = false;
             this.checkBoxEnriptarDesencriptar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.checkBoxEnriptarDesencriptar.Location = new System.Drawing.Point(261, 74);
+            this.checkBoxEnriptarDesencriptar.Location = new System.Drawing.Point(282, 73);
             this.checkBoxEnriptarDesencriptar.Margin = new System.Windows.Forms.Padding(0);
             this.checkBoxEnriptarDesencriptar.MouseLocation = new System.Drawing.Point(-1, -1);
             this.checkBoxEnriptarDesencriptar.MouseState = MaterialSkin.MouseState.HOVER;
@@ -318,24 +241,6 @@ namespace UI
             this.checkBoxEnriptarDesencriptar.Text = "Mostrar";
             this.checkBoxEnriptarDesencriptar.UseVisualStyleBackColor = false;
             this.checkBoxEnriptarDesencriptar.CheckedChanged += new System.EventHandler(this.checkBoxEnriptarDesencriptar_CheckedChanged);
-            // 
-            // checkBoxDeshabilitar
-            // 
-            this.checkBoxDeshabilitar.AutoSize = true;
-            this.checkBoxDeshabilitar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.checkBoxDeshabilitar.Depth = 0;
-            this.checkBoxDeshabilitar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.checkBoxDeshabilitar.Location = new System.Drawing.Point(260, 18);
-            this.checkBoxDeshabilitar.Margin = new System.Windows.Forms.Padding(0);
-            this.checkBoxDeshabilitar.MouseLocation = new System.Drawing.Point(-1, -1);
-            this.checkBoxDeshabilitar.MouseState = MaterialSkin.MouseState.HOVER;
-            this.checkBoxDeshabilitar.Name = "checkBoxDeshabilitar";
-            this.checkBoxDeshabilitar.ReadOnly = false;
-            this.checkBoxDeshabilitar.Ripple = true;
-            this.checkBoxDeshabilitar.Size = new System.Drawing.Size(120, 37);
-            this.checkBoxDeshabilitar.TabIndex = 8;
-            this.checkBoxDeshabilitar.Text = "Deshabilitar";
-            this.checkBoxDeshabilitar.UseVisualStyleBackColor = false;
             // 
             // groupBox2
             // 
@@ -349,7 +254,7 @@ namespace UI
             this.groupBox2.Controls.Add(this.textBoxNombreRol);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox2.Location = new System.Drawing.Point(438, 13);
+            this.groupBox2.Location = new System.Drawing.Point(486, 21);
             this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -480,101 +385,30 @@ namespace UI
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.groupBox3.Controls.Add(this.btnModificarPermiso);
-            this.groupBox3.Controls.Add(this.btnEliminarPermiso);
-            this.groupBox3.Controls.Add(this.btnAgregarPermiso);
             this.groupBox3.Controls.Add(this.textBoxIdPermiso);
             this.groupBox3.Controls.Add(this.label4);
             this.groupBox3.Controls.Add(this.label8);
             this.groupBox3.Controls.Add(this.textBoxNombrePermiso);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox3.Location = new System.Drawing.Point(776, 13);
+            this.groupBox3.Location = new System.Drawing.Point(535, 193);
             this.groupBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox3.Size = new System.Drawing.Size(390, 145);
+            this.groupBox3.Size = new System.Drawing.Size(390, 86);
             this.groupBox3.TabIndex = 8;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Permisos";
-            // 
-            // btnModificarPermiso
-            // 
-            this.btnModificarPermiso.AutoSize = false;
-            this.btnModificarPermiso.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnModificarPermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnModificarPermiso.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnModificarPermiso.Depth = 0;
-            this.btnModificarPermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnModificarPermiso.HighEmphasis = true;
-            this.btnModificarPermiso.Icon = null;
-            this.btnModificarPermiso.Location = new System.Drawing.Point(125, 92);
-            this.btnModificarPermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnModificarPermiso.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnModificarPermiso.Name = "btnModificarPermiso";
-            this.btnModificarPermiso.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnModificarPermiso.Size = new System.Drawing.Size(99, 36);
-            this.btnModificarPermiso.TabIndex = 11;
-            this.btnModificarPermiso.Text = "Modificar";
-            this.btnModificarPermiso.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnModificarPermiso.UseAccentColor = false;
-            this.btnModificarPermiso.UseVisualStyleBackColor = false;
-            this.btnModificarPermiso.Click += new System.EventHandler(this.btnModificarPermiso_Click);
-            // 
-            // btnEliminarPermiso
-            // 
-            this.btnEliminarPermiso.AutoSize = false;
-            this.btnEliminarPermiso.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnEliminarPermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnEliminarPermiso.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnEliminarPermiso.Depth = 0;
-            this.btnEliminarPermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnEliminarPermiso.HighEmphasis = true;
-            this.btnEliminarPermiso.Icon = null;
-            this.btnEliminarPermiso.Location = new System.Drawing.Point(230, 92);
-            this.btnEliminarPermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnEliminarPermiso.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnEliminarPermiso.Name = "btnEliminarPermiso";
-            this.btnEliminarPermiso.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnEliminarPermiso.Size = new System.Drawing.Size(88, 36);
-            this.btnEliminarPermiso.TabIndex = 10;
-            this.btnEliminarPermiso.Text = "Eliminar";
-            this.btnEliminarPermiso.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnEliminarPermiso.UseAccentColor = false;
-            this.btnEliminarPermiso.UseVisualStyleBackColor = false;
-            this.btnEliminarPermiso.Click += new System.EventHandler(this.btnEliminarPermiso_Click);
-            // 
-            // btnAgregarPermiso
-            // 
-            this.btnAgregarPermiso.AutoSize = false;
-            this.btnAgregarPermiso.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnAgregarPermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnAgregarPermiso.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnAgregarPermiso.Depth = 0;
-            this.btnAgregarPermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnAgregarPermiso.HighEmphasis = true;
-            this.btnAgregarPermiso.Icon = null;
-            this.btnAgregarPermiso.Location = new System.Drawing.Point(31, 92);
-            this.btnAgregarPermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnAgregarPermiso.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnAgregarPermiso.Name = "btnAgregarPermiso";
-            this.btnAgregarPermiso.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnAgregarPermiso.Size = new System.Drawing.Size(88, 36);
-            this.btnAgregarPermiso.TabIndex = 8;
-            this.btnAgregarPermiso.Text = "Agregar";
-            this.btnAgregarPermiso.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnAgregarPermiso.UseAccentColor = false;
-            this.btnAgregarPermiso.UseVisualStyleBackColor = false;
-            this.btnAgregarPermiso.Click += new System.EventHandler(this.btnAgregarPermiso_Click);
+            this.groupBox3.Text = "Permiso seleccionado";
             // 
             // textBoxIdPermiso
             // 
             this.textBoxIdPermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.textBoxIdPermiso.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxIdPermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxIdPermiso.Location = new System.Drawing.Point(82, 14);
+            this.textBoxIdPermiso.Location = new System.Drawing.Point(82, 20);
             this.textBoxIdPermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxIdPermiso.Name = "textBoxIdPermiso";
+            this.textBoxIdPermiso.ReadOnly = true;
             this.textBoxIdPermiso.Size = new System.Drawing.Size(65, 23);
             this.textBoxIdPermiso.TabIndex = 0;
             // 
@@ -585,7 +419,7 @@ namespace UI
             this.label4.Depth = 0;
             this.label4.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label4.Location = new System.Drawing.Point(14, 21);
+            this.label4.Location = new System.Drawing.Point(14, 27);
             this.label4.MouseState = MaterialSkin.MouseState.HOVER;
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(16, 19);
@@ -599,7 +433,7 @@ namespace UI
             this.label8.Depth = 0;
             this.label8.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label8.Location = new System.Drawing.Point(14, 45);
+            this.label8.Location = new System.Drawing.Point(14, 51);
             this.label8.MouseState = MaterialSkin.MouseState.HOVER;
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(57, 19);
@@ -611,10 +445,11 @@ namespace UI
             this.textBoxNombrePermiso.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.textBoxNombrePermiso.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxNombrePermiso.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxNombrePermiso.Location = new System.Drawing.Point(82, 40);
+            this.textBoxNombrePermiso.Location = new System.Drawing.Point(82, 46);
             this.textBoxNombrePermiso.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxNombrePermiso.Name = "textBoxNombrePermiso";
-            this.textBoxNombrePermiso.Size = new System.Drawing.Size(212, 23);
+            this.textBoxNombrePermiso.ReadOnly = true;
+            this.textBoxNombrePermiso.Size = new System.Drawing.Size(285, 23);
             this.textBoxNombrePermiso.TabIndex = 2;
             // 
             // treeViewUsuarios
@@ -684,7 +519,7 @@ namespace UI
             this.groupBox6.Size = new System.Drawing.Size(265, 427);
             this.groupBox6.TabIndex = 15;
             this.groupBox6.TabStop = false;
-            this.groupBox6.Text = "Permisos";
+            this.groupBox6.Text = "Permisos simples";
             // 
             // treeViewPermisos
             // 
@@ -758,11 +593,11 @@ namespace UI
             this.groupBox9.Controls.Add(this.btnAgregarRolAUsuario);
             this.groupBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox9.Location = new System.Drawing.Point(438, 162);
+            this.groupBox9.Location = new System.Drawing.Point(68, 172);
             this.groupBox9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox9.Size = new System.Drawing.Size(136, 107);
+            this.groupBox9.Size = new System.Drawing.Size(207, 107);
             this.groupBox9.TabIndex = 16;
             this.groupBox9.TabStop = false;
             this.groupBox9.Text = "Roles a Usuario";
@@ -777,12 +612,12 @@ namespace UI
             this.btnQuitarRolAUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnQuitarRolAUsuario.HighEmphasis = true;
             this.btnQuitarRolAUsuario.Icon = null;
-            this.btnQuitarRolAUsuario.Location = new System.Drawing.Point(10, 63);
+            this.btnQuitarRolAUsuario.Location = new System.Drawing.Point(13, 63);
             this.btnQuitarRolAUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnQuitarRolAUsuario.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarRolAUsuario.Name = "btnQuitarRolAUsuario";
             this.btnQuitarRolAUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnQuitarRolAUsuario.Size = new System.Drawing.Size(111, 35);
+            this.btnQuitarRolAUsuario.Size = new System.Drawing.Size(188, 35);
             this.btnQuitarRolAUsuario.TabIndex = 10;
             this.btnQuitarRolAUsuario.Text = "Quitar rol";
             this.btnQuitarRolAUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -800,12 +635,12 @@ namespace UI
             this.btnAgregarRolAUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAgregarRolAUsuario.HighEmphasis = true;
             this.btnAgregarRolAUsuario.Icon = null;
-            this.btnAgregarRolAUsuario.Location = new System.Drawing.Point(9, 21);
+            this.btnAgregarRolAUsuario.Location = new System.Drawing.Point(12, 21);
             this.btnAgregarRolAUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAgregarRolAUsuario.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarRolAUsuario.Name = "btnAgregarRolAUsuario";
             this.btnAgregarRolAUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnAgregarRolAUsuario.Size = new System.Drawing.Size(112, 36);
+            this.btnAgregarRolAUsuario.Size = new System.Drawing.Size(189, 36);
             this.btnAgregarRolAUsuario.TabIndex = 9;
             this.btnAgregarRolAUsuario.Text = "Agregar rol";
             this.btnAgregarRolAUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -820,11 +655,11 @@ namespace UI
             this.groupBox10.Controls.Add(this.btnAgregarPermisoAUsuario);
             this.groupBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox10.Location = new System.Drawing.Point(588, 162);
+            this.groupBox10.Location = new System.Drawing.Point(281, 172);
             this.groupBox10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox10.Size = new System.Drawing.Size(177, 107);
+            this.groupBox10.Size = new System.Drawing.Size(248, 107);
             this.groupBox10.TabIndex = 17;
             this.groupBox10.TabStop = false;
             this.groupBox10.Text = "Permisos a Usuario";
@@ -839,12 +674,12 @@ namespace UI
             this.btnQuitarPermisoAUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnQuitarPermisoAUsuario.HighEmphasis = true;
             this.btnQuitarPermisoAUsuario.Icon = null;
-            this.btnQuitarPermisoAUsuario.Location = new System.Drawing.Point(14, 63);
+            this.btnQuitarPermisoAUsuario.Location = new System.Drawing.Point(18, 63);
             this.btnQuitarPermisoAUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnQuitarPermisoAUsuario.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarPermisoAUsuario.Name = "btnQuitarPermisoAUsuario";
             this.btnQuitarPermisoAUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnQuitarPermisoAUsuario.Size = new System.Drawing.Size(148, 35);
+            this.btnQuitarPermisoAUsuario.Size = new System.Drawing.Size(214, 35);
             this.btnQuitarPermisoAUsuario.TabIndex = 10;
             this.btnQuitarPermisoAUsuario.Text = "Quitar permiso";
             this.btnQuitarPermisoAUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -862,12 +697,12 @@ namespace UI
             this.btnAgregarPermisoAUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAgregarPermisoAUsuario.HighEmphasis = true;
             this.btnAgregarPermisoAUsuario.Icon = null;
-            this.btnAgregarPermisoAUsuario.Location = new System.Drawing.Point(14, 21);
+            this.btnAgregarPermisoAUsuario.Location = new System.Drawing.Point(18, 21);
             this.btnAgregarPermisoAUsuario.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAgregarPermisoAUsuario.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarPermisoAUsuario.Name = "btnAgregarPermisoAUsuario";
             this.btnAgregarPermisoAUsuario.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnAgregarPermisoAUsuario.Size = new System.Drawing.Size(148, 36);
+            this.btnAgregarPermisoAUsuario.Size = new System.Drawing.Size(214, 36);
             this.btnAgregarPermisoAUsuario.TabIndex = 9;
             this.btnAgregarPermisoAUsuario.Text = "Agregar permiso";
             this.btnAgregarPermisoAUsuario.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
@@ -884,24 +719,24 @@ namespace UI
             this.groupBox11.Controls.Add(this.btnAsociarPermisoARol);
             this.groupBox11.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox11.Location = new System.Drawing.Point(776, 161);
+            this.groupBox11.Location = new System.Drawing.Point(816, 27);
             this.groupBox11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox11.Size = new System.Drawing.Size(211, 154);
+            this.groupBox11.Size = new System.Drawing.Size(297, 162);
             this.groupBox11.TabIndex = 18;
             this.groupBox11.TabStop = false;
-            this.groupBox11.Text = "Componentes a Rol";
+            this.groupBox11.Text = "Roles/Permisos a Rol";
             // 
             // comboBoxRolComponente
             // 
             this.comboBoxRolComponente.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxRolComponente.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.comboBoxRolComponente.FormattingEnabled = true;
-            this.comboBoxRolComponente.Location = new System.Drawing.Point(6, 44);
+            this.comboBoxRolComponente.Location = new System.Drawing.Point(15, 44);
             this.comboBoxRolComponente.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.comboBoxRolComponente.Name = "comboBoxRolComponente";
-            this.comboBoxRolComponente.Size = new System.Drawing.Size(194, 25);
+            this.comboBoxRolComponente.Size = new System.Drawing.Size(259, 25);
             this.comboBoxRolComponente.TabIndex = 8;
             this.comboBoxRolComponente.SelectedIndexChanged += new System.EventHandler(this.comboBoxRolComponente_SelectedIndexChanged);
             // 
@@ -917,7 +752,7 @@ namespace UI
             this.labelRolComponente.Name = "labelRolComponente";
             this.labelRolComponente.Size = new System.Drawing.Size(86, 19);
             this.labelRolComponente.TabIndex = 11;
-            this.labelRolComponente.Text = "Rol anidado";
+            this.labelRolComponente.Text = "Rol a anidar";
             // 
             // btnQuitarPermisoARol
             // 
@@ -929,14 +764,14 @@ namespace UI
             this.btnQuitarPermisoARol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnQuitarPermisoARol.HighEmphasis = true;
             this.btnQuitarPermisoARol.Icon = null;
-            this.btnQuitarPermisoARol.Location = new System.Drawing.Point(6, 113);
+            this.btnQuitarPermisoARol.Location = new System.Drawing.Point(15, 115);
             this.btnQuitarPermisoARol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnQuitarPermisoARol.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarPermisoARol.Name = "btnQuitarPermisoARol";
             this.btnQuitarPermisoARol.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnQuitarPermisoARol.Size = new System.Drawing.Size(194, 35);
+            this.btnQuitarPermisoARol.Size = new System.Drawing.Size(259, 35);
             this.btnQuitarPermisoARol.TabIndex = 10;
-            this.btnQuitarPermisoARol.Text = "Quitar componente";
+            this.btnQuitarPermisoARol.Text = "Quitar Permiso";
             this.btnQuitarPermisoARol.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnQuitarPermisoARol.UseAccentColor = false;
             this.btnQuitarPermisoARol.UseVisualStyleBackColor = false;
@@ -952,81 +787,18 @@ namespace UI
             this.btnAsociarPermisoARol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAsociarPermisoARol.HighEmphasis = true;
             this.btnAsociarPermisoARol.Icon = null;
-            this.btnAsociarPermisoARol.Location = new System.Drawing.Point(6, 74);
+            this.btnAsociarPermisoARol.Location = new System.Drawing.Point(15, 74);
             this.btnAsociarPermisoARol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAsociarPermisoARol.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAsociarPermisoARol.Name = "btnAsociarPermisoARol";
             this.btnAsociarPermisoARol.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnAsociarPermisoARol.Size = new System.Drawing.Size(194, 36);
+            this.btnAsociarPermisoARol.Size = new System.Drawing.Size(259, 36);
             this.btnAsociarPermisoARol.TabIndex = 9;
-            this.btnAsociarPermisoARol.Text = "Asociar componente";
+            this.btnAsociarPermisoARol.Text = "Asociar Permiso";
             this.btnAsociarPermisoARol.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnAsociarPermisoARol.UseAccentColor = false;
             this.btnAsociarPermisoARol.UseVisualStyleBackColor = false;
             this.btnAsociarPermisoARol.Click += new System.EventHandler(this.btnAsociarPermisoARol_Click);
-            // 
-            // groupBox13
-            // 
-            this.groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.groupBox13.Controls.Add(this.btnGestionarUsuarios);
-            this.groupBox13.Controls.Add(this.btnSalir);
-            this.groupBox13.Controls.Add(this.btnLimpiar);
-            this.groupBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.groupBox13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox13.Location = new System.Drawing.Point(993, 160);
-            this.groupBox13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox13.Name = "groupBox13";
-            this.groupBox13.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox13.Size = new System.Drawing.Size(173, 154);
-            this.groupBox13.TabIndex = 20;
-            this.groupBox13.TabStop = false;
-            this.groupBox13.Text = "Opciones";
-            // 
-            // btnGestionarUsuarios
-            // 
-            this.btnGestionarUsuarios.AutoSize = false;
-            this.btnGestionarUsuarios.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnGestionarUsuarios.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnGestionarUsuarios.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnGestionarUsuarios.Depth = 0;
-            this.btnGestionarUsuarios.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnGestionarUsuarios.HighEmphasis = true;
-            this.btnGestionarUsuarios.Icon = null;
-            this.btnGestionarUsuarios.Location = new System.Drawing.Point(14, 20);
-            this.btnGestionarUsuarios.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnGestionarUsuarios.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnGestionarUsuarios.Name = "btnGestionarUsuarios";
-            this.btnGestionarUsuarios.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnGestionarUsuarios.Size = new System.Drawing.Size(143, 36);
-            this.btnGestionarUsuarios.TabIndex = 11;
-            this.btnGestionarUsuarios.Text = "ABM usuarios";
-            this.btnGestionarUsuarios.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnGestionarUsuarios.UseAccentColor = false;
-            this.btnGestionarUsuarios.UseVisualStyleBackColor = false;
-            this.btnGestionarUsuarios.Click += new System.EventHandler(this.btnGestionarUsuarios_Click);
-            // 
-            // btnSalir
-            // 
-            this.btnSalir.AutoSize = false;
-            this.btnSalir.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnSalir.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
-            this.btnSalir.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnSalir.Depth = 0;
-            this.btnSalir.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.btnSalir.HighEmphasis = true;
-            this.btnSalir.Icon = null;
-            this.btnSalir.Location = new System.Drawing.Point(14, 108);
-            this.btnSalir.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnSalir.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnSalir.Name = "btnSalir";
-            this.btnSalir.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnSalir.Size = new System.Drawing.Size(143, 35);
-            this.btnSalir.TabIndex = 10;
-            this.btnSalir.Text = "Salir";
-            this.btnSalir.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnSalir.UseAccentColor = false;
-            this.btnSalir.UseVisualStyleBackColor = false;
-            this.btnSalir.Click += new System.EventHandler(this.btnSalir_Click);
             // 
             // btnLimpiar
             // 
@@ -1038,7 +810,7 @@ namespace UI
             this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(14, 64);
+            this.btnLimpiar.Location = new System.Drawing.Point(15, 27);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -1051,12 +823,38 @@ namespace UI
             this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
+            // groupBox13
+            // 
+            this.groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.groupBox13.Controls.Add(this.btnLimpiar);
+            this.groupBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBox13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.groupBox13.Location = new System.Drawing.Point(940, 188);
+            this.groupBox13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox13.Name = "groupBox13";
+            this.groupBox13.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox13.Size = new System.Drawing.Size(173, 91);
+            this.groupBox13.TabIndex = 20;
+            this.groupBox13.TabStop = false;
+            // 
+            // object_7e4d9242_0672_4970_b979_c4d3a13d0fe6
+            // 
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.AutoScroll = true;
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.Location = new System.Drawing.Point(19, 19);
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.Name = "object_7e4d9242_0672_4970_b979_c4d3a13d0fe6";
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.Size = new System.Drawing.Size(1173, 548);
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.TabIndex = 0;
+            this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6.Visible = false;
+            // 
             // UserControlPermisos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.Controls.Add(this.groupBox13);
+            this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox11);
             this.Controls.Add(this.groupBox10);
@@ -1065,12 +863,11 @@ namespace UI
             this.Controls.Add(this.groupBox7);
             this.Controls.Add(this.groupBox6);
             this.Controls.Add(this.groupBox4);
-            this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "UserControlPermisos";
-            this.Size = new System.Drawing.Size(1174, 590);
+            this.Size = new System.Drawing.Size(1170, 773);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
@@ -1100,7 +897,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel label3;
         private TextBox textBoxClaveUsuario;
         private GroupBox groupBox1;
-        private MaterialSkin.Controls.MaterialCheckbox checkBoxDeshabilitar;
         private GroupBox groupBox2;
         private TextBox textBoxIdRol;
         private MaterialSkin.Controls.MaterialLabel label5;
@@ -1111,8 +907,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnModificarRol;
         private MaterialSkin.Controls.MaterialButton btnAgregarRol;
         private GroupBox groupBox3;
-        private MaterialSkin.Controls.MaterialButton btnEliminarPermiso;
-        private MaterialSkin.Controls.MaterialButton btnAgregarPermiso;
         private TextBox textBoxIdPermiso;
         private MaterialSkin.Controls.MaterialLabel label4;
         private MaterialSkin.Controls.MaterialLabel label8;
@@ -1138,16 +932,10 @@ namespace UI
         private MaterialSkin.Controls.MaterialLabel labelRolComponente;
         private MaterialSkin.Controls.MaterialButton btnQuitarPermisoARol;
         private MaterialSkin.Controls.MaterialButton btnAsociarPermisoARol;
-        private GroupBox groupBox13;
-        private MaterialSkin.Controls.MaterialButton btnGestionarUsuarios;
-        private MaterialSkin.Controls.MaterialButton btnSalir;
         private MaterialSkin.Controls.MaterialButton btnLimpiar;
-        private MaterialSkin.Controls.MaterialButton btnEliminarUsuario;
-        private MaterialSkin.Controls.MaterialButton btnModificarUsuario;
-        private MaterialSkin.Controls.MaterialButton btnAgregarUsuario;
         private TextBox textBoxTelefono;
         private MaterialSkin.Controls.MaterialLabel label7;
-        private MaterialSkin.Controls.MaterialButton btnModificarPermiso;
+        private GroupBox groupBox13;
+        private RestFlowUserControl object_7e4d9242_0672_4970_b979_c4d3a13d0fe6;
     }
 }
-

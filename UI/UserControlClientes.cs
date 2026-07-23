@@ -13,22 +13,19 @@ namespace UI
         public UserControlClientes()
         {
             InitializeComponent();
+            if (EnModoDisenio)
+                return;
+
+            _controlador = new CtrlClientes();
+            ConfigurarGrid();
+            CargarClientes();
+            AplicarPermisosVista();
         }
 
         private readonly CtrlClientes _controlador;
 
         private List<ClienteBE> _clientes = new List<ClienteBE>();
         private ClienteBE _clienteSeleccionado;
-
-        public UserControlClientes(UsuarioBE usuario)
-        {
-            _controlador = new CtrlClientes(usuario);
-
-            InitializeComponent();
-            ConfigurarGrid();
-            CargarClientes();
-            AplicarPermisosVista();
-        }
 
         private void ConfigurarGrid()
         {

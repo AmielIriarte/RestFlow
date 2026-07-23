@@ -1,16 +1,12 @@
 using System;
-using BE;
 using MaterialSkin.Controls;
 
 namespace UI
 {
     public partial class FormUsuarios : MaterialForm
     {
-        private readonly UsuarioBE _usuarioAdmin;
-
-        public FormUsuarios(UsuarioBE usuarioAdmin)
+        public FormUsuarios()
         {
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
             InitializeComponent();
             RestFlowUserControl.ConfigurarFormulario(this);
             CargarControl();
@@ -20,7 +16,7 @@ namespace UI
         {
             panelHost.SuspendLayout();
             panelHost.Controls.Clear();
-            panelHost.Controls.Add(new UserControlUsuarios(_usuarioAdmin)
+            panelHost.Controls.Add(new UserControlUsuarios()
             {
                 Dock = System.Windows.Forms.DockStyle.Fill
             });

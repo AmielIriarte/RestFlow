@@ -22,9 +22,6 @@ namespace Mapper
 
         public UsuarioBE ObtenerPorId(int id) => _repo.ObtenerPorId(id);
 
-        public UsuarioBE BuscarPorNombreYClave(string nombre, string clave)
-            => ObtenerTodos().Find(u => u.Nombre == nombre && u.ValidarClave(clave));
-
         public void RespaldarAntesDeMigrarClaves()
         {
             var archivo = Path.Combine(DirectoryManager.getDataDirectory(), "UsuarioBE.xml");

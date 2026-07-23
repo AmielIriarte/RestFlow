@@ -3,7 +3,6 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
-using Services;
 
 namespace UI
 {
@@ -12,7 +11,6 @@ namespace UI
         private const string ClaveOculta = "********";
 
         private readonly CtrlPermisos _ctrlPermisos;
-        private readonly UsuarioBE _usuarioAdmin;
 
         private UsuarioBE _usuarioSeleccionado;
         private PermisoNodoDTO _rolSeleccionado;
@@ -25,23 +23,13 @@ namespace UI
         public UserControlPermisos()
         {
             InitializeComponent();
-            ConfigurarCampoClave();
-            ConfigurarVistaSoloGestionPermisos();
-            AjustarLayoutResponsive();
-        }
-
-        public UserControlPermisos(UsuarioBE usuarioAdmin)
-        {
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
-            _ctrlPermisos = new CtrlPermisos(usuarioAdmin);
-
-            InitializeComponent();
-            ConfigurarCampoClave();
-            ConfigurarVistaSoloGestionPermisos();
-            AjustarLayoutResponsive();
-
-            if (!ValidarAccesoAdmin())
+            if (EnModoDisenio)
                 return;
+
+            _ctrlPermisos = new CtrlPermisos();
+            ConfigurarCampoClave();
+            ConfigurarVistaSoloGestionPermisos();
+            AjustarLayoutResponsive();
 
             CargarDatos();
         }
@@ -101,18 +89,6 @@ namespace UI
             }
         }
 
-        private bool ValidarAccesoAdmin()
-        {
-            if (!_usuarioAdmin.TienePermiso(PermisosSistema.GestionarPermisos))
-            {
-                MsgError("Acceso Denegado", "Solo administradores pueden acceder a esta ventana.");
-                CerrarVista();
-                return false;
-            }
-
-            return true;
-        }
-
         private void CargarDatos()
         {
             try
@@ -158,31 +134,10 @@ namespace UI
             treeViewPermisos.Nodes.Clear();
             var permisos = _ctrlPermisos.ObtenerPermisos();
 
-            var permisosAgrupados = permisos
-                .Select(permiso => new
-                {
-                    Permiso = permiso,
-                    Agrupacion = PermisosSistema.ObtenerAgrupacionPermiso(permiso.Nombre)
-                })
-                .GroupBy(item => new { item.Agrupacion.Seccion, item.Agrupacion.OrdenSeccion })
-                .OrderBy(grupo => grupo.Key.OrdenSeccion);
-
-            foreach (var seccion in permisosAgrupados)
+            foreach (var permiso in permisos)
             {
-                var nodoSeccion = treeViewPermisos.Nodes.Add(seccion.Key.Seccion);
-                var vistas = seccion
-                    .GroupBy(item => new { item.Agrupacion.Vista, item.Agrupacion.OrdenVista })
-                    .OrderBy(grupo => grupo.Key.OrdenVista);
-
-                foreach (var vista in vistas)
-                {
-                    var nodoVista = nodoSeccion.Nodes.Add(vista.Key.Vista);
-                    foreach (var item in vista.OrderBy(p => p.Agrupacion.OrdenPermiso).ThenBy(p => p.Permiso.Nombre))
-                    {
-                        var nodoPermiso = nodoVista.Nodes.Add($"{item.Permiso.Nombre} (ID:{item.Permiso.Id})");
-                        nodoPermiso.Tag = item.Permiso;
-                    }
-                }
+                var nodoPermiso = treeViewPermisos.Nodes.Add($"{permiso.Nombre} (ID:{permiso.Id})");
+                nodoPermiso.Tag = permiso;
             }
 
             treeViewPermisos.ExpandAll();
@@ -228,7 +183,6 @@ namespace UI
             textBoxIdUsuario.Text = _usuarioSeleccionado.Id.ToString();
             textBoxNombreUsuario.Text = _usuarioSeleccionado.Nombre;
             textBoxTelefono.Text = _usuarioSeleccionado.Telefono;
-            checkBoxDeshabilitar.Checked = !_usuarioSeleccionado.Activo;
             checkBoxEnriptarDesencriptar.Enabled = true;
             MostrarMarcadorClave();
             CargarRolesPermisosDelUsuario();
@@ -243,109 +197,6 @@ namespace UI
             textBoxNombreRol.Text = _rolSeleccionado.Nombre;
             CargarPermisosPorRol();
             CargarRolesDisponiblesParaComposicion();
-        }
-
-        private void btnAgregarUsuario_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_usuarioSeleccionado != null)
-                {
-                    MsgWarning("Aviso", "Limpia los campos antes de agregar un usuario nuevo.");
-                    return;
-                }
-
-                if (!ValidarCamposUsuario(true))
-                    return;
-
-                _ctrlPermisos.CrearUsuario(
-                    textBoxNombreUsuario.Text,
-                    textBoxTelefono.Text,
-                    textBoxClaveUsuario.Text,
-                    !checkBoxDeshabilitar.Checked);
-
-                MsgInfo("Exito", "Usuario agregado correctamente.");
-                CargarDatos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al agregar usuario: {ex.Message}");
-            }
-        }
-
-        private void btnModificarUsuario_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_usuarioSeleccionado == null)
-                {
-                    MsgWarning("Aviso", "Selecciona un usuario para modificar.");
-                    return;
-                }
-
-                if (!ValidarCamposUsuario(false))
-                    return;
-
-                _ctrlPermisos.ActualizarUsuario(
-                    _usuarioSeleccionado.Id,
-                    textBoxNombreUsuario.Text,
-                    textBoxTelefono.Text,
-                    ObtenerNuevaClaveUsuario(),
-                    !checkBoxDeshabilitar.Checked);
-
-                MsgInfo("Exito", "Usuario modificado correctamente.");
-                CargarDatos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al modificar usuario: {ex.Message}");
-            }
-        }
-
-        private void btnEliminarUsuario_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_usuarioSeleccionado == null)
-                {
-                    MsgWarning("Aviso", "Selecciona un usuario para eliminar.");
-                    return;
-                }
-
-                if (MessageBox.Show(
-                    $"Desactivar el usuario '{_usuarioSeleccionado.Nombre}'?\nEsta es una baja logica.",
-                    "Confirmar",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    _ctrlPermisos.DesactivarUsuario(_usuarioSeleccionado.Id);
-                    MsgInfo("Exito", "Usuario desactivado correctamente.");
-                    CargarDatos();
-                }
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al eliminar usuario: {ex.Message}");
-            }
-        }
-
-        private bool ValidarCamposUsuario(bool requiereClave)
-        {
-            if (string.IsNullOrWhiteSpace(textBoxNombreUsuario.Text))
-            {
-                MsgWarning("Validacion", "Ingresa el nombre del usuario.");
-                textBoxNombreUsuario.Focus();
-                return false;
-            }
-
-            if (requiereClave && string.IsNullOrWhiteSpace(textBoxClaveUsuario.Text))
-            {
-                MsgWarning("Validacion", "Ingresa una contrasena.");
-                textBoxClaveUsuario.Focus();
-                return false;
-            }
-
-            return true;
         }
 
         private void btnAgregarRol_Click(object sender, EventArgs e)
@@ -457,76 +308,6 @@ namespace UI
             catch (Exception ex)
             {
                 MsgError("Error", $"Error al quitar rol: {ex.Message}");
-            }
-        }
-
-        private void btnAgregarPermiso_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
-                {
-                    MsgError("Validacion", "El nombre del permiso no puede estar vacio.");
-                    return;
-                }
-
-                _ctrlPermisos.CrearPermiso(textBoxNombrePermiso.Text);
-                MsgInfo("Exito", "Permiso creado correctamente.");
-                CargarDatos();
-                LimpiarCampos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al crear permiso: {ex.Message}");
-            }
-        }
-
-        private void btnModificarPermiso_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_permisoSeleccionado == null || string.IsNullOrWhiteSpace(textBoxNombrePermiso.Text))
-                {
-                    MsgWarning("Aviso", "Selecciona un permiso y completa los datos.");
-                    return;
-                }
-
-                _ctrlPermisos.ActualizarPermiso(_permisoSeleccionado.Id, textBoxNombrePermiso.Text);
-                MsgInfo("Exito", "Permiso modificado correctamente.");
-                CargarDatos();
-                LimpiarCampos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al modificar permiso: {ex.Message}");
-            }
-        }
-
-        private void btnEliminarPermiso_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (_permisoSeleccionado == null)
-                {
-                    MsgWarning("Aviso", "Selecciona un permiso para eliminar.");
-                    return;
-                }
-
-                if (MessageBox.Show(
-                    $"Eliminas el permiso '{_permisoSeleccionado.Nombre}'?",
-                    "Confirmar",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    _ctrlPermisos.EliminarPermiso(_permisoSeleccionado.Id);
-                    MsgInfo("Exito", "Permiso eliminado correctamente.");
-                    CargarDatos();
-                    LimpiarCampos();
-                }
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", $"Error al eliminar permiso: {ex.Message}");
             }
         }
 
@@ -652,18 +433,6 @@ namespace UI
 
         private void ConfigurarVistaSoloGestionPermisos()
         {
-            groupBox1.Text = "Usuario seleccionado";
-            groupBox6.Text = "Permisos simples por vista";
-            groupBox11.Text = "Composicion de rol";
-            textBoxNombreUsuario.ReadOnly = true;
-            textBoxTelefono.ReadOnly = true;
-            textBoxClaveUsuario.ReadOnly = true;
-            checkBoxDeshabilitar.Enabled = false;
-            checkBoxEnriptarDesencriptar.Enabled = false;
-            btnAgregarUsuario.Visible = false;
-            btnModificarUsuario.Visible = false;
-            btnEliminarUsuario.Visible = false;
-            btnGestionarUsuarios.Visible = _usuarioAdmin != null && CtrlUsuarios.PuedeGestionarUsuarios(_usuarioAdmin);
             CargarRolesDisponiblesParaComposicion();
         }
 
@@ -681,13 +450,6 @@ namespace UI
             {
                 _actualizandoCampoClave = false;
             }
-        }
-
-        private string ObtenerNuevaClaveUsuario()
-        {
-            return string.Equals(textBoxClaveUsuario.Text, ClaveOculta, StringComparison.Ordinal)
-                ? null
-                : textBoxClaveUsuario.Text;
         }
 
         private void LimpiarCampos()
@@ -713,7 +475,6 @@ namespace UI
             }
 
             textBoxTelefono.Clear();
-            checkBoxDeshabilitar.Checked = false;
             checkBoxEnriptarDesencriptar.Enabled = false;
 
             textBoxIdRol.Clear();
@@ -729,11 +490,6 @@ namespace UI
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
-        }
-
-        private void btnSalir_Click(object sender, EventArgs e)
-        {
-            CerrarVista();
         }
 
         private void checkBoxEnriptarDesencriptar_CheckedChanged(object sender, EventArgs e)
@@ -904,14 +660,5 @@ namespace UI
             MostrarDetallesRol();
         }
 
-        private void btnGestionarUsuarios_Click(object sender, EventArgs e)
-        {
-            using (var formUsuarios = new FormUsuarios(_usuarioAdmin))
-            {
-                formUsuarios.ShowDialog(FindForm());
-            }
-
-            CargarDatos();
-        }
     }
 }

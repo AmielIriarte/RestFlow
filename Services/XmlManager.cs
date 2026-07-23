@@ -25,9 +25,9 @@ namespace Services
         private static readonly IReadOnlyDictionary<string, string> AliasTipoPorElemento =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                ["Permiso"] = nameof(PermisoSimple),
-                ["PermisoSimple"] = nameof(PermisoSimple),
-                ["Rol"] = nameof(Rol),
+                ["Permiso"] = "PermisoSimple",
+                ["PermisoSimple"] = "PermisoSimple",
+                ["Rol"] = "Rol",
                 ["Efectivo"] = "PagoEfectivoBE",
                 ["Tarjeta"] = "PagoTarjetaBE",
                 ["Transferencia"] = "PagoTransferenciaBE"
@@ -38,7 +38,6 @@ namespace Services
 
         public XmlManager()
         {
-            MigradorDatosXml.NormalizarNombresEntidades();
             var dataFolder = DirectoryManager.getDataDirectory();
 
             if (!Directory.Exists(dataFolder))
@@ -353,7 +352,7 @@ namespace Services
 
         private static string ObtenerNombreElemento(Type tipo)
         {
-            if (tipo == typeof(PermisoSimple))
+            if (tipo.Name == "PermisoSimple")
                 return "Permiso";
 
             switch (tipo.Name)
@@ -377,12 +376,6 @@ namespace Services
 
             if (tipoEsperado.Name == nombreTipo)
                 return tipoEsperado;
-
-            if (nombreTipo == nameof(PermisoSimple) && tipoEsperado.IsAssignableFrom(typeof(PermisoSimple)))
-                return typeof(PermisoSimple);
-
-            if (nombreTipo == nameof(Rol) && tipoEsperado.IsAssignableFrom(typeof(Rol)))
-                return typeof(Rol);
 
             var tipo = BuscarTipoCargado(nombreTipo, tipoEsperado);
             return tipo != null && tipoEsperado.IsAssignableFrom(tipo)
@@ -599,7 +592,6 @@ namespace Services
 
             public XmlManager()
             {
-                MigradorDatosXml.NormalizarNombresEntidades();
                 string dataFolder = DirectoryManager.getDataDirectory();
 
                 if (!Directory.Exists(dataFolder))

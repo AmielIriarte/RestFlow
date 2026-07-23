@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -6,20 +6,30 @@ namespace UI
 {
     partial class FormLogin
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
-
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.label1 = new MaterialSkin.Controls.MaterialLabel();
@@ -29,9 +39,9 @@ namespace UI
             this.chkMostrarClave = new MaterialSkin.Controls.MaterialCheckbox();
             this.btnIngresar = new MaterialSkin.Controls.MaterialButton();
             this.SuspendLayout();
-            // 
+            //
             // label1
-            // 
+            //
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.label1.Depth = 0;
@@ -43,9 +53,9 @@ namespace UI
             this.label1.Size = new System.Drawing.Size(55, 19);
             this.label1.TabIndex = 0;
             this.label1.Text = "Usuario";
-            // 
+            //
             // label2
-            // 
+            //
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.label2.Depth = 0;
@@ -57,9 +67,9 @@ namespace UI
             this.label2.Size = new System.Drawing.Size(38, 19);
             this.label2.TabIndex = 1;
             this.label2.Text = "Clave";
-            // 
+            //
             // textBoxUsuario
-            // 
+            //
             this.textBoxUsuario.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.textBoxUsuario.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxUsuario.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -68,9 +78,9 @@ namespace UI
             this.textBoxUsuario.Name = "textBoxUsuario";
             this.textBoxUsuario.Size = new System.Drawing.Size(220, 24);
             this.textBoxUsuario.TabIndex = 2;
-            // 
+            //
             // textBoxClave
-            // 
+            //
             this.textBoxClave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.textBoxClave.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxClave.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -80,9 +90,9 @@ namespace UI
             this.textBoxClave.Size = new System.Drawing.Size(220, 24);
             this.textBoxClave.TabIndex = 3;
             this.textBoxClave.UseSystemPasswordChar = true;
-            // 
+            //
             // chkMostrarClave
-            // 
+            //
             this.chkMostrarClave.AutoSize = true;
             this.chkMostrarClave.Depth = 0;
             this.chkMostrarClave.Location = new System.Drawing.Point(435, 180);
@@ -97,9 +107,9 @@ namespace UI
             this.chkMostrarClave.Text = "Mostrar clave";
             this.chkMostrarClave.UseVisualStyleBackColor = true;
             this.chkMostrarClave.CheckedChanged += new System.EventHandler(this.chkMostrarClave_CheckedChanged);
-            // 
+            //
             // btnIngresar
-            // 
+            //
             this.btnIngresar.AutoSize = false;
             this.btnIngresar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnIngresar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
@@ -120,9 +130,9 @@ namespace UI
             this.btnIngresar.UseAccentColor = false;
             this.btnIngresar.UseVisualStyleBackColor = false;
             this.btnIngresar.Click += new System.EventHandler(this.btnIngresar_Click);
-            // 
+            //
             // FormLogin
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(646, 336);

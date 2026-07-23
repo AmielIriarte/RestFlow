@@ -1,9 +1,16 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlMesas
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -13,6 +20,12 @@ namespace UI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.numCapacidad = new System.Windows.Forms.NumericUpDown();
@@ -33,7 +46,7 @@ namespace UI
             ((System.ComponentModel.ISupportInitialize)(this.gridMesas)).BeginInit();
             this.SuspendLayout();
             // numCapacidad
-            // 
+            //
             this.numCapacidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.numCapacidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.numCapacidad.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
@@ -127,9 +140,9 @@ namespace UI
             this.comboFiltroHabilitacion.TabIndex = 8;
             this.comboFiltroHabilitacion.UseTallSize = false;
             this.comboFiltroHabilitacion.SelectedIndexChanged += new System.EventHandler(this.Filtros_SelectedIndexChanged);
-            // 
+            //
             // gridMesas
-            // 
+            //
             this.gridMesas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -142,9 +155,9 @@ namespace UI
             this.gridMesas.Size = new System.Drawing.Size(1340, 560);
             this.gridMesas.TabIndex = 9;
             this.gridMesas.SelectionChanged += new System.EventHandler(this.GridMesas_SelectionChanged);
-            // 
+            //
             // btnRegistrar
-            // 
+            //
             this.btnRegistrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRegistrar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnRegistrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -164,9 +177,9 @@ namespace UI
             this.btnRegistrar.UseAccentColor = false;
             this.btnRegistrar.UseVisualStyleBackColor = false;
             this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
-            // 
+            //
             // btnModificar
-            // 
+            //
             this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnModificar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -186,9 +199,9 @@ namespace UI
             this.btnModificar.UseAccentColor = false;
             this.btnModificar.UseVisualStyleBackColor = false;
             this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
@@ -209,7 +222,7 @@ namespace UI
             this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
             // lblCapacidad
-            // 
+            //
             this.lblCapacidad.AutoSize = true;
             this.lblCapacidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblCapacidad.Depth = 0;
@@ -221,9 +234,9 @@ namespace UI
             this.lblCapacidad.Size = new System.Drawing.Size(77, 19);
             this.lblCapacidad.TabIndex = 11;
             this.lblCapacidad.Text = "Capacidad";
-            // 
+            //
             // lblHabilitacion
-            // 
+            //
             this.lblHabilitacion.AutoSize = true;
             this.lblHabilitacion.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.lblHabilitacion.Depth = 0;
@@ -320,6 +333,8 @@ namespace UI
 
         }
 
+        #endregion
+
         private System.Windows.Forms.NumericUpDown numCapacidad;
         private MaterialSkin.Controls.MaterialComboBox comboHabilitacion;
         private MaterialSkin.Controls.MaterialComboBox comboFiltroEstado;
@@ -336,6 +351,3 @@ namespace UI
         private System.Windows.Forms.TextBox txtComentarios;
     }
 }
-
-
-

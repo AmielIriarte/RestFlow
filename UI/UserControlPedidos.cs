@@ -4,13 +4,13 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using BE;
+using BLL;
 using CTRL_UI;
 
 namespace UI
 {
     public partial class UserControlPedidos : RestFlowUserControl
     {
-        private readonly UsuarioBE _usuario;
         private readonly CtrlPedidos _controlador;
 
         private List<MesaBE> _mesas = new List<MesaBE>();
@@ -24,15 +24,10 @@ namespace UI
         {
             InitializeComponent();
             ConfigurarVista();
-        }
+            if (EnModoDisenio)
+                return;
 
-        public UserControlPedidos(UsuarioBE usuario)
-        {
-            _usuario = usuario;
-            _controlador = new CtrlPedidos(usuario);
-
-            InitializeComponent();
-            ConfigurarVista();
+            _controlador = new CtrlPedidos();
             CargarCombos();
             CargarPedidos();
             RefrescarDetalle();
@@ -270,7 +265,7 @@ namespace UI
             lblPedidoSeleccionado.Text = _pedidoSeleccionado == null
                 ? "Pedido seleccionado: ninguno"
                 : $"Pedido seleccionado: Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
-            btnCompletar.Enabled = _pedidoSeleccionado != null && PedidoBE.EsFinalizado(_pedidoSeleccionado.Estado);
+            btnCompletar.Enabled = _pedidoSeleccionado != null && PedidoBLL.EsFinalizado(_pedidoSeleccionado.Estado);
             btnCancelar.Enabled = _pedidoSeleccionado != null;
         }
 
@@ -341,7 +336,8 @@ namespace UI
 
         private MozoBE CrearMozoDesdeUsuario()
         {
-            return new MozoBE(_usuario.Id, _usuario.Nombre, _usuario.Telefono, _usuario.Clave);
+            var usuario = SesionUsuario.UsuarioActual;
+            return new MozoBE(usuario.Id, usuario.Nombre, usuario.Telefono, usuario.Clave);
         }
 
         private decimal CalcularTotalLocal(PedidoBE pedido)

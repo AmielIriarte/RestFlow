@@ -1,9 +1,16 @@
-namespace UI
+﻿namespace UI
 {
     partial class UserControlProveedores
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -13,6 +20,12 @@ namespace UI
             base.Dispose(disposing);
         }
 
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.txtNombre = new System.Windows.Forms.TextBox();
@@ -28,32 +41,32 @@ namespace UI
             this.lblEmail = new MaterialSkin.Controls.MaterialLabel();
             ((System.ComponentModel.ISupportInitialize)(this.gridProveedores)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // txtNombre
-            // 
+            //
             this.txtNombre.Location = new System.Drawing.Point(110, 76);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(220, 22);
             this.txtNombre.TabIndex = 0;
-            // 
+            //
             // txtTelefono
-            // 
+            //
             this.txtTelefono.Location = new System.Drawing.Point(110, 112);
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(180, 22);
             this.txtTelefono.TabIndex = 1;
-            // 
+            //
             // txtEmail
-            // 
+            //
             this.txtEmail.Location = new System.Drawing.Point(430, 76);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(260, 22);
             this.txtEmail.TabIndex = 2;
-            // 
+            //
             // gridProveedores
-            // 
-            this.gridProveedores.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.gridProveedores.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridProveedores.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridProveedores.Location = new System.Drawing.Point(20, 188);
@@ -63,9 +76,9 @@ namespace UI
             this.gridProveedores.Size = new System.Drawing.Size(1340, 560);
             this.gridProveedores.TabIndex = 7;
             this.gridProveedores.SelectionChanged += new System.EventHandler(this.GridProveedores_SelectionChanged);
-            // 
+            //
             // btnRegistrar
-            // 
+            //
             this.btnRegistrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnRegistrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnRegistrar.Depth = 0;
@@ -83,9 +96,9 @@ namespace UI
             this.btnRegistrar.UseAccentColor = false;
             this.btnRegistrar.UseVisualStyleBackColor = true;
             this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
-            // 
+            //
             // btnModificar
-            // 
+            //
             this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnModificar.Depth = 0;
@@ -103,9 +116,9 @@ namespace UI
             this.btnModificar.UseAccentColor = false;
             this.btnModificar.UseVisualStyleBackColor = true;
             this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-            // 
+            //
             // btnEliminar
-            // 
+            //
             this.btnEliminar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnEliminar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnEliminar.Depth = 0;
@@ -123,9 +136,9 @@ namespace UI
             this.btnEliminar.UseAccentColor = false;
             this.btnEliminar.UseVisualStyleBackColor = true;
             this.btnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
-            // 
+            //
             // btnLimpiar
-            // 
+            //
             this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnLimpiar.Depth = 0;
@@ -143,9 +156,9 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
-            // 
+            //
             // lblNombre
-            // 
+            //
             this.lblNombre.AutoSize = true;
             this.lblNombre.Depth = 0;
             this.lblNombre.Location = new System.Drawing.Point(20, 78);
@@ -154,9 +167,9 @@ namespace UI
             this.lblNombre.Size = new System.Drawing.Size(57, 19);
             this.lblNombre.TabIndex = 8;
             this.lblNombre.Text = "Nombre";
-            // 
+            //
             // lblTelefono
-            // 
+            //
             this.lblTelefono.AutoSize = true;
             this.lblTelefono.Depth = 0;
             this.lblTelefono.Location = new System.Drawing.Point(20, 113);
@@ -165,9 +178,9 @@ namespace UI
             this.lblTelefono.Size = new System.Drawing.Size(64, 19);
             this.lblTelefono.TabIndex = 9;
             this.lblTelefono.Text = "Teléfono";
-            // 
+            //
             // lblEmail
-            // 
+            //
             this.lblEmail.AutoSize = true;
             this.lblEmail.Depth = 0;
             this.lblEmail.Location = new System.Drawing.Point(360, 78);
@@ -176,9 +189,9 @@ namespace UI
             this.lblEmail.Size = new System.Drawing.Size(41, 19);
             this.lblEmail.TabIndex = 10;
             this.lblEmail.Text = "Email";
-            // 
+            //
             // UserControlProveedores
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lblEmail);
@@ -198,6 +211,8 @@ namespace UI
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        #endregion
 
         private System.Windows.Forms.TextBox txtNombre;
         private System.Windows.Forms.TextBox txtTelefono;

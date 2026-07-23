@@ -12,6 +12,11 @@ namespace CTRL_UI
         private readonly ItemMenuBLL _itemMenuBLL;
         private readonly UsuarioBE _usuario;
 
+        public CtrlRecetas()
+            : this(SesionUsuario.UsuarioActual)
+        {
+        }
+
         public CtrlRecetas(UsuarioBE usuario)
         {
             _usuario = usuario ?? throw new ArgumentNullException(nameof(usuario));
