@@ -53,7 +53,7 @@ namespace BLL
             return CrearRolActor(PermisosSistema.RolAdministrador);
         }
 
-        public static Rol CrearRolActor(string nombreRol)
+        private static Rol CrearRolActor(string nombreRol)
         {
             var definicion = PermisosSistema.ObtenerRolesActorBase()
                 .FirstOrDefault(r => string.Equals(r.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase));

@@ -40,8 +40,11 @@ namespace CTRL_UI
 
         public List<PermisoNodoDTO> ObtenerPermisos()
         {
-            return PermisosSistema.ObtenerPermisosBase()
-                .Select(p => new PermisoSimple(p.Nombre) { Id = p.Id })
+            return _usuarioBLL.ObtenerPermisos()
+                .Select(NormalizarPermiso)
+                .Where(p => p != null)
+                .GroupBy(p => p.Nombre)
+                .Select(g => g.First())
                 .OrderBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
                 .ThenBy(p => PermisosSistema.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
                 .Select(MapearPermiso)

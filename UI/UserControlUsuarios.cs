@@ -116,7 +116,7 @@ namespace UI
             txtClave.Text = _claveOriginalSeleccionada;
             ActualizarVisibilidadClave();
 
-            var esAdministradorBase = string.Equals(_usuarioSeleccionado.Nombre, "admin", StringComparison.OrdinalIgnoreCase);
+            var esAdministradorBase = _controlador.EsUsuarioAdministradorBase(_usuarioSeleccionado);
             var esUsuarioActual = _usuarioSeleccionado.Id == _usuarioAdmin.Id;
             btnDesactivar.Enabled = _usuarioSeleccionado.Activo && !esAdministradorBase && !esUsuarioActual;
         }

@@ -22,6 +22,12 @@ namespace Mapper
 
         public UsuarioBE ObtenerPorId(int id) => _repo.ObtenerPorId(id);
 
+        public List<UsuarioBE> ObtenerUsuariosSemilla()
+        {
+            var archivo = Path.Combine(DirectoryManager.getRootDirectory(), "seed_data", "UsuarioBE.xml");
+            return _repo.ObtenerDesdeArchivo(archivo);
+        }
+
         public void RespaldarAntesDeMigrarClaves()
         {
             var archivo = Path.Combine(DirectoryManager.getDataDirectory(), "UsuarioBE.xml");

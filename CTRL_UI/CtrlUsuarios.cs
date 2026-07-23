@@ -74,6 +74,12 @@ namespace CTRL_UI
             return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioAdmin.Id);
         }
 
+        public bool EsUsuarioAdministradorBase(UsuarioBE usuario)
+        {
+            ValidarAcceso();
+            return _usuarioBLL.EsUsuarioAdministradorBase(usuario);
+        }
+
         public static bool PuedeGestionarUsuarios(UsuarioBE usuario)
         {
             return usuario != null

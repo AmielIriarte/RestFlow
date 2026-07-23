@@ -55,34 +55,17 @@ namespace BLL
 
         public void CrearPermiso(string nombrePermiso, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombrePermiso))
-                throw new InvalidOperationException("El nombre del permiso es requerido.");
-
-            var permisos = ObtenerTodos();
-            var permiso = new PermisoSimple(PermisosSistema.NormalizarPermiso(nombrePermiso))
-            {
-                Id = permisos.Any() ? permisos.Max(p => p.Id) + 1 : 1
-            };
-
-            _permisoSimpleMPP.Crear(permiso);
+            throw new InvalidOperationException("Los permisos simples son definidos por el sistema y no pueden crearse manualmente.");
         }
 
         public void ActualizarPermiso(int permisoId, string nombrePermiso, int usuarioAdmin)
         {
-            if (string.IsNullOrWhiteSpace(nombrePermiso))
-                throw new InvalidOperationException("El nombre del permiso es requerido.");
-
-            var permiso = ObtenerPorId(permisoId);
-            if (permiso == null)
-                throw new InvalidOperationException("Permiso no encontrado.");
-
-            permiso.Nombre = PermisosSistema.NormalizarPermiso(nombrePermiso);
-            _permisoSimpleMPP.Actualizar(permiso);
+            throw new InvalidOperationException("Los permisos simples son definidos por el sistema y no pueden modificarse manualmente.");
         }
 
         public void EliminarPermiso(int permisoId, int usuarioAdmin)
         {
-            _permisoSimpleMPP.Eliminar(permisoId);
+            throw new InvalidOperationException("Los permisos simples son definidos por el sistema y no pueden eliminarse manualmente.");
         }
     }
 }

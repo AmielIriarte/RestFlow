@@ -70,6 +70,33 @@ namespace Services
             }
         }
 
+        public List<T> ObtenerDesdeArchivo(string rutaArchivo)
+        {
+            if (string.IsNullOrWhiteSpace(rutaArchivo))
+                throw new ArgumentException("La ruta del archivo XML es requerida.", nameof(rutaArchivo));
+
+            lock (SyncRoot)
+            {
+                if (!File.Exists(rutaArchivo))
+                    return new List<T>();
+
+                try
+                {
+                    var documento = XDocument.Load(rutaArchivo, LoadOptions.None);
+                    return documento.Root == null
+                        ? new List<T>()
+                        : documento.Root.Elements()
+                            .Select(elemento => DeserializarObjeto(elemento, typeof(T)) as T)
+                            .Where(objeto => objeto != null)
+                            .ToList();
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"Error al leer el archivo {Path.GetFileName(rutaArchivo)}: {ex.Message}", ex);
+                }
+            }
+        }
+
         public T ObtenerPorId(int id)
         {
             return ObtenerTodos().FirstOrDefault(x => ObtenerId(x) == id);

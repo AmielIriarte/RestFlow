@@ -17,7 +17,7 @@ namespace UI
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
-                // Inicializar el sistema (crear usuario admin si no existe)
+                // Inicializar el sistema y asegurar los XML base.
                 var ctrlSistema = new CtrlSistema();
                 ctrlSistema.InicializarSistema();
 

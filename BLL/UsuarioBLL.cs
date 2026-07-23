@@ -13,7 +13,6 @@ namespace BLL
     /// </summary>
     public class UsuarioBLL
     {
-        private const string NombreAdministradorBase = "admin";
         private readonly UsuarioMPP _usuarioMPP;
         private readonly RolBLL _rolBLL;
         private readonly PermisoSimpleBLL _permisoSimpleBLL;
@@ -286,19 +285,20 @@ namespace BLL
             usuario.Permisos = usuario.Permisos ?? new List<PermisoComponent>();
         }
 
-        private static void ValidarUsuarioProtegido(
+        private void ValidarUsuarioProtegido(
             UsuarioBE usuarioActual,
             string nombreNuevo,
             bool activo,
             int usuarioAdmin)
         {
+            var nombreAdministradorBase = ObtenerNombreAdministradorBase();
             var esAdministradorBase = string.Equals(
                 usuarioActual.Nombre,
-                NombreAdministradorBase,
+                nombreAdministradorBase,
                 StringComparison.OrdinalIgnoreCase);
 
             if (esAdministradorBase
-                && !string.Equals(nombreNuevo, NombreAdministradorBase, StringComparison.OrdinalIgnoreCase))
+                && !string.Equals(nombreNuevo, nombreAdministradorBase, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("El nombre del administrador base no puede modificarse.");
 
             if (!activo && esAdministradorBase)
@@ -306,6 +306,12 @@ namespace BLL
 
             if (!activo && usuarioActual.Id == usuarioAdmin)
                 throw new InvalidOperationException("No puedes desactivar el usuario con el que iniciaste sesion.");
+        }
+
+        private string ObtenerNombreAdministradorBase()
+        {
+            return _usuarioMPP.ObtenerUsuariosSemilla()
+                .FirstOrDefault()?.Nombre;
         }
 
         /// <summary>
@@ -340,7 +346,7 @@ namespace BLL
         }
 
         /// <summary>
-        /// Resetea la contraseña de un usuario (solo admin).
+        /// Resetea la contraseña de un usuario autorizado.
         /// </summary>
         public void ResetearClave(int usuarioId, string claveNueva, int usuarioAdmin)
         {
@@ -386,6 +392,14 @@ namespace BLL
             var usuario = _usuarioMPP.ObtenerPorId(usuarioId);
             SincronizarPermisosUsuario(usuario);
             return usuario?.Permisos ?? new List<PermisoComponent>();
+        }
+
+        public bool EsUsuarioAdministradorBase(UsuarioBE usuario)
+        {
+            var nombreAdministradorBase = ObtenerNombreAdministradorBase();
+            return usuario != null
+                && !string.IsNullOrWhiteSpace(nombreAdministradorBase)
+                && string.Equals(usuario.Nombre, nombreAdministradorBase, StringComparison.OrdinalIgnoreCase);
         }
 
         public void CrearRol(string nombreRol, int usuarioAdmin)
