@@ -16,11 +16,12 @@ namespace Services
     /// Clase genérica para manejar persistencia en XML con operaciones CRUD.
     /// Implementación basada únicamente en System.Xml y System.Xml.Linq para leer/escribir XML.
     /// </summary>
-    public class XmlManager<T> where T : class, IIdentificable, new()
+    public class XmlManager<T> where T : class, new()
     {
         private static readonly object SyncRoot = new object();
         private static readonly XNamespace XsiNamespace = "http://www.w3.org/2001/XMLSchema-instance";
         private static readonly XNamespace XsdNamespace = "http://www.w3.org/2001/XMLSchema";
+        private static readonly PropertyInfo PropiedadId = ObtenerPropiedadId();
         private static readonly IReadOnlyDictionary<string, string> AliasTipoPorElemento =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
@@ -72,7 +73,7 @@ namespace Services
 
         public T ObtenerPorId(int id)
         {
-            return ObtenerTodos().FirstOrDefault(x => x.Id == id);
+            return ObtenerTodos().FirstOrDefault(x => ObtenerId(x) == id);
         }
 
         public void Alta(T objeto)
@@ -84,8 +85,8 @@ namespace Services
             {
                 var lista = ObtenerTodos();
 
-                if (objeto.Id == 0)
-                    objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
+                if (ObtenerId(objeto) == 0)
+                    AsignarId(objeto, lista.Any() ? lista.Max(ObtenerId) + 1 : 1);
 
                 lista.Add(objeto);
                 GuardarTodos(lista);
@@ -100,10 +101,11 @@ namespace Services
             lock (SyncRoot)
             {
                 var lista = ObtenerTodos();
-                var indice = lista.FindIndex(x => x.Id == objeto.Id);
+                var idObjeto = ObtenerId(objeto);
+                var indice = lista.FindIndex(x => ObtenerId(x) == idObjeto);
 
                 if (indice == -1)
-                    throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
+                    throw new Exception($"No se encontro {_rutaNombre} con ID {idObjeto}");
 
                 lista[indice] = objeto;
                 GuardarTodos(lista);
@@ -115,12 +117,12 @@ namespace Services
             lock (SyncRoot)
             {
                 var lista = ObtenerTodos();
-                var elemento = lista.FirstOrDefault(x => x.Id == id);
+                var elemento = lista.FirstOrDefault(x => ObtenerId(x) == id);
 
                 if (elemento == null)
                     throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
-                lista.RemoveAll(x => x.Id == elemento.Id);
+                lista.RemoveAll(x => ObtenerId(x) == id);
                 GuardarTodos(lista);
             }
         }
@@ -176,6 +178,31 @@ namespace Services
                         File.Delete(rutaTemporal);
                 }
             }
+        }
+
+        /// <summary>
+        /// Valido que el tipo genérico tenga una propiedad públic "Id" de tipo Int (legible y escribible)
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        private static PropertyInfo ObtenerPropiedadId()
+        {
+            var propiedad = typeof(T).GetProperty("Id", BindingFlags.Instance | BindingFlags.Public);
+
+            if (propiedad == null || !propiedad.CanRead || !propiedad.CanWrite || propiedad.PropertyType != typeof(int))
+                throw new InvalidOperationException($"El tipo {typeof(T).Name} debe tener una propiedad publica Id de tipo int.");
+
+            return propiedad;
+        }
+
+        private static int ObtenerId(T objeto)
+        {
+            return (int)(PropiedadId.GetValue(objeto) ?? 0);
+        }
+
+        private static void AsignarId(T objeto, int id)
+        {
+            PropiedadId.SetValue(objeto, id);
         }
 
         private static XElement SerializarObjeto(object objeto, string nombreElemento, ISet<object> rutaObjetos)
