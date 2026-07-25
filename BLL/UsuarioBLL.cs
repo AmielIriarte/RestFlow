@@ -31,7 +31,7 @@ namespace BLL
             if (usuario == null || string.IsNullOrEmpty(usuario.Clave))
                 return;
 
-            if (usuario.ClaveEncriptada && Encriptacion.EsFormatoActual(usuario.Clave))
+            if (usuario.ClaveEncriptada && Encriptacion.TieneFormatoTripleDes(usuario.Clave))
                 return;
 
             var clavePlana = usuario.ClaveEncriptada

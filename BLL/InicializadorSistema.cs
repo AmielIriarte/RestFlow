@@ -7,6 +7,9 @@ using Services;
 
 namespace BLL
 {
+    /// <summary>
+    /// Esta clase se encarga de inicializar el sistema, asegurando la existencia de permisos, roles y usuarios iniciales.
+    /// </summary>
     public class InicializadorSistema
     {
         private readonly UsuarioMPP _usuarioMPP;
@@ -23,7 +26,7 @@ namespace BLL
             try
             {
                 AsegurarPermisosSimplesSistema();
-                AsegurarRolesDefaultSiNoExisten();
+                AsegurarRolesPorDefecto();
                 AsegurarUsuariosIniciales();
             }
             catch (Exception ex)
@@ -48,17 +51,17 @@ namespace BLL
             }
         }
 
-        private void AsegurarRolesDefaultSiNoExisten()
+        private void AsegurarRolesPorDefecto()
         {
             var roles = _permisoMPP.ObtenerRoles();
             if (roles.Any())
                 return;
 
-            foreach (var rol in ObtenerRolesDefault())
+            foreach (var rol in ObtenerRolesPorDefecto())
                 _permisoMPP.GuardarRol(rol);
         }
 
-        private static IEnumerable<Rol> ObtenerRolesDefault()
+        private static IEnumerable<Rol> ObtenerRolesPorDefecto()
         {
             yield return RolBLL.CrearRolRecepcionista();
             yield return RolBLL.CrearRolMozo();
@@ -77,10 +80,11 @@ namespace BLL
                 CrearUsuariosDesdeXmlSemilla();
                 return;
             }
-
-            MigrarClavesExistentesSiHaceFalta(usuarios);
         }
 
+        /// <summary>
+        /// Crea los usuarios iniciales a partir del archivo XML de semilla.
+        /// </summary>
         private void CrearUsuariosDesdeXmlSemilla()
         {
             var usuariosIniciales = _usuarioMPP.ObtenerUsuariosSemilla();
@@ -95,26 +99,6 @@ namespace BLL
                     UsuarioBLL.EncriptarClave(usuario);
 
                 _usuarioMPP.Crear(usuario);
-            }
-        }
-
-        private void MigrarClavesExistentesSiHaceFalta(List<UsuarioBE> usuarios)
-        {
-            var requiereMigracionClaves = usuarios.Any(u =>
-                !string.IsNullOrWhiteSpace(u.Clave)
-                && (!u.ClaveEncriptada || !Encriptacion.EsFormatoActual(u.Clave)));
-
-            if (requiereMigracionClaves)
-                _usuarioMPP.RespaldarAntesDeMigrarClaves();
-
-            foreach (var usuario in usuarios.Where(u => !string.IsNullOrWhiteSpace(u.Clave)))
-            {
-                var claveAnterior = usuario.Clave;
-                var estabaEncriptada = usuario.ClaveEncriptada;
-                UsuarioBLL.EncriptarClave(usuario);
-
-                if (!estabaEncriptada || !string.Equals(claveAnterior, usuario.Clave, StringComparison.Ordinal))
-                    _usuarioMPP.Actualizar(usuario);
             }
         }
     }

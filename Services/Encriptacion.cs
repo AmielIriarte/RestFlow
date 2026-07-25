@@ -23,7 +23,7 @@ namespace Services
             try
             {
                 var datos = Encoding.UTF8.GetBytes(texto);
-                var cifrado = TransformarTripleDes(datos, true);
+                var cifrado = ConvertirTripleDes(datos, true);
                 return PrefijoFormatoActual + Convert.ToBase64String(cifrado);
             }
             catch (Exception ex)
@@ -39,7 +39,7 @@ namespace Services
 
             try
             {
-                var contenidoBase64 = EsFormatoActual(textoEncriptado)
+                var contenidoBase64 = TieneFormatoTripleDes(textoEncriptado)
                     ? textoEncriptado.Substring(PrefijoFormatoActual.Length)
                     : textoEncriptado;
 
@@ -51,7 +51,7 @@ namespace Services
             }
         }
 
-        public static bool EsFormatoActual(string textoEncriptado)
+        public static bool TieneFormatoTripleDes(string textoEncriptado)
         {
             return !string.IsNullOrEmpty(textoEncriptado)
                 && textoEncriptado.StartsWith(PrefijoFormatoActual, StringComparison.Ordinal);
@@ -60,11 +60,17 @@ namespace Services
         private static string DesencriptarTripleDes(string contenidoBase64)
         {
             var datos = Convert.FromBase64String(contenidoBase64);
-            var texto = TransformarTripleDes(datos, false);
+            var texto = ConvertirTripleDes(datos, false);
             return Encoding.UTF8.GetString(texto);
         }
 
-        private static byte[] TransformarTripleDes(byte[] datos, bool encriptar)
+        /// <summary>
+        /// Aplica la transformación de TripleDES a los datos, para encriptar/desencriptar.
+        /// </summary>
+        /// <param name="datos"></param>
+        /// <param name="encriptar"></param>
+        /// <returns></returns>
+        private static byte[] ConvertirTripleDes(byte[] datos, bool encriptar)
         {
             using (var tripleDes = TripleDES.Create())
             {
@@ -72,15 +78,21 @@ namespace Services
                 tripleDes.Mode = CipherMode.ECB;
                 tripleDes.Padding = PaddingMode.PKCS7;
 
+                // Si encriptar = true, devuelvo un transformador de encriptación; caso contrario, de desencriptación.
                 using (var transformador = encriptar
                     ? tripleDes.CreateEncryptor()
                     : tripleDes.CreateDecryptor())
                 {
+                    // Transformo los datos y devuelvo el resultado.
                     return transformador.TransformFinalBlock(datos, 0, datos.Length);
                 }
             }
         }
 
+        /// <summary>
+        /// Deriva una clave de 24 bytes a partir de la constante ClaveTripleDesBase usando MD5.
+        /// </summary>
+        /// <returns></returns>
         private static byte[] DerivarClaveTripleDes()
         {
             using (var md5 = MD5.Create())

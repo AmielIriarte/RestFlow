@@ -12,13 +12,12 @@ namespace Mapper
 
         public List<UsuarioBE> ObtenerTodos() => _repo.ObtenerTodos();
 
-        public void Guardar(UsuarioBE usuario) => _repo.Alta(usuario);
-
         public void Crear(UsuarioBE usuario) => _repo.Alta(usuario);
 
         public void Actualizar(UsuarioBE usuario) => _repo.Modificacion(usuario);
 
-        public void Eliminar(int id) => _repo.Baja(id);
+        // Al principio se usaba la baja lógica, pero luego se cambió a la desactivación de los usuarios
+        //public void Eliminar(int id) => _repo.Baja(id);
 
         public UsuarioBE ObtenerPorId(int id) => _repo.ObtenerPorId(id);
 
@@ -28,14 +27,5 @@ namespace Mapper
             return _repo.ObtenerDesdeArchivo(archivo);
         }
 
-        public void RespaldarAntesDeMigrarClaves()
-        {
-            var archivo = Path.Combine(DirectoryManager.getDataDirectory(), "UsuarioBE.xml");
-            if (!File.Exists(archivo))
-                return;
-
-            var respaldo = archivo + $".{DateTime.Now:yyyyMMddHHmmssfff}.pre-aes.bak";
-            File.Copy(archivo, respaldo, false);
-        }
     }
 }
