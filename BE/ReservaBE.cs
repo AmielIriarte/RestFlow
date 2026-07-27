@@ -1,9 +1,8 @@
 using System;
-using Services;
 
 namespace BE
 {
-    public class ReservaBE : IIdentificable
+    public class ReservaBE
     {
         public const string EstadoPendiente = "Pendiente";
         public const string EstadoConfirmada = "Confirmada";
@@ -22,7 +21,7 @@ namespace BE
 
         public ClienteBE Cliente { get; set; }
         public MesaBE Mesa { get; set; }
-        public RecepcionistaBE Recepcionista { get; set; }
+        public UsuarioBE Recepcionista { get; set; }
     }
 
     public class DisponibilidadMesaBE

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using Mapper;
-using Services;
 
 namespace BLL
 {
@@ -18,57 +17,55 @@ namespace BLL
             _permisoSimpleBLL = new PermisoSimpleBLL();
         }
 
-        public static Rol CrearRolRecepcionista()
+        public static RolBE CrearRolRecepcionista()
         {
-            return CrearRolActor(PermisosSistema.RolRecepcionista);
+            return CrearRolActor(PermisosSistemaBE.RolRecepcionista);
         }
 
-        public static Rol CrearRolMozo()
+        public static RolBE CrearRolMozo()
         {
-            return CrearRolActor(PermisosSistema.RolMozo);
+            return CrearRolActor(PermisosSistemaBE.RolMozo);
         }
 
-        public static Rol CrearRolCocinero()
+        public static RolBE CrearRolCocinero()
         {
-            return CrearRolActor(PermisosSistema.RolCocinero);
+            return CrearRolActor(PermisosSistemaBE.RolCocinero);
         }
 
-        public static Rol CrearRolCajero()
+        public static RolBE CrearRolCajero()
         {
-            return CrearRolActor(PermisosSistema.RolCajero);
+            return CrearRolActor(PermisosSistemaBE.RolCajero);
         }
 
-        public static Rol CrearRolGerente()
+        public static RolBE CrearRolGerente()
         {
-            return CrearRolActor(PermisosSistema.RolGerente);
+            return CrearRolActor(PermisosSistemaBE.RolGerente);
         }
 
-        public static Rol CrearRolRepositor()
+        public static RolBE CrearRolRepositor()
         {
-            return CrearRolActor(PermisosSistema.RolRepositor);
+            return CrearRolActor(PermisosSistemaBE.RolRepositor);
         }
 
-        public static Rol CrearRolAdministrador()
+        public static RolBE CrearRolAdministrador()
         {
-            return CrearRolActor(PermisosSistema.RolAdministrador);
+            return CrearRolActor(PermisosSistemaBE.RolAdministrador);
         }
 
-        private static Rol CrearRolActor(string nombreRol)
+        private static RolBE CrearRolActor(string nombreRol)
         {
-            var definicion = PermisosSistema.ObtenerRolesActorBase()
-                .FirstOrDefault(r => string.Equals(r.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase));
+            var definicion = PermisosSistemaBE.ObtenerRolesBase().FirstOrDefault(
+                r => string.Equals(r.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase)) as RolBE;
 
-            if (definicion.Nombre == null)
-                return new Rol(nombreRol);
+            if (definicion == null)
+            {
+                return new RolBE(nombreRol);
+            }
 
-            var rol = new Rol(definicion.Nombre) { Id = definicion.Id };
-            foreach (var permiso in definicion.Permisos)
-                rol.AgregarComponente(PermisoSimpleBLL.Crear(permiso));
-
-            return rol;
+            return definicion;
         }
 
-        public List<Rol> ObtenerRoles()
+        public List<RolBE> ObtenerRoles()
         {
             var rolesCatalogo = _rolMPP.ObtenerTodos();
             var permisosCatalogo = _permisoSimpleBLL.ObtenerTodos();
@@ -78,18 +75,18 @@ namespace BLL
                 .ToList();
         }
 
-        public Rol ObtenerRolPorId(int id)
+        public RolBE ObtenerRolPorId(int id)
         {
             return _rolMPP.ObtenerPorId(id);
         }
 
-        public List<PermisoComponent> ObtenerPermisosDelRol(int rolId)
+        public List<PermisosComposite> ObtenerPermisosDelRol(int rolId)
         {
             var rol = ObtenerRolPorId(rolId);
-            return SincronizarRolConCatalogo(rol)?.ObtenerComponentes() ?? new List<PermisoComponent>();
+            return SincronizarRolConCatalogo(rol)?.ObtenerComponentes() ?? new List<PermisosComposite>();
         }
 
-        public PermisoComponent SincronizarComponenteConCatalogo(PermisoComponent componente)
+        public PermisosComposite SincronizarComponenteConCatalogo(PermisosComposite componente)
         {
             return ClonarComponenteResuelto(componente, _rolMPP.ObtenerTodos(), _permisoSimpleBLL.ObtenerTodos());
         }
@@ -100,7 +97,7 @@ namespace BLL
                 throw new InvalidOperationException("El nombre del rol es requerido.");
 
             var roles = _rolMPP.ObtenerTodos();
-            var rol = new Rol(nombreRol) { Id = roles.Any() ? roles.Max(r => r.Id) + 1 : 1 };
+            var rol = new RolBE(nombreRol) { Id = roles.Any() ? roles.Max(r => r.Id) + 1 : 1 };
             _rolMPP.Crear(rol);
         }
 
@@ -117,7 +114,7 @@ namespace BLL
             _rolMPP.Actualizar(rol);
         }
 
-        public void ActualizarRolCompleto(Rol rol)
+        public void ActualizarRolCompleto(RolBE rol)
         {
             if (rol == null)
                 throw new InvalidOperationException("Rol no encontrado.");
@@ -192,26 +189,26 @@ namespace BLL
             _rolMPP.Actualizar(rolPadre);
         }
 
-        private Rol SincronizarRolConCatalogo(Rol rol)
+        private RolBE SincronizarRolConCatalogo(RolBE rol)
         {
             return ClonarRolResuelto(rol, _rolMPP.ObtenerTodos(), _permisoSimpleBLL.ObtenerTodos());
         }
 
-        private PermisoComponent ClonarComponenteResuelto(
-            PermisoComponent componente,
-            List<Rol> rolesCatalogo,
-            List<PermisoSimple> permisosCatalogo)
+        private PermisosComposite ClonarComponenteResuelto(
+            PermisosComposite componente,
+            List<RolBE> rolesCatalogo,
+            List<PermisoSimpleBE> permisosCatalogo)
         {
-            if (componente is Rol rol)
+            if (componente is RolBE rol)
                 return ClonarRolResuelto(rol, rolesCatalogo, permisosCatalogo);
 
-            if (componente is PermisoSimple permiso)
+            if (componente is PermisoSimpleBE permiso)
                 return ClonarPermisoResuelto(permiso, permisosCatalogo);
 
             return null;
         }
 
-        private Rol ClonarRolResuelto(Rol rol, List<Rol> rolesCatalogo, List<PermisoSimple> permisosCatalogo)
+        private RolBE ClonarRolResuelto(RolBE rol, List<RolBE> rolesCatalogo, List<PermisoSimpleBE> permisosCatalogo)
         {
             if (rol == null)
                 return null;
@@ -221,13 +218,13 @@ namespace BLL
                     || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase));
 
             var origen = rolCatalogo ?? rol;
-            var copia = new Rol(origen.Nombre) { Id = origen.Id };
+            var copia = new RolBE(origen.Nombre) { Id = origen.Id };
 
             foreach (var permiso in origen.ObtenerComponentes())
             {
-                PermisoComponent componente = permiso is Rol rolHijo
+                PermisosComposite componente = permiso is RolBE rolHijo
                     ? ClonarRolLocal(rolHijo, rolesCatalogo, permisosCatalogo, new HashSet<int> { copia.Id })
-                    : ClonarPermisoResuelto(permiso as PermisoSimple, permisosCatalogo);
+                    : ClonarPermisoResuelto(permiso as PermisoSimpleBE, permisosCatalogo);
 
                 if (componente != null)
                     copia.AgregarComponente(componente);
@@ -236,30 +233,30 @@ namespace BLL
             return copia;
         }
 
-        private Rol ClonarRolLocal(
-            Rol rol,
-            List<Rol> rolesCatalogo,
-            List<PermisoSimple> permisosCatalogo,
+        private RolBE ClonarRolLocal(
+            RolBE rol,
+            List<RolBE> rolesCatalogo,
+            List<PermisoSimpleBE> permisosCatalogo,
             HashSet<int> rolesVisitados)
         {
             if (rol == null)
                 return null;
 
             if (rolesVisitados.Contains(rol.Id))
-                return new Rol(rol.Nombre) { Id = rol.Id };
+                return new RolBE(rol.Nombre) { Id = rol.Id };
 
             var nuevaRuta = new HashSet<int>(rolesVisitados) { rol.Id };
             var rolCatalogo = rolesCatalogo
                 .FirstOrDefault(r => r.Id == rol.Id
                     || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase));
             var origen = rolCatalogo ?? rol;
-            var copia = new Rol(origen.Nombre) { Id = origen.Id };
+            var copia = new RolBE(origen.Nombre) { Id = origen.Id };
 
             foreach (var permiso in origen.ObtenerComponentes())
             {
-                PermisoComponent componente = permiso is Rol rolHijo
+                PermisosComposite componente = permiso is RolBE rolHijo
                     ? ClonarRolLocal(rolHijo, rolesCatalogo, permisosCatalogo, nuevaRuta)
-                    : ClonarPermisoResuelto(permiso as PermisoSimple, permisosCatalogo);
+                    : ClonarPermisoResuelto(permiso as PermisoSimpleBE, permisosCatalogo);
 
                 if (componente != null)
                     copia.AgregarComponente(componente);
@@ -268,7 +265,7 @@ namespace BLL
             return copia;
         }
 
-        private PermisoSimple ClonarPermisoResuelto(PermisoSimple permiso, List<PermisoSimple> permisosCatalogo)
+        private PermisoSimpleBE ClonarPermisoResuelto(PermisoSimpleBE permiso, List<PermisoSimpleBE> permisosCatalogo)
         {
             if (permiso == null)
                 return null;
@@ -278,17 +275,17 @@ namespace BLL
                     || string.Equals(p.Nombre, permiso.Nombre, StringComparison.OrdinalIgnoreCase));
 
             var origen = permisoCatalogo ?? permiso;
-            return new PermisoSimple(origen.Nombre) { Id = origen.Id };
+            return new PermisoSimpleBE(origen.Nombre) { Id = origen.Id };
         }
 
-        private static bool RolContieneRol(Rol rol, int rolBuscadoId)
+        private static bool RolContieneRol(RolBE rol, int rolBuscadoId)
         {
             if (rol == null)
                 return false;
 
             foreach (var componente in rol.ObtenerComponentes())
             {
-                if (componente is not Rol rolHijo)
+                if (componente is not RolBE rolHijo)
                     continue;
 
                 if (rolHijo.Id == rolBuscadoId || RolContieneRol(rolHijo, rolBuscadoId))

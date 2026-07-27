@@ -17,9 +17,7 @@ namespace CTRL_UI
 
         public List<BitacoraBE> ObtenerTodos()
         {
-            return _bitacoraBLL.ObtenerTodos()
-                .OrderByDescending(b => b.FechaHora)
-                .ToList();
+            return _bitacoraBLL.ObtenerTodos().OrderByDescending(b => b.FechaHora).ToList();
         }
 
         public List<string> ObtenerAcciones()

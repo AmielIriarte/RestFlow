@@ -60,7 +60,6 @@ namespace CTRL_UI
 
         public void Crear(OrdenCompraBE orden)
         {
-            orden.Administrador = new AdministradorBE(_usuarioLogueado.Id, _usuarioLogueado.Nombre, _usuarioLogueado.Telefono, _usuarioLogueado.Clave);
             _ordenCompraBLL.Crear(orden, _usuarioLogueado.Id);
         }
 

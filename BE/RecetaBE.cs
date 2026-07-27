@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using Services;
 
 namespace BE
 {
-    public class RecetaBE : IIdentificable
+    public class RecetaBE
     {
         public int Id { get; set; }
         public ItemMenuBE ItemMenu { get; set; }

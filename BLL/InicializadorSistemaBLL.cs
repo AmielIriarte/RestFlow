@@ -3,19 +3,21 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using Mapper;
-using Services;
 
 namespace BLL
 {
     /// <summary>
     /// Esta clase se encarga de inicializar el sistema, asegurando la existencia de permisos, roles y usuarios iniciales.
     /// </summary>
-    public class InicializadorSistema
+    public class InicializadorSistemaBLL
     {
+        private const string TelefonoAdministradorInicial = "000-000";
+        private const string ClaveAdministradorInicial = "admin";
+
         private readonly UsuarioMPP _usuarioMPP;
         private readonly PermisoMPP _permisoMPP;
 
-        public InicializadorSistema()
+        public InicializadorSistemaBLL()
         {
             _usuarioMPP = new UsuarioMPP();
             _permisoMPP = new PermisoMPP();
@@ -39,13 +41,25 @@ namespace BLL
         {
             var permisos = _permisoMPP.ObtenerPermisos();
 
-            foreach (var permisoBase in PermisosSistema.ObtenerPermisosBase())
+            foreach (var permisoBase in PermisosSistemaBE.ObtenerPermisosBase())
             {
                 if (permisos.Any(p => p.Id == permisoBase.Id || p.Nombre == permisoBase.Nombre))
                     continue;
 
-                var idDisponible = permisos.Any(p => p.Id == permisoBase.Id) ? 0 : permisoBase.Id;
-                var permiso = new BE.PermisoSimple(permisoBase.Nombre) { Id = idDisponible };
+                var permiso = new PermisoSimpleBE(permisoBase.Nombre)
+                {
+                    Id = permisoBase.Id,
+                    Seccion = permisoBase.Seccion,
+                    Vista = permisoBase.Vista,
+                    OrdenSistema = permisoBase.OrdenSistema,
+                    OrdenSeccion = permisoBase.OrdenSeccion,
+                    OrdenVista = permisoBase.OrdenVista,
+                    OrdenPermiso = permisoBase.OrdenPermiso
+                };
+
+                if (permisos.Any(p => p.Id == permiso.Id))
+                    permiso.Id = 0;
+
                 _permisoMPP.GuardarPermiso(permiso);
                 permisos.Add(permiso);
             }
@@ -54,14 +68,17 @@ namespace BLL
         private void AsegurarRolesPorDefecto()
         {
             var roles = _permisoMPP.ObtenerRoles();
-            if (roles.Any())
-                return;
-
             foreach (var rol in ObtenerRolesPorDefecto())
+            {
+                if (roles.Any(r => r.Id == rol.Id || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
                 _permisoMPP.GuardarRol(rol);
+                roles.Add(rol);
+            }
         }
 
-        private static IEnumerable<Rol> ObtenerRolesPorDefecto()
+        private static IEnumerable<RolBE> ObtenerRolesPorDefecto()
         {
             yield return RolBLL.CrearRolRecepcionista();
             yield return RolBLL.CrearRolMozo();
@@ -77,29 +94,31 @@ namespace BLL
             var usuarios = _usuarioMPP.ObtenerTodos();
             if (!usuarios.Any())
             {
-                CrearUsuariosDesdeXmlSemilla();
-                return;
+                CrearAdministradorInicial();
             }
         }
 
-        /// <summary>
-        /// Crea los usuarios iniciales a partir del archivo XML de semilla.
-        /// </summary>
-        private void CrearUsuariosDesdeXmlSemilla()
+        private void CrearAdministradorInicial()
         {
-            var usuariosIniciales = _usuarioMPP.ObtenerUsuariosSemilla();
-            if (!usuariosIniciales.Any())
-                throw new InvalidOperationException("No se encontraron usuarios iniciales en seed_data/UsuarioBE.xml.");
+            var rolAdministrador = _permisoMPP.ObtenerRoles()
+                .FirstOrDefault(r => string.Equals(r.Nombre, PermisosSistemaBE.RolAdministrador, StringComparison.OrdinalIgnoreCase))
+                ?? RolBLL.CrearRolAdministrador();
 
-            foreach (var usuario in usuariosIniciales)
+            var administrador = new UsuarioBE
             {
-                usuario.Permisos ??= new List<PermisoComponent>();
+                Nombre = UsuarioBLL.NombreAdministradorBase,
+                Telefono = TelefonoAdministradorInicial,
+                Clave = ClaveAdministradorInicial,
+                ClaveEncriptada = false,
+                Activo = true,
+                Permisos = new List<PermisosComposite>()
+            };
 
-                if (!usuario.ClaveEncriptada)
-                    UsuarioBLL.EncriptarClave(usuario);
+            if (rolAdministrador != null)
+                administrador.Permisos.Add(rolAdministrador);
 
-                _usuarioMPP.Crear(usuario);
-            }
+            UsuarioBLL.EncriptarClave(administrador);
+            _usuarioMPP.Crear(administrador);
         }
     }
 }

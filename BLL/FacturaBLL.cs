@@ -10,6 +10,7 @@ namespace BLL
     public class FacturaBLL
     {
         private readonly FacturaMPP _facturaMPP;
+        private readonly UsuarioMPP _usuarioMPP;
         private readonly PedidoBLL _pedidoBLL;
         private readonly ClienteBLL _clienteBLL;
         private readonly MesaBLL _mesaBLL;
@@ -17,6 +18,7 @@ namespace BLL
         public FacturaBLL()
         {
             _facturaMPP = new FacturaMPP();
+            _usuarioMPP = new UsuarioMPP();
             _pedidoBLL = new PedidoBLL();
             _clienteBLL = new ClienteBLL();
             _mesaBLL = new MesaBLL();
@@ -55,6 +57,7 @@ namespace BLL
                 factura.Numero = GenerarNumeroFactura();
 
             factura.Fecha = factura.Fecha == default ? DateTime.Now : factura.Fecha;
+            factura.UsuarioFacturador = CrearReferenciaUsuario(usuarioId);
             factura.Pagos ??= new List<PagoBE>();
             ActualizarEstadoPago(factura);
 
@@ -196,6 +199,7 @@ namespace BLL
                 MontoRecibido = montoRecibido,
                 Cambio = metodoPago is PagoEfectivoBE ? montoRecibido - montoAplicado : 0,
                 Fecha = fechaPago,
+                UsuarioCobrador = CrearReferenciaUsuario(usuarioId),
                 MetodoPago = metodoPago,
                 Comprobante = new PagoBE.ComprobantePagoBE
                 {
@@ -355,6 +359,7 @@ namespace BLL
                 SeparadorLineasPdf(),
                 $"Nro Comp.: {factura.Numero}     Fecha: {factura.Fecha:dd/MM/yyyy HH:mm}     Estado: {ObtenerEstadoPago(factura)}",
                 $"Pedido: {(factura.Pedido?.Id > 0 ? factura.Pedido.Id.ToString() : "Manual")}",
+                $"Facturada por: {factura.UsuarioFacturador?.Nombre ?? "-"}",
                 string.Empty,
                 SeparadorLineasPdf(),
                 "DATOS DEL CLIENTE",
@@ -417,6 +422,7 @@ namespace BLL
                 "DATOS DEL PAGO",
                 SeparadorLineasPdf(),
                 $"Metodo: {pago.MetodoPago?.Nombre ?? "No informado"}",
+                $"Registrado por: {pago.UsuarioCobrador?.Nombre ?? "-"}",
                 $"{"Monto recibido:",40}    {FormatearImporte(pago.MontoRecibido > 0 ? pago.MontoRecibido : pago.Monto)}",
                 $"{"Monto aplicado:",40}    {FormatearImporte(pago.Monto)}",
                 $"{"Cambio:",40}            {FormatearImporte(pago.Cambio)}",
@@ -455,6 +461,11 @@ namespace BLL
         private static bool EsCancelada(FacturaBE factura)
         {
             return factura?.Estado == FacturaBE.EstadoCancelada;
+        }
+
+        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
+        {
+            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

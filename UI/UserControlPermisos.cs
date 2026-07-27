@@ -26,7 +26,14 @@ namespace UI
             if (EnModoDisenio)
                 return;
 
-            _ctrlPermisos = new CtrlPermisos();
+            var usuarioActual = SesionUsuario.UsuarioActual;
+            if (!CtrlPermisos.PuedeGestionarPermisos(usuarioActual))
+            {
+                MsgError("Acceso denegado", "El usuario no tiene permiso para gestionar roles y permisos.");
+                return;
+            }
+
+            _ctrlPermisos = new CtrlPermisos(usuarioActual);
             ConfigurarCampoClave();
             ConfigurarVistaSoloGestionPermisos();
             AjustarLayoutResponsive();
@@ -226,7 +233,7 @@ namespace UI
             {
                 if (_rolSeleccionado == null || string.IsNullOrWhiteSpace(textBoxNombreRol.Text))
                 {
-                    MsgWarning("Aviso", "Selecciona un rol y completa los datos.");
+                    MsgAlerta("Aviso", "Selecciona un rol y completa los datos.");
                     return;
                 }
 
@@ -247,7 +254,7 @@ namespace UI
             {
                 if (_rolSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un rol para eliminar.");
+                    MsgAlerta("Aviso", "Selecciona un rol para eliminar.");
                     return;
                 }
 
@@ -275,7 +282,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _rolSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    MsgAlerta("Aviso", "Selecciona un usuario y un rol.");
                     return;
                 }
 
@@ -296,7 +303,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _rolSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un rol.");
+                    MsgAlerta("Aviso", "Selecciona un usuario y un rol.");
                     return;
                 }
 
@@ -317,7 +324,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _permisoSeleccionado == null || !_permisoSeleccionado.EsPermiso)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un permiso simple.");
+                    MsgAlerta("Aviso", "Selecciona un usuario y un permiso simple.");
                     return;
                 }
 
@@ -338,7 +345,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null || _permisoSeleccionado == null || !_permisoSeleccionado.EsPermiso)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario y un permiso simple.");
+                    MsgAlerta("Aviso", "Selecciona un usuario y un permiso simple.");
                     return;
                 }
 
@@ -359,7 +366,7 @@ namespace UI
             {
                 if (_rolSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un rol.");
+                    MsgAlerta("Aviso", "Selecciona un rol.");
                     return;
                 }
 
@@ -377,7 +384,7 @@ namespace UI
                 }
                 else
                 {
-                    MsgWarning("Aviso", "Selecciona un permiso simple o un rol anidado.");
+                    MsgAlerta("Aviso", "Selecciona un permiso simple o un rol anidado.");
                     return;
                 }
 
@@ -396,7 +403,7 @@ namespace UI
             {
                 if (_rolSeleccionado == null || _componenteSeleccionadoParaRol == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un componente dentro de 'Permisos por Rol'.");
+                    MsgAlerta("Aviso", "Selecciona un componente dentro de 'Permisos por Rol'.");
                     return;
                 }
 

@@ -9,10 +9,12 @@ namespace BLL
     public class MesaBLL
     {
         private readonly MesaMPP _mesaMPP;
+        private readonly UsuarioMPP _usuarioMPP;
 
         public MesaBLL()
         {
             _mesaMPP = new MesaMPP();
+            _usuarioMPP = new UsuarioMPP();
         }
 
         public List<MesaBE> ObtenerTodas()
@@ -78,9 +80,9 @@ namespace BLL
             var mesa = _mesaMPP.ObtenerPorId(mesaId);
             if (mesa == null) return;
             if (!EsEstadoOperativoValido(estado))
-                throw new InvalidOperationException("Estado operativo de mesa inválido.");
+                throw new InvalidOperationException("Estado operativo de mesa invÃ¡lido.");
             if (!mesa.Habilitada && !string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("La mesa está deshabilitada.");
+                throw new InvalidOperationException("La mesa estÃ¡ deshabilitada.");
 
             mesa.Estado = estado;
             if (string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
@@ -89,19 +91,21 @@ namespace BLL
 
         }
 
-        public void AsignarMozo(int mesaId, MozoBE mozo, int usuarioId)
+        public void AsignarMozo(int mesaId, UsuarioBE mozo, int usuarioId)
         {
             var mesa = _mesaMPP.ObtenerPorId(mesaId);
             if (mesa == null)
                 throw new InvalidOperationException("Mesa no encontrada.");
             if (!mesa.Habilitada)
-                throw new InvalidOperationException("La mesa está deshabilitada.");
+                throw new InvalidOperationException("La mesa estÃ¡ deshabilitada.");
             if (!string.Equals(mesa.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("La mesa no está libre.");
-            if (mozo == null || mozo.Id <= 0)
-                throw new InvalidOperationException("Mozo inválido.");
+                throw new InvalidOperationException("La mesa no estÃ¡ libre.");
 
-            mesa.Mozo = mozo;
+            var mozoReferencia = UsuarioBLL.CrearReferencia(mozo) ?? CrearReferenciaUsuario(usuarioId);
+            if (mozoReferencia == null || mozoReferencia.Id <= 0)
+                throw new InvalidOperationException("Mozo invÃ¡lido.");
+
+            mesa.Mozo = mozoReferencia;
             mesa.Estado = MesaBE.EstadoOcupada;
             _mesaMPP.Actualizar(mesa);
         }
@@ -123,6 +127,11 @@ namespace BLL
         {
             return string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(estado, MesaBE.EstadoOcupada, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
+        {
+            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

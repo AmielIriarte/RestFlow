@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
-using Services;
 
 namespace BE
 {
-    public class PedidoBE : IIdentificable
+    public class PedidoBE
     {
         public const string EstadoPendiente = "Pendiente";
         public const string EstadoEnPreparacion = "En Preparacion";
@@ -17,22 +16,12 @@ namespace BE
 
         public PedidoBE() { }
 
-        public PedidoBE(int pId, DateTime pFecha, string pEstado, ClienteBE pCliente, MozoBE pMozo)
-        {
-            Id = pId;
-            FechaHora = pFecha;
-            Estado = pEstado;
-            Cliente = pCliente;
-            Mozo = pMozo;
-        }
-
         public int Id { get; set; }
         public DateTime FechaHora { get; set; }
         public string Estado { get; set; }
         public MesaBE Mesa { get; set; }
         public ClienteBE Cliente { get; set; }
-        public MozoBE Mozo { get; set; }
-        public CocineroBE Cocinero { get; set; }
+        public UsuarioBE Mozo { get; set; }
         public bool StockDescontado { get; set; }
         public DateTime? FechaFinalizacion { get; set; }
         public DateTime? FechaEntrega { get; set; }
@@ -43,13 +32,7 @@ namespace BE
     public class DetallePedidoBE
     {
         public DetallePedidoBE() { }
-        public DetallePedidoBE(int pId, int pCantidad, PedidoBE pPedido, ItemMenuBE pItem)
-        {
-            Id = pId;
-            Cantidad = pCantidad;
-            Pedido = pPedido;
-            Item = pItem;
-        }
+
         public int Id { get; set; }
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }

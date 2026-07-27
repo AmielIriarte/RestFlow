@@ -7,20 +7,12 @@ namespace BE
     {
         public PagoBE() { }
 
-        public PagoBE(int pId, decimal pMonto, MetodoPagoBE pMetodo, ComprobantePagoBE pComp)
-        {
-            Id = pId;
-            Monto = pMonto;
-            MetodoPago = pMetodo;
-            Comprobante = pComp;
-            Fecha = pComp?.FechaEmision ?? DateTime.Now;
-        }
-
         public int Id { get; set; }
         public decimal Monto { get; set; }
         public decimal MontoRecibido { get; set; }
         public decimal Cambio { get; set; }
         public DateTime Fecha { get; set; }
+        public UsuarioBE UsuarioCobrador { get; set; }
 
         [XmlElement("Efectivo", typeof(PagoEfectivoBE))]
         [XmlElement("Tarjeta", typeof(PagoTarjetaBE))]
@@ -37,14 +29,6 @@ namespace BE
             public string Detalle { get; set; }
 
             public ComprobantePagoBE() { }
-
-            public ComprobantePagoBE(int pId, DateTime pFecha, decimal pMonto, string pDetalle)
-            {
-                Id = pId;
-                FechaEmision = pFecha;
-                Monto = pMonto;
-                Detalle = pDetalle;
-            }
         }
     }
 }

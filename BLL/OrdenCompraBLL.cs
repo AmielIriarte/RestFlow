@@ -12,12 +12,14 @@ namespace BLL
         private const int CantidadMaximaPorDetalle = 100;
 
         private readonly OrdenCompraMPP _ordenCompraMPP;
+        private readonly UsuarioMPP _usuarioMPP;
         private readonly InsumoBLL _insumoBLL;
         private readonly EmailService _emailService;
 
         public OrdenCompraBLL()
         {
             _ordenCompraMPP = new OrdenCompraMPP();
+            _usuarioMPP = new UsuarioMPP();
             _insumoBLL = new InsumoBLL();
             _emailService = new EmailService();
         }
@@ -57,6 +59,7 @@ namespace BLL
         public void Crear(OrdenCompraBE orden, int usuarioId)
         {
             Validar(orden);
+            orden.Administrador = UsuarioBLL.CrearReferencia(orden.Administrador) ?? CrearReferenciaUsuario(usuarioId);
             orden.Fecha = orden.Fecha == default ? DateTime.Now : orden.Fecha;
             orden.Estado = OrdenCompraBE.EstadoPendiente;
             foreach (var detalle in orden.Detalles)
@@ -214,6 +217,7 @@ namespace BLL
                 "Sistema de gestion gastronomica",
                 SeparadorLineasPdf(),
                 $"Reposicion: {orden.Id}     Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}     Estado: {ObtenerDescripcionEstado(orden)}",
+                $"Generada por: {orden.Administrador?.Nombre ?? "-"}",
                 string.Empty,
                 SeparadorLineasPdf(),
                 "DATOS DEL PROVEEDOR",
@@ -261,6 +265,10 @@ namespace BLL
             return valor.Length <= largoMaximo
                 ? valor
                 : valor.Substring(0, largoMaximo - 3) + "...";
+        }
+        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
+        {
+            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

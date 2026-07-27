@@ -1,21 +1,10 @@
 using System;
-using Services;
 
 namespace BE
 {
-    public class ItemMenuBE : IIdentificable
+    public class ItemMenuBE
     {
         public ItemMenuBE() { }
-
-        public ItemMenuBE(int pId, string pNombre, string pDesc, string pTipo, float pPrecio, int pTiempo)
-        {
-            Id = pId;
-            Nombre = pNombre;
-            Descripcion = pDesc;
-            Tipo = pTipo;
-            Precio = pPrecio;
-            TiempoPreparacion = pTiempo;
-        }
 
         public int Id { get; set; }
         public string Nombre { get; set; }
@@ -30,13 +19,6 @@ namespace BE
     public class DescuentoBE
     {
         public DescuentoBE() { }
-
-        public DescuentoBE(int pId, bool pCondicion, float pValor)
-        {
-            Id = pId;
-            Condicion = pCondicion;
-            Valor = pValor;
-        }
 
         public int Id { get; set; }
         public bool Condicion { get; set; }

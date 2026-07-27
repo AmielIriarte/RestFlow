@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.9.34728.123
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12021.73 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UI", "UI\UI.csproj", "{7C9A935F-366A-4316-B2EF-7121B972BD1A}"
 EndProject
@@ -14,11 +14,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CTRL_UI", "CTRL_UI\CTRL_UI.csproj", "{91E9D957-022A-40F6-B5E9-89F0DF65A8DB}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Services", "Services\Services.csproj", "{456AA639-F9B7-4841-B824-FF4B2422590D}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Templates", "Templates", "{ABB27401-59EA-4141-978B-6FA21A2BC2C3}"
-	ProjectSection(SolutionItems) = preProject
-		Factura.html = Factura.html
-	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -50,7 +45,7 @@ Global
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{456AA639-F9B7-4841-B824-FF4B2422590D}.Release|Any CPU.Build.0 = Release|Any CPU
-EndGlobalSection
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection

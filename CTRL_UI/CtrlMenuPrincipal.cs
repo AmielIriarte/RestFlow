@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using BLL;
-using Services;
 
 namespace CTRL_UI
 {
@@ -20,11 +19,11 @@ namespace CTRL_UI
 
         public MenuPrincipalConfig ObtenerConfiguracion()
         {
-            var puedeGestionarPermisos = TienePermiso(PermisosSistema.GestionRolesPermisos);
-            var puedeGestionarUsuarios = TienePermiso(PermisosSistema.AbmUsuarios);
+            var puedeGestionarPermisos = TienePermiso(PermisosSistemaBE.GestionRolesPermisos);
+            var puedeGestionarUsuarios = TienePermiso(PermisosSistemaBE.AbmUsuarios);
 
             var roles = _usuarioLogueado.Permisos
-            .OfType<Rol>()
+            .OfType<RolBE>()
             .Select(r => r.Nombre)
             .Distinct()
             .ToList();
@@ -39,27 +38,27 @@ namespace CTRL_UI
                 TextoFijoBienvenida = "Bienvenido ",
                 NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
                 DetalleRolesBienvenida = detalleRoles,
-                MostrarReservas = TienePermiso(PermisosSistema.Reservas),
-                MostrarClientes = TienePermiso(PermisosSistema.AbmClientes),
+                MostrarReservas = TienePermiso(PermisosSistemaBE.Reservas),
+                MostrarClientes = TienePermiso(PermisosSistemaBE.AbmClientes),
                 MostrarUsuarios = puedeGestionarUsuarios,
-                MostrarFacturacion = TienePermiso(PermisosSistema.Facturacion),
-                MostrarPagos = TienePermiso(PermisosSistema.Pagos),
-                MostrarMesas = TienePermiso(PermisosSistema.Mesas),
-                MostrarPedidos = TienePermiso(PermisosSistema.Pedidos),
-                MostrarMenu = TienePermiso(PermisosSistema.Menu),
-                MostrarCocina = TienePermiso(PermisosSistema.Cocina),
-                MostrarStock = TienePermiso(PermisosSistema.Stock),
-                MostrarInsumos = TienePermiso(PermisosSistema.Insumos),
-                MostrarRecetas = TienePermiso(PermisosSistema.Recetas),
-                MostrarProveedores = TienePermiso(PermisosSistema.AbmProveedores),
-                MostrarOrdenesCompra = TienePermiso(PermisosSistema.Reposicion),
-                MostrarDashboard = TienePermiso(PermisosSistema.Dashboard),
-                MostrarDetalleReportes = TienePermiso(PermisosSistema.Detalle),
-                MostrarReportes = TienePermiso(PermisosSistema.Dashboard) || TienePermiso(PermisosSistema.Detalle),
-                MostrarBitacora = TienePermiso(PermisosSistema.Bitacora),
+                MostrarFacturacion = TienePermiso(PermisosSistemaBE.Facturacion),
+                MostrarPagos = TienePermiso(PermisosSistemaBE.Pagos),
+                MostrarMesas = TienePermiso(PermisosSistemaBE.Mesas),
+                MostrarPedidos = TienePermiso(PermisosSistemaBE.Pedidos),
+                MostrarMenu = TienePermiso(PermisosSistemaBE.Menu),
+                MostrarCocina = TienePermiso(PermisosSistemaBE.Cocina),
+                MostrarStock = TienePermiso(PermisosSistemaBE.Stock),
+                MostrarInsumos = TienePermiso(PermisosSistemaBE.Insumos),
+                MostrarRecetas = TienePermiso(PermisosSistemaBE.Recetas),
+                MostrarProveedores = TienePermiso(PermisosSistemaBE.AbmProveedores),
+                MostrarOrdenesCompra = TienePermiso(PermisosSistemaBE.Reposicion),
+                MostrarDashboard = TienePermiso(PermisosSistemaBE.Dashboard),
+                MostrarDetalleReportes = TienePermiso(PermisosSistemaBE.Detalle),
+                MostrarReportes = TienePermiso(PermisosSistemaBE.Dashboard) || TienePermiso(PermisosSistemaBE.Detalle),
+                MostrarBitacora = TienePermiso(PermisosSistemaBE.Bitacora),
                 MostrarAdministracion = puedeGestionarPermisos || puedeGestionarUsuarios,
                 MostrarPermisos = puedeGestionarPermisos,
-                MostrarBackups = TienePermiso(PermisosSistema.Backups)
+                MostrarBackups = TienePermiso(PermisosSistemaBE.Backups)
             };
         }
 
@@ -68,7 +67,7 @@ namespace CTRL_UI
         /// </summary>
         public List<MenuItem> ObtenerMenusDinamicos()
         {
-            var menus = PermisosSistema.ObtenerNombresPermisosBase()
+            var menus = PermisosSistemaBE.ObtenerNombresPermisosBase()
                 .Where(TienePermiso)
                 .Select(permiso => new MenuItem { Nombre = permiso, Permiso = permiso })
                 .ToList();

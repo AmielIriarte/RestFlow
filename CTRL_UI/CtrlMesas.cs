@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using BE;
 using BLL;
-using Services;
 
 namespace CTRL_UI
 {
@@ -43,13 +42,13 @@ namespace CTRL_UI
 
         public void CrearMesa(MesaBE mesa)
         {
-            ValidarPermiso(PermisosSistema.RegistrarMesa, "No tienes permiso para registrar mesas.");
+            ValidarPermiso(PermisosSistemaBE.Mesas, "No tienes permiso para registrar mesas.");
             _mesaBLL.CrearMesa(mesa, _usuarioAdmin.Id);
         }
 
         public void ActualizarMesa(MesaBE mesa)
         {
-            ValidarPermiso(PermisosSistema.ModificarMesa, "No tienes permiso para modificar mesas.");
+            ValidarPermiso(PermisosSistemaBE.Mesas, "No tienes permiso para modificar mesas.");
             _mesaBLL.ActualizarMesa(mesa, _usuarioAdmin.Id);
         }
 

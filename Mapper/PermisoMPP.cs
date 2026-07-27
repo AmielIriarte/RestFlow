@@ -14,22 +14,22 @@ namespace Mapper
             _permisoSimpleMPP = new PermisoSimpleMPP();
         }
 
-        public List<Rol> ObtenerRoles()
+        public List<RolBE> ObtenerRoles()
         {
             return _rolMPP.ObtenerTodos();
         }
 
-        public Rol ObtenerRolPorId(int id)
+        public RolBE ObtenerRolPorId(int id)
         {
             return _rolMPP.ObtenerPorId(id);
         }
 
-        public void GuardarRol(Rol rol)
+        public void GuardarRol(RolBE rol)
         {
             _rolMPP.Crear(rol);
         }
 
-        public void ActualizarRol(Rol rol)
+        public void ActualizarRol(RolBE rol)
         {
             _rolMPP.Actualizar(rol);
         }
@@ -39,22 +39,22 @@ namespace Mapper
             _rolMPP.Eliminar(id);
         }
 
-        public List<PermisoSimple> ObtenerPermisos()
+        public List<PermisoSimpleBE> ObtenerPermisos()
         {
             return _permisoSimpleMPP.ObtenerTodos();
         }
 
-        public PermisoSimple ObtenerPermisoPorId(int id)
+        public PermisoSimpleBE ObtenerPermisoPorId(int id)
         {
             return _permisoSimpleMPP.ObtenerPorId(id);
         }
 
-        public void GuardarPermiso(PermisoSimple permiso)
+        public void GuardarPermiso(PermisoSimpleBE permiso)
         {
             _permisoSimpleMPP.Crear(permiso);
         }
 
-        public void ActualizarPermiso(PermisoSimple permiso)
+        public void ActualizarPermiso(PermisoSimpleBE permiso)
         {
             _permisoSimpleMPP.Actualizar(permiso);
         }

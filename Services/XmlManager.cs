@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
+using System.Collections.ObjectModel;
 
 namespace Services
 {
@@ -23,22 +24,25 @@ namespace Services
         private static readonly XNamespace XsdNamespace = "http://www.w3.org/2001/XMLSchema";
         private static readonly PropertyInfo PropiedadId = ObtenerPropiedadId();
         private static readonly IReadOnlyDictionary<string, string> AliasTipoPorElemento =
-            new Dictionary<string, string>(StringComparer.Ordinal)
-            {
-                ["Permiso"] = "PermisoSimple",
-                ["PermisoSimple"] = "PermisoSimple",
-                ["Rol"] = "Rol",
-                ["Efectivo"] = "PagoEfectivoBE",
-                ["Tarjeta"] = "PagoTarjetaBE",
-                ["Transferencia"] = "PagoTransferenciaBE"
-            };
+            new ReadOnlyDictionary<string, string>(
+                new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["Permiso"] = "PermisoSimpleBE",
+                    ["PermisoSimple"] = "PermisoSimpleBE",
+                    ["PermisoSimpleBE"] = "PermisoSimpleBE",
+                    ["Rol"] = "RolBE",
+                    ["RolBE"] = "RolBE",
+                    ["Efectivo"] = "PagoEfectivoBE",
+                    ["Tarjeta"] = "PagoTarjetaBE",
+                    ["Transferencia"] = "PagoTransferenciaBE"
+                });
 
         private readonly string _rutaNombre = $"{typeof(T).Name}";
         private readonly string _rutaArchivo;
 
         public XmlManager()
         {
-            var dataFolder = DirectoryManager.getDataDirectory();
+            var dataFolder = DirectoryManager.ObtenerDirRepositorio();
 
             if (!Directory.Exists(dataFolder))
                 Directory.CreateDirectory(dataFolder);
@@ -379,8 +383,10 @@ namespace Services
 
         private static string ObtenerNombreElemento(Type tipo)
         {
-            if (tipo.Name == "PermisoSimple")
+            if (tipo.Name == "PermisoSimple" || tipo.Name == "PermisoSimpleBE")
                 return "Permiso";
+            if (tipo.Name == "Rol" || tipo.Name == "RolBE")
+                return "Rol";
 
             switch (tipo.Name)
             {
@@ -606,7 +612,7 @@ namespace Services
         /// <summary>
         /// Clase genérica para manejar persistencia en XML con operaciones CRUD
         /// </summary>
-        public class XmlManager<T> where T : class, IIdentificable, new()
+        public class XmlManager<T> where T : class, new()
         {
             // Variable de sincronización para acceso concurrente a los métodos
             private static readonly object SyncRoot = new object();

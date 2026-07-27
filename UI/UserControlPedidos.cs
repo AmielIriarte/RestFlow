@@ -177,7 +177,6 @@ namespace UI
                     Id = 0,
                     Mesa = comboMesa.SelectedItem as MesaBE,
                     Cliente = comboCliente.SelectedItem as ClienteBE,
-                    Mozo = CrearMozoDesdeUsuario(),
                     Detalles = ClonarDetalles()
                 };
 
@@ -332,12 +331,6 @@ namespace UI
                 FechaDesde = descuento.FechaDesde,
                 FechaHasta = descuento.FechaHasta
             };
-        }
-
-        private MozoBE CrearMozoDesdeUsuario()
-        {
-            var usuario = SesionUsuario.UsuarioActual;
-            return new MozoBE(usuario.Id, usuario.Nombre, usuario.Telefono, usuario.Clave);
         }
 
         private decimal CalcularTotalLocal(PedidoBE pedido)

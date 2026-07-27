@@ -308,7 +308,7 @@ namespace UI
                 if (resultado.Enviada)
                     MsgInfo("Orden enviada", resultado.Mensaje);
                 else
-                    MsgWarning("Orden emitida", $"La orden quedo como enviada, pero el correo no pudo entregarse.\n{resultado.Mensaje}");
+                    MsgAlerta("Orden emitida", $"La orden quedo como enviada, pero el correo no pudo entregarse.\n{resultado.Mensaje}");
             }
             catch (Exception ex)
             {
@@ -491,7 +491,7 @@ namespace UI
             if (_detalleRecepcionSeleccionado == null)
             {
                 if (mostrarMensajes)
-                    MsgWarning("Recepcion", "Selecciona un detalle para informar la cantidad recibida.");
+                    MsgAlerta("Recepcion", "Selecciona un detalle para informar la cantidad recibida.");
 
                 return false;
             }

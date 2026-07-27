@@ -4,7 +4,6 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
-using Services;
 
 namespace UI
 {
@@ -161,8 +160,8 @@ namespace UI
             if (_controlador == null)
                 return;
 
-            var puedeRegistrar = _controlador.TienePermiso(PermisosSistema.RegistrarMesa);
-            var puedeModificar = _controlador.TienePermiso(PermisosSistema.ModificarMesa);
+            var puedeRegistrar = _controlador.TienePermiso(PermisosSistemaBE.Mesas);
+            var puedeModificar = _controlador.TienePermiso(PermisosSistemaBE.Mesas);
             var puedeEditarDatos = puedeRegistrar || puedeModificar;
 
             AplicarPermisoEdicion(puedeEditarDatos, numCapacidad, comboHabilitacion, txtComentarios);

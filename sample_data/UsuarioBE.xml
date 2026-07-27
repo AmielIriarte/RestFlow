@@ -12,99 +12,81 @@
         <Id>400</Id>
         <Nombre>Administrador</Nombre>
         <Permisos>
-          <Rol>
-            <Id>100</Id>
-            <Nombre>Recepcionista</Nombre>
-            <Permisos>
-              <Permiso>
-                <Id>1</Id>
-                <Nombre>ReservarMesa</Nombre>
-              </Permiso>
-              <Permiso>
-                <Id>2</Id>
-                <Nombre>GestionarClientes</Nombre>
-              </Permiso>
-            </Permisos>
-          </Rol>
-          <Rol>
-            <Id>200</Id>
-            <Nombre>Mozo</Nombre>
-            <Permisos>
-              <Permiso>
-                <Id>3</Id>
-                <Nombre>TomarPedido</Nombre>
-              </Permiso>
-              <Permiso>
-                <Id>4</Id>
-                <Nombre>VerMesas</Nombre>
-              </Permiso>
-            </Permisos>
-          </Rol>
-          <Rol>
-            <Id>300</Id>
-            <Nombre>Cocinero</Nombre>
-            <Permisos>
-              <Permiso>
-                <Id>5</Id>
-                <Nombre>PrepararPedido</Nombre>
-              </Permiso>
-              <Permiso>
-                <Id>6</Id>
-                <Nombre>GestionarInsumos</Nombre>
-              </Permiso>
-            </Permisos>
-          </Rol>
           <Permiso>
-            <Id>7</Id>
-            <Nombre>GenerarFactura</Nombre>
+            <Id>80</Id>
+            <Nombre>ABM Usuarios</Nombre>
           </Permiso>
           <Permiso>
-            <Id>8</Id>
-            <Nombre>GenerarReporteFinanciero</Nombre>
+            <Id>81</Id>
+            <Nombre>Gestion Roles/Permisos</Nombre>
           </Permiso>
           <Permiso>
-            <Id>9</Id>
-            <Nombre>GestionarPermisos</Nombre>
+            <Id>82</Id>
+            <Nombre>ABM Clientes</Nombre>
           </Permiso>
           <Permiso>
-            <Id>45</Id>
-            <Nombre>ReservarMesa</Nombre>
+            <Id>83</Id>
+            <Nombre>Reservas</Nombre>
           </Permiso>
           <Permiso>
-            <Id>46</Id>
-            <Nombre>GestionarClientes</Nombre>
+            <Id>84</Id>
+            <Nombre>Mesas</Nombre>
           </Permiso>
           <Permiso>
-            <Id>47</Id>
-            <Nombre>TomarPedido</Nombre>
+            <Id>85</Id>
+            <Nombre>Pedidos</Nombre>
           </Permiso>
           <Permiso>
-            <Id>48</Id>
-            <Nombre>PrepararPedido</Nombre>
+            <Id>86</Id>
+            <Nombre>Facturacion</Nombre>
           </Permiso>
           <Permiso>
-            <Id>49</Id>
-            <Nombre>GestionarStock</Nombre>
+            <Id>87</Id>
+            <Nombre>Pagos</Nombre>
           </Permiso>
           <Permiso>
-            <Id>50</Id>
-            <Nombre>GestionarProveedores</Nombre>
+            <Id>88</Id>
+            <Nombre>Cocina</Nombre>
           </Permiso>
           <Permiso>
-            <Id>51</Id>
-            <Nombre>GenerarDashboard</Nombre>
+            <Id>89</Id>
+            <Nombre>Menu</Nombre>
           </Permiso>
           <Permiso>
-            <Id>52</Id>
-            <Nombre>VerBitacora</Nombre>
+            <Id>90</Id>
+            <Nombre>Recetas</Nombre>
           </Permiso>
           <Permiso>
-            <Id>53</Id>
-            <Nombre>RealizarBackup</Nombre>
+            <Id>91</Id>
+            <Nombre>Insumos</Nombre>
           </Permiso>
           <Permiso>
-            <Id>54</Id>
-            <Nombre>RealizarRestore</Nombre>
+            <Id>92</Id>
+            <Nombre>ABM Proveedores</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>93</Id>
+            <Nombre>Reposicion</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>94</Id>
+            <Nombre>Stock</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>95</Id>
+            <Nombre>Dashboard</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>96</Id>
+            <Nombre>Detalle</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>97</Id>
+            <Nombre>Bitacora</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>98</Id>
+            <Nombre>Backups</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -112,7 +94,7 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>2</Id>
-    <Nombre>José</Nombre>
+    <Nombre>JosÃ©</Nombre>
     <Telefono>222-222</Telefono>
     <Clave>RF2:m4DN1DfxUlo0QLfzfzQX6dc9VykEisVk1j863oV3NLgaFwsllZntv4L9YXWr8dDb/DL60JUT6UYgX2GXZGtJsw==</Clave>
     <ClaveEncriptada>true</ClaveEncriptada>
@@ -123,12 +105,12 @@
         <Nombre>Recepcionista</Nombre>
         <Permisos>
           <Permiso>
-            <Id>1</Id>
-            <Nombre>ReservarMesa</Nombre>
+            <Id>82</Id>
+            <Nombre>ABM Clientes</Nombre>
           </Permiso>
           <Permiso>
-            <Id>2</Id>
-            <Nombre>GestionarClientes</Nombre>
+            <Id>83</Id>
+            <Nombre>Reservas</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -147,12 +129,12 @@
         <Nombre>Mozo</Nombre>
         <Permisos>
           <Permiso>
-            <Id>3</Id>
-            <Nombre>TomarPedido</Nombre>
+            <Id>84</Id>
+            <Nombre>Mesas</Nombre>
           </Permiso>
           <Permiso>
-            <Id>4</Id>
-            <Nombre>VerMesas</Nombre>
+            <Id>85</Id>
+            <Nombre>Pedidos</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -160,7 +142,7 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>4</Id>
-    <Nombre>Matías</Nombre>
+    <Nombre>MatÃ­as</Nombre>
     <Telefono>444-444</Telefono>
     <Clave>RF2:9klnRVZsJeIqzu/QijDGfQDOq8nWn5dAaQc4nRyXlvAI9532ytp++ZnR0v5hb5U3H6GIX2a5Wmpg1kUOCN3y5w==</Clave>
     <ClaveEncriptada>true</ClaveEncriptada>
@@ -171,12 +153,12 @@
         <Nombre>Cocinero</Nombre>
         <Permisos>
           <Permiso>
-            <Id>5</Id>
-            <Nombre>PrepararPedido</Nombre>
+            <Id>88</Id>
+            <Nombre>Cocina</Nombre>
           </Permiso>
           <Permiso>
-            <Id>6</Id>
-            <Nombre>GestionarInsumos</Nombre>
+            <Id>91</Id>
+            <Nombre>Insumos</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -195,12 +177,12 @@
         <Nombre>Recepcionista</Nombre>
         <Permisos>
           <Permiso>
-            <Id>1</Id>
-            <Nombre>ReservarMesa</Nombre>
+            <Id>82</Id>
+            <Nombre>ABM Clientes</Nombre>
           </Permiso>
           <Permiso>
-            <Id>2</Id>
-            <Nombre>GestionarClientes</Nombre>
+            <Id>83</Id>
+            <Nombre>Reservas</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -209,12 +191,12 @@
         <Nombre>Mozo</Nombre>
         <Permisos>
           <Permiso>
-            <Id>3</Id>
-            <Nombre>TomarPedido</Nombre>
+            <Id>84</Id>
+            <Nombre>Mesas</Nombre>
           </Permiso>
           <Permiso>
-            <Id>4</Id>
-            <Nombre>VerMesas</Nombre>
+            <Id>85</Id>
+            <Nombre>Pedidos</Nombre>
           </Permiso>
         </Permisos>
       </Rol>

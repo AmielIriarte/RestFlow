@@ -9,6 +9,10 @@ namespace UI
 {
     public partial class UserControlUsuarios : RestFlowUserControl
     {
+        protected override bool AplicarLayoutResponsivoEnRuntime => false;
+        protected override bool PreservarLayoutDelDesigner => true;
+        protected override bool HabilitarScrollAutomatico => true;
+
         private readonly CtrlUsuarios _controlador;
         private readonly UsuarioBE _usuarioAdmin;
         private List<UsuarioBE> _usuarios = new List<UsuarioBE>();
@@ -31,49 +35,19 @@ namespace UI
                 return;
             }
 
-            ConfigurarGrid();
+            ConfigurarLayoutEstatico();
             ConfigurarCampoClave();
             CargarUsuarios();
         }
 
-        private void ConfigurarGrid()
+        private void ConfigurarLayoutEstatico()
         {
-            dgvUsuarios.AutoGenerateColumns = false;
-            dgvUsuarios.AllowUserToAddRows = false;
-            dgvUsuarios.AllowUserToDeleteRows = false;
-            dgvUsuarios.ReadOnly = true;
-            dgvUsuarios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvUsuarios.MultiSelect = false;
+            groupBoxDatos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Bottom;
+            groupBoxListado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            dgvUsuarios.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
 
-            dgvUsuarios.Columns.Clear();
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "colId",
-                HeaderText = "ID",
-                DataPropertyName = "Id",
-                Width = 60
-            });
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "colNombre",
-                HeaderText = "Usuario",
-                DataPropertyName = "Nombre",
-                Width = 180
-            });
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "colTelefono",
-                HeaderText = "Telefono",
-                DataPropertyName = "Telefono",
-                Width = 140
-            });
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "colEstado",
-                HeaderText = "Estado",
-                DataPropertyName = "Estado",
-                Width = 110
-            });
+            groupBoxListado.BringToFront();
+            dgvUsuarios.BringToFront();
         }
 
         private void ConfigurarCampoClave()
@@ -95,6 +69,7 @@ namespace UI
                 {
                     u.Id,
                     u.Nombre,
+                    u.Clave,
                     u.Telefono,
                     Estado = u.Activo ? "Activo" : "Inactivo"
                 })
@@ -138,14 +113,14 @@ namespace UI
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                MsgWarning("Validacion", "Ingresa el nombre del usuario.");
+                MsgAlerta("Validacion", "Ingresa el nombre del usuario.");
                 txtNombre.Focus();
                 return false;
             }
 
             if (requiereClave && string.IsNullOrWhiteSpace(txtClave.Text))
             {
-                MsgWarning("Validacion", "Ingresa una contrasena.");
+                MsgAlerta("Validacion", "Ingresa una contrasena.");
                 txtClave.Focus();
                 return false;
             }
@@ -175,7 +150,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado != null)
                 {
-                    MsgWarning("Aviso", "Limpia los campos antes de crear un usuario nuevo.");
+                    MsgAlerta("Aviso", "Limpia los campos antes de crear un usuario nuevo.");
                     return;
                 }
 
@@ -198,7 +173,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario para modificar.");
+                    MsgAlerta("Aviso", "Selecciona un usuario para modificar.");
                     return;
                 }
 
@@ -227,7 +202,7 @@ namespace UI
             {
                 if (_usuarioSeleccionado == null)
                 {
-                    MsgWarning("Aviso", "Selecciona un usuario para desactivar.");
+                    MsgAlerta("Aviso", "Selecciona un usuario para desactivar.");
                     return;
                 }
 
@@ -275,7 +250,7 @@ namespace UI
             if (dgvUsuarios.CurrentRow == null || dgvUsuarios.CurrentRow.IsNewRow)
                 return;
 
-            var id = Convert.ToInt32(dgvUsuarios.CurrentRow.Cells["colId"].Value);
+            var id = Convert.ToInt32(dgvUsuarios.CurrentRow.Cells["Id"].Value);
             _usuarioSeleccionado = _usuarios.FirstOrDefault(u => u.Id == id);
             MostrarUsuarioSeleccionado();
         }

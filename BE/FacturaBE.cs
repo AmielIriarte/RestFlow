@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Services;
 
 namespace BE
 {
-    public class FacturaBE : IIdentificable
+    public class FacturaBE
     {
         public const string EstadoPendiente = "Pendiente";
         public const string EstadoParcial = "Parcial";
@@ -13,27 +12,18 @@ namespace BE
 
         public FacturaBE() { }
 
-        public FacturaBE(int id, string numero, DateTime fecha, decimal subtotal, decimal descuento, decimal total)
-        {
-            Id = id;
-            Numero = numero;
-            Fecha = fecha;
-            Subtotal = subtotal;
-            DescuentoAplicado = descuento;
-            Total = total;
-        }
-
         public int Id { get; set; }
         public string Numero { get; set; }
         public DateTime Fecha { get; set; }
         public ClienteBE Cliente { get; set; }
         public PedidoBE Pedido { get; set; }
+        public UsuarioBE UsuarioFacturador { get; set; }
         public decimal Subtotal { get; set; }
         public decimal DescuentoAplicado { get; set; }
         public decimal Total { get; set; }
         public string Estado { get; set; } = EstadoPendiente;
-        public List<DetalleFacturaBE> Detalles { get; set; } = [];
-        public List<PagoBE> Pagos { get; set; } = [];
+        public List<DetalleFacturaBE> Detalles { get; set; } = new List<DetalleFacturaBE>();
+        public List<PagoBE> Pagos { get; set; } = new List<PagoBE>();
 
     }
 

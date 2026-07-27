@@ -1,5 +1,4 @@
 using System;
-using Services;
 
 namespace BE
 {
@@ -7,7 +6,7 @@ namespace BE
     /// Representa un evento auditable del sistema.
     /// </summary>
     [Serializable]
-    public class BitacoraBE : IIdentificable
+    public class BitacoraBE
     {
         public int Id { get; set; }
         public DateTime FechaHora { get; set; }

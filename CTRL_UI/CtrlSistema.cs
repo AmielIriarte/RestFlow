@@ -4,11 +4,11 @@ namespace CTRL_UI
 {
     public class CtrlSistema
     {
-        private readonly InicializadorSistema _inicializadorSistema;
+        private readonly InicializadorSistemaBLL _inicializadorSistema;
 
         public CtrlSistema()
         {
-            _inicializadorSistema = new InicializadorSistema();
+            _inicializadorSistema = new InicializadorSistemaBLL();
         }
 
         public void InicializarSistema()

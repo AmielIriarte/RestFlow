@@ -1,8 +1,8 @@
 using BLL;
-using Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BE;
 
 namespace CTRL_UI
 {
@@ -118,7 +118,7 @@ namespace CTRL_UI
             return $"{len:0.##} {sizes[order]}";
         }
 
-        private BackupVistaDTO MapearBackup(BackupInfo backup)
+        private BackupVistaDTO MapearBackup(BackupBE backup)
         {
             return new BackupVistaDTO
             {
@@ -132,7 +132,7 @@ namespace CTRL_UI
             };
         }
 
-        private BackupArchivoDTO MapearArchivo(BackupFileInfo archivo)
+        private BackupArchivoDTO MapearArchivo(BackupArchivoBE archivo)
         {
             return new BackupArchivoDTO
             {

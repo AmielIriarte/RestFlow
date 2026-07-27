@@ -30,6 +30,7 @@ namespace BLL
                 $"Cliente: {factura.Cliente?.Nombre ?? "N/A"}",
                 $"Fecha: {pago.Fecha:dd/MM/yyyy HH:mm:ss}",
                 $"Metodo: {pago.MetodoPago?.Nombre ?? "N/A"}",
+                $"Registrado por: {pago.UsuarioCobrador?.Nombre ?? "N/A"}",
                 $"Monto recibido: ${ObtenerMontoRecibido(pago):N2}",
                 $"Monto aplicado: ${pago.Monto:N2}"
             };
@@ -83,6 +84,7 @@ namespace BLL
                 "DATOS DEL PAGO",
                 SeparadorLineasPdf(),
                 $"Metodo: {pago.MetodoPago?.Nombre ?? "No informado"}",
+                $"Registrado por: {pago.UsuarioCobrador?.Nombre ?? "-"}",
                 $"{"Monto recibido:",40}    {FormatearImporte(ObtenerMontoRecibido(pago))}",
                 $"{"Monto aplicado:",40}    {FormatearImporte(pago.Monto)}",
                 $"{"Cambio:",40}            {FormatearImporte(pago.Cambio)}",

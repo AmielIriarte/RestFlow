@@ -1,8 +1,6 @@
-﻿using Services;
-
 namespace BE
 {
-    public class InsumoBE : IIdentificable
+    public class InsumoBE
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
@@ -13,10 +11,5 @@ namespace BE
         public string Estado { get; set; }
 
         public InsumoBE() { }
-        public InsumoBE(int id, string nombre, string unidad, float precio, int stock, int minimo, string estado)
-        {
-            Id = id; Nombre = nombre; UnidadMedida = unidad; PrecioUnitario = precio;
-            StockActual = stock; StockMinimo = minimo; Estado = estado;
-        }
     }
 }

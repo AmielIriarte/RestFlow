@@ -4,7 +4,6 @@ using System.Linq;
 using System.Windows.Forms;
 using BE;
 using CTRL_UI;
-using Services;
 
 namespace UI
 {
@@ -245,9 +244,9 @@ namespace UI
             if (_controlador == null)
                 return;
 
-            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.RegistrarCliente);
-            var puedeModificar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.ModificarCliente);
-            var puedeEliminar = _controlador.TieneAlguno(PermisosSistema.GestionarClientes, PermisosSistema.EliminarCliente);
+            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
+            var puedeModificar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
+            var puedeEliminar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
             var puedeEditar = puedeRegistrar || puedeModificar;
 
             AplicarPermisoEdicion(puedeEditar, txtNombre, txtTelefono, txtEmail, dtpFechaNacimiento, txtPreferencias, txtComentarios);

@@ -76,15 +76,6 @@ namespace UI
             lblTotal.Text = $"Eventos encontrados: {_eventos.Count}";
         }
 
-        private void LimpiarFiltros()
-        {
-            comboAccion.SelectedIndex = comboAccion.Items.Count > 0 ? 0 : -1;
-            txtUsuarioId.Clear();
-            dtpDesde.Value = DateTime.Today.AddDays(-30);
-            dtpHasta.Value = DateTime.Today;
-            CargarBitacora();
-        }
-
         private void BtnFiltrar_Click(object sender, EventArgs e)
         {
             CargarBitacora();
@@ -92,7 +83,18 @@ namespace UI
 
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
-            LimpiarFiltros();
+            if (comboAccion.Items.Count > 0)
+            {
+                comboAccion.SelectedIndex = 0;
+            }
+            else
+            {
+                comboAccion.SelectedIndex = -1;
+            }
+            txtUsuarioId.Clear();
+            dtpDesde.Value = DateTime.Today.AddDays(-30);
+            dtpHasta.Value = DateTime.Today;
+            CargarBitacora();
         }
 
         private void BtnExportar_Click(object sender, EventArgs e)

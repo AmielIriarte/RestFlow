@@ -28,13 +28,6 @@ namespace BLL
             return clientes;
         }
 
-        public ClienteBE ObtenerPorId(int clienteId)
-        {
-            var cliente = _clienteMPP.ObtenerPorId(clienteId);
-            AsegurarHistorial(cliente);
-            return cliente;
-        }
-
         public ClienteBE BuscarCoincidencia(string nombre, string telefono, string email)
         {
             return _clienteMPP.ObtenerTodos().FirstOrDefault(c =>

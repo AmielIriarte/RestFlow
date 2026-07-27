@@ -1,227 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PermisoSimples xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <PermisoSimple>
-    <Id>1</Id>
-    <Nombre>ConsultarDisponibilidad</Nombre>
+    <Id>80</Id>
+    <Nombre>ABM Usuarios</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>2</Id>
-    <Nombre>RegistrarReserva</Nombre>
+    <Id>81</Id>
+    <Nombre>Gestion Roles/Permisos</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>3</Id>
-    <Nombre>ModificarReserva</Nombre>
+    <Id>82</Id>
+    <Nombre>ABM Clientes</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>4</Id>
-    <Nombre>CancelarReserva</Nombre>
+    <Id>83</Id>
+    <Nombre>Reservas</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>5</Id>
-    <Nombre>ConfirmarReserva</Nombre>
+    <Id>84</Id>
+    <Nombre>Mesas</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>6</Id>
-    <Nombre>RegistrarCliente</Nombre>
+    <Id>85</Id>
+    <Nombre>Pedidos</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>7</Id>
-    <Nombre>ModificarCliente</Nombre>
+    <Id>86</Id>
+    <Nombre>Facturacion</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>8</Id>
-    <Nombre>ConsultarHistorialCliente</Nombre>
+    <Id>87</Id>
+    <Nombre>Pagos</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>9</Id>
-    <Nombre>GenerarFactura</Nombre>
+    <Id>88</Id>
+    <Nombre>Cocina</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>10</Id>
-    <Nombre>AplicarDescuentos</Nombre>
+    <Id>89</Id>
+    <Nombre>Menu</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>11</Id>
-    <Nombre>EmitirFactura</Nombre>
+    <Id>90</Id>
+    <Nombre>Recetas</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>12</Id>
-    <Nombre>RegistrarPago</Nombre>
+    <Id>91</Id>
+    <Nombre>Insumos</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>13</Id>
-    <Nombre>ValidarTransaccion</Nombre>
+    <Id>92</Id>
+    <Nombre>ABM Proveedores</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>14</Id>
-    <Nombre>EmitirRecibo</Nombre>
+    <Id>93</Id>
+    <Nombre>Reposicion</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>15</Id>
-    <Nombre>OcuparMesa</Nombre>
+    <Id>94</Id>
+    <Nombre>Stock</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>16</Id>
-    <Nombre>LiberarMesa</Nombre>
+    <Id>95</Id>
+    <Nombre>Dashboard</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>17</Id>
-    <Nombre>ConsultarEstadoMesas</Nombre>
+    <Id>96</Id>
+    <Nombre>Detalle</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>18</Id>
-    <Nombre>RegistrarPedido</Nombre>
+    <Id>97</Id>
+    <Nombre>Bitacora</Nombre>
   </PermisoSimple>
   <PermisoSimple>
-    <Id>19</Id>
-    <Nombre>EntregarPedido</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>20</Id>
-    <Nombre>ConsultarPedidosOperativo</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>21</Id>
-    <Nombre>ConsultarPedidosCocinero</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>22</Id>
-    <Nombre>PreparerPedido</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>23</Id>
-    <Nombre>FinalizarPedido</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>24</Id>
-    <Nombre>DescontarInsumos</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>25</Id>
-    <Nombre>ConsultarStock</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>26</Id>
-    <Nombre>GestionarAlertas</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>27</Id>
-    <Nombre>RegistrarInsumo</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>28</Id>
-    <Nombre>IngresarInsumo</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>29</Id>
-    <Nombre>ActualizarInsumo</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>30</Id>
-    <Nombre>RegistrarProveedor</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>31</Id>
-    <Nombre>ConsultarProveedores</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>32</Id>
-    <Nombre>ModificarProveedor</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>33</Id>
-    <Nombre>GenerarOrdenCompra</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>34</Id>
-    <Nombre>EnviarOrdenProveedor</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>35</Id>
-    <Nombre>RecibirMercaderia</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>36</Id>
-    <Nombre>GenerarReporteVentas</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>37</Id>
-    <Nombre>GenerarReporteStock</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>38</Id>
-    <Nombre>GenerarReporteFinanciero</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>39</Id>
-    <Nombre>GenerarReportePedidos</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>40</Id>
-    <Nombre>GestionarPermisos</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>41</Id>
-    <Nombre>GestionarRoles</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>42</Id>
-    <Nombre>GestionarUsuarios</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>43</Id>
-    <Nombre>VerRegistrosAuditoria</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>44</Id>
-    <Nombre>ConfigurarSistema</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>45</Id>
-    <Nombre>ReservarMesa</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>46</Id>
-    <Nombre>GestionarClientes</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>47</Id>
-    <Nombre>TomarPedido</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>48</Id>
-    <Nombre>PrepararPedido</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>49</Id>
-    <Nombre>GestionarStock</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>50</Id>
-    <Nombre>GestionarProveedores</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>51</Id>
-    <Nombre>GenerarDashboard</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>52</Id>
-    <Nombre>VerBitacora</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>53</Id>
-    <Nombre>RealizarBackup</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>54</Id>
-    <Nombre>RealizarRestore</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>55</Id>
-    <Nombre>VerMesas</Nombre>
-  </PermisoSimple>
-  <PermisoSimple>
-    <Id>56</Id>
-    <Nombre>GestionarInsumos</Nombre>
+    <Id>98</Id>
+    <Nombre>Backups</Nombre>
   </PermisoSimple>
 </PermisoSimples>

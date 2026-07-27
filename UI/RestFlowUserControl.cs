@@ -106,7 +106,7 @@ namespace UI
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        public static void MsgWarning(string titulo, string msj)
+        public static void MsgAlerta(string titulo, string msj)
         {
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
@@ -178,7 +178,11 @@ namespace UI
             if (EnModoDisenio || !HabilitarScrollAutomatico)
                 return;
 
-            var tamanoContenido = ObtenerTamanoContenido();
+            var maxRight = 0;
+            var maxBottom = 0;
+            AcumularLimitesControles(this, this, ref maxRight, ref maxBottom);
+            var tamanoContenido = new Size(maxRight, maxBottom);
+
             var anchoMinimo = PermitirScrollHorizontal
                 ? Math.Max(0, tamanoContenido.Width + MargenVisual)
                 : 0;
@@ -187,14 +191,6 @@ namespace UI
                 : 0;
 
             AutoScrollMinSize = new Size(anchoMinimo, altoMinimo);
-        }
-
-        private Size ObtenerTamanoContenido()
-        {
-            var maxRight = 0;
-            var maxBottom = 0;
-            AcumularLimitesControles(this, this, ref maxRight, ref maxBottom);
-            return new Size(maxRight, maxBottom);
         }
 
         private static void AcumularLimitesControles(Control contenedor, Control referencia, ref int maxRight, ref int maxBottom)

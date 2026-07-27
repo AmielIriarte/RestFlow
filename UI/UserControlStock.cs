@@ -66,7 +66,7 @@ namespace UI
             {
                 var mensaje = $"{alertas.Count} insumo(s) con stock bajo:\n\n" +
                               string.Join("\n", alertas.Select(a => $"- {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
-                MsgWarning("Stock Bajo", mensaje);
+                MsgAlerta("Stock Bajo", mensaje);
                 return;
             }
 

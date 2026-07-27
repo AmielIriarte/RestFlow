@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using BE;
 using BLL;
-using Services;
 
 namespace CTRL_UI
 {
@@ -41,19 +40,19 @@ namespace CTRL_UI
 
         public void RegistrarReserva(ReservaBE reserva)
         {
-            ValidarPermiso(PermisosSistema.RegistrarReserva, PermisosSistema.ReservarMesa, "No tienes permiso para registrar reservas.");
+            ValidarPermiso(PermisosSistemaBE.Reservas, "No tienes permiso para registrar reservas.");
             _reservaBLL.RegistrarReserva(reserva, _usuario.Id);
         }
 
         public void ModificarReserva(ReservaBE reserva)
         {
-            ValidarPermiso(PermisosSistema.ModificarReserva, PermisosSistema.ReservarMesa, "No tienes permiso para modificar reservas.");
+            ValidarPermiso(PermisosSistemaBE.Reservas, "No tienes permiso para modificar reservas.");
             _reservaBLL.ModificarReserva(reserva, _usuario.Id);
         }
 
         public ResultadoNotificacionDTO ConfirmarReserva(int reservaId)
         {
-            ValidarPermiso(PermisosSistema.ConfirmarReserva, PermisosSistema.ReservarMesa, "No tienes permiso para confirmar reservas.");
+            ValidarPermiso(PermisosSistemaBE.Reservas, "No tienes permiso para confirmar reservas.");
             var resultado = _reservaBLL.ConfirmarReserva(reservaId, _usuario.Id);
             return new ResultadoNotificacionDTO
             {
@@ -64,7 +63,7 @@ namespace CTRL_UI
 
         public void CancelarReserva(int reservaId)
         {
-            ValidarPermiso(PermisosSistema.CancelarReserva, PermisosSistema.ReservarMesa, "No tienes permiso para cancelar reservas.");
+            ValidarPermiso(PermisosSistemaBE.Reservas, "No tienes permiso para cancelar reservas.");
             _reservaBLL.CancelarReserva(reservaId, _usuario.Id);
         }
 
@@ -79,9 +78,9 @@ namespace CTRL_UI
             return false;
         }
 
-        private void ValidarPermiso(string permisoSimple, string permisoCompatibilidad, string mensajeError)
+        private void ValidarPermiso(string permiso, string mensajeError)
         {
-            if (!TieneAlguno(permisoCompatibilidad, permisoSimple))
+            if (!TieneAlguno(permiso))
                 throw new InvalidOperationException(mensajeError);
         }
     }

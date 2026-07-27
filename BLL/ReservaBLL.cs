@@ -12,6 +12,7 @@ namespace BLL
         private const int DuracionReservaMinutos = 120;
 
         private readonly ReservaMPP _reservaMPP;
+        private readonly UsuarioMPP _usuarioMPP;
         private readonly MesaBLL _mesaBLL;
         private readonly ClienteBLL _clienteBLL;
         private readonly EmailService _emailService;
@@ -19,6 +20,7 @@ namespace BLL
         public ReservaBLL()
         {
             _reservaMPP = new ReservaMPP();
+            _usuarioMPP = new UsuarioMPP();
             _mesaBLL = new MesaBLL();
             _clienteBLL = new ClienteBLL();
             _emailService = new EmailService();
@@ -79,6 +81,7 @@ namespace BLL
 
         public void RegistrarReserva(ReservaBE reserva, int usuarioId)
         {
+            reserva.Recepcionista = UsuarioBLL.CrearReferencia(reserva.Recepcionista) ?? CrearReferenciaUsuario(usuarioId);
             ValidarReserva(reserva);
             reserva.DuracionMinutos = DuracionReservaMinutos;
             reserva.Estado = ReservaBE.EstadoPendiente;
@@ -97,6 +100,9 @@ namespace BLL
 
             ValidarReserva(reserva);
             reserva.DuracionMinutos = DuracionReservaMinutos;
+            reserva.Recepcionista = UsuarioBLL.CrearReferencia(reserva.Recepcionista)
+                ?? UsuarioBLL.CrearReferencia(anterior.Recepcionista)
+                ?? CrearReferenciaUsuario(usuarioId);
             _reservaMPP.Actualizar(reserva);
 
             _clienteBLL.SincronizarHistorial(reserva.Cliente.Id);
@@ -224,6 +230,10 @@ namespace BLL
                 + $"Personas: {reserva.CantidadPersonas}\n"
                 + "Duración estimada: 2 horas.\n\n"
                 + "Gracias por elegirnos.";
+        }
+        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
+        {
+            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

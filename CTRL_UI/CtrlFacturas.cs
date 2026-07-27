@@ -97,6 +97,7 @@ namespace CTRL_UI
                     FechaPago = p.Fecha,
                     FechaFactura = f.Fecha,
                     EstadoFactura = _facturaBLL.ObtenerEstadoPago(f),
+                    RegistradoPor = p.UsuarioCobrador?.Nombre ?? f.UsuarioFacturador?.Nombre ?? string.Empty,
                     Comprobante = p.Comprobante?.Detalle ?? string.Empty
                 }))
                 .Where(p => clienteId <= 0 || p.ClienteId == clienteId)
@@ -155,6 +156,7 @@ namespace CTRL_UI
         public DateTime FechaPago { get; set; }
         public DateTime FechaFactura { get; set; }
         public string EstadoFactura { get; set; }
+        public string RegistradoPor { get; set; }
         public string Comprobante { get; set; }
     }
 }

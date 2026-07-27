@@ -48,6 +48,7 @@ namespace UI
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Factura", DataPropertyName = "Factura", Width = 120 });
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 180 });
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Metodo", DataPropertyName = "Metodo", Width = 130 });
+            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Registrado por", DataPropertyName = "RegistradoPor", Width = 150 });
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Monto", DataPropertyName = "Monto", Width = 110, DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" } });
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha pago", DataPropertyName = "FechaPago", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });
             gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha factura", DataPropertyName = "FechaFactura", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });

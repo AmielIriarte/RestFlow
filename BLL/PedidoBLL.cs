@@ -9,6 +9,7 @@ namespace BLL
     public class PedidoBLL
     {
         private readonly PedidoMPP _pedidoMPP;
+        private readonly UsuarioMPP _usuarioMPP;
         private readonly MesaBLL _mesaBLL;
         private readonly InsumoBLL _insumoBLL;
         private readonly RecetaBLL _recetaBLL;
@@ -17,6 +18,7 @@ namespace BLL
         public PedidoBLL()
         {
             _pedidoMPP = new PedidoMPP();
+            _usuarioMPP = new UsuarioMPP();
             _mesaBLL = new MesaBLL();
             _insumoBLL = new InsumoBLL();
             _recetaBLL = new RecetaBLL();
@@ -37,6 +39,7 @@ namespace BLL
 
         public void CrearPedido(PedidoBE pedido, int usuarioId)
         {
+            pedido.Mozo = UsuarioBLL.CrearReferencia(pedido.Mozo) ?? CrearReferenciaUsuario(usuarioId);
             ValidarPedido(pedido);
             PrepararDetalles(pedido);
             ValidarMesaDisponible(pedido);
@@ -328,6 +331,11 @@ namespace BLL
 
             public InsumoBE Insumo { get; }
             public int Cantidad { get; }
+        }
+
+        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
+        {
+            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

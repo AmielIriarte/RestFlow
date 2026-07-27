@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using BE;
 using BLL;
-using Services;
 
 namespace CTRL_UI
 {
@@ -83,7 +82,7 @@ namespace CTRL_UI
         public static bool PuedeGestionarUsuarios(UsuarioBE usuario)
         {
             return usuario != null
-                && UsuarioBLL.TienePermiso(usuario, PermisosSistema.AbmUsuarios);
+                && UsuarioBLL.TienePermiso(usuario, PermisosSistemaBE.AbmUsuarios);
         }
 
         private void ValidarAcceso()

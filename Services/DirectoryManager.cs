@@ -1,17 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services
 {
     public static class DirectoryManager
     {
         private readonly static string desarrollo = ConfigurationManager.AppSettings["Desarrollo"];
-        public static string getRootDirectory()
+        public static string ObtenerDirRaiz()
         {
             // Determino el directorio raíz dependiendo si estoy en desarrollo o producción
             string currentDirectory = AppDomain.CurrentDomain.BaseDirectory;
@@ -27,13 +23,13 @@ namespace Services
             return currentDirectory;
         }
 
-        public static string getDataDirectory()
+        public static string ObtenerDirRepositorio()
         {
-            return Path.Combine(getRootDirectory(), "data");
+            return Path.Combine(ObtenerDirRaiz(), "data");
         }
-        public static string getBackupsDirectory()
+        public static string ObtenerDirBackup()
         {
-            return Path.Combine(getDataDirectory(), "backups");
+            return Path.Combine(ObtenerDirRepositorio(), "backups");
         }
     }
 }

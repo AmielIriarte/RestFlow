@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BE;
 using CTRL_UI;
-using Services;
 
 namespace UI
 {
@@ -106,7 +105,7 @@ namespace UI
                 ? $"No hay mesas con capacidad para {cantidad} personas."
                 : $"No hay mesas disponibles para el {dtpFecha.Value:dd/MM/yyyy} a las {dtpFecha.Value:HH:mm}.";
 
-            MsgWarning("Sin mesas disponibles", mensaje);
+            MsgAlerta("Sin mesas disponibles", mensaje);
         }
 
         private void CargarReservas()
@@ -138,8 +137,7 @@ namespace UI
                 CantidadPersonas = (int)numPersonas.Value,
                 Observaciones = txtObservaciones.Text,
                 Cliente = cliente,
-                Mesa = mesa,
-                Recepcionista = CrearRecepcionistaDesdeUsuario()
+                Mesa = mesa
             };
 
             try
@@ -211,7 +209,7 @@ namespace UI
                 if (resultado.Enviada)
                     MsgInfo("Reserva confirmada", resultado.Mensaje);
                 else
-                    MsgWarning("Reserva confirmada", $"La reserva quedó confirmada, pero el correo no se envió.\n{resultado.Mensaje}");
+                    MsgAlerta("Reserva confirmada", $"La reserva quedó confirmada, pero el correo no se envió.\n{resultado.Mensaje}");
             }
             catch (Exception ex)
             {
@@ -244,12 +242,6 @@ namespace UI
             ActualizarAccionesReserva();
         }
 
-        private RecepcionistaBE CrearRecepcionistaDesdeUsuario()
-        {
-            var usuario = SesionUsuario.UsuarioActual;
-            return new RecepcionistaBE(usuario.Id, usuario.Nombre, usuario.Telefono, usuario.Clave);
-        }
-
         private void FiltroDisponibilidad_Changed(object sender, EventArgs e)
         {
             if (_ctrlReservas != null && !_actualizandoFormulario)
@@ -266,10 +258,10 @@ namespace UI
             if (_ctrlReservas == null)
                 return;
 
-            _puedeRegistrarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.RegistrarReserva);
-            _puedeModificarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.ModificarReserva);
-            _puedeCancelarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.CancelarReserva);
-            _puedeConfirmarReserva = _ctrlReservas.TieneAlguno(PermisosSistema.ReservarMesa, PermisosSistema.ConfirmarReserva);
+            _puedeRegistrarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
+            _puedeModificarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
+            _puedeCancelarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
+            _puedeConfirmarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
 
             var puedeEditarReserva = _puedeRegistrarReserva || _puedeModificarReserva;
             AplicarPermisoEdicion(puedeEditarReserva, comboClientes, comboMesas, dtpFecha, numPersonas, txtObservaciones);
