@@ -1,4 +1,5 @@
 using System;
+using System.Xml.Serialization;
 
 namespace BE
 {
@@ -25,5 +26,14 @@ namespace BE
             public string PlatoMasConsumido { get; set; }
             public DateTime? UltimaVisita { get; set; }
         }
+
+        [XmlIgnore]
+        public string NombreEmail
+        { 
+            get
+            {
+                return $"{Nombre} | ({Email})";
+            } 
+        } 
     }
 }

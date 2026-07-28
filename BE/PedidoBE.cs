@@ -39,7 +39,7 @@ namespace BE
         public int TiempoEstimadoTotal { get; set; }
 
         [XmlIgnore]
-        public PedidoBE Pedido { get; set; }
+        public string Descripcion { get; set; }
 
         public ItemMenuBE Item { get; set; }
     }

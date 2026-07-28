@@ -70,14 +70,9 @@ namespace BLL
             _mesaMPP.Actualizar(mesa);
         }
 
-        public void ActualizarEstado(int mesaId, string estado)
+        public void ActualizarEstado(MesaBE mesaId, string estado)
         {
-            ActualizarEstado(mesaId, estado, 0);
-        }
-
-        public void ActualizarEstado(int mesaId, string estado, int usuarioId)
-        {
-            var mesa = _mesaMPP.ObtenerPorId(mesaId);
+            var mesa = _mesaMPP.ObtenerPorId(mesaId.Id);
             if (mesa == null) return;
             if (!EsEstadoOperativoValido(estado))
                 throw new InvalidOperationException("Estado operativo de mesa invÃ¡lido.");

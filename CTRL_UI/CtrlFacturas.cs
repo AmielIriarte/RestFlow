@@ -11,72 +11,95 @@ namespace CTRL_UI
     {
         private readonly FacturaBLL _facturaBLL;
         private readonly ClienteBLL _clienteBLL;
-        private readonly MetodoPagoBLL _metodoPagoBLL;
-        private readonly PagoBLL _pagoBLL;
         private readonly UsuarioBE _usuarioAdmin;
-        private List<ClienteBE> _clientesCache;
-        private List<PedidoBE> _pedidosFacturablesCache;
-        private List<FacturaBE> _facturasCache;
-        private List<FacturaBE> _facturasActivasCache;
-        private List<MetodoPagoBE> _metodosPagoCache;
-        private HashSet<int> _clientesFrecuentesCache;
+        // Defino variables temporales para no estar llamando al repositorio cada vez
+        private List<ClienteBE> _clientesTemp;
+        private List<PedidoBE> _pedidosFacturablesTemp;
+        private List<FacturaBE> _facturasActivasTemp;
+        //private HashSet<int> _clientesFrecuentesTemp;
 
-        public CtrlFacturas()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
+        public CtrlFacturas() : this(SesionUsuario.UsuarioActual) { }
 
         public CtrlFacturas(UsuarioBE usuarioAdmin)
         {
             _facturaBLL = new FacturaBLL();
             _clienteBLL = new ClienteBLL();
-            _metodoPagoBLL = new MetodoPagoBLL();
-            _pagoBLL = new PagoBLL();
             _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
         }
 
         public void GenerarFactura(FacturaBE factura)
         {
-            _facturaBLL.GenerarFactura(factura, _usuarioAdmin.Id);
-            InvalidarCachesFacturacion();
+            _facturaBLL.GenerarFactura(factura, _usuarioAdmin);
+            // Libero las variables temporales para recargar los datos
+            _pedidosFacturablesTemp = null;
+            _facturasActivasTemp = null;
+            //_clientesFrecuentesTemp = null;
         }
 
-        public FacturaBE ObtenerPorId(int facturaId)
+        /// <summary>
+        /// Calculo el subtotal de un item, validando los campos, y devolviendo el precio y cantidad convertidos a valores numéricos
+        /// </summary>
+        /// <param name="descripcion"></param>
+        /// <param name="precio"></param>
+        /// <param name="cantidad"></param>
+        /// <param name="_precio"></param>
+        /// <param name="_cantidad"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        public decimal CalcularSubtotalItem(string descripcion, string precio, string cantidad, out decimal _precio, out int _cantidad)
         {
-            return _facturaBLL.ObtenerPorId(facturaId);
+            if (string.IsNullOrWhiteSpace(descripcion))
+            {
+                throw new ArgumentException("Descripcion requerida.");
+            }
+
+            if (!decimal.TryParse(precio, out _precio) || _precio <= 0)
+            {
+                throw new ArgumentException("Precio invalido.");
+            }
+
+            if (!int.TryParse(cantidad, out _cantidad) || _cantidad <= 0)
+            {
+                throw new ArgumentException("Cantidad invalida.");
+            }
+
+            return _precio * _cantidad;
         }
 
         public void GenerarPdf(int facturaId, string ruta)
         {
-            _facturaBLL.GenerarPdfFactura(facturaId, ruta, _usuarioAdmin.Id);
-        }
-
-        public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta)
-        {
-            _pagoBLL.GenerarPdfRecibo(facturaId, pagoId, ruta, _usuarioAdmin.Id);
+            // Genero la factura PDF
+            _facturaBLL.GenerarPdfFactura(facturaId, ruta);
         }
 
         public List<ClienteBE> ObtenerClientes()
         {
-            if (_clientesCache == null)
-                _clientesCache = _clienteBLL.ObtenerTodos();
+            if (_clientesTemp == null)
+                _clientesTemp = _clienteBLL.ObtenerTodos();
 
-            return _clientesCache;
+            return _clientesTemp;
         }
 
-        public bool EsClienteFrecuente(ClienteBE cliente)
+        private decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
         {
-            return cliente != null
-                && cliente.Id > 0
-                && ObtenerClientesFrecuentes().Contains(cliente.Id);
-        }
+            if (_facturasActivasTemp == null)
+                _facturasActivasTemp = _facturaBLL.ObtenerActivas();
 
-        public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
-        {
-            if (!EsClienteFrecuente(cliente) || montoBase <= 0)
-                return 0;
+            //if (_clientesFrecuentesTemp == null)
+            //    _clientesFrecuentesTemp = _facturaBLL.ObtenerClientesFrecuentes(_facturasActivasTemp);
 
-            return decimal.Round(montoBase * 0.05m, 2, MidpointRounding.AwayFromZero);
+            // Si no es cliente frecuente o el monto base es menor o igual a cero, no aplica descuento
+            //if (!_clientesFrecuentesTemp.Contains(cliente.Id) || (montoBase <= 0))
+            //{
+            //    return 0;
+            //}
+
+            //if (!_facturaBLL.EsClienteFrecuente(cliente, _facturasActivasTemp) || (montoBase <= 0))
+            //{
+            //    return 0;
+            //}
+
+            return _facturaBLL.CalcularDescuentoClienteFrecuente(cliente, montoBase, _facturasActivasTemp);
         }
 
         public bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
@@ -84,151 +107,68 @@ namespace CTRL_UI
             return ItemMenuBLL.EsDescuentoVigente(descuento, fecha);
         }
 
-        public List<PedidoBE> ObtenerPedidosFacturables()
+        public List<string> CargarComboboxPedidos()
         {
-            if (_pedidosFacturablesCache == null)
-                _pedidosFacturablesCache = _facturaBLL.ObtenerPedidosFacturables();
+            // Obtengo todos los pedidos facturables y devuelvo la lista para cargar en el combobox
+            if (_pedidosFacturablesTemp == null)
+                _pedidosFacturablesTemp = _facturaBLL.ObtenerPedidosFacturables();
 
-            return _pedidosFacturablesCache;
+            var opciones = new List<string>();
+            opciones.Add("Manual / sin pedido");
+            foreach (var pedido in _pedidosFacturablesTemp)
+            {
+                opciones.AddRange(pedido.Detalles.Select(p => p.Descripcion));
+            }
+            return opciones;
         }
 
-        public List<FacturaBE> ObtenerPendientesDePago()
+        /// <summary>
+        /// Calcula los descuentos aplicables a una factura según el cliente seleccionado, el subtotal y los descuentos promocionales.
+        /// Devuelve el resultado de los descuentos aplicados y el total final de la factura
+        /// </summary>
+        /// <param name="clienteSeleccionado"></param>
+        /// <param name="descuentoPorcentaje"></param>
+        /// <param name="subtotal"></param>
+        /// <param name="descuentoPromociones"></param>
+        /// <param name="descuentoClienteFrecuente"></param>
+        /// <param name="descuentoManual"></param>
+        /// <param name="descuento"></param>
+        /// <param name="total"></param>
+        public void CalcularDescuentos(
+            ClienteBE clienteSeleccionado,
+            string descuentoPorcentaje,
+            decimal subtotal,
+            decimal descuentoPromociones,
+            out decimal descuentoClienteFrecuente,
+            out decimal descuento,
+            out decimal total)
         {
-            return ObtenerFacturasActivas()
-                .Where(f => _facturaBLL.CalcularSaldoPendiente(f) > 0)
-                .ToList();
-        }
+            decimal porcentajeManual = 0;
+            if (TryParsePorcentaje(descuentoPorcentaje, out var porcentaje) && porcentaje >= 0)
+            {
+                porcentajeManual = porcentaje;
+            }
 
-        public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta, int clienteId = 0)
+            var montoBaseFrecuente = Math.Max(0, subtotal - descuentoPromociones);
+            descuentoClienteFrecuente = CalcularDescuentoClienteFrecuente(clienteSeleccionado, montoBaseFrecuente);
+
+            var montoBaseManual = Math.Max(0, montoBaseFrecuente - descuentoClienteFrecuente);
+            decimal descuentoManual = montoBaseManual * (porcentajeManual / 100m);
+
+            descuento = descuentoPromociones + descuentoClienteFrecuente + descuentoManual;
+            total = subtotal - descuento;
+        }
+        
+        /// <summary>
+        /// Intenta pasar un string a porcentaje.
+        /// </summary>
+        /// <param name="texto"></param>
+        /// <param name="porcentaje"></param>
+        /// <returns></returns>
+        public bool TryParsePorcentaje(string texto, out decimal porcentaje)
         {
-            var inicio = desde.Date;
-            var fin = hasta.Date.AddDays(1).AddTicks(-1);
-
-            return ObtenerFacturas()
-                .SelectMany(f => (f.Pagos ?? new List<PagoBE>()).Select(p => new PagoHistorialDTO
-                {
-                    PagoId = p.Id,
-                    FacturaId = f.Id,
-                    ClienteId = f.Cliente?.Id ?? 0,
-                    Factura = f.Numero,
-                    Cliente = f.Cliente?.Nombre ?? "Consumidor final",
-                    Metodo = p.MetodoPago?.Nombre ?? "Sin especificar",
-                    Monto = p.Monto,
-                    FechaPago = p.Fecha,
-                    FechaFactura = f.Fecha,
-                    EstadoFactura = _facturaBLL.ObtenerEstadoPago(f),
-                    RegistradoPor = p.UsuarioCobrador?.Nombre ?? f.UsuarioFacturador?.Nombre ?? string.Empty,
-                    Comprobante = p.Comprobante?.Detalle ?? string.Empty
-                }))
-                .Where(p => clienteId <= 0 || p.ClienteId == clienteId)
-                .Where(p => p.FechaPago >= inicio && p.FechaPago <= fin)
-                .OrderByDescending(p => p.FechaPago)
-                .ToList();
+            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out porcentaje)
+                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out porcentaje);
         }
-
-        public List<MetodoPagoBE> ObtenerMetodosPago()
-        {
-            if (_metodosPagoCache == null)
-                _metodosPagoCache = _metodoPagoBLL.ObtenerTodos();
-
-            return _metodosPagoCache;
-        }
-
-        public decimal CalcularTotalPagado(FacturaBE factura)
-        {
-            return _facturaBLL.CalcularTotalPagado(factura);
-        }
-
-        public decimal CalcularSaldoPendiente(FacturaBE factura)
-        {
-            return _facturaBLL.CalcularSaldoPendiente(factura);
-        }
-
-        public string ObtenerEstadoPago(FacturaBE factura)
-        {
-            return _facturaBLL.ObtenerEstadoPago(factura);
-        }
-
-        public PagoBE RegistrarPago(int facturaId, int metodoPagoId, decimal montoRecibido)
-        {
-            var metodoPago = ObtenerMetodosPago().FirstOrDefault(m => m.Id == metodoPagoId)
-                ?? _metodoPagoBLL.ObtenerPorId(metodoPagoId);
-            var pago = _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
-            InvalidarCachesCobro();
-            return pago;
-        }
-
-        public string ConstruirResumenRecibo(FacturaBE factura, PagoBE pago, bool pdfGenerado)
-        {
-            return _pagoBLL.ConstruirResumenRecibo(factura, pago, pdfGenerado);
-        }
-
-        public bool TryParseMonto(string texto, out decimal monto)
-        {
-            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
-                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
-        }
-
-        private List<FacturaBE> ObtenerFacturas()
-        {
-            if (_facturasCache == null)
-                _facturasCache = _facturaBLL.ObtenerTodas();
-
-            return _facturasCache;
-        }
-
-        private List<FacturaBE> ObtenerFacturasActivas()
-        {
-            if (_facturasActivasCache == null)
-                _facturasActivasCache = _facturaBLL.ObtenerActivas();
-
-            return _facturasActivasCache;
-        }
-
-        private HashSet<int> ObtenerClientesFrecuentes()
-        {
-            if (_clientesFrecuentesCache != null)
-                return _clientesFrecuentesCache;
-
-            _clientesFrecuentesCache = ObtenerFacturasActivas()
-                .Where(f => f.Cliente?.Id > 0)
-                .GroupBy(f => f.Cliente.Id)
-                .Where(grupo => grupo.Count() > 8)
-                .Select(grupo => grupo.Key)
-                .ToHashSet();
-
-            return _clientesFrecuentesCache;
-        }
-
-        private void InvalidarCachesFacturacion()
-        {
-            _pedidosFacturablesCache = null;
-            _facturasCache = null;
-            _facturasActivasCache = null;
-            _clientesFrecuentesCache = null;
-        }
-
-        private void InvalidarCachesCobro()
-        {
-            _facturasCache = null;
-            _facturasActivasCache = null;
-            _clientesFrecuentesCache = null;
-        }
-    }
-
-    public class PagoHistorialDTO
-    {
-        public int PagoId { get; set; }
-        public int FacturaId { get; set; }
-        public int ClienteId { get; set; }
-        public string Factura { get; set; }
-        public string Cliente { get; set; }
-        public string Metodo { get; set; }
-        public decimal Monto { get; set; }
-        public DateTime FechaPago { get; set; }
-        public DateTime FechaFactura { get; set; }
-        public string EstadoFactura { get; set; }
-        public string RegistradoPor { get; set; }
-        public string Comprobante { get; set; }
     }
 }

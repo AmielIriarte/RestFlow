@@ -9,7 +9,7 @@ namespace UI
 {
     public partial class UserControlPagos : RestFlowUserControl
     {
-        private readonly CtrlFacturas _controlador;
+        private readonly CtrlPagos _controlador;
         private FacturaBE _facturaSeleccionada;
         private List<FacturaBE> _facturas = new List<FacturaBE>();
 
@@ -21,7 +21,7 @@ namespace UI
             if (EnModoDisenio)
                 return;
 
-            _controlador = new CtrlFacturas();
+            _controlador = new CtrlPagos();
             CargarMetodosPago();
             CargarClientesHistorial();
             CargarFacturas();

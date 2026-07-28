@@ -195,7 +195,7 @@ namespace BLL
                 ? MesaBE.EstadoOcupada
                 : MesaBE.EstadoLibre;
             if (!string.Equals(mesa.Estado, nuevoEstado, StringComparison.OrdinalIgnoreCase))
-                _mesaBLL.ActualizarEstado(mesa.Id, nuevoEstado);
+                _mesaBLL.ActualizarEstado(mesa, nuevoEstado);
         }
 
         private static DisponibilidadMesaBE CrearDisponibilidad(MesaBE mesa, bool disponible, string estado, string motivo)

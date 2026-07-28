@@ -46,22 +46,6 @@ namespace UI
         {
             try
             {
-                //// Si el cliente ya existe, lo selecciono y cargo su historial
-                //var coincidencia = _controlador.BuscarCoincidencia(txtNombre.Text, txtEmail.Text);
-                //if (coincidencia != null)
-                //{
-                //    _clienteSeleccionado = coincidencia;
-                //    txtNombre.Text = coincidencia.Nombre;
-                //    txtTelefono.Text = coincidencia.Telefono;
-                //    txtEmail.Text = coincidencia.Email;
-                //    dtpFechaNacimiento.Value = coincidencia.FechaNacimiento;
-                //    txtPreferencias.Text = coincidencia.Historial?.Preferencias ?? string.Empty;
-                //    txtComentarios.Text = coincidencia.Historial?.Comentarios ?? string.Empty;
-                //    CargarHistorial(coincidencia);
-                //    MsgInfo("Cliente existente", "El cliente ya estaba registrado y se cargó su historial.");
-                //    return;
-                //}
-
                 // Instancio un nuevo cliente y lo registro
                 var cliente = new ClienteBE
                 {

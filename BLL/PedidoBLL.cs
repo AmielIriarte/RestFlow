@@ -159,7 +159,7 @@ namespace BLL
                 && !EsEntregado(p.Estado)
                 && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
             if (!tieneOtroPedidoActivo)
-                _mesaBLL.ActualizarEstado(pedido.Mesa.Id, MesaBE.EstadoLibre, usuarioId);
+                _mesaBLL.ActualizarEstado(pedido.Mesa, MesaBE.EstadoLibre);
         }
 
         private static void ValidarPedido(PedidoBE pedido)
@@ -209,7 +209,6 @@ namespace BLL
                 detalle.Id = detalle.Id == 0 ? i + 1 : detalle.Id;
                 detalle.PrecioTotal = detalle.Item.Precio * detalle.Cantidad;
                 detalle.TiempoEstimadoTotal = detalle.Item.TiempoPreparacion * detalle.Cantidad;
-                detalle.Pedido = null;
             }
         }
 

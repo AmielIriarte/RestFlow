@@ -26,88 +26,121 @@ namespace BLL
             _pdfDocument = new PdfDocumentService();
         }
 
-        public void GenerarFactura(FacturaBE factura, int usuarioId)
+        /// <summary>
+        /// Genero la factura a partir de un pedido (o creado manualmente)
+        /// </summary>
+        /// <param name="factura"></param>
+        /// <param name="usuario"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        public void GenerarFactura(FacturaBE factura, UsuarioBE usuario)
         {
             if (factura == null)
                 throw new InvalidOperationException("Factura inválida.");
-
+            
+            // Obtengo todas las facturas existentes
             var facturasExistentes = _facturaMPP.ObtenerTodos();
 
+            // Si la factura tiene un pedido asociado y no tiene cliente, asigno el cliente del pedido
             if (factura.Pedido?.Cliente != null && factura.Cliente == null)
                 factura.Cliente = factura.Pedido.Cliente;
 
+            // Valido que la factura tenga un cliente válido
             if (factura.Cliente == null || factura.Cliente.Id <= 0)
                 throw new InvalidOperationException("Seleccione un cliente.");
 
-            if (factura.Pedido?.Id > 0 && YaExisteFacturaParaPedido(factura.Pedido.Id, facturasExistentes))
+            // Valido que la factura tenga un pedido válido (si tiene uno relacionado)
+            if (factura.Pedido?.Id > 0 && ExisteFacturaParaPedido(factura.Pedido.Id, facturasExistentes))
                 throw new InvalidOperationException("El pedido seleccionado ya fue facturado.");
 
+            // Valido que el pedido haya sido entregado antes
             if (factura.Pedido?.Id > 0 && !PedidoBLL.EsEntregado(factura.Pedido.Estado))
                 throw new InvalidOperationException("Solo se pueden facturar pedidos entregados.");
 
+            // Normalizo los detalles de la factura y calculo los totales/subtotales/descuentos
             NormalizarDetallesFactura(factura);
             factura.Subtotal = factura.Detalles.Sum(d => d.Subtotal);
             var descuentoAutomatico = CalcularDescuentoAutomatico(factura, facturasExistentes);
             factura.DescuentoAplicado = Math.Max(factura.DescuentoAplicado, descuentoAutomatico);
 
+            // Valido que el descuento aplicado no supere el subtotal
             if (factura.DescuentoAplicado < 0 || factura.DescuentoAplicado > factura.Subtotal)
                 throw new InvalidOperationException("El descuento no puede superar el subtotal.");
 
+            // Calculo el total de la factura y valido que sea mayor a 0
             factura.Total = factura.Subtotal - factura.DescuentoAplicado;
             if (factura.Total <= 0)
                 throw new InvalidOperationException("El monto debe ser mayor a 0.");
 
-            if (string.IsNullOrWhiteSpace(factura.Numero))
-                factura.Numero = GenerarNumeroFactura(facturasExistentes);
-
+            // Genero un número de factura único
+            factura.Numero = GenerarNumeroFactura(facturasExistentes);
+            // Fecha de emisión
             factura.Fecha = factura.Fecha == default ? DateTime.Now : factura.Fecha;
-            factura.UsuarioFacturador = CrearReferenciaUsuario(usuarioId);
-            factura.Pagos ??= new List<PagoBE>();
+            // Hago referencia al usuario que genera la factura
+            factura.UsuarioFacturador = CrearReferenciaUsuario(usuario.Id);
+            // Inicializo la lista de pagos
+            factura.Pagos = new List<PagoBE>();
             ActualizarEstadoPago(factura);
 
+            // Creo la factura y la guardo en el repositorio
             _facturaMPP.Crear(factura);
-            LiberarMesaFacturada(factura, usuarioId, facturasExistentes);
+            // Libeto la mesa relacionada a la factura (si ya no hay pedidos pendientes)
+            LiberarMesaFacturada(factura, facturasExistentes);
+            // Sincronizo el historial del cliente
             _clienteBLL.SincronizarHistorial(factura.Cliente.Id);
         }
 
         public FacturaBE ObtenerPorId(int facturaId)
-        {
+        {   // Obtengo una lista de facturas por Id
             return _facturaMPP.ObtenerPorId(facturaId);
         }
 
         public List<FacturaBE> ObtenerTodas()
-        {
+        {   // Obtengo la lista completa de facturas
             return _facturaMPP.ObtenerTodos();
         }
 
-        private void LiberarMesaFacturada(FacturaBE factura, int usuarioId)
+        private bool ExisteFacturaParaPedido(int pedidoId, IEnumerable<FacturaBE> facturas)
         {
-            LiberarMesaFacturada(factura, usuarioId, _facturaMPP.ObtenerTodos());
+            return facturas
+                .Any(f => !EsCancelada(f) && f.Pedido?.Id == pedidoId);
         }
 
-        private void LiberarMesaFacturada(FacturaBE factura, int usuarioId, IEnumerable<FacturaBE> facturas)
-        {
-            var mesaId = factura.Pedido?.Mesa?.Id ?? 0;
-            if (mesaId <= 0)
+        /// <summary>
+        /// Libera la mesa relacionada a la factura si ya no hay pedidos pendientes a facturar en dicha mesa.
+        /// </summary>
+        /// <param name="factura"></param>
+        /// <param name="facturas"></param>
+        private void LiberarMesaFacturada(FacturaBE factura, IEnumerable<FacturaBE> facturas)
+        {   // Obtengo la mesa asociada a la factura
+            var mesa = factura.Pedido?.Mesa ?? null;
+            if (mesa == null)
                 return;
 
             var pedidosFacturados = new HashSet<int>(facturas
                 .Where(f => !EsCancelada(f) && f.Pedido?.Id > 0)
                 .Select(f => f.Pedido.Id));
-            var existePedidoSinFacturar = _pedidoBLL.ObtenerTodos().Any(p => p.Mesa?.Id == mesaId
+
+            var existePedidoSinFacturar = _pedidoBLL.ObtenerTodos().Any(p => p.Mesa?.Id == mesa.Id
                 && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase)
                 && !pedidosFacturados.Contains(p.Id));
 
             if (!existePedidoSinFacturar)
-                _mesaBLL.ActualizarEstado(mesaId, MesaBE.EstadoLibre, usuarioId);
+                _mesaBLL.ActualizarEstado(mesa, MesaBE.EstadoLibre);
         }
 
-        public void GenerarPdfFactura(int facturaId, string ruta, int usuarioId)
+        /// <summary>
+        /// Genera un archivo PDF de la factura y lo guarda en la ruta especificada.
+        /// </summary>
+        /// <param name="facturaId"></param>
+        /// <param name="ruta"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        public void GenerarPdfFactura(int facturaId, string ruta)
         {
             var factura = _facturaMPP.ObtenerPorId(facturaId);
             if (factura == null)
                 throw new InvalidOperationException("Factura no encontrada.");
 
+            // Usa el servicio de PdfDocumentService
             _pdfDocument.ExportarPdf(ruta, $"Factura {factura.Numero}", ConstruirLineasFactura(factura), "Courier");
         }
 
@@ -132,13 +165,6 @@ namespace BLL
                 .ToList();
         }
 
-        public List<FacturaBE> ObtenerPendientesDePago()
-        {
-            return _facturaMPP.ObtenerTodos()
-                .Where(f => !EsCancelada(f) && CalcularSaldoPendiente(f) > 0)
-                .ToList();
-        }
-
         public decimal CalcularTotalPagado(FacturaBE factura)
         {
             if (factura?.Pagos == null)
@@ -156,36 +182,15 @@ namespace BLL
             return saldo < 0 ? 0 : saldo;
         }
 
-        public bool EsClienteFrecuente(ClienteBE cliente)
-        {
-            return EsClienteFrecuente(cliente, _facturaMPP.ObtenerTodos());
-        }
-
-        public bool EsClienteFrecuente(ClienteBE cliente, IEnumerable<FacturaBE> facturas)
-        {
-            if (cliente == null || cliente.Id <= 0)
-                return false;
-
-            return facturas
-                .Count(f => !EsCancelada(f) && f.Cliente?.Id == cliente.Id) > 8;
-        }
-
-        public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
-        {
-            return CalcularDescuentoClienteFrecuente(cliente, montoBase, _facturaMPP.ObtenerTodos());
-        }
-
-        public decimal CalcularDescuentoClienteFrecuente(
-            ClienteBE cliente,
-            decimal montoBase,
-            IEnumerable<FacturaBE> facturas)
-        {
-            if (!EsClienteFrecuente(cliente, facturas) || montoBase <= 0)
-                return 0;
-
-            return decimal.Round(montoBase * 0.05m, 2, MidpointRounding.AwayFromZero);
-        }
-
+        /// <summary>
+        /// Registra un pago para una factura existente
+        /// </summary>
+        /// <param name="facturaId"></param>
+        /// <param name="metodoPago"></param>
+        /// <param name="montoRecibido"></param>
+        /// <param name="usuarioId"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
         public PagoBE RegistrarPago(int facturaId, MetodoPagoBE metodoPago, decimal montoRecibido, int usuarioId)
         {
             var factura = _facturaMPP.ObtenerPorId(facturaId);
@@ -261,23 +266,7 @@ namespace BLL
             factura.Estado = ObtenerEstadoPago(factura);
         }
 
-        private bool YaExisteFacturaParaPedido(int pedidoId)
-        {
-            return YaExisteFacturaParaPedido(pedidoId, _facturaMPP.ObtenerTodos());
-        }
-
-        private static bool YaExisteFacturaParaPedido(int pedidoId, IEnumerable<FacturaBE> facturas)
-        {
-            return facturas
-                .Any(f => !EsCancelada(f) && f.Pedido?.Id == pedidoId);
-        }
-
-        private string GenerarNumeroFactura()
-        {
-            return GenerarNumeroFactura(_facturaMPP.ObtenerTodos());
-        }
-
-        private static string GenerarNumeroFactura(IEnumerable<FacturaBE> facturas)
+        private string GenerarNumeroFactura(IEnumerable<FacturaBE> facturas)
         {
             var ultimoNumero = facturas
                 .Select(f => ExtraerNumeroSecuencial(f.Numero))
@@ -287,7 +276,7 @@ namespace BLL
             return $"F-{ultimoNumero + 1:000000}";
         }
 
-        private static int ExtraerNumeroSecuencial(string numero)
+        private int ExtraerNumeroSecuencial(string numero)
         {
             if (string.IsNullOrWhiteSpace(numero))
                 return 0;
@@ -301,7 +290,11 @@ namespace BLL
             return int.TryParse(digitosFinales, out var valor) ? valor : 0;
         }
 
-        private static void NormalizarDetallesFactura(FacturaBE factura)
+        /// <summary>
+        /// Normaliza los detalles de la factura; se asegura que tenga valores consistentes y válidos.
+        /// </summary>
+        /// <param name="factura"></param>
+        private void NormalizarDetallesFactura(FacturaBE factura)
         {
             factura.Detalles ??= new List<DetalleFacturaBE>();
 
@@ -323,9 +316,32 @@ namespace BLL
             }
         }
 
-        private decimal CalcularDescuentoAutomatico(FacturaBE factura)
+        public decimal CalcularDescuentoClienteFrecuente(
+            ClienteBE cliente,
+            decimal montoBase,
+            IEnumerable<FacturaBE> facturas)
         {
-            return CalcularDescuentoAutomatico(factura, _facturaMPP.ObtenerTodos());
+            // Si no es cliente frecuente o el monto es menor/igual a 0, no aplico el descuento
+            if (!EsClienteFrecuente(cliente, facturas) || montoBase <= 0)
+                return 0;
+
+            return decimal.Round(montoBase * 0.05m, 2, MidpointRounding.AwayFromZero);
+        }
+
+        /// <summary>
+        /// Determina si un cliente es frecuente o no (según la cantidad de facturas no canceladas que tenga)
+        /// </summary>
+        /// <param name="cliente"></param>
+        /// <param name="facturas"></param>
+        /// <returns></returns>
+        private bool EsClienteFrecuente(ClienteBE cliente, IEnumerable<FacturaBE> facturas)
+        {
+            if (cliente == null || cliente.Id <= 0)
+                return false;
+
+            // Cuento la cantidad de facturas no canceladas del cliente y verifico que sea mayor a 7
+            return facturas
+                .Count(f => !EsCancelada(f) && f.Cliente?.Id == cliente.Id) > 7;
         }
 
         private decimal CalcularDescuentoAutomatico(FacturaBE factura, IEnumerable<FacturaBE> facturas)
@@ -385,6 +401,11 @@ namespace BLL
             return new List<DetalleFacturaBE>();
         }
 
+        /// <summary>
+        /// Arma las líneas de texto del contenido del PDF de la factura.
+        /// </summary>
+        /// <param name="factura"></param>
+        /// <returns></returns>
         private List<string> ConstruirLineasFactura(FacturaBE factura)
         {
             var detalles = ObtenerDetallesFactura(factura);
