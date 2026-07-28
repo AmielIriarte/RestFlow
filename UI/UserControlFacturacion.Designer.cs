@@ -215,6 +215,7 @@
             // btnAgregar
             // 
             this.btnAgregar.AutoSize = false;
+            this.btnAgregar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnAgregar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnAgregar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnAgregar.Depth = 0;
@@ -290,6 +291,7 @@
             // btnDescuento
             // 
             this.btnDescuento.AutoSize = false;
+            this.btnDescuento.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnDescuento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnDescuento.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnDescuento.Depth = 0;
@@ -312,6 +314,7 @@
             // btnGenerar
             // 
             this.btnGenerar.AutoSize = false;
+            this.btnGenerar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnGenerar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnGenerar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnGenerar.Depth = 0;
@@ -334,6 +337,7 @@
             // btnLimpiar
             // 
             this.btnLimpiar.AutoSize = false;
+            this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnLimpiar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(242)))), ((int)(((byte)(242)))));
             this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnLimpiar.Depth = 0;
@@ -377,9 +381,9 @@
             this.lblDescripcion.Location = new System.Drawing.Point(20, 128);
             this.lblDescripcion.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblDescripcion.Name = "lblDescripcion";
-            this.lblDescripcion.Size = new System.Drawing.Size(84, 19);
+            this.lblDescripcion.Size = new System.Drawing.Size(161, 19);
             this.lblDescripcion.TabIndex = 15;
-            this.lblDescripcion.Text = "Descripción";
+            this.lblDescripcion.Text = "Descripción del pedido";
             // 
             // lblPrecio
             // 

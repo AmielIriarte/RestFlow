@@ -93,5 +93,41 @@ namespace BLL
         {   // Reemplazo retorno de carro por espacios, saltos de línea y elimino espacios al final
             return (value ?? string.Empty).Replace("\r", " ").Replace("\n", " ").TrimEnd();
         }
+
+        /// <summary>
+        /// Crea un separador de línea para el PDF.
+        /// </summary>
+        /// <returns>Una cadena con 74 guiones.</returns>
+        public string SeparadorLineasPdf()
+        {
+            return new string('-', 74);
+        }
+
+        public string FormatearValor(decimal valor, int ancho = 12)
+        {
+            return ("$" + valor.ToString("N2")).PadLeft(ancho);
+        }
+
+        /// <summary>
+        /// Acorta una línea específica para el PDF.
+        /// </summary>
+        /// <param name="valor">El valor a acortar.</param>
+        /// <param name="largoMaximo">El largo máximo permitido.</param>
+        /// <returns>El valor acortado o un guion si es nulo o vacío.</returns>
+        public string AcortarLineaPdf(string valor, int largoMaximo)
+        {
+            if (string.IsNullOrWhiteSpace(valor))
+                return "-";
+
+            valor = valor.Trim();
+            if (valor.Length <= largoMaximo)
+            {
+                return valor;
+            }
+            else
+            {
+                return valor.Substring(0, largoMaximo - 3) + "...";
+            }
+        }
     }
 }

@@ -209,7 +209,7 @@ namespace BLL
             return string.Join(Environment.NewLine, lineas);
         }
 
-        private static List<string> ConstruirLineasPdfUniforme(OrdenCompraBE orden)
+        private List<string> ConstruirLineasPdfUniforme(OrdenCompraBE orden)
         {
             var total = (decimal)(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
             var lineas = new List<string>
@@ -217,57 +217,37 @@ namespace BLL
                 string.Empty,
                 "Razon Social: RESTFLOW",
                 "Sistema de gestion gastronomica",
-                SeparadorLineasPdf(),
+                _pdfDocument.SeparadorLineasPdf(),
                 $"Reposicion: {orden.Id}     Fecha: {orden.Fecha:dd/MM/yyyy HH:mm}     Estado: {ObtenerDescripcionEstado(orden)}",
                 $"Generada por: {orden.Administrador?.Nombre ?? "-"}",
                 string.Empty,
-                SeparadorLineasPdf(),
+                _pdfDocument.SeparadorLineasPdf(),
                 "DATOS DEL PROVEEDOR",
-                SeparadorLineasPdf(),
+                _pdfDocument.SeparadorLineasPdf(),
                 $"Nombre: {orden.Proveedor?.Nombre ?? "N/A"}",
                 $"Email: {orden.Proveedor?.Email ?? "N/A"}",
                 $"Telefono: {orden.Proveedor?.Telefono ?? "-"}",
                 string.Empty,
-                SeparadorLineasPdf(),
+                _pdfDocument.SeparadorLineasPdf(),
                 "DETALLE DE LA REPOSICION",
-                SeparadorLineasPdf(),
+                _pdfDocument.SeparadorLineasPdf(),
                 $"{ "Insumo",-26} {"Solicitado",10} {"Recibido",10} {"Subtotal",12}",
-                SeparadorLineasPdf()
+                _pdfDocument.SeparadorLineasPdf()
             };
 
             foreach (var detalle in orden.Detalles ?? new List<DetalleOrdenCompraBE>())
             {
                 lineas.Add(
-                    $"{AcortarLineaPdf(detalle.Insumo?.Nombre ?? "N/A", 26),-26} {detalle.Cantidad,10} {detalle.CantidadRecibida,10} {FormatearImporte(total: (decimal)detalle.PrecioTotal)}");
+                    $"{_pdfDocument.AcortarLineaPdf(detalle.Insumo?.Nombre ?? "N/A", 26),-26} {detalle.Cantidad,10} {detalle.CantidadRecibida,10} {FormatearImporte(total: (decimal)detalle.PrecioTotal)}");
             }
 
-            lineas.Add(SeparadorLineasPdf());
-            lineas.Add($"{ "Importe Total:",40}    {FormatearImporte(total)}");
+            lineas.Add(_pdfDocument.SeparadorLineasPdf());
+            lineas.Add($"{ "Importe Total:",40}    {_pdfDocument.FormatearValor(total)}");
             lineas.Add(string.Empty);
             lineas.Add("Documento generado por RestFlow.");
             return lineas;
         }
 
-        private static string SeparadorLineasPdf()
-        {
-            return new string('-', 74);
-        }
-
-        private static string FormatearImporte(decimal total, int ancho = 12)
-        {
-            return ("$" + total.ToString("N2")).PadLeft(ancho);
-        }
-
-        private static string AcortarLineaPdf(string valor, int largoMaximo)
-        {
-            if (string.IsNullOrWhiteSpace(valor))
-                return "-";
-
-            valor = valor.Trim();
-            return valor.Length <= largoMaximo
-                ? valor
-                : valor.Substring(0, largoMaximo - 3) + "...";
-        }
         private UsuarioBE CrearReferenciaUsuario(int usuarioId)
         {
             return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
