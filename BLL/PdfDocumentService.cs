@@ -4,12 +4,13 @@ using System.IO;
 using System.Linq;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+using Services;
 
-namespace Services
+namespace BLL
 {
-    public static class SimplePdfDocument
+    public class PdfDocumentService : IPdfDocumentService
     {
-        public static void Save(string path, string title, IEnumerable<string> lines, string baseFont = "Helvetica")
+        public void ExportarPdf(string path, string title, IEnumerable<string> lines, string baseFont = "Helvetica")
         {
             if (string.IsNullOrWhiteSpace(path))
                 throw new InvalidOperationException("Ruta de PDF invalida.");

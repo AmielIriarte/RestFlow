@@ -2,10 +2,10 @@
 <UsuarioBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <UsuarioBE>
     <Id>1</Id>
-    <Nombre>Usuario1</Nombre>
-    <Telefono>111-111</Telefono>
-    <Clave>RF2:dTY0nfDaIKRwfJaQglHX6zOD7xidMVWHAgsni3KPoRpDuZaGLMbfCjztyTiTpGYG82ps9uyBtbDiEMrJm8jXGQ==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Nombre>admin</Nombre>
+    <Telefono>000-000</Telefono>
+    <Clave>admin</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -86,7 +86,7 @@
           </Permiso>
           <Permiso>
             <Id>98</Id>
-            <Nombre>Backups</Nombre>
+            <Nombre>Backup/Restore</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -94,10 +94,10 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>2</Id>
-    <Nombre>JosÃ©</Nombre>
+    <Nombre>Sofia</Nombre>
     <Telefono>222-222</Telefono>
-    <Clave>RF2:m4DN1DfxUlo0QLfzfzQX6dc9VykEisVk1j863oV3NLgaFwsllZntv4L9YXWr8dDb/DL60JUT6UYgX2GXZGtJsw==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Clave>recep</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -120,8 +120,8 @@
     <Id>3</Id>
     <Nombre>Laura</Nombre>
     <Telefono>333-333</Telefono>
-    <Clave>RF2:M3eTsopTxjizrHikOVaC4rS/IoFAPV/LAvvhRQul7FRKwBew9NKAhy+IckgryK2VWm/v9lK8weRCwOdlTHFgDw==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Clave>mozo</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -142,10 +142,10 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>4</Id>
-    <Nombre>MatÃ­as</Nombre>
+    <Nombre>Matias</Nombre>
     <Telefono>444-444</Telefono>
-    <Clave>RF2:9klnRVZsJeIqzu/QijDGfQDOq8nWn5dAaQc4nRyXlvAI9532ytp++ZnR0v5hb5U3H6GIX2a5Wmpg1kUOCN3y5w==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Clave>cocina</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
@@ -166,37 +166,23 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>5</Id>
-    <Nombre>Ana</Nombre>
+    <Nombre>Carla</Nombre>
     <Telefono>555-555</Telefono>
-    <Clave>RF2:bzZHZZyOJYJ4FbKDHczWDiJiFoTwZfr+9nv/6JNMJPOaz2c0IsPJh/hmmtp65AwnFrHpYYyudvezEJE3VkIG0Q==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Clave>caja</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
     <Permisos>
       <Rol>
-        <Id>100</Id>
-        <Nombre>Recepcionista</Nombre>
+        <Id>500</Id>
+        <Nombre>Cajero</Nombre>
         <Permisos>
           <Permiso>
-            <Id>82</Id>
-            <Nombre>ABM Clientes</Nombre>
+            <Id>86</Id>
+            <Nombre>Facturacion</Nombre>
           </Permiso>
           <Permiso>
-            <Id>83</Id>
-            <Nombre>Reservas</Nombre>
-          </Permiso>
-        </Permisos>
-      </Rol>
-      <Rol>
-        <Id>200</Id>
-        <Nombre>Mozo</Nombre>
-        <Permisos>
-          <Permiso>
-            <Id>84</Id>
-            <Nombre>Mesas</Nombre>
-          </Permiso>
-          <Permiso>
-            <Id>85</Id>
-            <Nombre>Pedidos</Nombre>
+            <Id>87</Id>
+            <Nombre>Pagos</Nombre>
           </Permiso>
         </Permisos>
       </Rol>
@@ -204,11 +190,62 @@
   </UsuarioBE>
   <UsuarioBE>
     <Id>6</Id>
-    <Nombre>test</Nombre>
-    <Telefono>1122334455</Telefono>
-    <Clave>RF2:C/O0PtYfBKu+O/M0IL66RM5loot8DHoiCJwFurAXJe3ClHVlzfzlgqtXfOyGjtN/E6VUajoKNyb6T+aZv9QIrA==</Clave>
-    <ClaveEncriptada>true</ClaveEncriptada>
+    <Nombre>Diego</Nombre>
+    <Telefono>666-666</Telefono>
+    <Clave>stock</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
     <Activo>true</Activo>
-    <Permisos />
+    <Permisos>
+      <Rol>
+        <Id>700</Id>
+        <Nombre>Repositor</Nombre>
+        <Permisos>
+          <Permiso>
+            <Id>92</Id>
+            <Nombre>ABM Proveedores</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>93</Id>
+            <Nombre>Reposicion</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>94</Id>
+            <Nombre>Stock</Nombre>
+          </Permiso>
+        </Permisos>
+      </Rol>
+    </Permisos>
+  </UsuarioBE>
+  <UsuarioBE>
+    <Id>7</Id>
+    <Nombre>Marina</Nombre>
+    <Telefono>777-777</Telefono>
+    <Clave>gerente</Clave>
+    <ClaveEncriptada>false</ClaveEncriptada>
+    <Activo>true</Activo>
+    <Permisos>
+      <Rol>
+        <Id>600</Id>
+        <Nombre>Gerente</Nombre>
+        <Permisos>
+          <Permiso>
+            <Id>80</Id>
+            <Nombre>ABM Usuarios</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>95</Id>
+            <Nombre>Dashboard</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>96</Id>
+            <Nombre>Detalle</Nombre>
+          </Permiso>
+          <Permiso>
+            <Id>97</Id>
+            <Nombre>Bitacora</Nombre>
+          </Permiso>
+        </Permisos>
+      </Rol>
+    </Permisos>
   </UsuarioBE>
 </UsuarioBEs>

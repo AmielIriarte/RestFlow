@@ -3,6 +3,9 @@ using BE;
 
 namespace CTRL_UI
 {
+    /// <summary>
+    /// Clase estática para gestionar la sesión del usuario actual en la aplicación.
+    /// </summary>
     public static class SesionUsuario
     {
         private static UsuarioBE _usuarioActual;
@@ -19,11 +22,6 @@ namespace CTRL_UI
         public static void Iniciar(UsuarioBE usuario)
         {
             _usuarioActual = usuario ?? throw new ArgumentNullException(nameof(usuario));
-        }
-
-        public static void Cerrar()
-        {
-            _usuarioActual = null;
         }
     }
 }

@@ -10,14 +10,15 @@ using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using System.Collections.ObjectModel;
+using Services;
 
-namespace Services
+namespace Mapper
 {
     /// <summary>
     /// Clase genérica para manejar persistencia en XML con operaciones CRUD.
     /// Implementación basada únicamente en System.Xml y System.Xml.Linq para leer/escribir XML.
     /// </summary>
-    public class XmlManager<T> where T : class, new()
+    public class XmlRepoService<T> : IXmlRepoService<T> where T : class, new()
     {
         private static readonly object SyncRoot = new object();
         private static readonly XNamespace XsiNamespace = "http://www.w3.org/2001/XMLSchema-instance";
@@ -40,7 +41,7 @@ namespace Services
         private readonly string _rutaNombre = $"{typeof(T).Name}";
         private readonly string _rutaArchivo;
 
-        public XmlManager()
+        public XmlRepoService()
         {
             var dataFolder = DirectoryManager.ObtenerDirRepositorio();
 
@@ -103,7 +104,26 @@ namespace Services
 
         public T ObtenerPorId(int id)
         {
-            return ObtenerTodos().FirstOrDefault(x => ObtenerId(x) == id);
+            lock (SyncRoot)
+            {
+                if (!File.Exists(_rutaArchivo))
+                    return null;
+
+                try
+                {
+                    var documento = XDocument.Load(_rutaArchivo, LoadOptions.None);
+                    var elemento = documento.Root?.Elements()
+                        .FirstOrDefault(e => ObtenerIdDesdeElemento(e) == id);
+
+                    return elemento == null
+                        ? null
+                        : DeserializarObjeto(elemento, typeof(T)) as T;
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"Error al leer {_rutaNombre} con ID {id}: {ex.Message}", ex);
+                }
+            }
         }
 
         public void Alta(T objeto)
@@ -228,6 +248,17 @@ namespace Services
         private static int ObtenerId(T objeto)
         {
             return (int)(PropiedadId.GetValue(objeto) ?? 0);
+        }
+
+        private static int ObtenerIdDesdeElemento(XElement elemento)
+        {
+            var elementoId = elemento?.Element("Id");
+            if (elementoId == null || string.IsNullOrWhiteSpace(elementoId.Value))
+                return 0;
+
+            return int.TryParse(elementoId.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id)
+                ? id
+                : 0;
         }
 
         private static void AsignarId(T objeto, int id)

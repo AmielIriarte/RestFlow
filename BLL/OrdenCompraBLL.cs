@@ -14,7 +14,8 @@ namespace BLL
         private readonly OrdenCompraMPP _ordenCompraMPP;
         private readonly UsuarioMPP _usuarioMPP;
         private readonly InsumoBLL _insumoBLL;
-        private readonly EmailService _emailService;
+        private readonly IEmailService _emailService;
+        private readonly IPdfDocumentService _pdfDocument;
 
         public OrdenCompraBLL()
         {
@@ -22,6 +23,7 @@ namespace BLL
             _usuarioMPP = new UsuarioMPP();
             _insumoBLL = new InsumoBLL();
             _emailService = new EmailService();
+            _pdfDocument = new PdfDocumentService();
         }
 
         public static string ObtenerDescripcionEstado(OrdenCompraBE orden)
@@ -68,7 +70,7 @@ namespace BLL
             _ordenCompraMPP.Crear(orden);
         }
 
-        public ResultadoEmail Enviar(int ordenId, int usuarioId)
+        public ResultadoEmailBE Enviar(int ordenId, int usuarioId)
         {
             var orden = ObtenerOrden(ordenId);
             if (orden.Estado != OrdenCompraBE.EstadoPendiente)
@@ -147,7 +149,7 @@ namespace BLL
         public void GenerarPdf(int ordenId, string ruta, int usuarioId)
         {
             var orden = ObtenerOrden(ordenId);
-            SimplePdfDocument.Save(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdfUniforme(orden), "Courier");
+            _pdfDocument.ExportarPdf(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdfUniforme(orden), "Courier");
         }
 
         private OrdenCompraBE ObtenerOrden(int ordenId)

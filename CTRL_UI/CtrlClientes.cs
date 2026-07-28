@@ -9,26 +9,23 @@ namespace CTRL_UI
     {
         private readonly ClienteBLL _clienteBLL;
         private readonly UsuarioBE _usuarioLogueado;
-
-        public CtrlClientes()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
-
         public CtrlClientes(UsuarioBE usuarioLogueado)
         {
             _clienteBLL = new ClienteBLL();
             _usuarioLogueado = usuarioLogueado ?? throw new ArgumentNullException(nameof(usuarioLogueado));
         }
 
+        public CtrlClientes() : this(SesionUsuario.UsuarioActual) { }
+
+
         public List<ClienteBE> ObtenerTodos()
         {
             return _clienteBLL.ObtenerTodos();
         }
 
-        public ClienteBE BuscarCoincidencia(string nombre, string telefono, string email)
+        public ClienteBE BuscarCoincidencia(string nombre, string email)
         {
-            return _clienteBLL.BuscarCoincidencia(nombre, telefono, email);
+            return _clienteBLL.BuscarCoincidencia(nombre, email);
         }
 
         public void SincronizarHistorial(int clienteId)

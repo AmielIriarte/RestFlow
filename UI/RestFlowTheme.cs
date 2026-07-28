@@ -36,13 +36,12 @@ namespace UI
         public static readonly Color BackColorInput = Color.White;
         public static readonly Color TextColorRemarcado = Color.FromArgb(0, 121, 107);
 
-        public static readonly Font FontControl = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
-        public static readonly Font FontBoldControl = new Font("Roboto", 14F, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static readonly Font FontControl = new Font("Roboto", 15F, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static readonly Font FontBoldControl = new Font("Roboto", 15F, FontStyle.Bold, GraphicsUnit.Pixel);
         public static readonly Font FontTitulo = new Font("Roboto", 22F, FontStyle.Bold, GraphicsUnit.Pixel);
         public static readonly Font TextFontBienvenida = new Font("Roboto", 26F, FontStyle.Regular, GraphicsUnit.Pixel);
         public static readonly Font NameFontBienvenida = new Font("Roboto", 28F, FontStyle.Bold, GraphicsUnit.Pixel);
         public static readonly Font FontDGVHeader = FontBoldControl;
-        public const int InputHeight = 24;
 
         public static readonly MaterialButton.MaterialButtonType ButtonTypePrimario = MaterialButton.MaterialButtonType.Contained;
         public static readonly MaterialButton.MaterialButtonDensity ButtonDensity = MaterialButton.MaterialButtonDensity.Default;

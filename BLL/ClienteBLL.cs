@@ -28,11 +28,16 @@ namespace BLL
             return clientes;
         }
 
-        public ClienteBE BuscarCoincidencia(string nombre, string telefono, string email)
+        /// <summary>
+        /// Busca un cliente que coincida con el nombre y email dados
+        /// </summary>
+        /// <param name="nombre"></param>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        public ClienteBE BuscarCoincidencia(string nombre, string email)
         {
             return _clienteMPP.ObtenerTodos().FirstOrDefault(c =>
-                CoincideEmail(c, email)
-                || (CoincideTexto(c.Telefono, telefono) && CoincideTexto(c.Nombre, nombre)));
+                CoincideEmail(c, email) && CoincideTexto(c.Nombre, nombre));
         }
 
         public void Crear(ClienteBE cliente, int usuarioId)

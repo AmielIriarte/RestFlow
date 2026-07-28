@@ -9,6 +9,10 @@ namespace UI
 {
     public partial class UserControlClientes : RestFlowUserControl
     {
+        private readonly CtrlClientes _controlador;
+        private List<ClienteBE> _clientes = new List<ClienteBE>();
+        private ClienteBE _clienteSeleccionado;
+
         public UserControlClientes()
         {
             InitializeComponent();
@@ -16,34 +20,12 @@ namespace UI
                 return;
 
             _controlador = new CtrlClientes();
-            ConfigurarGrid();
             CargarClientes();
             AplicarPermisosVista();
         }
 
-        private readonly CtrlClientes _controlador;
-
-        private List<ClienteBE> _clientes = new List<ClienteBE>();
-        private ClienteBE _clienteSeleccionado;
-
-        private void ConfigurarGrid()
-        {
-            gridClientes.AutoGenerateColumns = false;
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Teléfono", DataPropertyName = "Telefono", Width = 120 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Email", DataPropertyName = "Email", Width = 180 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "F. Nacimiento", DataPropertyName = "FechaNacimiento", Width = 130 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Visitas", DataPropertyName = "Visitas", Width = 75 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Mesa favorita", DataPropertyName = "MesaFavorita", Width = 120 });
-            gridClientes.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Plato más consumido", DataPropertyName = "PlatoFavorito", Width = 180 });
-        }
-
         private void CargarClientes()
         {
-            _clientes = _controlador.ObtenerTodos();
-            foreach (var cliente in _clientes)
-                _controlador.SincronizarHistorial(cliente.Id);
             _clientes = _controlador.ObtenerTodos();
             gridClientes.DataSource = _clientes.Select(c => new
             {
@@ -56,6 +38,11 @@ namespace UI
                 MesaFavorita = c.Historial?.MesaFavorita ?? "-",
                 PlatoFavorito = c.Historial?.PlatoMasConsumido ?? "-"
             }).ToList();
+
+            gridClientes.Columns["FechaNacimiento"].HeaderText = "Fecha de Nacimiento";
+            gridClientes.Columns["Visitas"].HeaderText = "Visitas";
+            gridClientes.Columns["MesaFavorita"].HeaderText = "Mesa favorita";
+            gridClientes.Columns["PlatoFavorito"].HeaderText = "Plato más consumido";
         }
 
         private void LimpiarCampos()
@@ -70,23 +57,7 @@ namespace UI
             _clienteSeleccionado = null;
         }
 
-        private void SeleccionarCliente()
-        {
-            if (gridClientes.CurrentRow == null) return;
-            var id = (int)gridClientes.CurrentRow.Cells[0].Value;
-            _clienteSeleccionado = _clientes.FirstOrDefault(c => c.Id == id);
-            if (_clienteSeleccionado == null) return;
-
-            txtNombre.Text = _clienteSeleccionado.Nombre;
-            txtTelefono.Text = _clienteSeleccionado.Telefono;
-            txtEmail.Text = _clienteSeleccionado.Email;
-            dtpFechaNacimiento.Value = _clienteSeleccionado.FechaNacimiento;
-            txtPreferencias.Text = _clienteSeleccionado.Historial?.Preferencias ?? string.Empty;
-            txtComentarios.Text = _clienteSeleccionado.Historial?.Comentarios ?? string.Empty;
-            MostrarHistorial(_clienteSeleccionado);
-        }
-
-        private void RegistrarCliente()
+        private void BtnRegistrar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -102,7 +73,7 @@ namespace UI
 
             try
             {
-                var coincidencia = _controlador.BuscarCoincidencia(txtNombre.Text, txtTelefono.Text, txtEmail.Text);
+                var coincidencia = _controlador.BuscarCoincidencia(txtNombre.Text, txtEmail.Text);
                 if (coincidencia != null)
                 {
                     _clienteSeleccionado = coincidencia;
@@ -132,7 +103,7 @@ namespace UI
                 };
 
                 _controlador.Crear(cliente);
-                MsgInfo("Éxito", "Cliente registrado exitosamente.");
+                MsgInfo("Éxito", "Cliente registrado con éxito.");
                 LimpiarCampos();
                 CargarClientes();
             }
@@ -142,7 +113,7 @@ namespace UI
             }
         }
 
-        private void ModificarCliente()
+        private void BtnModificar_Click(object sender, EventArgs e)
         {
             if (_clienteSeleccionado == null)
             {
@@ -177,7 +148,7 @@ namespace UI
             }
         }
 
-        private void EliminarCliente()
+        private void BtnEliminar_Click(object sender, EventArgs e)
         {
             if (_clienteSeleccionado == null)
             {
@@ -205,21 +176,6 @@ namespace UI
             }
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e)
-        {
-            RegistrarCliente();
-        }
-
-        private void BtnModificar_Click(object sender, EventArgs e)
-        {
-            ModificarCliente();
-        }
-
-        private void BtnEliminar_Click(object sender, EventArgs e)
-        {
-            EliminarCliente();
-        }
-
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
@@ -227,7 +183,18 @@ namespace UI
 
         private void GridClientes_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarCliente();
+            if (gridClientes.CurrentRow == null) return;
+            var id = (int)gridClientes.CurrentRow.Cells[0].Value;
+            _clienteSeleccionado = _clientes.FirstOrDefault(c => c.Id == id);
+            if (_clienteSeleccionado == null) return;
+
+            txtNombre.Text = _clienteSeleccionado.Nombre;
+            txtTelefono.Text = _clienteSeleccionado.Telefono;
+            txtEmail.Text = _clienteSeleccionado.Email;
+            dtpFechaNacimiento.Value = _clienteSeleccionado.FechaNacimiento;
+            txtPreferencias.Text = _clienteSeleccionado.Historial?.Preferencias ?? string.Empty;
+            txtComentarios.Text = _clienteSeleccionado.Historial?.Comentarios ?? string.Empty;
+            MostrarHistorial(_clienteSeleccionado);
         }
 
         private void MostrarHistorial(ClienteBE cliente)

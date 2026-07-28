@@ -13,7 +13,6 @@ namespace UI
     {
         private readonly CtrlMenuPrincipal _controlador;
         private readonly MenuPrincipalConfig _config;
-        private readonly UsuarioBE _usuarioLogueado;
 
         private readonly FlowLayoutPanel panelMenuLateral = new FlowLayoutPanel();
         private readonly Panel panelContenido = new Panel();
@@ -48,7 +47,7 @@ namespace UI
         private readonly TabPage tabDetalleReportes = new TabPage("Detalle");
         private readonly TabPage tabBitacora = new TabPage("Bitácora");
         private readonly TabPage tabPermisos = new TabPage("Gestión Roles/Permisos");
-        private readonly TabPage tabBackups = new TabPage("Backups");
+        private readonly TabPage tabBackupRestore = new TabPage("Backup/Restore");
         private readonly TabPage tabLogout = new TabPage("Cerrar sesión");
         private readonly TabPage tabSalir = new TabPage("Salir");
 
@@ -69,7 +68,7 @@ namespace UI
         public FormMenuPrincipal(UsuarioBE usuario)
         {
             RestFlowUserControl.ConfigurarFormulario(this);
-            _usuarioLogueado = usuario;
+            //_usuarioLogueado = usuario;
             SesionUsuario.Iniciar(usuario);
             _controlador = new CtrlMenuPrincipal(usuario);
             _config = _controlador.ObtenerConfiguracion();
@@ -287,7 +286,7 @@ namespace UI
             AgregarSeccionMenu(
                 "Sistema",
                 (_config.MostrarBitacora, tabBitacora),
-                (_config.MostrarBackups, tabBackups));
+                (_config.MostrarBackups, tabBackupRestore));
 
             AgregarSeparadorMenu(8);
             AgregarBotonMenu(tabLogout);
@@ -538,8 +537,8 @@ namespace UI
                 AbrirControlEnTab(tabBitacora, () => new UserControlBitacora());
             else if (tabSeleccionada == tabPermisos)
                 AbrirControlEnTab(tabPermisos, () => new UserControlPermisos());
-            else if (tabSeleccionada == tabBackups)
-                AbrirControlEnTab(tabBackups, () => new UserControlBackup());
+            else if (tabSeleccionada == tabBackupRestore)
+                AbrirControlEnTab(tabBackupRestore, () => new UserControlBackup());
         }
 
         private UserControlReportes CrearVistaReportes(UserControlReportes.VistaInicialReportes vista)

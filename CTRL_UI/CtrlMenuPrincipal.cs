@@ -34,7 +34,6 @@ namespace CTRL_UI
 
             return new MenuPrincipalConfig
             {
-                //MensajeBienvenida = ConstruirMensajeBienvenida(),
                 TextoFijoBienvenida = "Bienvenido ",
                 NombreUsuarioBienvenida = _usuarioLogueado.Nombre,
                 DetalleRolesBienvenida = detalleRoles,
@@ -56,9 +55,8 @@ namespace CTRL_UI
                 MostrarDetalleReportes = TienePermiso(PermisosSistemaBE.Detalle),
                 MostrarReportes = TienePermiso(PermisosSistemaBE.Dashboard) || TienePermiso(PermisosSistemaBE.Detalle),
                 MostrarBitacora = TienePermiso(PermisosSistemaBE.Bitacora),
-                MostrarAdministracion = puedeGestionarPermisos || puedeGestionarUsuarios,
                 MostrarPermisos = puedeGestionarPermisos,
-                MostrarBackups = TienePermiso(PermisosSistemaBE.Backups)
+                MostrarBackups = TienePermiso(PermisosSistemaBE.BackupRestore)
             };
         }
 
@@ -88,26 +86,10 @@ namespace CTRL_UI
         {
             return UsuarioBLL.TienePermiso(_usuarioLogueado, permiso);
         }
-
-        //private string ConstruirMensajeBienvenida()
-        //{
-        //    var roles = _usuarioLogueado.Permisos
-        //        .OfType<Rol>()
-        //        .Select(r => r.Nombre)
-        //        .Distinct()
-        //        .ToList();
-
-        //    var detalleRoles = roles.Count > 0
-        //        ? $"Roles activos: {string.Join(", ", roles)}"
-        //        : "Sin roles asignados";
-
-        //    return $"Bienvenido {_usuarioLogueado.Nombre}{Environment.NewLine}{detalleRoles}";
-        //}
     }
 
     public class MenuPrincipalConfig
     {
-        //public string MensajeBienvenida { get; set; } = string.Empty;
         public string TextoFijoBienvenida { get; set; } = string.Empty;
         public string NombreUsuarioBienvenida { get; set; } = string.Empty;
         public string DetalleRolesBienvenida { get; set; } = string.Empty;
@@ -129,7 +111,6 @@ namespace CTRL_UI
         public bool MostrarDetalleReportes { get; set; }
         public bool MostrarReportes { get; set; }
         public bool MostrarBitacora { get; set; }
-        public bool MostrarAdministracion { get; set; }
         public bool MostrarPermisos { get; set; }
         public bool MostrarBackups { get; set; }
     }

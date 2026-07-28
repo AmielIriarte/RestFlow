@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using BE;
 using Services;
 
@@ -8,36 +7,31 @@ namespace Mapper
 {
     public class FacturaMPP
     {
-        private readonly XmlManager<FacturaBE> _repository;
+        private readonly IXmlRepoService<FacturaBE> _repo;
 
         public FacturaMPP()
         {
-            _repository = new XmlManager<FacturaBE>();
+            _repo = new XmlRepoService<FacturaBE>();
         }
 
         public void Crear(FacturaBE factura)
         {
-            _repository.Alta(factura);
+            _repo.Alta(factura);
         }
 
         public FacturaBE ObtenerPorId(int id)
         {
-            return _repository.ObtenerPorId(id);
+            return _repo.ObtenerPorId(id);
         }
 
         public List<FacturaBE> ObtenerTodos()
         {
-            return _repository.ObtenerTodos();
+            return _repo.ObtenerTodos();
         }
 
         public void Actualizar(FacturaBE factura)
         {
-            _repository.Modificacion(factura);
-        }
-
-        public void Eliminar(int id)
-        {
-            _repository.Baja(id);
+            _repo.Modificacion(factura);
         }
     }
 }

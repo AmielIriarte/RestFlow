@@ -74,6 +74,6 @@
   </PermisoSimple>
   <PermisoSimple>
     <Id>98</Id>
-    <Nombre>Backups</Nombre>
+    <Nombre>Backup/Restore</Nombre>
   </PermisoSimple>
 </PermisoSimples>

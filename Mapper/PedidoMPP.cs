@@ -8,36 +8,36 @@ namespace Mapper
 {
     public class PedidoMPP
     {
-        private readonly XmlManager<PedidoBE> _repository;
+        private readonly IXmlRepoService<PedidoBE> _repo;
 
         public PedidoMPP()
         {
-            _repository = new XmlManager<PedidoBE>();
+            _repo = new XmlRepoService<PedidoBE>();
         }
 
         public void Crear(PedidoBE pedido)
         {
-            _repository.Alta(pedido);
+            _repo.Alta(pedido);
         }
 
         public PedidoBE ObtenerPorId(int id)
         {
-            return _repository.ObtenerPorId(id);
+            return _repo.ObtenerPorId(id);
         }
 
         public List<PedidoBE> ObtenerTodos()
         {
-            return _repository.ObtenerTodos();
+            return _repo.ObtenerTodos();
         }
 
         public void Actualizar(PedidoBE pedido)
         {
-            _repository.Modificacion(pedido);
+            _repo.Modificacion(pedido);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Baja(id);
+            _repo.Baja(id);
         }
     }
 }

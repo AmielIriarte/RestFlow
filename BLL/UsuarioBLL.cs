@@ -14,6 +14,7 @@ namespace BLL
     public class UsuarioBLL
     {
         public const string NombreAdministradorBase = "admin";
+        private static readonly IEncriptacionService ServicioEncriptacion = new EncriptacionService();
 
         private readonly UsuarioMPP _usuarioMPP;
         private readonly RolBLL _rolBLL;
@@ -33,14 +34,14 @@ namespace BLL
             if (usuario == null || string.IsNullOrEmpty(usuario.Clave))
                 return;
 
-            if (usuario.ClaveEncriptada && Encriptacion.TieneFormatoTripleDes(usuario.Clave))
+            if (usuario.ClaveEncriptada && ServicioEncriptacion.TieneFormatoTripleDes(usuario.Clave))
                 return;
 
             var clavePlana = usuario.ClaveEncriptada
-                ? Encriptacion.Desencriptar(usuario.Clave)
+                ? ServicioEncriptacion.Desencriptar(usuario.Clave)
                 : usuario.Clave;
 
-            usuario.Clave = Encriptacion.Encriptar(clavePlana);
+            usuario.Clave = ServicioEncriptacion.Encriptar(clavePlana);
             usuario.ClaveEncriptada = true;
         }
 
@@ -50,7 +51,7 @@ namespace BLL
                 return string.Empty;
 
             return usuario.ClaveEncriptada && !string.IsNullOrEmpty(usuario.Clave)
-                ? Encriptacion.Desencriptar(usuario.Clave)
+                ? ServicioEncriptacion.Desencriptar(usuario.Clave)
                 : usuario.Clave;
         }
 
@@ -190,9 +191,7 @@ namespace BLL
         public List<UsuarioBE> ObtenerTodos()
         {
             var usuarios = _usuarioMPP.ObtenerTodos();
-            foreach (var usuario in usuarios)
-                SincronizarPermisosUsuario(usuario);
-
+            SincronizarPermisosUsuarios(usuarios);
             return usuarios;
         }
 
@@ -480,8 +479,37 @@ namespace BLL
             if (usuario?.Permisos == null)
                 return;
 
+            SincronizarPermisosUsuario(
+                usuario,
+                _rolBLL.ObtenerRolesCatalogo(),
+                _permisoSimpleBLL.ObtenerTodos());
+        }
+
+        private void SincronizarPermisosUsuarios(IEnumerable<UsuarioBE> usuarios)
+        {
+            if (usuarios == null)
+                return;
+
+            var rolesCatalogo = _rolBLL.ObtenerRolesCatalogo();
+            var permisosCatalogo = _permisoSimpleBLL.ObtenerTodos();
+
+            foreach (var usuario in usuarios)
+                SincronizarPermisosUsuario(usuario, rolesCatalogo, permisosCatalogo);
+        }
+
+        private void SincronizarPermisosUsuario(
+            UsuarioBE usuario,
+            List<RolBE> rolesCatalogo,
+            List<PermisoSimpleBE> permisosCatalogo)
+        {
+            if (usuario?.Permisos == null)
+                return;
+
             usuario.Permisos = usuario.Permisos
-                .Select(_rolBLL.SincronizarComponenteConCatalogo)
+                .Select(componente => _rolBLL.SincronizarComponenteConCatalogo(
+                    componente,
+                    rolesCatalogo,
+                    permisosCatalogo))
                 .Where(componente => componente != null)
                 .ToList();
         }

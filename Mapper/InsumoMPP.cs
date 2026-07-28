@@ -8,36 +8,36 @@ namespace Mapper
 {
     public class InsumoMPP
     {
-        private readonly XmlManager<InsumoBE> _repository;
+        private readonly IXmlRepoService<InsumoBE> _repo;
 
         public InsumoMPP()
         {
-            _repository = new XmlManager<InsumoBE>();
+            _repo = new XmlRepoService<InsumoBE>();
         }
 
         public void Crear(InsumoBE insumo)
         {
-            _repository.Alta(insumo);
+            _repo.Alta(insumo);
         }
 
         public InsumoBE ObtenerPorId(int id)
         {
-            return _repository.ObtenerPorId(id);
+            return _repo.ObtenerPorId(id);
         }
 
         public List<InsumoBE> ObtenerTodos()
         {
-            return _repository.ObtenerTodos();
+            return _repo.ObtenerTodos();
         }
 
         public void Actualizar(InsumoBE insumo)
         {
-            _repository.Modificacion(insumo);
+            _repo.Modificacion(insumo);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Baja(id);
+            _repo.Baja(id);
         }
     }
 }

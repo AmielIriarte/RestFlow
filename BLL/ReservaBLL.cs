@@ -15,7 +15,7 @@ namespace BLL
         private readonly UsuarioMPP _usuarioMPP;
         private readonly MesaBLL _mesaBLL;
         private readonly ClienteBLL _clienteBLL;
-        private readonly EmailService _emailService;
+        private readonly IEmailService _emailService;
 
         public ReservaBLL()
         {
@@ -114,7 +114,7 @@ namespace BLL
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
         }
 
-        public ResultadoEmail ConfirmarReserva(int reservaId, int usuarioId)
+        public ResultadoEmailBE ConfirmarReserva(int reservaId, int usuarioId)
         {
             var reserva = _reservaMPP.ObtenerPorId(reservaId);
             if (reserva == null)

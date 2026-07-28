@@ -14,6 +14,12 @@ namespace CTRL_UI
         private readonly MetodoPagoBLL _metodoPagoBLL;
         private readonly PagoBLL _pagoBLL;
         private readonly UsuarioBE _usuarioAdmin;
+        private List<ClienteBE> _clientesCache;
+        private List<PedidoBE> _pedidosFacturablesCache;
+        private List<FacturaBE> _facturasCache;
+        private List<FacturaBE> _facturasActivasCache;
+        private List<MetodoPagoBE> _metodosPagoCache;
+        private HashSet<int> _clientesFrecuentesCache;
 
         public CtrlFacturas()
             : this(SesionUsuario.UsuarioActual)
@@ -32,6 +38,7 @@ namespace CTRL_UI
         public void GenerarFactura(FacturaBE factura)
         {
             _facturaBLL.GenerarFactura(factura, _usuarioAdmin.Id);
+            InvalidarCachesFacturacion();
         }
 
         public FacturaBE ObtenerPorId(int facturaId)
@@ -51,17 +58,25 @@ namespace CTRL_UI
 
         public List<ClienteBE> ObtenerClientes()
         {
-            return _clienteBLL.ObtenerTodos();
+            if (_clientesCache == null)
+                _clientesCache = _clienteBLL.ObtenerTodos();
+
+            return _clientesCache;
         }
 
         public bool EsClienteFrecuente(ClienteBE cliente)
         {
-            return _facturaBLL.EsClienteFrecuente(cliente);
+            return cliente != null
+                && cliente.Id > 0
+                && ObtenerClientesFrecuentes().Contains(cliente.Id);
         }
 
         public decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
         {
-            return _facturaBLL.CalcularDescuentoClienteFrecuente(cliente, montoBase);
+            if (!EsClienteFrecuente(cliente) || montoBase <= 0)
+                return 0;
+
+            return decimal.Round(montoBase * 0.05m, 2, MidpointRounding.AwayFromZero);
         }
 
         public bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
@@ -71,12 +86,17 @@ namespace CTRL_UI
 
         public List<PedidoBE> ObtenerPedidosFacturables()
         {
-            return _facturaBLL.ObtenerPedidosFacturables();
+            if (_pedidosFacturablesCache == null)
+                _pedidosFacturablesCache = _facturaBLL.ObtenerPedidosFacturables();
+
+            return _pedidosFacturablesCache;
         }
 
         public List<FacturaBE> ObtenerPendientesDePago()
         {
-            return _facturaBLL.ObtenerPendientesDePago();
+            return ObtenerFacturasActivas()
+                .Where(f => _facturaBLL.CalcularSaldoPendiente(f) > 0)
+                .ToList();
         }
 
         public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta, int clienteId = 0)
@@ -84,7 +104,7 @@ namespace CTRL_UI
             var inicio = desde.Date;
             var fin = hasta.Date.AddDays(1).AddTicks(-1);
 
-            return _facturaBLL.ObtenerTodas()
+            return ObtenerFacturas()
                 .SelectMany(f => (f.Pagos ?? new List<PagoBE>()).Select(p => new PagoHistorialDTO
                 {
                     PagoId = p.Id,
@@ -108,7 +128,10 @@ namespace CTRL_UI
 
         public List<MetodoPagoBE> ObtenerMetodosPago()
         {
-            return _metodoPagoBLL.ObtenerTodos();
+            if (_metodosPagoCache == null)
+                _metodosPagoCache = _metodoPagoBLL.ObtenerTodos();
+
+            return _metodosPagoCache;
         }
 
         public decimal CalcularTotalPagado(FacturaBE factura)
@@ -128,8 +151,11 @@ namespace CTRL_UI
 
         public PagoBE RegistrarPago(int facturaId, int metodoPagoId, decimal montoRecibido)
         {
-            var metodoPago = _metodoPagoBLL.ObtenerPorId(metodoPagoId);
-            return _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
+            var metodoPago = ObtenerMetodosPago().FirstOrDefault(m => m.Id == metodoPagoId)
+                ?? _metodoPagoBLL.ObtenerPorId(metodoPagoId);
+            var pago = _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
+            InvalidarCachesCobro();
+            return pago;
         }
 
         public string ConstruirResumenRecibo(FacturaBE factura, PagoBE pago, bool pdfGenerado)
@@ -141,6 +167,52 @@ namespace CTRL_UI
         {
             return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
                 || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
+        }
+
+        private List<FacturaBE> ObtenerFacturas()
+        {
+            if (_facturasCache == null)
+                _facturasCache = _facturaBLL.ObtenerTodas();
+
+            return _facturasCache;
+        }
+
+        private List<FacturaBE> ObtenerFacturasActivas()
+        {
+            if (_facturasActivasCache == null)
+                _facturasActivasCache = _facturaBLL.ObtenerActivas();
+
+            return _facturasActivasCache;
+        }
+
+        private HashSet<int> ObtenerClientesFrecuentes()
+        {
+            if (_clientesFrecuentesCache != null)
+                return _clientesFrecuentesCache;
+
+            _clientesFrecuentesCache = ObtenerFacturasActivas()
+                .Where(f => f.Cliente?.Id > 0)
+                .GroupBy(f => f.Cliente.Id)
+                .Where(grupo => grupo.Count() > 8)
+                .Select(grupo => grupo.Key)
+                .ToHashSet();
+
+            return _clientesFrecuentesCache;
+        }
+
+        private void InvalidarCachesFacturacion()
+        {
+            _pedidosFacturablesCache = null;
+            _facturasCache = null;
+            _facturasActivasCache = null;
+            _clientesFrecuentesCache = null;
+        }
+
+        private void InvalidarCachesCobro()
+        {
+            _facturasCache = null;
+            _facturasActivasCache = null;
+            _clientesFrecuentesCache = null;
         }
     }
 

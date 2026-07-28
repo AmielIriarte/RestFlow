@@ -6,7 +6,7 @@ namespace Mapper
 {
     public class UsuarioMPP
     {
-        private readonly XmlManager<UsuarioBE> _repo = new XmlManager<UsuarioBE>();
+        private readonly IXmlRepoService<UsuarioBE> _repo = new XmlRepoService<UsuarioBE>();
 
         public List<UsuarioBE> ObtenerTodos()
         {

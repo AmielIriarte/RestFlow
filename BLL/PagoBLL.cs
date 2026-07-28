@@ -11,11 +11,13 @@ namespace BLL
     {
         private readonly FacturaMPP _facturaMPP;
         private readonly FacturaBLL _facturaBLL;
+        private readonly IPdfDocumentService _pdfDocument;
 
         public PagoBLL()
         {
             _facturaMPP = new FacturaMPP();
             _facturaBLL = new FacturaBLL();
+            _pdfDocument = new PdfDocumentService();
         }
 
         public string ConstruirResumenRecibo(FacturaBE factura, PagoBE pago, bool pdfGenerado)
@@ -51,7 +53,7 @@ namespace BLL
         public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta, int usuarioId)
         {
             var (factura, pago) = ObtenerFacturaYPago(facturaId, pagoId);
-            SimplePdfDocument.Save(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasRecibo(factura, pago), "Courier");
+            _pdfDocument.ExportarPdf(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasRecibo(factura, pago), "Courier");
         }
 
         private (FacturaBE factura, PagoBE pago) ObtenerFacturaYPago(int facturaId, int pagoId)

@@ -1,19 +1,35 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
+using Services;
 
-namespace Services
+namespace BLL
 {
     /// <summary>
     /// Gestiona la encriptacion reversible de credenciales.
     /// Usa TripleDES con un prefijo propio para identificar el formato almacenado.
     /// </summary>
-    public static class Encriptacion
+    public class EncriptacionService : IEncriptacionService
     {
         private const string PrefijoFormatoActual = "RF3:";
         private const string ClaveTripleDesBase = "criptosegurarestflow";
 
         private static readonly byte[] ClaveTripleDes = DerivarClaveTripleDes();
+
+        string IEncriptacionService.Encriptar(string texto)
+        {
+            return Encriptar(texto);
+        }
+
+        string IEncriptacionService.Desencriptar(string textoEncriptado)
+        {
+            return Desencriptar(textoEncriptado);
+        }
+
+        bool IEncriptacionService.TieneFormatoTripleDes(string textoEncriptado)
+        {
+            return TieneFormatoTripleDes(textoEncriptado);
+        }
 
         public static string Encriptar(string texto)
         {
@@ -64,12 +80,6 @@ namespace Services
             return Encoding.UTF8.GetString(texto);
         }
 
-        /// <summary>
-        /// Aplica la transformación de TripleDES a los datos, para encriptar/desencriptar.
-        /// </summary>
-        /// <param name="datos"></param>
-        /// <param name="encriptar"></param>
-        /// <returns></returns>
         private static byte[] ConvertirTripleDes(byte[] datos, bool encriptar)
         {
             using (var tripleDes = TripleDES.Create())
@@ -78,21 +88,15 @@ namespace Services
                 tripleDes.Mode = CipherMode.ECB;
                 tripleDes.Padding = PaddingMode.PKCS7;
 
-                // Si encriptar = true, devuelvo un transformador de encriptación; caso contrario, de desencriptación.
                 using (var transformador = encriptar
                     ? tripleDes.CreateEncryptor()
                     : tripleDes.CreateDecryptor())
                 {
-                    // Transformo los datos y devuelvo el resultado.
                     return transformador.TransformFinalBlock(datos, 0, datos.Length);
                 }
             }
         }
 
-        /// <summary>
-        /// Deriva una clave de 24 bytes a partir de la constante ClaveTripleDesBase usando MD5.
-        /// </summary>
-        /// <returns></returns>
         private static byte[] DerivarClaveTripleDes()
         {
             using (var md5 = MD5.Create())

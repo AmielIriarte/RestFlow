@@ -8,42 +8,42 @@ namespace Mapper
 {
     public class RecetaMPP
     {
-        private readonly XmlManager<RecetaBE> _repository;
+        private readonly IXmlRepoService<RecetaBE> _repo;
 
         public RecetaMPP()
         {
-            _repository = new XmlManager<RecetaBE>();
+            _repo = new XmlRepoService<RecetaBE>();
         }
 
         public void Crear(RecetaBE receta)
         {
-            _repository.Alta(receta);
+            _repo.Alta(receta);
         }
 
         public RecetaBE ObtenerPorId(int id)
         {
-            return _repository.ObtenerPorId(id);
+            return _repo.ObtenerPorId(id);
         }
 
         public RecetaBE ObtenerPorNombreItem(string nombreItem)
         {
-            return _repository.ObtenerTodos()
+            return _repo.ObtenerTodos()
                 .FirstOrDefault(r => string.Equals(r.NombreItem, nombreItem, StringComparison.OrdinalIgnoreCase));
         }
 
         public List<RecetaBE> ObtenerTodos()
         {
-            return _repository.ObtenerTodos();
+            return _repo.ObtenerTodos();
         }
 
         public void Actualizar(RecetaBE receta)
         {
-            _repository.Modificacion(receta);
+            _repo.Modificacion(receta);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Baja(id);
+            _repo.Baja(id);
         }
     }
 }

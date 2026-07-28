@@ -29,6 +29,8 @@ namespace BE
 
     public class DetalleFacturaBE
     {
+        public DetalleFacturaBE() { }
+
         public int Id { get; set; }
         public string Descripcion { get; set; }
         public int Cantidad { get; set; }

@@ -8,6 +8,12 @@ namespace BE
     [XmlInclude(typeof(PagoTransferenciaBE))]
     public abstract class MetodoPagoBE
     {
+        protected MetodoPagoBE()
+        {
+            Nombre = string.Empty;
+            Descripcion = string.Empty;
+        }
+
         protected MetodoPagoBE(int pId, string pNombre, string pDescripcion)
         {
             Id = pId;
@@ -21,16 +27,22 @@ namespace BE
 
     public class PagoEfectivoBE : MetodoPagoBE
     {
+        public PagoEfectivoBE() : base() { }
+
         public PagoEfectivoBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 
     public class PagoTarjetaBE : MetodoPagoBE
     {
+        public PagoTarjetaBE() : base() { }
+
         public PagoTarjetaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 
     public class PagoTransferenciaBE : MetodoPagoBE
     {
+        public PagoTransferenciaBE() : base() { }
+
         public PagoTransferenciaBE(int pId, string pNombre, string pDescripcion) : base(pId, pNombre, pDescripcion) { }
     }
 }

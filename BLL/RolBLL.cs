@@ -88,7 +88,10 @@ namespace BLL
 
         public PermisosComposite SincronizarComponenteConCatalogo(PermisosComposite componente)
         {
-            return ClonarComponenteResuelto(componente, _rolMPP.ObtenerTodos(), _permisoSimpleBLL.ObtenerTodos());
+            return SincronizarComponenteConCatalogo(
+                componente,
+                ObtenerRolesCatalogo(),
+                _permisoSimpleBLL.ObtenerTodos());
         }
 
         public void CrearRol(string nombreRol, int usuarioAdmin)
@@ -189,9 +192,22 @@ namespace BLL
             _rolMPP.Actualizar(rolPadre);
         }
 
+        internal List<RolBE> ObtenerRolesCatalogo()
+        {
+            return _rolMPP.ObtenerTodos();
+        }
+
+        internal PermisosComposite SincronizarComponenteConCatalogo(
+            PermisosComposite componente,
+            List<RolBE> rolesCatalogo,
+            List<PermisoSimpleBE> permisosCatalogo)
+        {
+            return ClonarComponenteResuelto(componente, rolesCatalogo, permisosCatalogo);
+        }
+
         private RolBE SincronizarRolConCatalogo(RolBE rol)
         {
-            return ClonarRolResuelto(rol, _rolMPP.ObtenerTodos(), _permisoSimpleBLL.ObtenerTodos());
+            return ClonarRolResuelto(rol, ObtenerRolesCatalogo(), _permisoSimpleBLL.ObtenerTodos());
         }
 
         private PermisosComposite ClonarComponenteResuelto(

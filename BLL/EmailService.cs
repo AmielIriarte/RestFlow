@@ -2,39 +2,25 @@ using System;
 using System.Configuration;
 using System.Net;
 using System.Net.Mail;
+using BE;
+using Services;
 
-namespace Services
+namespace BLL
 {
-    public class ResultadoEmail
+    public class EmailService : IEmailService
     {
-        public bool Enviado { get; set; }
-        public string Mensaje { get; set; }
-
-        public static ResultadoEmail Exito()
-        {
-            return new ResultadoEmail { Enviado = true, Mensaje = "Correo enviado correctamente." };
-        }
-
-        public static ResultadoEmail NoEnviado(string mensaje)
-        {
-            return new ResultadoEmail { Enviado = false, Mensaje = mensaje };
-        }
-    }
-
-    public class EmailService
-    {
-        public ResultadoEmail Enviar(string destinatario, string asunto, string cuerpo)
+        public ResultadoEmailBE Enviar(string destinatario, string asunto, string cuerpo)
         {
             if (!ObtenerConfig("CorreoHabilitado", false))
-                return ResultadoEmail.NoEnviado("El envío de correo está deshabilitado en App.config.");
+                return ResultadoEmailBE.NoEnviado("El envio de correo esta deshabilitado en App.config.");
 
             var host = ConfigurationManager.AppSettings["SmtpHost"];
             var remitente = ConfigurationManager.AppSettings["CorreoRemitente"];
             if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(remitente))
-                return ResultadoEmail.NoEnviado("Falta configurar SmtpHost o CorreoRemitente.");
+                return ResultadoEmailBE.NoEnviado("Falta configurar SmtpHost o CorreoRemitente.");
 
             if (!EsDireccionValida(destinatario))
-                return ResultadoEmail.NoEnviado("El destinatario no posee un correo válido.");
+                return ResultadoEmailBE.NoEnviado("El destinatario no posee un correo valido.");
 
             try
             {
@@ -51,12 +37,12 @@ namespace Services
                     mensaje.IsBodyHtml = false;
 
                     cliente.Send(mensaje);
-                    return ResultadoEmail.Exito();
+                    return ResultadoEmailBE.Exito();
                 }
             }
             catch (Exception ex)
             {
-                return ResultadoEmail.NoEnviado($"No se pudo enviar el correo: {ex.Message}");
+                return ResultadoEmailBE.NoEnviado($"No se pudo enviar el correo: {ex.Message}");
             }
         }
 
@@ -106,7 +92,6 @@ namespace Services
         private static bool ObtenerConfig(string clave, bool valorPredeterminado)
         {
             bool conversion = bool.TryParse(ConfigurationManager.AppSettings[clave], out var valor);
-
             return conversion ? valor : valorPredeterminado;
         }
     }

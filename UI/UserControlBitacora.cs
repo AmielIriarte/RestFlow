@@ -9,62 +9,42 @@ namespace UI
 {
     public partial class UserControlBitacora : RestFlowUserControl
     {
-        private CtrlBitacora _controlador;
-        private List<BitacoraBE> _eventos = new List<BitacoraBE>();
-        private bool _cargaInicialRealizada;
+        private CtrlBitacora _controlador = new CtrlBitacora();
+        private List<BitacoraBE> _eventosCompleto = new List<BitacoraBE>();
+        private List<BitacoraBE> _eventosFiltrado = new List<BitacoraBE>();
 
         public UserControlBitacora()
         {
             InitializeComponent();
-        }
 
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-
-            if (EnModoDisenio || _cargaInicialRealizada)
-                return;
-
-            _controlador = new CtrlBitacora();
-            ConfigurarGrid();
-            CargarFiltros();
+            _eventosCompleto = _controlador.ObtenerTodos();
+            _eventosFiltrado = _eventosCompleto.ToList();
+            ConfigurarFiltros();
             CargarBitacora();
-            _cargaInicialRealizada = true;
         }
 
-        private void ConfigurarGrid()
-        {
-            gridBitacora.AutoGenerateColumns = false;
-            gridBitacora.Columns.Clear();
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 70 });
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 150 });
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Accion", DataPropertyName = "Accion", Width = 120 });
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id Usuario", DataPropertyName = "IdUsuario", Width = 90 });
-            gridBitacora.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Detalle", DataPropertyName = "Detalle", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
-        }
-
-        private void CargarFiltros()
+        /// <summary>
+        /// Cargo los filtros de la bitácora en el combobox y los datetimepickers.
+        /// </summary>
+        private void ConfigurarFiltros()
         {
             comboAccion.Items.Clear();
             comboAccion.Items.Add("Todas");
-
             foreach (var accion in _controlador.ObtenerAcciones())
                 comboAccion.Items.Add(accion);
-
             comboAccion.SelectedIndex = 0;
-            dtpDesde.Value = DateTime.Today.AddDays(-30);
+
+            // Seteo los datetimepicker desde la fecha del primer evento hasta la fecha de hoy
+            dtpDesde.Value = _eventosCompleto.Min(b => b.FechaHora).Date;
             dtpHasta.Value = DateTime.Today;
         }
 
         private void CargarBitacora()
         {
-            if (_controlador == null)
-                return;
-
             var accion = comboAccion.SelectedItem?.ToString();
-            _eventos = _controlador.Filtrar(accion, txtUsuarioId.Text, dtpDesde.Value, dtpHasta.Value);
+            _eventosFiltrado = _controlador.Filtrar(accion, txtUsuarioId.Text, dtpDesde.Value, dtpHasta.Value);
 
-            gridBitacora.DataSource = _eventos.Select(b => new
+            gridBitacora.DataSource = _eventosFiltrado.Select(b => new
             {
                 b.Id,
                 Fecha = b.FechaHora.ToString("dd/MM/yyyy HH:mm:ss"),
@@ -73,26 +53,23 @@ namespace UI
                 b.Detalle
             }).ToList();
 
-            lblTotal.Text = $"Eventos encontrados: {_eventos.Count}";
+            lblTotal.Text = $"Eventos encontrados: {_eventosFiltrado.Count}";
         }
 
-        private void BtnFiltrar_Click(object sender, EventArgs e)
+        private void Filtros_Changed(object sender, EventArgs e)
         {
             CargarBitacora();
         }
 
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
-            if (comboAccion.Items.Count > 0)
-            {
-                comboAccion.SelectedIndex = 0;
-            }
-            else
-            {
-                comboAccion.SelectedIndex = -1;
-            }
+            // Limpio los filtros y vuelvo a cargar la bitácora
+            comboAccion.SelectedIndex = 0;
             txtUsuarioId.Clear();
-            dtpDesde.Value = DateTime.Today.AddDays(-30);
+            _eventosFiltrado.Clear();
+
+            // Filtro los datetimepickers por el rango de fecha de la lista completa
+            dtpDesde.Value = _eventosCompleto.Min(b => b.FechaHora).Date;
             dtpHasta.Value = DateTime.Today;
             CargarBitacora();
         }
@@ -110,7 +87,7 @@ namespace UI
                 if (dialog.ShowDialog() != DialogResult.OK)
                     return;
 
-                _controlador.ExportarCsv(dialog.FileName, _eventos);
+                _controlador.ExportarCsv(dialog.FileName, _eventosFiltrado);
                 MsgInfo("Exportación completa", "Bitácora exportada correctamente.");
             }
         }

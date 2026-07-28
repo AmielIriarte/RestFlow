@@ -23,12 +23,12 @@ namespace BE
 
         public class ComprobantePagoBE
         {
+            public ComprobantePagoBE() { }
+
             public int Id { get; set; }
             public DateTime FechaEmision { get; set; }
             public decimal Monto { get; set; }
             public string Detalle { get; set; }
-
-            public ComprobantePagoBE() { }
         }
     }
 }

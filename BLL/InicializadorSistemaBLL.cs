@@ -78,6 +78,10 @@ namespace BLL
             }
         }
 
+        /// <summary>
+        /// Voy retornando una lista de roles que deberian estar en el sistema por defecto
+        /// </summary>
+        /// <returns></returns>
         private static IEnumerable<RolBE> ObtenerRolesPorDefecto()
         {
             yield return RolBLL.CrearRolRecepcionista();

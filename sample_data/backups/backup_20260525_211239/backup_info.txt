@@ -1,8 +1,0 @@
-Backup creado: 25/05/2026 21:12:39
-Descripción: backup permisos anterior
-Archivos respaldados: 4
-Archivos:
-  - BitacoraBE.xml (5565 bytes)
-  - PermisoSimple.xml (5012 bytes)
-  - Rol.xml (9341 bytes)
-  - UsuarioBE.xml (5035 bytes)

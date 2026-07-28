@@ -20,11 +20,11 @@ namespace Mapper
             "RESTORE"
         };
 
-        private readonly XmlManager<BitacoraBE> _repository;
+        private readonly IXmlRepoService<BitacoraBE> _repo;
 
         public BitacoraMPP()
         {
-            _repository = new XmlManager<BitacoraBE>();
+            _repo = new XmlRepoService<BitacoraBE>();
         }
 
         public void RegistrarEvento(string accion, string detalle, int usuarioId)
@@ -43,7 +43,7 @@ namespace Mapper
             };
 
             eventos.Add(evento);
-            _repository.GuardarTodos(eventos);
+            _repo.GuardarTodos(eventos);
         }
 
         public List<BitacoraBE> ObtenerTodos()
@@ -53,13 +53,13 @@ namespace Mapper
 
         private List<BitacoraBE> ObtenerEventosPermitidos()
         {
-            var eventos = _repository.ObtenerTodos();
+            var eventos = _repo.ObtenerTodos();
             var filtrados = eventos
                 .Where(b => EsAccionPermitida(b.Accion))
                 .ToList();
 
             if (filtrados.Count != eventos.Count)
-                _repository.GuardarTodos(filtrados);
+                _repo.GuardarTodos(filtrados);
 
             return filtrados;
         }

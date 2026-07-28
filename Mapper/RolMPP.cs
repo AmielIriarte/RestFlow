@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using BE;
 using Services;
@@ -8,38 +7,16 @@ namespace Mapper
 {
     public class RolMPP
     {
-        private readonly XmlManager<RolBE> _repository;
+        private readonly IXmlRepoService<RolBE> _repo;
 
         public RolMPP()
         {
-            _repository = new XmlManager<RolBE>();
+            _repo = new XmlRepoService<RolBE>();
         }
 
         public List<RolBE> ObtenerTodos()
         {
-            var rolesActuales = _repository.ObtenerTodos();
-            var rolesLegacy = ObtenerLegacy();
-
-            if (!rolesLegacy.Any())
-                return rolesActuales;
-
-            var huboCambios = false;
-            foreach (var rolLegacy in rolesLegacy)
-            {
-                if (rolesActuales.Any(r => r.Id == rolLegacy.Id
-                    || string.Equals(r.Nombre, rolLegacy.Nombre, System.StringComparison.OrdinalIgnoreCase)))
-                {
-                    continue;
-                }
-
-                rolesActuales.Add(rolLegacy);
-                huboCambios = true;
-            }
-
-            if (huboCambios || !rolesActuales.Any())
-                _repository.GuardarTodos(rolesActuales);
-
-            return rolesActuales;
+            return _repo.ObtenerTodos();
         }
 
         public RolBE ObtenerPorId(int id)
@@ -49,26 +26,17 @@ namespace Mapper
 
         public void Crear(RolBE rol)
         {
-            _repository.Alta(rol);
+            _repo.Alta(rol);
         }
 
         public void Actualizar(RolBE rol)
         {
-            _repository.Modificacion(rol);
+            _repo.Modificacion(rol);
         }
 
         public void Eliminar(int id)
         {
-            _repository.Baja(id);
-        }
-
-        private List<RolBE> ObtenerLegacy()
-        {
-            var archivoLegacy = Path.Combine(DirectoryManager.ObtenerDirRepositorio(), "Rol.xml");
-            if (!File.Exists(archivoLegacy))
-                return new List<RolBE>();
-
-            return _repository.ObtenerDesdeArchivo(archivoLegacy);
+            _repo.Baja(id);
         }
     }
 }

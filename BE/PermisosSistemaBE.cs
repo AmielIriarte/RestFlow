@@ -28,7 +28,7 @@ namespace BE
         public const string Dashboard = "Dashboard";
         public const string Detalle = "Detalle";
         public const string Bitacora = "Bitacora";
-        public const string Backups = "Backups";
+        public const string BackupRestore = "Backup/Restore";
 
         public const string RolAdministrador = "Administrador";
         public const string RolCajero = "Cajero";
@@ -58,7 +58,7 @@ namespace BE
             CrearPermiso(95, Dashboard, "Reporte", Dashboard, 70, 10),
             CrearPermiso(96, Detalle, "Reporte", Detalle, 70, 20),
             CrearPermiso(97, Bitacora, "Sistema", Bitacora, 80, 10),
-            CrearPermiso(98, Backups, "Sistema", Backups, 80, 20)
+            CrearPermiso(98, BackupRestore, "Sistema", BackupRestore, 80, 20)
         };
 
         private static readonly IReadOnlyList<RolBE> RolesActorBase = new List<RolBE>

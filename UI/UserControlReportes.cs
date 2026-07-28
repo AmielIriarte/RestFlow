@@ -18,7 +18,6 @@ namespace UI
             Detalle
         }
 
-        protected override bool AplicarLayoutResponsivoEnRuntime => false;
         protected override bool AjustarLabelsEnRuntime => false;
         protected override bool PreservarLayoutDelDesigner => true;
 
@@ -174,6 +173,8 @@ namespace UI
 
         private void CargarClientesFiltro()
         {
+            comboClienteFiltro.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
+
             var opciones = new List<ClienteFiltroReporteOpcion>
             {
                 new ClienteFiltroReporteOpcion(0, "Todos")
@@ -186,6 +187,7 @@ namespace UI
             comboClienteFiltro.DisplayMember = "Nombre";
             comboClienteFiltro.ValueMember = "Id";
             comboClienteFiltro.SelectedIndex = 0;
+            comboClienteFiltro.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
         }
 
         private static void ConfigurarComboFiltro(MaterialComboBox combo, string[] opciones)
@@ -339,24 +341,37 @@ namespace UI
             {
                 var filtro = ObtenerFiltroSeleccionado();
 
-                CargarResumen(filtro);
-                CargarDashboard(filtro);
-                gridFacturacion.DataSource = _controlador.ObtenerFacturacion(filtro);
-                gridPedidos.DataSource = _controlador.ObtenerPedidosPorEstado(filtro);
-                gridStock.DataSource = _controlador.ObtenerStockDetalle(filtro);
-                gridCompras.DataSource = _controlador.ObtenerCompras(filtro);
-                gridProductos.DataSource = _controlador.ObtenerProductosVendidosDetalle(filtro);
-                gridClientesDetalle.DataSource = _controlador.ObtenerClientesDetalle(filtro);
-                gridPagosMetodo.DataSource = _controlador.ObtenerPagosPorMetodo(filtro);
-                gridHorarios.DataSource = _controlador.ObtenerActividadHoraria(filtro);
-                gridRentabilidad.DataSource = _controlador.ObtenerRentabilidadProductos(filtro);
-                gridReservasPeriodo.DataSource = _controlador.ObtenerReservasPorPeriodo(filtro);
+                if (VistaActualEsDetalle())
+                    CargarDetalle(filtro);
+                else
+                    CargarDashboardCompleto(filtro);
+
                 AplicarPresentacionKpis();
             }
             catch (Exception ex)
             {
                 MsgError("Error al cargar reportes", ex.Message);
             }
+        }
+
+        private void CargarDashboardCompleto(ReporteFiltroDTO filtro)
+        {
+            CargarResumen(filtro);
+            CargarDashboard(filtro);
+        }
+
+        private void CargarDetalle(ReporteFiltroDTO filtro)
+        {
+            gridFacturacion.DataSource = _controlador.ObtenerFacturacion(filtro);
+            gridPedidos.DataSource = _controlador.ObtenerPedidosPorEstado(filtro);
+            gridStock.DataSource = _controlador.ObtenerStockDetalle(filtro);
+            gridCompras.DataSource = _controlador.ObtenerCompras(filtro);
+            gridProductos.DataSource = _controlador.ObtenerProductosVendidosDetalle(filtro);
+            gridClientesDetalle.DataSource = _controlador.ObtenerClientesDetalle(filtro);
+            gridPagosMetodo.DataSource = _controlador.ObtenerPagosPorMetodo(filtro);
+            gridHorarios.DataSource = _controlador.ObtenerActividadHoraria(filtro);
+            gridRentabilidad.DataSource = _controlador.ObtenerRentabilidadProductos(filtro);
+            gridReservasPeriodo.DataSource = _controlador.ObtenerReservasPorPeriodo(filtro);
         }
 
         private void CargarResumen(ReporteFiltroDTO filtro)
@@ -598,6 +613,14 @@ namespace UI
                 Orden = orden,
                 Limite = limites[indiceLimite]
             };
+        }
+
+        private bool VistaActualEsDetalle()
+        {
+            if (tabsReportes?.SelectedTab != null)
+                return tabsReportes.SelectedTab == tabDetalle;
+
+            return _vistaInicial == VistaInicialReportes.Detalle;
         }
 
         private void AplicarRangoSeleccionado()

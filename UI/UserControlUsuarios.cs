@@ -9,7 +9,6 @@ namespace UI
 {
     public partial class UserControlUsuarios : RestFlowUserControl
     {
-        protected override bool AplicarLayoutResponsivoEnRuntime => false;
         protected override bool PreservarLayoutDelDesigner => true;
         protected override bool HabilitarScrollAutomatico => true;
 
@@ -230,12 +229,6 @@ namespace UI
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-            if (FindForm() is FormUsuarios formUsuarios)
-            {
-                formUsuarios.Close();
-                return;
-            }
-
             if (FindForm() is FormMenuPrincipal menuPrincipal)
             {
                 menuPrincipal.MostrarInicio();
