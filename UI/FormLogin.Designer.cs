@@ -47,7 +47,7 @@ namespace UI
             this.label1.Depth = 0;
             this.label1.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label1.Location = new System.Drawing.Point(209, 92);
+            this.label1.Location = new System.Drawing.Point(209, 96);
             this.label1.MouseState = MaterialSkin.MouseState.HOVER;
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(55, 19);
@@ -61,7 +61,7 @@ namespace UI
             this.label2.Depth = 0;
             this.label2.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label2.Location = new System.Drawing.Point(209, 166);
+            this.label2.Location = new System.Drawing.Point(209, 170);
             this.label2.MouseState = MaterialSkin.MouseState.HOVER;
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(40, 19);
@@ -74,7 +74,7 @@ namespace UI
             this.textBoxUsuario.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxUsuario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxUsuario.Location = new System.Drawing.Point(209, 113);
+            this.textBoxUsuario.Location = new System.Drawing.Point(209, 124);
             this.textBoxUsuario.Name = "textBoxUsuario";
             this.textBoxUsuario.Size = new System.Drawing.Size(220, 23);
             this.textBoxUsuario.TabIndex = 2;
@@ -85,7 +85,7 @@ namespace UI
             this.textBoxClave.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxClave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.textBoxClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.textBoxClave.Location = new System.Drawing.Point(209, 187);
+            this.textBoxClave.Location = new System.Drawing.Point(209, 198);
             this.textBoxClave.Name = "textBoxClave";
             this.textBoxClave.Size = new System.Drawing.Size(220, 23);
             this.textBoxClave.TabIndex = 3;
@@ -95,7 +95,7 @@ namespace UI
             // 
             this.chkMostrarClave.AutoSize = true;
             this.chkMostrarClave.Depth = 0;
-            this.chkMostrarClave.Location = new System.Drawing.Point(435, 180);
+            this.chkMostrarClave.Location = new System.Drawing.Point(435, 192);
             this.chkMostrarClave.Margin = new System.Windows.Forms.Padding(0);
             this.chkMostrarClave.MouseLocation = new System.Drawing.Point(-1, -1);
             this.chkMostrarClave.MouseState = MaterialSkin.MouseState.HOVER;
@@ -118,7 +118,7 @@ namespace UI
             this.btnIngresar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnIngresar.HighEmphasis = true;
             this.btnIngresar.Icon = null;
-            this.btnIngresar.Location = new System.Drawing.Point(156, 259);
+            this.btnIngresar.Location = new System.Drawing.Point(156, 256);
             this.btnIngresar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnIngresar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnIngresar.Name = "btnIngresar";
@@ -135,7 +135,7 @@ namespace UI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(646, 336);
+            this.ClientSize = new System.Drawing.Size(646, 325);
             this.Controls.Add(this.chkMostrarClave);
             this.Controls.Add(this.btnIngresar);
             this.Controls.Add(this.textBoxClave);

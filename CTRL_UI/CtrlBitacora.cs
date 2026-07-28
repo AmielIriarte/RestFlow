@@ -54,21 +54,7 @@ namespace CTRL_UI
 
         public void ExportarCsv(string ruta, IEnumerable<BitacoraBE> eventos)
         {
-            var filas = new List<string[]>
-            {
-                new[] { "Id", "Fecha", "Accion", "Id Usuario", "Detalle" }
-            };
-
-            filas.AddRange(eventos.Select(b => new[]
-            {
-                b.Id.ToString(),
-                b.FechaHora.ToString("dd/MM/yyyy HH:mm:ss"),
-                b.Accion,
-                b.UsuarioId,
-                b.Detalle
-            }));
-
-            CsvExportador.Guardar(ruta, filas);
+            _bitacoraBLL.ExportarCsv(ruta, eventos);
         }
     }
 }

@@ -17,6 +17,7 @@ namespace CTRL_UI
         private readonly ReservaBLL _reservaBLL;
         private readonly RecetaBLL _recetaBLL;
         private readonly ItemMenuBLL _itemMenuBLL;
+        private readonly CsvExportadorService _csvExportadorService;
         private List<FacturaBE> _facturasActivasCache;
         private List<PedidoBE> _pedidosCache;
         private List<ClienteBE> _clientesCache;
@@ -42,6 +43,7 @@ namespace CTRL_UI
             _reservaBLL = new ReservaBLL();
             _recetaBLL = new RecetaBLL();
             _itemMenuBLL = new ItemMenuBLL();
+            _csvExportadorService = new CsvExportadorService();
         }
 
         public List<ClienteBE> ObtenerClientesDisponibles()
@@ -485,7 +487,7 @@ namespace CTRL_UI
             AgregarSeccion(filas, "Actividad horaria", new[] { "Horario", "Clientes", "Pedidos", "Items", "Ventas", "Ticket promedio" }, ObtenerActividadHoraria(filtro));
             AgregarSeccion(filas, "Reservas por mes", new[] { "Periodo", "Reservas", "Confirmadas", "Pendientes", "Canceladas", "Clientes", "Promedio personas" }, ObtenerReservasPorPeriodo(filtro));
 
-            CsvExportador.Guardar(ruta, filas);
+            _csvExportadorService.Guardar(ruta, filas);
         }
 
         public List<DashboardPuntoDTO> ObtenerVentasPorFecha(DateTime desde, DateTime hasta)

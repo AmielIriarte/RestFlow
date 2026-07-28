@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Services;
 
-namespace CTRL_UI
+namespace BLL
 {
-    internal static class CsvExportador
+    public class CsvExportadorService : ICsvExportadorService
     {
-        public static void Guardar(string ruta, IEnumerable<string[]> filas)
+        public void Guardar(string ruta, IEnumerable<string[]> filas)
         {
             var contenido = new StringBuilder();
 

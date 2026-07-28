@@ -42,6 +42,7 @@ namespace UI
         private void CargarBitacora()
         {
             var accion = comboAccion.SelectedItem?.ToString();
+            // Cargo la lista según los filtros seleccionados
             _eventosFiltrado = _controlador.Filtrar(accion, txtUsuarioId.Text, dtpDesde.Value, dtpHasta.Value);
 
             gridBitacora.DataSource = _eventosFiltrado.Select(b => new

@@ -1,6 +1,8 @@
-using System.Collections.Generic;
 using BE;
 using Mapper;
+using System.Collections.Generic;
+using System.Linq;
+using Services;
 
 namespace BLL
 {
@@ -10,10 +12,12 @@ namespace BLL
     public class BitacoraBLL
     {
         private readonly BitacoraMPP _bitacoraMPP;
+        private readonly ICsvExportadorService _csvExportador;
 
         public BitacoraBLL()
         {
             _bitacoraMPP = new BitacoraMPP();
+            _csvExportador = new CsvExportadorService();
         }
 
         public void RegistrarLogin(int usuarioId, string nombreUsuario)
@@ -39,6 +43,25 @@ namespace BLL
         public List<BitacoraBE> ObtenerTodos()
         {
             return _bitacoraMPP.ObtenerTodos();
+        }
+
+        public void ExportarCsv(string ruta, IEnumerable<BitacoraBE> eventos)
+        {
+            var filas = new List<string[]>
+            {
+                new[] { "Id", "Fecha", "Accion", "Id Usuario", "Detalle" }
+            };
+
+            filas.AddRange(eventos.Select(b => new[]
+            {
+                b.Id.ToString(),
+                b.FechaHora.ToString("dd/MM/yyyy HH:mm:ss"),
+                b.Accion,
+                b.UsuarioId,
+                b.Detalle
+            }));
+
+            _csvExportador.Guardar(ruta, filas);
         }
     }
 }

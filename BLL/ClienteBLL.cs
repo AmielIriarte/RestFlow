@@ -23,34 +23,23 @@ namespace BLL
 
         public List<ClienteBE> ObtenerTodos()
         {
+            // Cargo todos los clientes, asegurando que su historial esté inicializado
             var clientes = _clienteMPP.ObtenerTodos();
             clientes.ForEach(AsegurarHistorial);
             return clientes;
         }
 
-        /// <summary>
-        /// Busca un cliente que coincida con el nombre y email dados
-        /// </summary>
-        /// <param name="nombre"></param>
-        /// <param name="email"></param>
-        /// <returns></returns>
-        public ClienteBE BuscarCoincidencia(string nombre, string email)
+        public void Crear(ClienteBE cliente)
         {
-            return _clienteMPP.ObtenerTodos().FirstOrDefault(c =>
-                CoincideEmail(c, email) && CoincideTexto(c.Nombre, nombre));
-        }
-
-        public void Crear(ClienteBE cliente, int usuarioId)
-        {
-            Validar(cliente);
+            ValidarCampos(cliente);
             ValidarDuplicado(cliente);
             AsegurarHistorial(cliente);
             _clienteMPP.Crear(cliente);
         }
 
-        public void Actualizar(ClienteBE cliente, int usuarioId)
+        public void Actualizar(ClienteBE cliente)
         {
-            Validar(cliente);
+            ValidarCampos(cliente);
             ValidarDuplicado(cliente);
 
             var existente = _clienteMPP.ObtenerPorId(cliente.Id);
@@ -60,10 +49,16 @@ namespace BLL
             _clienteMPP.Actualizar(cliente);
         }
 
-        public void Eliminar(int clienteId, int usuarioId)
-        {
-            if (TieneMovimientos(clienteId))
-                throw new InvalidOperationException("No se puede eliminar un cliente con reservas, pedidos o facturas. Puede modificar sus datos para conservar el historial.");
+        public void Eliminar(int clienteId)
+        {   // Si el cliente tiene reservas, pedidos o facturas, no se elimina
+            if (_reservaMPP.ObtenerTodos().Any(r => r.Cliente?.Id == clienteId)
+                || _pedidoMPP.ObtenerTodos().Any(p => p.Cliente?.Id == clienteId)
+                || _facturaMPP.ObtenerTodos().Any(f => f.Cliente?.Id == clienteId))
+            {
+                throw new InvalidOperationException(
+                    "No se puede eliminar un cliente con reservas, pedidos o facturas. Puede modificar sus datos para conservar el historial."
+                );
+            }
 
             _clienteMPP.Eliminar(clienteId);
         }
@@ -125,7 +120,12 @@ namespace BLL
             _clienteMPP.Actualizar(cliente);
         }
 
-        private static void Validar(ClienteBE cliente)
+        /// <summary>
+        /// Valida que el cliente tenga los campos requeridos
+        /// </summary>
+        /// <param name="cliente"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        private static void ValidarCampos(ClienteBE cliente)
         {
             if (cliente == null) throw new InvalidOperationException("Cliente inválido.");
             if (string.IsNullOrWhiteSpace(cliente.Nombre)) throw new InvalidOperationException("Nombre requerido.");
@@ -134,34 +134,27 @@ namespace BLL
 
         private void ValidarDuplicado(ClienteBE cliente)
         {
-            var duplicado = _clienteMPP.ObtenerTodos().FirstOrDefault(c => c.Id != cliente.Id
-                && (CoincideEmail(c, cliente.Email)
-                    || (CoincideTexto(c.Telefono, cliente.Telefono) && CoincideTexto(c.Nombre, cliente.Nombre))));
+            if (cliente == null) return;
+            // Se considera duplicado si hay otro cliente con el mismo nombre y email (distinto Id)
+            var duplicado = _clienteMPP.ObtenerTodos().FirstOrDefault(c => (c.Id != cliente.Id)
+                && (CoincideCampo(c.Email, cliente.Email)));
 
             if (duplicado != null)
-                throw new InvalidOperationException($"El cliente ya está registrado como '{duplicado.Nombre}'.");
+                throw new InvalidOperationException($"Ya existe un cliente con el email '{cliente.Email}' llamado '{cliente.Nombre}'");
         }
 
-        private bool TieneMovimientos(int clienteId)
-        {
-            return _reservaMPP.ObtenerTodos().Any(r => r.Cliente?.Id == clienteId)
-                || _pedidoMPP.ObtenerTodos().Any(p => p.Cliente?.Id == clienteId)
-                || _facturaMPP.ObtenerTodos().Any(f => f.Cliente?.Id == clienteId);
-        }
-
+        /// <summary>
+        /// Inicializa el historial del cliente en el caso de que sea nulo para evitar errores
+        /// </summary>
+        /// <param name="cliente"></param>
         private static void AsegurarHistorial(ClienteBE cliente)
         {
             if (cliente != null && cliente.Historial == null)
                 cliente.Historial = new ClienteBE.HistorialClienteBE();
         }
 
-        private static bool CoincideEmail(ClienteBE cliente, string email)
-        {
-            return !string.IsNullOrWhiteSpace(email)
-                && CoincideTexto(cliente?.Email, email);
-        }
-
-        private static bool CoincideTexto(string valor1, string valor2)
+        
+        private static bool CoincideCampo(string valor1, string valor2)
         {
             return !string.IsNullOrWhiteSpace(valor1)
                 && !string.IsNullOrWhiteSpace(valor2)

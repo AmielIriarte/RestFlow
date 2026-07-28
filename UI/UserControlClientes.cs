@@ -16,33 +16,18 @@ namespace UI
         public UserControlClientes()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlClientes();
             CargarClientes();
-            AplicarPermisosVista();
         }
 
         private void CargarClientes()
         {
+            LimpiarCampos();
             _clientes = _controlador.ObtenerTodos();
-            gridClientes.DataSource = _clientes.Select(c => new
-            {
-                c.Id,
-                c.Nombre,
-                c.Telefono,
-                c.Email,
-                FechaNacimiento = c.FechaNacimiento.ToString("dd/MM/yyyy"),
-                Visitas = c.Historial?.FrecuenciaVisitas ?? 0,
-                MesaFavorita = c.Historial?.MesaFavorita ?? "-",
-                PlatoFavorito = c.Historial?.PlatoMasConsumido ?? "-"
-            }).ToList();
+            dgvClientes.DataSource = _controlador.FiltrarListaParaVista(_clientes);
 
-            gridClientes.Columns["FechaNacimiento"].HeaderText = "Fecha de Nacimiento";
-            gridClientes.Columns["Visitas"].HeaderText = "Visitas";
-            gridClientes.Columns["MesaFavorita"].HeaderText = "Mesa favorita";
-            gridClientes.Columns["PlatoFavorito"].HeaderText = "Plato más consumido";
+            dgvClientes.Columns["FechaNacimiento"].HeaderText = "Fecha de Nacimiento";
         }
 
         private void LimpiarCampos()
@@ -52,45 +37,34 @@ namespace UI
             txtEmail.Clear();
             txtPreferencias.Clear();
             txtComentarios.Clear();
-            lblHistorial.Text = "Historial: seleccione un cliente";
+            dgvHistorial.DataSource = null;
             dtpFechaNacimiento.Value = DateTime.Now;
             _clienteSeleccionado = null;
         }
 
         private void BtnRegistrar_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNombre.Text))
-            {
-                MsgError("Validación", "Nombre requerido.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtTelefono.Text))
-            {
-                MsgError("Validación", "Teléfono requerido.");
-                return;
-            }
-
             try
             {
-                var coincidencia = _controlador.BuscarCoincidencia(txtNombre.Text, txtEmail.Text);
-                if (coincidencia != null)
-                {
-                    _clienteSeleccionado = coincidencia;
-                    txtNombre.Text = coincidencia.Nombre;
-                    txtTelefono.Text = coincidencia.Telefono;
-                    txtEmail.Text = coincidencia.Email;
-                    dtpFechaNacimiento.Value = coincidencia.FechaNacimiento;
-                    txtPreferencias.Text = coincidencia.Historial?.Preferencias ?? string.Empty;
-                    txtComentarios.Text = coincidencia.Historial?.Comentarios ?? string.Empty;
-                    MostrarHistorial(coincidencia);
-                    MsgInfo("Cliente existente", "El cliente ya estaba registrado y se cargó su historial.");
-                    return;
-                }
+                //// Si el cliente ya existe, lo selecciono y cargo su historial
+                //var coincidencia = _controlador.BuscarCoincidencia(txtNombre.Text, txtEmail.Text);
+                //if (coincidencia != null)
+                //{
+                //    _clienteSeleccionado = coincidencia;
+                //    txtNombre.Text = coincidencia.Nombre;
+                //    txtTelefono.Text = coincidencia.Telefono;
+                //    txtEmail.Text = coincidencia.Email;
+                //    dtpFechaNacimiento.Value = coincidencia.FechaNacimiento;
+                //    txtPreferencias.Text = coincidencia.Historial?.Preferencias ?? string.Empty;
+                //    txtComentarios.Text = coincidencia.Historial?.Comentarios ?? string.Empty;
+                //    CargarHistorial(coincidencia);
+                //    MsgInfo("Cliente existente", "El cliente ya estaba registrado y se cargó su historial.");
+                //    return;
+                //}
 
+                // Instancio un nuevo cliente y lo registro
                 var cliente = new ClienteBE
                 {
-                    Id = _clientes.Any() ? _clientes.Max(c => c.Id) + 1 : 1,
                     Nombre = txtNombre.Text,
                     Telefono = txtTelefono.Text,
                     Email = txtEmail.Text,
@@ -104,7 +78,6 @@ namespace UI
 
                 _controlador.Crear(cliente);
                 MsgInfo("Éxito", "Cliente registrado con éxito.");
-                LimpiarCampos();
                 CargarClientes();
             }
             catch (Exception ex)
@@ -115,18 +88,6 @@ namespace UI
 
         private void BtnModificar_Click(object sender, EventArgs e)
         {
-            if (_clienteSeleccionado == null)
-            {
-                MsgError("Selección", "Seleccione un cliente para modificar.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtNombre.Text))
-            {
-                MsgError("Validación", "Nombre requerido.");
-                return;
-            }
-
             try
             {
                 _clienteSeleccionado.Nombre = txtNombre.Text;
@@ -139,7 +100,6 @@ namespace UI
 
                 _controlador.Actualizar(_clienteSeleccionado);
                 MsgInfo("Éxito", "Cliente modificado exitosamente.");
-                LimpiarCampos();
                 CargarClientes();
             }
             catch (Exception ex)
@@ -164,9 +124,8 @@ namespace UI
             {
                 try
                 {
-                    _controlador.Eliminar(_clienteSeleccionado.Id);
+                    _controlador.Eliminar(_clienteSeleccionado);
                     MsgInfo("Éxito", "Cliente eliminado exitosamente.");
-                    LimpiarCampos();
                     CargarClientes();
                 }
                 catch (Exception ex)
@@ -181,10 +140,15 @@ namespace UI
             LimpiarCampos();
         }
 
-        private void GridClientes_SelectionChanged(object sender, EventArgs e)
+        /// <summary>
+        /// Manejo de la selección de cliente en el dgv; se cargan los datos del cliente en los labels y su historial en el dgvHistorial
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void DgvClientes_SelectionChanged(object sender, EventArgs e)
         {
-            if (gridClientes.CurrentRow == null) return;
-            var id = (int)gridClientes.CurrentRow.Cells[0].Value;
+            if (dgvClientes.CurrentRow == null) return;
+            var id = (int)dgvClientes.CurrentRow.Cells[0].Value;
             _clienteSeleccionado = _clientes.FirstOrDefault(c => c.Id == id);
             if (_clienteSeleccionado == null) return;
 
@@ -194,34 +158,16 @@ namespace UI
             dtpFechaNacimiento.Value = _clienteSeleccionado.FechaNacimiento;
             txtPreferencias.Text = _clienteSeleccionado.Historial?.Preferencias ?? string.Empty;
             txtComentarios.Text = _clienteSeleccionado.Historial?.Comentarios ?? string.Empty;
-            MostrarHistorial(_clienteSeleccionado);
+            CargarHistorial(_clienteSeleccionado);
         }
 
-        private void MostrarHistorial(ClienteBE cliente)
+        private void CargarHistorial(ClienteBE cliente)
         {
-            var historial = cliente?.Historial ?? new ClienteBE.HistorialClienteBE();
-            var ultimaVisita = historial.UltimaVisita.HasValue
-                ? historial.UltimaVisita.Value.ToString("dd/MM/yyyy HH:mm")
-                : "Sin visitas";
-            lblHistorial.Text = $"Historial: {historial.ReservasRegistradas} reservas ({historial.ReservasCanceladas} canceladas) | "
-                + $"{historial.PedidosRealizados} pedidos | {historial.FacturasEmitidas} facturas | Última visita: {ultimaVisita}";
-        }
-        private void AplicarPermisosVista()
-        {
-            if (_controlador == null)
-                return;
+            dgvHistorial.DataSource = _controlador.ObtenerHistorialVista(cliente?.Historial);
 
-            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
-            var puedeModificar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
-            var puedeEliminar = _controlador.TieneAlguno(PermisosSistemaBE.AbmClientes);
-            var puedeEditar = puedeRegistrar || puedeModificar;
-
-            AplicarPermisoEdicion(puedeEditar, txtNombre, txtTelefono, txtEmail, dtpFechaNacimiento, txtPreferencias, txtComentarios);
-            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
-            AplicarPermisoAccion(puedeModificar, btnModificar);
-            AplicarPermisoAccion(puedeEliminar, btnEliminar);
+            dgvHistorial.Columns["Dato"].HeaderText = "Historial";
+            dgvHistorial.Columns["Valor"].HeaderText = "Detalle";
+            dgvHistorial.ClearSelection();
         }
     }
 }
-
-
