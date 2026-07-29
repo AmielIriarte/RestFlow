@@ -9,187 +9,169 @@ namespace CTRL_UI
     public class CtrlPermisos
     {
         private readonly UsuarioBLL _usuarioBLL;
-        private readonly UsuarioBE _usuarioAdmin;
+        private readonly UsuarioBE _usuarioLogueado;
+
+        // Listas temporales para no obtener siempre de la base de datos
+        private List<UsuarioBE> _usuariosTemp;
+        private List<RolBE> _rolesTemp;
+        private List<PermisoSimpleBE> _permisosTemp;
 
         public CtrlPermisos()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
-
-        public CtrlPermisos(UsuarioBE usuarioAdmin)
         {
             _usuarioBLL = new UsuarioBLL();
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
-            ValidarAcceso();
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
         }
 
         public List<UsuarioBE> ObtenerTodosUsuarios()
-        {
-            ValidarAcceso();
-            return _usuarioBLL.ObtenerTodos();
+        {   // Obtengo todos los usuarios y los paso a referencia para no exponer datos sensibles
+            return ObtenerUsuariosTemp().Select(
+                UsuarioBLL.CrearReferencia).Where(u => u != null).ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerRoles()
-        {
-            ValidarAcceso();
-            return _usuarioBLL.ObtenerRoles()
-                .Where(r => PermisosSistemaBE.EsRolActor(r.Nombre))
-                .OrderBy(r => PermisosSistemaBE.ObtenerOrdenRolActor(r.Nombre))
-                .ThenBy(r => r.Nombre)
-                .Select(MapearRol)
-                .ToList();
+        {   // Obtengo todos los roles y los mapeo al objeto DTO
+            return ObtenerRolesTemp().OrderBy(
+                r => PermisosSistemaBLL.ObtenerOrdenRolActor(r.Nombre)).ThenBy(
+                r => r.Nombre).Select(MapearRol).ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerPermisos()
-        {
-            ValidarAcceso();
-            return _usuarioBLL.ObtenerPermisos()
-                .Select(NormalizarPermiso)
-                .Where(p => p != null)
-                .GroupBy(p => p.Nombre)
-                .Select(g => g.First())
-                .OrderBy(p => PermisosSistemaBE.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
-                .ThenBy(p => PermisosSistemaBE.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
-                .Select(MapearPermiso)
-                .ToList();
+        {   // Obtengo todos los permisos de vista y los mapeo al objeto DTO
+            return ObtenerPermisosTemp().Select(NormalizarPermiso).Where(
+                p => p != null).GroupBy(p => p.Nombre).Select(g => g.First()).OrderBy(
+                p => PermisosSistemaBLL.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion).ThenBy(
+                p => PermisosSistemaBLL.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista).Select(
+                MapearPermiso).Where(p => p != null).ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerPermisosPorRol(int rolId)
-        {
-            ValidarAcceso();
-            return ObtenerPermisosVista(_usuarioBLL.ObtenerPermisosDelRol(rolId))
-                .Select(MapearPermiso)
-                .Where(p => p != null)
-                .ToList();
+        {   // Obtengo los permisos de vista de un rol específico y los mapeo al objeto DTO
+            var rol = ObtenerRolesTemp().FirstOrDefault(r => r.Id == rolId);
+            if (rol == null)
+            {
+                return new List<PermisoNodoDTO>();
+            }
+
+            return ObtenerPermisosVista(rol.ObtenerComponentes())
+                .Select(MapearPermiso).Where(p => p != null).ToList();
         }
 
         public List<PermisoNodoDTO> ObtenerRolesPermisosDelUsuario(int usuarioId)
-        {
-            ValidarAcceso();
-            return _usuarioBLL.ObtenerPermisosDelUsuario(usuarioId)
-                .OrderBy(p => p.Nombre)
-                .Select(MapearComponente)
-                .Where(p => p != null)
-                .ToList();
-        }
-
-        public void CrearUsuario(string nombre, string telefono, string clave, bool activo)
-        {
-            ValidarAcceso();
-            _usuarioBLL.CrearUsuario(new UsuarioBE
-            {
-                Nombre = nombre,
-                Telefono = telefono,
-                Clave = clave,
-                ClaveEncriptada = false,
-                Activo = activo
-            }, _usuarioAdmin.Id);
-        }
-
-        public void ActualizarUsuario(int usuarioId, string nombre, string telefono, string nuevaClave, bool activo)
-        {
-            ValidarAcceso();
-            var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
+        {   // Obtengo los roles y permisos de un usuario específico y los mapeo al objeto DTO
+            var usuario = ObtenerUsuariosTemp().FirstOrDefault(u => u.Id == usuarioId);
             if (usuario == null)
-                throw new InvalidOperationException("Usuario no encontrado.");
+                return new List<PermisoNodoDTO>();
 
-            usuario.Nombre = nombre;
-            usuario.Telefono = telefono;
-            usuario.Activo = activo;
-
-            if (!string.IsNullOrWhiteSpace(nuevaClave))
-            {
-                usuario.Clave = nuevaClave;
-                usuario.ClaveEncriptada = false;
-            }
-
-            _usuarioBLL.ActualizarUsuario(usuario, _usuarioAdmin.Id);
-        }
-
-        public void DesactivarUsuario(int usuarioId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.DesactivarUsuario(usuarioId, _usuarioAdmin.Id);
+            return (usuario.Permisos ?? new List<PermisosComposite>()).OrderBy(
+                p => p.Nombre).Select(MapearComponente).Where(p => p != null).ToList();
         }
 
         public string ObtenerClaveDesencriptada(int usuarioId)
-        {
-            ValidarAcceso();
-            return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioAdmin.Id);
+        {   // Obtengo la clave desencriptada de un usuario
+            return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioLogueado.Id);
         }
 
         public void CrearRol(string nombreRol)
-        {
-            ValidarAcceso();
-            _usuarioBLL.CrearRol(nombreRol, _usuarioAdmin.Id);
+        {   // Creo un nuevo rol y lo agrego a la lista temporal de roles
+            _usuarioBLL.CrearRol(nombreRol, _usuarioLogueado.Id);
+            _rolesTemp = null;
         }
 
         public void ActualizarRol(int idRol, string nombreRol)
-        {
-            ValidarAcceso();
-            _usuarioBLL.ActualizarRol(idRol, nombreRol, _usuarioAdmin.Id);
+        {   // Actualizo un rol existente y lo reflejo en la lista temporal de roles
+            _usuarioBLL.ActualizarRol(idRol, nombreRol, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
         public void EliminarRol(int idRol)
-        {
-            ValidarAcceso();
-            _usuarioBLL.EliminarRol(idRol, _usuarioAdmin.Id);
+        {   // Elimino un rol existente y lo reflejo en la lista temporal de roles
+            _usuarioBLL.EliminarRol(idRol, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
         public void AsignarRolAUsuario(int usuarioId, int rolId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.AsignarRolAUsuario(usuarioId, rolId, _usuarioAdmin.Id);
+        {   // Asigno un rol a un usuario y lo reflejo en la lista temporal de usuarios
+            _usuarioBLL.AsignarRolAUsuario(usuarioId, rolId, _usuarioLogueado.Id);
+            _usuariosTemp = null;
         }
 
         public void EliminarRolDeUsuario(int usuarioId, int rolId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.EliminarRolDeUsuario(usuarioId, rolId, _usuarioAdmin.Id);
+        {   // Elimino un rol de un usuario y lo reflejo en la lista temporal de usuarios
+            _usuarioBLL.EliminarRolDeUsuario(usuarioId, rolId, _usuarioLogueado.Id);
+            _usuariosTemp = null;
         }
 
         public void AsignarPermisoAUsuario(int usuarioId, int permisoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.AsignarPermisoAUsuario(usuarioId, permisoId, _usuarioAdmin.Id);
+        {   // Asigno un permiso a un usuario y lo reflejo en la lista temporal de usuarios
+            _usuarioBLL.AsignarPermisoAUsuario(usuarioId, permisoId, _usuarioLogueado.Id);
+            _usuariosTemp = null;
         }
 
         public void EliminarPermisoDeUsuario(int usuarioId, int permisoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.EliminarPermisoDeUsuario(usuarioId, permisoId, _usuarioAdmin.Id);
+        {   // Elimino un permiso de un usuario y lo reflejo en la lista temporal de usuarios
+            _usuarioBLL.EliminarPermisoDeUsuario(usuarioId, permisoId, _usuarioLogueado.Id);
+            _usuariosTemp = null;
         }
 
         public void AgregarPermisoARol(int rolId, int permisoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.AgregarPermisoARol(rolId, permisoId, _usuarioAdmin.Id);
+        {   // Agrego un permiso a un rol y lo reflejo en la lista temporal de roles
+            _usuarioBLL.AgregarPermisoARol(rolId, permisoId, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
         public void AgregarRolARol(int rolPadreId, int rolHijoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.AgregarRolARol(rolPadreId, rolHijoId, _usuarioAdmin.Id);
+        {   // Agrego un rol a otro rol y lo reflejo en la lista temporal de roles
+            _usuarioBLL.AgregarRolARol(rolPadreId, rolHijoId, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
         public void EliminarPermisoDeRol(int rolId, int permisoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.EliminarPermisoDeRol(rolId, permisoId, _usuarioAdmin.Id);
+        {   // Elimino un permiso de un rol y lo reflejo en la lista temporal de roles
+            _usuarioBLL.EliminarPermisoDeRol(rolId, permisoId, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
         public void EliminarRolDeRol(int rolPadreId, int rolHijoId)
-        {
-            ValidarAcceso();
-            _usuarioBLL.EliminarRolDeRol(rolPadreId, rolHijoId, _usuarioAdmin.Id);
+        {   // Elimino un rol de otro rol y lo reflejo en la lista temporal de roles
+            _usuarioBLL.EliminarRolDeRol(rolPadreId, rolHijoId, _usuarioLogueado.Id);
+            InvalidarUsuariosYRoles();
         }
 
-        public static bool PuedeGestionarPermisos(UsuarioBE usuario)
-        {
-            return usuario != null
-                && UsuarioBLL.TienePermiso(usuario, PermisosSistemaBE.GestionRolesPermisos);
+        private List<UsuarioBE> ObtenerUsuariosTemp()
+        {   // Si ya estaba cargada la lista de usuarios, la devuelvo, si no, la tomo del repo
+            if (_usuariosTemp == null)
+                _usuariosTemp = _usuarioBLL.ObtenerTodos();
+
+            return _usuariosTemp;
         }
 
+        private List<RolBE> ObtenerRolesTemp()
+        {   // Si ya estaba cargada la lista de roles, la devuelvo, si no, la tomo del repo
+            if (_rolesTemp == null)
+                _rolesTemp = _usuarioBLL.ObtenerRoles();
+
+            return _rolesTemp;
+        }
+
+        private List<PermisoSimpleBE> ObtenerPermisosTemp()
+        {   // Si ya estaba cargada la lista de permisos, la devuelvo, si no, la tomo del repo
+            if (_permisosTemp == null)
+                _permisosTemp = _usuarioBLL.ObtenerPermisos();
+
+            return _permisosTemp;
+        }
+
+        private void InvalidarUsuariosYRoles()
+        {
+            _usuariosTemp = null;
+            _rolesTemp = null;
+        }
+
+        /// <summary>
+        /// Mapea un PermisosComposite a un PermisoNodoDTO, dependiendo de su tipo
+        /// </summary>
+        /// <param name="componente"></param>
+        /// <returns></returns>
         private PermisoNodoDTO MapearComponente(PermisosComposite componente)
         {
             if (componente is RolBE rol)
@@ -201,6 +183,11 @@ namespace CTRL_UI
             return null;
         }
 
+        /// <summary>
+        /// Mapea un RolBE a un PermisoNodoDTO, incluyendo sus permisos de vista como hijos
+        /// </summary>
+        /// <param name="rol"></param>
+        /// <returns></returns>
         private PermisoNodoDTO MapearRol(RolBE rol)
         {
             return new PermisoNodoDTO
@@ -208,13 +195,16 @@ namespace CTRL_UI
                 Id = rol.Id,
                 Nombre = rol.Nombre,
                 Tipo = "Rol",
-                Hijos = ObtenerPermisosVista(rol.ObtenerComponentes())
-                    .Select(MapearPermiso)
-                    .Where(p => p != null)
-                    .ToList()
+                Hijos = ObtenerPermisosVista(rol.ObtenerComponentes()).Select(
+                    MapearPermiso).Where(p => p != null).ToList()
             };
         }
 
+        /// <summary>
+        /// Mapea un PermisoSimpleBE a un PermisoNodoDTO, si es que es un permiso de vista
+        /// </summary>
+        /// <param name="permiso"></param>
+        /// <returns></returns>
         private PermisoNodoDTO MapearPermiso(PermisoSimpleBE permiso)
         {
             var permisoVista = NormalizarPermiso(permiso);
@@ -229,6 +219,11 @@ namespace CTRL_UI
             };
         }
 
+        /// <summary>
+        /// Obtiene los permisos de vista a partir de una lista de componentes (roles y permisos) y los normaliza
+        /// </summary>
+        /// <param name="componentes"></param>
+        /// <returns></returns>
         private static List<PermisoSimpleBE> ObtenerPermisosVista(IEnumerable<PermisosComposite> componentes)
         {
             var permisos = new Dictionary<string, PermisoSimpleBE>(StringComparer.Ordinal);
@@ -236,21 +231,25 @@ namespace CTRL_UI
             foreach (var componente in componentes ?? Enumerable.Empty<PermisosComposite>())
                 AgregarPermisosVista(componente, permisos);
 
-            return permisos.Values
-                .OrderBy(p => PermisosSistemaBE.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
-                .ThenBy(p => PermisosSistemaBE.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
-                .ThenBy(p => p.Nombre)
-                .ToList();
+            return permisos.Values.OrderBy(p => PermisosSistemaBLL.ObtenerAgrupacionPermiso(p.Nombre).OrdenSeccion)
+                .ThenBy(p => PermisosSistemaBLL.ObtenerAgrupacionPermiso(p.Nombre).OrdenVista)
+                .ThenBy(p => p.Nombre).ToList();
         }
 
+        /// <summary>
+        /// Agrega los permisos de vista de forma recursiva a un diccionario a partir de un PermisoComposite y los normaliza
+        /// </summary>
+        /// <param name="componente"></param>
+        /// <param name="permisos"></param>
         private static void AgregarPermisosVista(PermisosComposite componente, IDictionary<string, PermisoSimpleBE> permisos)
         {
             if (componente is PermisoSimpleBE permiso)
             {
                 var permisoVista = NormalizarPermiso(permiso);
                 if (permisoVista != null && !permisos.ContainsKey(permisoVista.Nombre))
+                {
                     permisos.Add(permisoVista.Nombre, permisoVista);
-
+                }
                 return;
             }
 
@@ -261,21 +260,20 @@ namespace CTRL_UI
             }
         }
 
+        /// <summary>
+        /// Normaliza un permiso simple a su equivalente de vista, si es que existe. Si no existe, devuelve vacío
+        /// </summary>
+        /// <param name="permiso"></param>
+        /// <returns></returns>
         private static PermisoSimpleBE NormalizarPermiso(PermisoSimpleBE permiso)
         {
             if (permiso == null)
                 return null;
 
-            var nombreVista = PermisosSistemaBE.NormalizarPermiso(permiso.Nombre);
-            return PermisosSistemaBE.EsPermisoBase(nombreVista)
-                ? PermisoSimpleBLL.Crear(nombreVista)
-                : null;
-        }
-
-        private void ValidarAcceso()
-        {
-            if (!PuedeGestionarPermisos(_usuarioAdmin))
-                throw new InvalidOperationException("El usuario no tiene permiso para gestionar roles y permisos.");
+            var nombreVista = PermisosSistemaBLL.NormalizarPermiso(permiso.Nombre);
+            if (PermisosSistemaBLL.EsPermisoBase(nombreVista))
+                return PermisoSimpleBLL.Crear(nombreVista);
+            return null;
         }
     }
 }

@@ -17,14 +17,12 @@ namespace BLL
 
         public static PermisoSimpleBE Crear(string nombre)
         {
-            var nombreNormalizado = PermisosSistemaBE.NormalizarPermiso(nombre);
-            var permiso = PermisosSistemaBE.ObtenerPermisosBase()
+            var nombreNormalizado = PermisosSistemaBLL.NormalizarPermiso(nombre);
+            var permiso = PermisosSistemaBLL.ObtenerPermisosBase()
                 .FirstOrDefault(p => string.Equals(p.Nombre, nombreNormalizado, StringComparison.Ordinal));
 
             return permiso ?? new PermisoSimpleBE(nombreNormalizado);
         }
-
-        
 
         public List<PermisoSimpleBE> ObtenerTodos()
         {
@@ -50,7 +48,7 @@ namespace BLL
 
         private PermisoSimpleBE CrearPorId(int id)
         {
-            var permiso = PermisosSistemaBE.ObtenerPermisosBase().FirstOrDefault(p => p.Id == id);
+            var permiso = PermisosSistemaBLL.ObtenerPermisosBase().FirstOrDefault(p => p.Id == id);
             return permiso;
         }
     }

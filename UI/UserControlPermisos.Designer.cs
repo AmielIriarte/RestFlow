@@ -77,7 +77,6 @@ namespace UI
             this.btnQuitarPermisoARol = new MaterialSkin.Controls.MaterialButton();
             this.btnAsociarPermisoARol = new MaterialSkin.Controls.MaterialButton();
             this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
-            this.groupBox13 = new System.Windows.Forms.GroupBox();
             this.object_7e4d9242_0672_4970_b979_c4d3a13d0fe6 = new UI.RestFlowUserControl();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -90,7 +89,6 @@ namespace UI
             this.groupBox9.SuspendLayout();
             this.groupBox10.SuspendLayout();
             this.groupBox11.SuspendLayout();
-            this.groupBox13.SuspendLayout();
             this.SuspendLayout();
             // 
             // textBoxIdUsuario
@@ -391,7 +389,7 @@ namespace UI
             this.groupBox3.Controls.Add(this.textBoxNombrePermiso);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox3.Location = new System.Drawing.Point(535, 193);
+            this.groupBox3.Location = new System.Drawing.Point(535, 197);
             this.groupBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -593,7 +591,7 @@ namespace UI
             this.groupBox9.Controls.Add(this.btnAgregarRolAUsuario);
             this.groupBox9.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox9.Location = new System.Drawing.Point(68, 172);
+            this.groupBox9.Location = new System.Drawing.Point(68, 176);
             this.groupBox9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -655,7 +653,7 @@ namespace UI
             this.groupBox10.Controls.Add(this.btnAgregarPermisoAUsuario);
             this.groupBox10.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.groupBox10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox10.Location = new System.Drawing.Point(281, 172);
+            this.groupBox10.Location = new System.Drawing.Point(281, 176);
             this.groupBox10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -723,7 +721,7 @@ namespace UI
             this.groupBox11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox11.Size = new System.Drawing.Size(297, 162);
+            this.groupBox11.Size = new System.Drawing.Size(297, 171);
             this.groupBox11.TabIndex = 18;
             this.groupBox11.TabStop = false;
             this.groupBox11.Text = "Roles/Permisos a Rol";
@@ -764,7 +762,7 @@ namespace UI
             this.btnQuitarPermisoARol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnQuitarPermisoARol.HighEmphasis = true;
             this.btnQuitarPermisoARol.Icon = null;
-            this.btnQuitarPermisoARol.Location = new System.Drawing.Point(15, 115);
+            this.btnQuitarPermisoARol.Location = new System.Drawing.Point(15, 122);
             this.btnQuitarPermisoARol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnQuitarPermisoARol.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarPermisoARol.Name = "btnQuitarPermisoARol";
@@ -787,7 +785,7 @@ namespace UI
             this.btnAsociarPermisoARol.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnAsociarPermisoARol.HighEmphasis = true;
             this.btnAsociarPermisoARol.Icon = null;
-            this.btnAsociarPermisoARol.Location = new System.Drawing.Point(15, 74);
+            this.btnAsociarPermisoARol.Location = new System.Drawing.Point(15, 77);
             this.btnAsociarPermisoARol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAsociarPermisoARol.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAsociarPermisoARol.Name = "btnAsociarPermisoARol";
@@ -810,7 +808,7 @@ namespace UI
             this.btnLimpiar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(15, 27);
+            this.btnLimpiar.Location = new System.Drawing.Point(947, 220);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -822,20 +820,6 @@ namespace UI
             this.btnLimpiar.UseAccentColor = false;
             this.btnLimpiar.UseVisualStyleBackColor = false;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
-            // 
-            // groupBox13
-            // 
-            this.groupBox13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.groupBox13.Controls.Add(this.btnLimpiar);
-            this.groupBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.groupBox13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.groupBox13.Location = new System.Drawing.Point(940, 188);
-            this.groupBox13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox13.Name = "groupBox13";
-            this.groupBox13.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox13.Size = new System.Drawing.Size(173, 91);
-            this.groupBox13.TabIndex = 20;
-            this.groupBox13.TabStop = false;
             // 
             // object_7e4d9242_0672_4970_b979_c4d3a13d0fe6
             // 
@@ -853,7 +837,7 @@ namespace UI
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.Controls.Add(this.groupBox13);
+            this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox11);
@@ -883,7 +867,6 @@ namespace UI
             this.groupBox10.ResumeLayout(false);
             this.groupBox11.ResumeLayout(false);
             this.groupBox11.PerformLayout();
-            this.groupBox13.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -935,7 +918,6 @@ namespace UI
         private MaterialSkin.Controls.MaterialButton btnLimpiar;
         private TextBox textBoxTelefono;
         private MaterialSkin.Controls.MaterialLabel label7;
-        private GroupBox groupBox13;
         private RestFlowUserControl object_7e4d9242_0672_4970_b979_c4d3a13d0fe6;
     }
 }

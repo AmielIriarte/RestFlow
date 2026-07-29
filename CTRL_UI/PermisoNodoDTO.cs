@@ -2,6 +2,9 @@ using System.Collections.Generic;
 
 namespace CTRL_UI
 {
+    /// <summary>
+    /// Clase para visualizar los permisos y roles en el treeview
+    /// </summary>
     public class PermisoNodoDTO
     {
         public int Id { get; set; }

@@ -19,11 +19,6 @@ namespace Mapper
             return _rolMPP.ObtenerTodos();
         }
 
-        public RolBE ObtenerRolPorId(int id)
-        {
-            return _rolMPP.ObtenerPorId(id);
-        }
-
         public void GuardarRol(RolBE rol)
         {
             _rolMPP.Crear(rol);

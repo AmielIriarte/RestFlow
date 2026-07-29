@@ -54,7 +54,7 @@ namespace BLL
 
         private static RolBE CrearRolActor(string nombreRol)
         {
-            var definicion = PermisosSistemaBE.ObtenerRolesBase().FirstOrDefault(
+            RolBE definicion = PermisosSistemaBLL.ObtenerRolesBase().FirstOrDefault(
                 r => string.Equals(r.Nombre, nombreRol, StringComparison.OrdinalIgnoreCase)) as RolBE;
 
             if (definicion == null)

@@ -18,8 +18,8 @@ namespace UI
             Detalle
         }
 
-        protected override bool AjustarLabelsEnRuntime => false;
-        protected override bool PreservarLayoutDelDesigner => true;
+        //protected override bool AjustarLabelsEnRuntime => false;
+        //protected override bool PreservarLayoutDelDesigner => true;
 
         private VistaInicialReportes _vistaInicial = VistaInicialReportes.Dashboard;
         private readonly CtrlReportes _controlador;
@@ -30,23 +30,13 @@ namespace UI
             InitializeComponent();
             ConfigurarScrollDashboard();
             ConfigurarDashboardUi();
-            ConfigurarGrids();
+            ConfigDGVs();
             AplicarPresentacionKpis();
             MostrarVista(_vistaInicial);
-
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlReportes();
             CargarClientesFiltro();
             CargarReportes();
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            AplicarPresentacionKpis();
-            AplicarVistaInicial();
         }
 
         public void MostrarVista(VistaInicialReportes vista)
@@ -238,7 +228,7 @@ namespace UI
             area.AxisX.MajorTickMark.Enabled = false;
             area.AxisY.MajorTickMark.Enabled = false;
 
-            if (EsGraficoCircular(tipo))
+            if (EsGraficoDeTarta(tipo))
             {
                 area.AxisX.Enabled = AxisEnabled.False;
                 area.AxisY.Enabled = AxisEnabled.False;
@@ -253,7 +243,7 @@ namespace UI
                 Alignment = StringAlignment.Center,
                 BackColor = Color.White,
                 ForeColor = RestFlowTheme.MutedTextColor,
-                Enabled = EsGraficoCircular(tipo)
+                Enabled = EsGraficoDeTarta(tipo)
             };
             chart.Legends.Add(legend);
             chart.Titles.Clear();
@@ -267,31 +257,31 @@ namespace UI
             });
         }
 
-        private static bool EsGraficoCircular(SeriesChartType tipo)
+        private static bool EsGraficoDeTarta(SeriesChartType tipo)
         {
             return tipo == SeriesChartType.Pie || tipo == SeriesChartType.Doughnut;
         }
 
         private void AplicarPresentacionKpis()
         {
-            ConfigurarValorKpi(lblFacturado);
-            ConfigurarValorKpi(lblCobrado);
-            ConfigurarValorKpi(lblPendiente);
-            ConfigurarValorKpi(lblFacturas);
-            ConfigurarValorKpi(lblPedidos);
-            ConfigurarValorKpi(lblStock);
-            ConfigurarValorKpi(lblCompras);
+            ConfigValorKpi(lblFacturado);
+            ConfigValorKpi(lblCobrado);
+            ConfigValorKpi(lblPendiente);
+            ConfigValorKpi(lblFacturas);
+            ConfigValorKpi(lblPedidos);
+            ConfigValorKpi(lblStock);
+            ConfigValorKpi(lblCompras);
 
-            ConfigurarDetalleKpi(lblFacturadoDetalle);
-            ConfigurarDetalleKpi(lblCobradoDetalle);
-            ConfigurarDetalleKpi(lblPendienteDetalle);
-            ConfigurarDetalleKpi(lblFacturasDetalle);
-            ConfigurarDetalleKpi(lblPedidosDetalle);
-            ConfigurarDetalleKpi(lblStockDetalle);
-            ConfigurarDetalleKpi(lblComprasDetalle);
+            ConfigDetalleKpi(lblFacturadoDetalle);
+            ConfigDetalleKpi(lblCobradoDetalle);
+            ConfigDetalleKpi(lblPendienteDetalle);
+            ConfigDetalleKpi(lblFacturasDetalle);
+            ConfigDetalleKpi(lblPedidosDetalle);
+            ConfigDetalleKpi(lblStockDetalle);
+            ConfigDetalleKpi(lblComprasDetalle);
         }
 
-        private static void ConfigurarValorKpi(MaterialLabel label)
+        private static void ConfigValorKpi(MaterialLabel label)
         {
             label.AutoSize = false;
             label.Depth = 0;
@@ -305,7 +295,7 @@ namespace UI
             label.Visible = true;
         }
 
-        private static void ConfigurarDetalleKpi(Label label)
+        private static void ConfigDetalleKpi(Label label)
         {
             label.AutoSize = false;
             label.BackColor = Color.White;
@@ -317,7 +307,7 @@ namespace UI
             label.Visible = true;
         }
 
-        private void ConfigurarGrids()
+        private void ConfigDGVs()
         {
             ConfigurarGridFacturacion();
             ConfigurarGridPedidos();
@@ -408,11 +398,11 @@ namespace UI
             chart.Series.Clear();
             var serie = chart.Series.Add(nombreSerie);
             serie.ChartType = tipo;
-            serie.IsValueShownAsLabel = EsGraficoCircular(tipo);
+            serie.IsValueShownAsLabel = EsGraficoDeTarta(tipo);
             serie.ChartArea = "MainArea";
             serie.Font = new Font("Roboto", 10F, FontStyle.Regular, GraphicsUnit.Pixel);
 
-            if (EsGraficoCircular(tipo))
+            if (EsGraficoDeTarta(tipo))
             {
                 serie["PieLabelStyle"] = "Outside";
                 serie.LegendText = "#VALX";
@@ -439,16 +429,16 @@ namespace UI
         {
             gridFacturacion.AutoGenerateColumns = false;
             gridFacturacion.Columns.Clear();
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Factura", DataPropertyName = "Columna1", Width = 110 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cliente", DataPropertyName = "Columna2", Width = 160 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pedido", DataPropertyName = "Columna3", Width = 80 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Subtotal", DataPropertyName = "Columna4", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Descuento", DataPropertyName = "Columna5", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Total", DataPropertyName = "Columna6", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cobrado", DataPropertyName = "Columna7", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pendiente", DataPropertyName = "Columna8", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Columna9", Width = 90 });
-            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha", DataPropertyName = "Columna10", Width = 130 });
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Factura", DataPropertyName = "Columna1"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cliente", DataPropertyName = "Columna2"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pedido", DataPropertyName = "Columna3"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Subtotal", DataPropertyName = "Columna4"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Descuento", DataPropertyName = "Columna5"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Total", DataPropertyName = "Columna6"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cobrado", DataPropertyName = "Columna7"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pendiente", DataPropertyName = "Columna8"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Columna9"});
+            gridFacturacion.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha", DataPropertyName = "Columna10"});
         }
 
         private void ConfigurarGridPedidos()

@@ -7,7 +7,7 @@ using Mapper;
 namespace BLL
 {
     /// <summary>
-    /// Esta clase se encarga de inicializar el sistema, asegurando la existencia de permisos, roles y usuarios iniciales.
+    /// Esta clase se encarga de inicializar el sistema, asegurando la existencia de permisos, roles y usuarios iniciales
     /// </summary>
     public class InicializadorSistemaBLL
     {
@@ -44,8 +44,9 @@ namespace BLL
         {   // Obtengo la lista de permisos del sistema
             var permisos = _permisoMPP.ObtenerPermisos();
 
-            foreach (var permisoBase in PermisosSistemaBE.ObtenerPermisosBase())
-            {
+            // Recorro la lista de permisos base del sistema y los agrego si no existen
+            foreach (var permisoBase in PermisosSistemaBLL.ObtenerPermisosBase())
+            {   // Si ya existe el permiso, continuo
                 if (permisos.Any(p => p.Id == permisoBase.Id || p.Nombre == permisoBase.Nombre))
                     continue;
 
@@ -60,6 +61,7 @@ namespace BLL
                     OrdenPermiso = permisoBase.OrdenPermiso
                 };
 
+                // Si el Id del permiso ya existe en la base de datos, le asigno un Id=0 para que se cree uno nuevo
                 if (permisos.Any(p => p.Id == permiso.Id))
                     permiso.Id = 0;
 
@@ -69,10 +71,10 @@ namespace BLL
         }
 
         private void AsegurarRolesPorDefecto()
-        {
+        {   // Obtengo la lista de roles del sistema para recorrerlos y agregarlos
             var roles = _permisoMPP.ObtenerRoles();
             foreach (var rol in ObtenerRolesPorDefecto())
-            {
+            {   // Si ya existe el rol, continuo
                 if (roles.Any(r => r.Id == rol.Id || string.Equals(r.Nombre, rol.Nombre, StringComparison.OrdinalIgnoreCase)))
                     continue;
 
@@ -84,7 +86,7 @@ namespace BLL
         /// <summary>
         /// Voy retornando una lista de roles que deberian estar en el sistema por defecto
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Lista iterable de roles</returns>
         private static IEnumerable<RolBE> ObtenerRolesPorDefecto()
         {
             yield return RolBLL.CrearRolRecepcionista();
@@ -97,7 +99,7 @@ namespace BLL
         }
 
         private void AsegurarUsuariosIniciales()
-        {
+        {   // Obtengo la lista de usuarios del sistema y, si no hay ninguno, creo el usuario administrador inicial
             var usuarios = _usuarioMPP.ObtenerTodos();
             if (!usuarios.Any())
             {
@@ -106,11 +108,17 @@ namespace BLL
         }
 
         private void CrearAdministradorInicial()
-        {
-            var rolAdministrador = _permisoMPP.ObtenerRoles()
-                .FirstOrDefault(r => string.Equals(r.Nombre, PermisosSistemaBE.RolAdministrador, StringComparison.OrdinalIgnoreCase))
-                ?? RolBLL.CrearRolAdministrador();
+        {   // Obtengo el rol de administrador
+            RolBE rolAdministrador = _permisoMPP.ObtenerRoles().FirstOrDefault(
+                r => string.Equals(r.Nombre, PermisosSistemaBE.RolAdministrador, StringComparison.OrdinalIgnoreCase));
 
+            // Si no existe el rol, lo creo
+            if (rolAdministrador == null)
+            {
+                rolAdministrador = RolBLL.CrearRolAdministrador();
+            }
+
+            // Creo el usuario con el rol
             var administrador = new UsuarioBE
             {
                 Nombre = UsuarioBLL.NombreAdministradorBase,
@@ -121,9 +129,10 @@ namespace BLL
                 Permisos = new List<PermisosComposite>()
             };
 
-            if (rolAdministrador != null)
-                administrador.Permisos.Add(rolAdministrador);
+            // Agrego el rol de administrador al usuario
+            administrador.Permisos.Add(rolAdministrador);
 
+            // Siempre encripto la 
             UsuarioBLL.EncriptarClave(administrador);
             _usuarioMPP.Crear(administrador);
         }

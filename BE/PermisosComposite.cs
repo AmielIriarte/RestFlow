@@ -56,10 +56,6 @@ namespace BE
 
         public PermisoSimpleBE(string nombre) : base(nombre) { }
 
-        public override bool TienePermiso(string nombrePermiso)
-        {
-            return PermisosSistemaBE.PermisosEquivalentes(Nombre, nombrePermiso);
-        }
 
         public override void AgregarComponente(PermisosComposite componente) { }
 
@@ -68,6 +64,19 @@ namespace BE
         public override List<PermisosComposite> ObtenerComponentes()
         {
             return new List<PermisosComposite>();
+        }
+        public override bool TienePermiso(string nombrePermiso)
+        {
+            // Compara el mismo permiso con el nombre del permiso pasado como parámetro
+            return string.Equals(
+                NormalizarPermiso(Nombre), NormalizarPermiso(nombrePermiso), StringComparison.Ordinal);
+        }
+
+        private string NormalizarPermiso(string nombrePermiso)
+        {
+            if (string.IsNullOrWhiteSpace(nombrePermiso)) return nombrePermiso;
+
+            return nombrePermiso.Trim();
         }
     }
 

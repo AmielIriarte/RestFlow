@@ -15,12 +15,8 @@ namespace UI
         private ReservaBE _reservaSeleccionada;
         private bool _actualizandoFormulario;
         private string _ultimoFiltroSinDisponibilidad;
-        private bool _puedeRegistrarReserva;
-        private bool _puedeModificarReserva;
-        private bool _puedeCancelarReserva;
-        private bool _puedeConfirmarReserva;
 
-        public event EventHandler CerrarSolicitado;
+        //public event EventHandler CerrarSolicitado;
 
         public UserControlReservas()
         {
@@ -248,10 +244,8 @@ namespace UI
         private void ActualizarAccionesReserva()
         {
             var hayMesasDisponibles = comboMesas.Items.Count > 0;
-            btnRegistrar.Enabled = _puedeRegistrarReserva && hayMesasDisponibles;
-            btnModificar.Enabled = _puedeModificarReserva && hayMesasDisponibles && _reservaSeleccionada != null;
-            btnCancelar.Enabled = _puedeCancelarReserva && _reservaSeleccionada != null;
-            btnConfirmar.Enabled = _puedeConfirmarReserva && _reservaSeleccionada != null;
+            btnRegistrar.Enabled = hayMesasDisponibles;
+            btnModificar.Enabled = hayMesasDisponibles && _reservaSeleccionada != null;
         }
     }
 }
