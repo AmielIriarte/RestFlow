@@ -11,22 +11,25 @@ namespace BLL
     /// </summary>
     public class InicializadorSistemaBLL
     {
+        // Defino las constantes para el usuario "admin" inicial
         private const string TelefonoAdministradorInicial = "000-000";
         private const string ClaveAdministradorInicial = "admin";
 
         private readonly UsuarioMPP _usuarioMPP;
         private readonly PermisoMPP _permisoMPP;
+        private readonly RolMPP _rolMPP;
 
         public InicializadorSistemaBLL()
         {
             _usuarioMPP = new UsuarioMPP();
             _permisoMPP = new PermisoMPP();
+            _rolMPP = new RolMPP();
         }
 
         public void InicializarSistema()
         {
             try
-            {
+            {   // Aseguro que existan los permisos, roles y usuarios iniciales
                 AsegurarPermisosSimplesSistema();
                 AsegurarRolesPorDefecto();
                 AsegurarUsuariosIniciales();
@@ -38,7 +41,7 @@ namespace BLL
         }
 
         private void AsegurarPermisosSimplesSistema()
-        {
+        {   // Obtengo la lista de permisos del sistema
             var permisos = _permisoMPP.ObtenerPermisos();
 
             foreach (var permisoBase in PermisosSistemaBE.ObtenerPermisosBase())

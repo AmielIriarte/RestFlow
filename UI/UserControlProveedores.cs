@@ -12,13 +12,10 @@ namespace UI
         public UserControlProveedores()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlProveedores();
             ConfigurarGrid();
             CargarProveedores();
-            AplicarPermisosVista();
         }
 
         private readonly CtrlProveedores _controlador;
@@ -185,21 +182,6 @@ namespace UI
         private void GridProveedores_SelectionChanged(object sender, EventArgs e)
         {
             SeleccionarProveedor();
-        }
-        private void AplicarPermisosVista()
-        {
-            if (_controlador == null)
-                return;
-
-            var puedeRegistrar = _controlador.TieneAlguno(PermisosSistemaBE.AbmProveedores);
-            var puedeModificar = _controlador.TieneAlguno(PermisosSistemaBE.AbmProveedores);
-            var puedeEliminar = _controlador.TieneAlguno(PermisosSistemaBE.AbmProveedores);
-            var puedeEditar = puedeRegistrar || puedeModificar;
-
-            AplicarPermisoEdicion(puedeEditar, txtNombre, txtTelefono, txtEmail);
-            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
-            AplicarPermisoAccion(puedeModificar, btnModificar);
-            AplicarPermisoAccion(puedeEliminar, btnEliminar);
         }
     }
 }

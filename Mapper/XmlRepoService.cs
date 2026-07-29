@@ -20,10 +20,17 @@ namespace Mapper
     /// </summary>
     public class XmlRepoService<T> : IXmlRepoService<T> where T : class, new()
     {
+        // Defino una variable de sincronización para que los métodos sean "thread-safe" (múltiples hilos)
         private static readonly object SyncRoot = new object();
+        
+        // Defino los espacios de nombres XML para manejar elementos nulos y esquemas
         private static readonly XNamespace XsiNamespace = "http://www.w3.org/2001/XMLSchema-instance";
         private static readonly XNamespace XsdNamespace = "http://www.w3.org/2001/XMLSchema";
+
+        // Variable que guarda la info de la propiedad "Id" del tipo genérico
         private static readonly PropertyInfo PropiedadId = ObtenerPropiedadId();
+
+        // Dictionary para mapear nombres de elementos XML a tipos de objetos, ya que algunos no coinciden exactamente con los nombres de las clases
         private static readonly IReadOnlyDictionary<string, string> AliasTipoPorElemento =
             new ReadOnlyDictionary<string, string>(
                 new Dictionary<string, string>(StringComparer.Ordinal)
@@ -42,62 +49,39 @@ namespace Mapper
         private readonly string _rutaArchivo;
 
         public XmlRepoService()
-        {
+        {   // Obtengo el repositorio raíz y lo creo si no existe
             var dataFolder = DirectoryManager.ObtenerDirRepositorio();
 
             if (!Directory.Exists(dataFolder))
                 Directory.CreateDirectory(dataFolder);
 
+            // Defino la ruta del archivo XML según el nombre del tipo genérico
             _rutaArchivo = Path.Combine(dataFolder, $"{_rutaNombre}.xml");
         }
 
         public List<T> ObtenerTodos()
         {
             lock (SyncRoot)
-            {
+            {   // Si no existe el archivo, devuelvo lista vacía
                 if (!File.Exists(_rutaArchivo))
                     return new List<T>();
 
                 try
                 {
                     var documento = XDocument.Load(_rutaArchivo, LoadOptions.None);
-                    return documento.Root == null
-                        ? new List<T>()
-                        : documento.Root.Elements()
-                            .Select(elemento => DeserializarObjeto(elemento, typeof(T)) as T)
-                            .Where(objeto => objeto != null)
-                            .ToList();
+                    if (documento.Root == null)
+                        return new List<T>();
+                    else
+                    {
+                        // Si el documento tiene elementos, retorno la lista de elementos deserializados
+                        return documento.Root.Elements().Select(
+                            elemento => DeserializarObjeto(elemento, typeof(T)) as T).Where(
+                            objeto => objeto != null).ToList();
+                    }
                 }
                 catch (Exception ex)
                 {
                     throw new Exception($"Error al leer la lista de {_rutaNombre}: {ex.Message}", ex);
-                }
-            }
-        }
-
-        public List<T> ObtenerDesdeArchivo(string rutaArchivo)
-        {
-            if (string.IsNullOrWhiteSpace(rutaArchivo))
-                throw new ArgumentException("La ruta del archivo XML es requerida.", nameof(rutaArchivo));
-
-            lock (SyncRoot)
-            {
-                if (!File.Exists(rutaArchivo))
-                    return new List<T>();
-
-                try
-                {
-                    var documento = XDocument.Load(rutaArchivo, LoadOptions.None);
-                    return documento.Root == null
-                        ? new List<T>()
-                        : documento.Root.Elements()
-                            .Select(elemento => DeserializarObjeto(elemento, typeof(T)) as T)
-                            .Where(objeto => objeto != null)
-                            .ToList();
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception($"Error al leer el archivo {Path.GetFileName(rutaArchivo)}: {ex.Message}", ex);
                 }
             }
         }
@@ -132,9 +116,10 @@ namespace Mapper
                 throw new ArgumentNullException(nameof(objeto));
 
             lock (SyncRoot)
-            {
+            {   // Obtengo la lista de objetos
                 var lista = ObtenerTodos();
 
+                // Hago que el objeto tenga un Id válido (si no tiene, le asigno uno incremental)
                 if (ObtenerId(objeto) == 0)
                     AsignarId(objeto, lista.Any() ? lista.Max(ObtenerId) + 1 : 1);
 
@@ -152,8 +137,9 @@ namespace Mapper
             {
                 var lista = ObtenerTodos();
                 var idObjeto = ObtenerId(objeto);
-                var indice = lista.FindIndex(x => ObtenerId(x) == idObjeto);
 
+                // Busco el índice del objeto a modificar en la lista
+                var indice = lista.FindIndex(x => ObtenerId(x) == idObjeto);
                 if (indice == -1)
                     throw new Exception($"No se encontro {_rutaNombre} con ID {idObjeto}");
 
@@ -167,8 +153,9 @@ namespace Mapper
             lock (SyncRoot)
             {
                 var lista = ObtenerTodos();
-                var elemento = lista.FirstOrDefault(x => ObtenerId(x) == id);
 
+                // Busco el objeto a eliminar por su Id
+                var elemento = lista.FirstOrDefault(x => ObtenerId(x) == id);
                 if (elemento == null)
                     throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
 
@@ -177,6 +164,12 @@ namespace Mapper
             }
         }
 
+        /// <summary>
+        /// Guarda una lista de objetos genéricos en el archivo XML correspondiente, reemplándolo de forma segura
+        /// </summary>
+        /// <param name="lista"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="Exception"></exception>
         public void GuardarTodos(List<T> lista)
         {
             if (lista == null)
@@ -257,15 +250,21 @@ namespace Mapper
                 return 0;
 
             return int.TryParse(elementoId.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id)
-                ? id
-                : 0;
+                ? id : 0;
         }
 
         private static void AsignarId(T objeto, int id)
-        {
+        {   // Seteo el valor de la propiedad Id del objeto genérico usando reflexión
             PropiedadId.SetValue(objeto, id);
         }
 
+        /// <summary>
+        /// Serializa un objeto genérico a un elemento XML, manejando tipos simples, colecciones y referencias circulares
+        /// </summary>
+        /// <param name="objeto"></param>
+        /// <param name="nombreElemento"></param>
+        /// <param name="rutaObjetos"></param>
+        /// <returns></returns>
         private static XElement SerializarObjeto(object objeto, string nombreElemento, ISet<object> rutaObjetos)
         {
             if (objeto == null)
@@ -291,6 +290,13 @@ namespace Mapper
             return elemento;
         }
 
+        /// <summary>
+        /// Serializa una propiedad de un objeto a un elemento XML, manejando tipos simples, colecciones y referencias circulares
+        /// </summary>
+        /// <param name="propiedad"></param>
+        /// <param name="valor"></param>
+        /// <param name="rutaObjetos"></param>
+        /// <returns></returns>
         private static XElement SerializarPropiedad(PropertyInfo propiedad, object valor, ISet<object> rutaObjetos)
         {
             var nombreElemento = ObtenerNombreElementoPropiedad(propiedad, valor);
@@ -320,6 +326,13 @@ namespace Mapper
                 : SerializarObjeto(valor, nombreElemento, rutaObjetos);
         }
 
+        /// <summary>
+        /// Deserializa un elemento XML a un objeto genérico, manejando tipos simples, colecciones y referencias circulares
+        /// </summary>
+        /// <param name="elemento"></param>
+        /// <param name="tipoEsperado"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
         private static object DeserializarObjeto(XElement elemento, Type tipoEsperado)
         {
             if (EsElementoNulo(elemento))
@@ -346,6 +359,12 @@ namespace Mapper
             return objeto;
         }
 
+        /// <summary>
+        /// Deserializa un elemento XML a una propiedad de un objeto, manejando tipos simples, colecciones y referencias circulares
+        /// </summary>
+        /// <param name="elemento"></param>
+        /// <param name="tipoPropiedad"></param>
+        /// <returns></returns>
         private static object DeserializarPropiedad(XElement elemento, Type tipoPropiedad)
         {
             if (EsElementoNulo(elemento))
@@ -367,6 +386,12 @@ namespace Mapper
                 : DeserializarObjeto(elemento, tipoPropiedad);
         }
 
+        /// <summary>
+        /// Busca un elemento XML correspondiente a una propiedad de un objeto, considerando nombres de elementos y tipos esperados
+        /// </summary>
+        /// <param name="elementoPadre"></param>
+        /// <param name="propiedad"></param>
+        /// <returns></returns>
         private static XElement BuscarElementoPropiedad(XElement elementoPadre, PropertyInfo propiedad)
         {
             var elemento = elementoPadre.Elements()
@@ -386,34 +411,35 @@ namespace Mapper
                 });
         }
 
+        /// <summary>
+        /// Obtiene las propiedades de un tipo que son persistibles en XML, es decir, públicas, legibles, escribibles y no marcadas con XmlIgnore
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
         private static IEnumerable<PropertyInfo> ObtenerPropiedadesPersistibles(Type tipo)
         {
-            return tipo.GetProperties(BindingFlags.Instance | BindingFlags.Public)
-                .Where(p => p.CanRead
-                    && p.CanWrite
-                    && p.GetIndexParameters().Length == 0
-                    && !TieneXmlIgnore(p));
+            return tipo.GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(
+                p => p.CanRead && p.CanWrite && p.GetIndexParameters().Length == 0 && !TieneXmlIgnore(p));
         }
 
         private static bool TieneXmlIgnore(PropertyInfo propiedad)
-        {
-            return propiedad.GetCustomAttributes(false)
-                .Any(a => a.GetType().FullName == "System.Xml.Serialization.XmlIgnoreAttribute");
+        {   // Verifico si la propiedad tiene el atributo XmlIgnore para excluirla de la serialización
+            return propiedad.GetCustomAttributes(false).Any(
+                a => a.GetType().FullName == "System.Xml.Serialization.XmlIgnoreAttribute");
         }
 
         private static string ObtenerNombreElementoPropiedad(PropertyInfo propiedad, object valor)
-        {
+        {   // Obtengo el nombre del elemento XML correspondiente a una propiedad, considerando el valor y el tipo de la propiedad
             if (valor == null)
                 return propiedad.Name;
 
             var tipoValor = valor.GetType();
             return propiedad.PropertyType.IsAbstract || propiedad.PropertyType.IsInterface
-                ? ObtenerNombreElemento(tipoValor)
-                : propiedad.Name;
+                ? ObtenerNombreElemento(tipoValor) : propiedad.Name;
         }
 
         private static string ObtenerNombreElemento(Type tipo)
-        {
+        {   // Obtengo el nombre del elemento XML correspondiente a un tipo, considerando alias y convenciones de nombres
             if (tipo.Name == "PermisoSimple" || tipo.Name == "PermisoSimpleBE")
                 return "Permiso";
             if (tipo.Name == "Rol" || tipo.Name == "RolBE")
@@ -433,7 +459,7 @@ namespace Mapper
         }
 
         private static Type ResolverTipoElemento(string nombreElemento, Type tipoEsperado)
-        {
+        {   // Resuelvo el tipo de un elemento XML a un tipo de objeto, considerando alias y tipos esperados
             var nombreTipo = AliasTipoPorElemento.TryGetValue(nombreElemento, out var alias)
                 ? alias
                 : nombreElemento;
@@ -442,13 +468,11 @@ namespace Mapper
                 return tipoEsperado;
 
             var tipo = BuscarTipoCargado(nombreTipo, tipoEsperado);
-            return tipo != null && tipoEsperado.IsAssignableFrom(tipo)
-                ? tipo
-                : null;
+            return tipo != null && tipoEsperado.IsAssignableFrom(tipo) ? tipo : null;
         }
 
         private static Type BuscarTipoCargado(string nombreTipo, Type tipoEsperado)
-        {
+        {   // Busco el tipo en los ensamblados cargados en el dominio de la aplicación, considerando el nombre y el tipo esperado
             foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
                 Type[] tipos;
@@ -461,32 +485,30 @@ namespace Mapper
                     tipos = ex.Types.Where(t => t != null).ToArray();
                 }
 
-                var tipo = tipos.FirstOrDefault(t =>
-                    string.Equals(t.Name, nombreTipo, StringComparison.Ordinal)
+                var tipo = tipos.FirstOrDefault(
+                    t => string.Equals(t.Name, nombreTipo, StringComparison.Ordinal)
                     && tipoEsperado.IsAssignableFrom(t));
 
-                if (tipo != null)
-                    return tipo;
+                if (tipo != null) return tipo;
             }
 
             return null;
         }
 
         private static bool EsColeccion(Type tipo)
-        {
+        {   // Verifico si el tipo es una colección, es decir, implementa IEnumerable y no es string
             return tipo != typeof(string) && typeof(IEnumerable).IsAssignableFrom(tipo);
         }
 
         private static Type ObtenerTipoItemColeccion(Type tipoColeccion)
-        {
-            if (tipoColeccion.IsArray)
-                return tipoColeccion.GetElementType();
+        {   // Obtengo el tipo de los elementos de una colección, ya sea un array o un tipo genérico
+            if (tipoColeccion.IsArray) return tipoColeccion.GetElementType();
 
             return tipoColeccion.GetGenericArguments().FirstOrDefault() ?? typeof(object);
         }
 
         private static IList CrearLista(Type tipoColeccion, Type tipoItem)
-        {
+        {   // Creo una instancia de lista para una colección, ya sea una lista genérica o un tipo concreto
             if (tipoColeccion.IsInterface || tipoColeccion.IsAbstract)
                 return (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(tipoItem));
 
@@ -494,18 +516,14 @@ namespace Mapper
         }
 
         private static bool EsTipoSimple(Type tipo)
-        {
+        {   // Verifico si el tipo es un tipo simple, es decir, primitivo, enum, string, decimal, DateTime o Guid
             var tipoBase = Nullable.GetUnderlyingType(tipo) ?? tipo;
-            return tipoBase.IsPrimitive
-                || tipoBase.IsEnum
-                || tipoBase == typeof(string)
-                || tipoBase == typeof(decimal)
-                || tipoBase == typeof(DateTime)
-                || tipoBase == typeof(Guid);
+            return tipoBase.IsPrimitive || tipoBase.IsEnum || tipoBase == typeof(string)
+                || tipoBase == typeof(decimal) || tipoBase == typeof(DateTime) || tipoBase == typeof(Guid);
         }
 
         private static string ConvertirSimpleATexto(object valor)
-        {
+        {   // Convierto un valor simple a su representación en texto para XML, usando XmlConvert y formatos estándar
             switch (valor)
             {
                 case bool booleano:
@@ -536,7 +554,7 @@ namespace Mapper
         }
 
         private static object ConvertirTextoASimple(string texto, Type tipoDestino)
-        {
+        {   // Convierto un texto a un valor simple de un tipo destino, usando XmlConvert y formatos estándar
             var tipoBase = Nullable.GetUnderlyingType(tipoDestino) ?? tipoDestino;
 
             if (string.IsNullOrWhiteSpace(texto) && Nullable.GetUnderlyingType(tipoDestino) != null)
@@ -571,25 +589,33 @@ namespace Mapper
         }
 
         private static XElement CrearElementoNulo(string nombreElemento)
-        {
+        {   // Creo un elemento XML que representa un valor nulo, usando el atributo xsi:nil="true"
             return new XElement(nombreElemento, new XAttribute(XsiNamespace + "nil", "true"));
         }
 
         private static bool EsElementoNulo(XElement elemento)
-        {
+        {   // Verifico si un elemento XML representa un valor nulo, comprobando el atributo xsi:nil="true"
             return string.Equals((string)elemento.Attribute(XsiNamespace + "nil"), "true", StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>
+        /// Obtiene el valor nulo correspondiente a un tipo; null para tipos de referencia o Nullable,
+        /// o una instancia por defecto para tipos de valor.
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
         private static object ObtenerValorNulo(Type tipo)
         {
-            return !tipo.IsValueType || Nullable.GetUnderlyingType(tipo) != null
-                ? null
-                : Activator.CreateInstance(tipo);
+            return !tipo.IsValueType || Nullable.GetUnderlyingType(tipo) != null ? null : Activator.CreateInstance(tipo);
         }
 
+        /// <summary>
+        /// Intenta reemplazar el archivo XML original con el temporal, manejando posibles bloqueos de archivo con reintentos.
+        /// </summary>
+        /// <param name="rutaTemporal"></param>
         private void ReemplazarArchivoConReintentos(string rutaTemporal)
         {
-            const int intentos = 4;
+            const int intentos = 3;
             for (var intento = 1; intento <= intentos; intento++)
             {
                 try
@@ -602,198 +628,41 @@ namespace Mapper
                     return;
                 }
                 catch (IOException) when (intento < intentos)
-                {
-                    Thread.Sleep(75 * intento);
+                {   // Espero un tiempo si ocurre algún error de IO
+                    Thread.Sleep(60 * intento);
                 }
             }
         }
 
+        /// <summary>
+        /// Clase "IEqualityComparer" de referencias para evitar serializar objetos duplicados o circulares.
+        /// </summary>
         private sealed class ReferenciaComparer : IEqualityComparer<object>
         {
             public static readonly ReferenciaComparer Instancia = new ReferenciaComparer();
 
-            private ReferenciaComparer()
-            {
-            }
+            private ReferenciaComparer() { }
 
+            /// <summary>
+            /// Compara dos objetos por referencia, devolviendo true si son la misma instancia.
+            /// </summary>
+            /// <param name="x"></param>
+            /// <param name="y"></param>
+            /// <returns></returns>
             public new bool Equals(object x, object y)
             {
                 return ReferenceEquals(x, y);
             }
 
+            /// <summary>
+            /// Obtiene un código hash basado en la referencia del objeto, usando "RuntimeHelpers.GetHashCode"
+            /// </summary>
+            /// <param name="obj"></param>
+            /// <returns></returns>
             public int GetHashCode(object obj)
             {
                 return RuntimeHelpers.GetHashCode(obj);
             }
         }
     }
-
-    /*
-    CÓDIGO ANTERIOR CON XmlSerializer, dejado comentado para comparación:
-
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Threading;
-    using System.Xml.Serialization;
-
-    namespace Services
-    {
-        /// <summary>
-        /// Clase genérica para manejar persistencia en XML con operaciones CRUD
-        /// </summary>
-        public class XmlManager<T> where T : class, new()
-        {
-            // Variable de sincronización para acceso concurrente a los métodos
-            private static readonly object SyncRoot = new object();
-            private readonly string _rutaNombre = $"{typeof(T).Name}";
-            private readonly string _rutaArchivo;
-
-            // XmlSerializer para serializar y deserializar listas de objetos genéricos
-            private readonly XmlSerializer _serializerList = new XmlSerializer(typeof(List<T>),
-                new XmlRootAttribute($"{typeof(T).Name}s"));
-
-            public XmlManager()
-            {
-                string dataFolder = DirectoryManager.getDataDirectory();
-
-                if (!Directory.Exists(dataFolder))
-                {
-                    Directory.CreateDirectory(dataFolder);
-                }
-
-                _rutaArchivo = Path.Combine(dataFolder, $"{_rutaNombre}.xml");
-            }
-
-            public List<T> ObtenerTodos()
-            {
-                lock (SyncRoot)
-                {
-                    if (!File.Exists(_rutaArchivo)) return new List<T>();
-
-                    try
-                    {
-                        using (var fs = new StreamReader(_rutaArchivo))
-                        {
-                            var resultado = (List<T>)_serializerList.Deserialize(fs)!;
-                            return resultado ?? new List<T>();
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Error al leer la lista de {_rutaNombre}: {ex.Message}", ex);
-                    }
-                }
-            }
-
-            public T ObtenerPorId(int id)
-            {
-                return this.ObtenerTodos().FirstOrDefault(x => x.Id == id);
-            }
-
-            public void Alta(T objeto)
-            {
-                if (objeto == null) throw new ArgumentNullException(nameof(objeto));
-
-                lock (SyncRoot)
-                {
-                    var lista = this.ObtenerTodos();
-
-                    if (objeto.Id == 0)
-                    {
-                        objeto.Id = lista.Any() ? lista.Max(x => x.Id) + 1 : 1;
-                    }
-
-                    lista.Add(objeto);
-                    this.GuardarTodos(lista);
-                }
-            }
-
-            public void Modificacion(T objeto)
-            {
-                if (objeto == null) throw new ArgumentNullException(nameof(objeto));
-
-                lock (SyncRoot)
-                {
-                    var lista = ObtenerTodos();
-                    var indice = lista.FindIndex(x => x.Id == objeto.Id);
-
-                    if (indice == -1)
-                        throw new Exception($"No se encontró {_rutaNombre} con ID {objeto.Id}");
-
-                    lista[indice] = objeto;
-                    GuardarTodos(lista);
-                }
-            }
-
-            public void Baja(int id)
-            {
-                lock (SyncRoot)
-                {
-                    var lista = ObtenerTodos();
-                    var elemento = lista.FirstOrDefault(x => x.Id == id);
-
-                    if (elemento == null)
-                        throw new Exception($"No se encontró {_rutaNombre} con ID {id}");
-
-                    lista.RemoveAll(x => x.Id == elemento.Id);
-                    GuardarTodos(lista);
-                }
-            }
-
-            public void GuardarTodos(List<T> lista)
-            {
-                if (lista == null) throw new ArgumentNullException(nameof(lista));
-
-                lock (SyncRoot)
-                {
-                    var rutaTemporal = Path.Combine(
-                        Path.GetDirectoryName(_rutaArchivo) ?? string.Empty,
-                        $".{Path.GetFileName(_rutaArchivo)}.{Guid.NewGuid():N}.tmp");
-
-                    try
-                    {
-                        using (var fs = new StreamWriter(rutaTemporal))
-                        {
-                            _serializerList.Serialize(fs, lista);
-                        }
-
-                        ReemplazarArchivoConReintentos(rutaTemporal);
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Error al guardar la lista de {_rutaNombre}: {ex.Message}", ex);
-                    }
-                    finally
-                    {
-                        if (File.Exists(rutaTemporal))
-                            File.Delete(rutaTemporal);
-                    }
-                }
-            }
-
-            private void ReemplazarArchivoConReintentos(string rutaTemporal)
-            {
-                const int intentos = 4;
-                for (var intento = 1; intento <= intentos; intento++)
-                {
-                    try
-                    {
-                        if (File.Exists(_rutaArchivo))
-                            File.Replace(rutaTemporal, _rutaArchivo, null, true);
-                        else
-                            File.Move(rutaTemporal, _rutaArchivo);
-
-                        return;
-                    }
-                    catch (IOException) when (intento < intentos)
-                    {
-                        Thread.Sleep(75 * intento);
-                    }
-                }
-            }
-        }
-    }
-    */
 }

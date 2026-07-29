@@ -28,14 +28,11 @@ namespace UI
             try
             {
                 InitializeComponent();
-                if (EnModoDisenio)
-                    return;
 
                 _ctrlReservas = new CtrlReservas();
                 if (dtpFecha.Value <= DateTime.Now)
                     dtpFecha.Value = DateTime.Now.AddHours(1);
                 CargarDatos();
-                AplicarPermisosVista();
             }
             finally
             {
@@ -246,26 +243,6 @@ namespace UI
         {
             if (_ctrlReservas != null && !_actualizandoFormulario)
                 CargarMesasDisponibles(true);
-        }
-
-        private void BtnSalir_Click(object sender, EventArgs e)
-        {
-            CerrarSolicitado?.Invoke(this, EventArgs.Empty);
-        }
-
-        private void AplicarPermisosVista()
-        {
-            if (_ctrlReservas == null)
-                return;
-
-            _puedeRegistrarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
-            _puedeModificarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
-            _puedeCancelarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
-            _puedeConfirmarReserva = _ctrlReservas.TieneAlguno(PermisosSistemaBE.Reservas);
-
-            var puedeEditarReserva = _puedeRegistrarReserva || _puedeModificarReserva;
-            AplicarPermisoEdicion(puedeEditarReserva, comboClientes, comboMesas, dtpFecha, numPersonas, txtObservaciones);
-            ActualizarAccionesReserva();
         }
 
         private void ActualizarAccionesReserva()

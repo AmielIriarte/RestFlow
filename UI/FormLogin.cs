@@ -18,20 +18,17 @@ namespace UI
             StartPosition = FormStartPosition.CenterScreen;
         }
 
-        public bool Logueado { get; private set; }
-
         public UsuarioBE UsuarioLogueado { get; private set; }
 
         private void btnIngresar_Click(object sender, EventArgs e)
         {
             try
-            {
+            {   // Valido el login
                 var usuario = loginControl.ValidarLogin(textBoxUsuario.Text, textBoxClave.Text);
 
                 if (usuario != null)
-                {
+                {   // Cierro la ventana y seteo el usuario logueado
                     UsuarioLogueado = usuario;
-                    Logueado = true;
                     DialogResult = DialogResult.OK;
                     Close();
                 }
@@ -49,14 +46,8 @@ namespace UI
             }
         }
 
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            RestFlowUserControl.AplicarEstilosFormulario(this);
-        }
-
         private void chkMostrarClave_CheckedChanged(object sender, EventArgs e)
-        {
+        {   // Cambio la visibilidad de la clave alternándola
             textBoxClave.UseSystemPasswordChar = !chkMostrarClave.Checked;
         }
     }

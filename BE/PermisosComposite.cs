@@ -16,7 +16,7 @@ namespace BE
         {
             Nombre = nombre;
         }
-
+        // Atributos necesarios para el manejo de permisos y roles dentro del sistema
         public int Id { get; set; }
         public string Nombre { get; set; }
 
@@ -38,6 +38,7 @@ namespace BE
         [XmlIgnore]
         public int OrdenPermiso { get; set; } = int.MaxValue;
 
+        // Métodos abstractos del patrón Composite a implementar
         public abstract bool TienePermiso(string nombrePermiso);
         public abstract void AgregarComponente(PermisosComposite componente);
         public abstract void EliminarComponente(PermisosComposite componente);
@@ -50,6 +51,7 @@ namespace BE
     [Serializable]
     public class PermisoSimpleBE : PermisosComposite
     {
+        // Constructor vacío necesario para la serialización XML
         public PermisoSimpleBE() { }
 
         public PermisoSimpleBE(string nombre) : base(nombre) { }
@@ -75,6 +77,7 @@ namespace BE
     [Serializable]
     public class RolBE : PermisosComposite
     {
+        // Constructor vacío necesario para la serialización XML
         public RolBE() { }
 
         public RolBE(string nombre) : base(nombre) { }

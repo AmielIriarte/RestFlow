@@ -16,15 +16,12 @@ namespace UI
         public UserControlMesas()
         {
             InitializeComponent();
-            ConfigurarControles();
-            if (EnModoDisenio)
-                return;
-
             _controlador = new CtrlMesas();
+
+            ConfigurarControles();
             ConfigurarGrid();
             CargarMesas();
             ConfigurarActualizacionEstados();
-            AplicarPermisosVista();
         }
 
         private readonly CtrlMesas _controlador;
@@ -155,19 +152,6 @@ namespace UI
             gridMesas.CurrentCell = null;
         }
 
-        private void AplicarPermisosVista()
-        {
-            if (_controlador == null)
-                return;
-
-            var puedeRegistrar = _controlador.TienePermiso(PermisosSistemaBE.Mesas);
-            var puedeModificar = _controlador.TienePermiso(PermisosSistemaBE.Mesas);
-            var puedeEditarDatos = puedeRegistrar || puedeModificar;
-
-            AplicarPermisoEdicion(puedeEditarDatos, numCapacidad, comboHabilitacion, txtComentarios);
-            AplicarPermisoAccion(puedeRegistrar, btnRegistrar);
-            AplicarPermisoAccion(puedeModificar, btnModificar);
-        }
 
         private void BtnRegistrar_Click(object sender, EventArgs e)
         {

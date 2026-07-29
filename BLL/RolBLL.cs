@@ -86,14 +86,6 @@ namespace BLL
             return SincronizarRolConCatalogo(rol)?.ObtenerComponentes() ?? new List<PermisosComposite>();
         }
 
-        public PermisosComposite SincronizarComponenteConCatalogo(PermisosComposite componente)
-        {
-            return SincronizarComponenteConCatalogo(
-                componente,
-                ObtenerRolesCatalogo(),
-                _permisoSimpleBLL.ObtenerTodos());
-        }
-
         public void CrearRol(string nombreRol, int usuarioAdmin)
         {
             if (string.IsNullOrWhiteSpace(nombreRol))
@@ -144,53 +136,53 @@ namespace BLL
             _rolMPP.Actualizar(rol);
         }
 
-        public void AgregarRolARol(int rolPadreId, int rolHijoId, int usuarioAdmin)
-        {
-            if (rolPadreId == rolHijoId)
-                throw new InvalidOperationException("Un rol no puede asociarse a si mismo.");
+        //public void AgregarRolARol(int rolPadreId, int rolHijoId, int usuarioAdmin)
+        //{
+        //    if (rolPadreId == rolHijoId)
+        //        throw new InvalidOperationException("Un rol no puede asociarse a si mismo.");
 
-            var rolPadre = ObtenerRolPorId(rolPadreId);
-            var rolHijo = ObtenerRolPorId(rolHijoId);
+        //    var rolPadre = ObtenerRolPorId(rolPadreId);
+        //    var rolHijo = ObtenerRolPorId(rolHijoId);
 
-            if (rolPadre == null)
-                throw new InvalidOperationException("Rol padre no encontrado.");
-            if (rolHijo == null)
-                throw new InvalidOperationException("Rol hijo no encontrado.");
+        //    if (rolPadre == null)
+        //        throw new InvalidOperationException("Rol padre no encontrado.");
+        //    if (rolHijo == null)
+        //        throw new InvalidOperationException("Rol hijo no encontrado.");
 
-            if (RolContieneRol(rolHijo, rolPadreId))
-                throw new InvalidOperationException("No se puede generar una relacion circular entre roles.");
+        //    if (RolContieneRol(rolHijo, rolPadreId))
+        //        throw new InvalidOperationException("No se puede generar una relacion circular entre roles.");
 
-            rolPadre.AgregarComponente(rolHijo);
-            _rolMPP.Actualizar(rolPadre);
-        }
+        //    rolPadre.AgregarComponente(rolHijo);
+        //    _rolMPP.Actualizar(rolPadre);
+        //}
 
-        public void EliminarPermisoDeRol(int rolId, int permisoId, int usuarioAdmin)
-        {
-            var rol = ObtenerRolPorId(rolId);
-            var permiso = _permisoSimpleBLL.ObtenerPorIdOCatalogoSistema(permisoId);
+        //public void EliminarPermisoDeRol(int rolId, int permisoId, int usuarioAdmin)
+        //{
+        //    var rol = ObtenerRolPorId(rolId);
+        //    var permiso = _permisoSimpleBLL.ObtenerPorIdOCatalogoSistema(permisoId);
 
-            if (rol == null)
-                throw new InvalidOperationException("Rol no encontrado.");
-            if (permiso == null)
-                throw new InvalidOperationException("Permiso no encontrado.");
+        //    if (rol == null)
+        //        throw new InvalidOperationException("Rol no encontrado.");
+        //    if (permiso == null)
+        //        throw new InvalidOperationException("Permiso no encontrado.");
 
-            rol.EliminarComponente(permiso);
-            _rolMPP.Actualizar(rol);
-        }
+        //    rol.EliminarComponente(permiso);
+        //    _rolMPP.Actualizar(rol);
+        //}
 
-        public void EliminarRolDeRol(int rolPadreId, int rolHijoId, int usuarioAdmin)
-        {
-            var rolPadre = ObtenerRolPorId(rolPadreId);
-            var rolHijo = ObtenerRolPorId(rolHijoId);
+        //public void EliminarRolDeRol(int rolPadreId, int rolHijoId, int usuarioAdmin)
+        //{
+        //    var rolPadre = ObtenerRolPorId(rolPadreId);
+        //    var rolHijo = ObtenerRolPorId(rolHijoId);
 
-            if (rolPadre == null)
-                throw new InvalidOperationException("Rol padre no encontrado.");
-            if (rolHijo == null)
-                throw new InvalidOperationException("Rol hijo no encontrado.");
+        //    if (rolPadre == null)
+        //        throw new InvalidOperationException("Rol padre no encontrado.");
+        //    if (rolHijo == null)
+        //        throw new InvalidOperationException("Rol hijo no encontrado.");
 
-            rolPadre.EliminarComponente(rolHijo);
-            _rolMPP.Actualizar(rolPadre);
-        }
+        //    rolPadre.EliminarComponente(rolHijo);
+        //    _rolMPP.Actualizar(rolPadre);
+        //}
 
         internal List<RolBE> ObtenerRolesCatalogo()
         {

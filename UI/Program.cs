@@ -13,17 +13,19 @@ namespace UI
         static void Main()
         {
             try
-            {
+            {   // Configuración de la aplicación para WindowsForms
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
-                // Inicializar el sistema y asegurar los XML base.
+                // Inicializo el sistema y asegurar los XML base.
                 var ctrlSistema = new CtrlSistema();
                 ctrlSistema.InicializarSistema();
 
+                // Muestro el formulario de login
                 using (var login = new FormLogin())
                 {
                     if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                        // Si es correcto el login, muestro la ventana principal
                         Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
                 }
             }

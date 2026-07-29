@@ -11,10 +11,7 @@ namespace CTRL_UI
         private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
-        public CtrlMesas()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
+        public CtrlMesas() : this(SesionUsuario.UsuarioActual) { }
 
         public CtrlMesas(UsuarioBE usuarioAdmin)
         {
@@ -29,38 +26,19 @@ namespace CTRL_UI
             return _mesaBLL.ObtenerTodas();
         }
 
-        public List<MesaBE> ObtenerDisponibles(int capacidadMinima)
-        {
-            _reservaBLL.SincronizarEstadosActualesMesas();
-            return _mesaBLL.ObtenerDisponibles(capacidadMinima);
-        }
-
-        public MesaBE ObtenerPorId(int mesaId)
-        {
-            return _mesaBLL.ObtenerPorId(mesaId);
-        }
-
         public void CrearMesa(MesaBE mesa)
         {
-            ValidarPermiso(PermisosSistemaBE.Mesas, "No tienes permiso para registrar mesas.");
             _mesaBLL.CrearMesa(mesa, _usuarioAdmin.Id);
         }
 
         public void ActualizarMesa(MesaBE mesa)
         {
-            ValidarPermiso(PermisosSistemaBE.Mesas, "No tienes permiso para modificar mesas.");
             _mesaBLL.ActualizarMesa(mesa, _usuarioAdmin.Id);
         }
 
         public bool TienePermiso(string permiso)
         {
             return UsuarioBLL.TienePermiso(_usuarioAdmin, permiso);
-        }
-
-        private void ValidarPermiso(string permiso, string mensajeError)
-        {
-            if (!TienePermiso(permiso))
-                throw new InvalidOperationException(mensajeError);
         }
     }
 }

@@ -227,17 +227,6 @@ namespace UI
             LimpiarCampos();
         }
 
-        //private void btnCerrar_Click(object sender, EventArgs e)
-        //{
-        //    if (FindForm() is FormMenuPrincipal menuPrincipal)
-        //    {
-        //        menuPrincipal.MostrarInicio();
-        //        return;
-        //    }
-
-        //    CerrarVista();
-        //}
-
         private void dgvUsuarios_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvUsuarios.CurrentRow == null || dgvUsuarios.CurrentRow.IsNewRow)

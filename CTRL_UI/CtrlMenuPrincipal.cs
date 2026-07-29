@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using BE;
 using BLL;
@@ -17,21 +16,25 @@ namespace CTRL_UI
             _bitacoraBLL = new BitacoraBLL();
         }
 
+        /// <summary>
+        /// Maneja la configuración del menú principal según los permisos del usuario que esté logueado.
+        /// </summary>
+        /// <returns></returns>
         public MenuPrincipalConfig ObtenerConfiguracion()
-        {
-            var puedeGestionarPermisos = TienePermiso(PermisosSistemaBE.GestionRolesPermisos);
-            var puedeGestionarUsuarios = TienePermiso(PermisosSistemaBE.AbmUsuarios);
+        {   // Obtengo los roles del usuario para mostrarlos
+            var roles = _usuarioLogueado.Permisos.OfType<RolBE>().Select(
+                r => r.Nombre).Distinct().ToList();
 
-            var roles = _usuarioLogueado.Permisos
-            .OfType<RolBE>()
-            .Select(r => r.Nombre)
-            .Distinct()
-            .ToList();
+            string detalleRoles;
+            if (roles.Count > 0)
+            {
+                detalleRoles = $"Roles activos: {string.Join(", ", roles)}";
+            } else
+            {
+                detalleRoles = "Sin roles asignados";
+            }
 
-            var detalleRoles = roles.Count > 0
-                ? $"Roles activos: {string.Join(", ", roles)}"
-                : "Sin roles asignados";
-
+            // Devuelvo la configuración
             return new MenuPrincipalConfig
             {
                 TextoFijoBienvenida = "Bienvenido ",
@@ -39,7 +42,7 @@ namespace CTRL_UI
                 DetalleRolesBienvenida = detalleRoles,
                 MostrarReservas = TienePermiso(PermisosSistemaBE.Reservas),
                 MostrarClientes = TienePermiso(PermisosSistemaBE.AbmClientes),
-                MostrarUsuarios = puedeGestionarUsuarios,
+                MostrarUsuarios = TienePermiso(PermisosSistemaBE.AbmUsuarios),
                 MostrarFacturacion = TienePermiso(PermisosSistemaBE.Facturacion),
                 MostrarPagos = TienePermiso(PermisosSistemaBE.Pagos),
                 MostrarMesas = TienePermiso(PermisosSistemaBE.Mesas),
@@ -55,27 +58,14 @@ namespace CTRL_UI
                 MostrarDetalleReportes = TienePermiso(PermisosSistemaBE.Detalle),
                 MostrarReportes = TienePermiso(PermisosSistemaBE.Dashboard) || TienePermiso(PermisosSistemaBE.Detalle),
                 MostrarBitacora = TienePermiso(PermisosSistemaBE.Bitacora),
-                MostrarPermisos = puedeGestionarPermisos,
+                MostrarPermisos = TienePermiso(PermisosSistemaBE.GestionRolesPermisos),
                 MostrarBackups = TienePermiso(PermisosSistemaBE.BackupRestore)
             };
         }
 
-        /// <summary>
-        /// Obtiene lista dinámica de menús según permisos del usuario.
-        /// </summary>
-        public List<MenuItem> ObtenerMenusDinamicos()
-        {
-            var menus = PermisosSistemaBE.ObtenerNombresPermisosBase()
-                .Where(TienePermiso)
-                .Select(permiso => new MenuItem { Nombre = permiso, Permiso = permiso })
-                .ToList();
-
-            return menus.OrderBy(m => m.Nombre).ToList();
-        }
 
         /// <summary>
         /// Registra el logout del usuario en la bitácora.
-        /// Se debe llamar antes de cerrar sesión.
         /// </summary>
         public void RegistrarLogout()
         {
@@ -88,6 +78,9 @@ namespace CTRL_UI
         }
     }
 
+    /// <summary>
+    /// Clase con la configuración del menú principal según los permisos del usuario
+    /// </summary>
     public class MenuPrincipalConfig
     {
         public string TextoFijoBienvenida { get; set; } = string.Empty;
@@ -113,11 +106,5 @@ namespace CTRL_UI
         public bool MostrarBitacora { get; set; }
         public bool MostrarPermisos { get; set; }
         public bool MostrarBackups { get; set; }
-    }
-
-    public class MenuItem
-    {
-        public string Nombre { get; set; }
-        public string Permiso { get; set; }
     }
 }

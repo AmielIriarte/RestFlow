@@ -28,15 +28,5 @@ namespace Mapper
         {
             _repo.Alta(permiso);
         }
-
-        public void Actualizar(PermisoSimpleBE permiso)
-        {
-            _repo.Modificacion(permiso);
-        }
-
-        public void Eliminar(int id)
-        {
-            _repo.Baja(id);
-        }
     }
 }

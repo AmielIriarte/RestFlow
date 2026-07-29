@@ -24,13 +24,7 @@ namespace BLL
             return permiso ?? new PermisoSimpleBE(nombreNormalizado);
         }
 
-        public static PermisoSimpleBE CrearPorId(int id)
-        {
-            var permiso = PermisosSistemaBE.ObtenerPermisosBase()
-                .FirstOrDefault(p => p.Id == id);
-
-            return permiso;
-        }
+        
 
         public List<PermisoSimpleBE> ObtenerTodos()
         {
@@ -44,7 +38,20 @@ namespace BLL
 
         public PermisoSimpleBE ObtenerPorIdOCatalogoSistema(int id)
         {
-            return ObtenerPorId(id) ?? CrearPorId(id);
+            PermisoSimpleBE permiso = _permisoSimpleMPP.ObtenerPorId(id);
+            if (permiso != null)
+            {
+                return permiso;
+            } else
+            {
+                return CrearPorId(id);
+            }
+        }
+
+        private PermisoSimpleBE CrearPorId(int id)
+        {
+            var permiso = PermisosSistemaBE.ObtenerPermisosBase().FirstOrDefault(p => p.Id == id);
+            return permiso;
         }
     }
 }

@@ -51,18 +51,6 @@ namespace UI
                 AjustarLabelsParaLectura(Controls);
         }
 
-        protected void CerrarVista()
-        {
-            if (Parent == null)
-            {
-                Visible = false;
-                return;
-            }
-
-            Parent.Controls.Remove(this);
-            Dispose();
-        }
-
         public static void ConfigurarFormulario(MaterialForm form)
         {
             var skinManager = MaterialSkinManager.Instance;
@@ -80,49 +68,18 @@ namespace UI
         }
 
         public static void MsgError(string titulo, string msj)
-        {
+        {   // Método en común para mostrar un mensaje de error
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         public static void MsgInfo(string titulo, string msj)
-        {
+        {   // Método en común para mostrar un mensaje de información
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static void MsgAlerta(string titulo, string msj)
-        {
+        {   // Método en común para mostrar un mensaje de alerta
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
-
-        protected void AplicarPermisoAccion(bool permitido, params Control[] controles)
-        {
-            foreach (var control in controles.Where(c => c != null))
-                control.Enabled = permitido;
-        }
-
-        protected void AplicarPermisoEdicion(bool permitido, params Control[] controles)
-        {
-            foreach (var control in controles.Where(c => c != null))
-            {
-                switch (control)
-                {
-                    case TextBoxBase textBox:
-                        textBox.ReadOnly = !permitido;
-                        break;
-                    case ComboBox comboBox:
-                        comboBox.Enabled = permitido;
-                        break;
-                    case NumericUpDown numeric:
-                        numeric.Enabled = permitido;
-                        break;
-                    case DateTimePicker datePicker:
-                        datePicker.Enabled = permitido;
-                        break;
-                    default:
-                        control.Enabled = permitido;
-                        break;
-                }
-            }
         }
 
         private static void AplicarEstilos(Control.ControlCollection controles)
