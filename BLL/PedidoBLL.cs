@@ -320,18 +320,6 @@ namespace BLL
             return (texto ?? string.Empty).IndexOf(valor, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        private class ConsumoInsumo
-        {
-            public ConsumoInsumo(InsumoBE insumo, int cantidad)
-            {
-                Insumo = insumo;
-                Cantidad = cantidad;
-            }
-
-            public InsumoBE Insumo { get; }
-            public int Cantidad { get; }
-        }
-
         private UsuarioBE CrearReferenciaUsuario(int usuarioId)
         {
             return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));

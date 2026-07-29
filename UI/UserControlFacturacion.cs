@@ -25,21 +25,31 @@ namespace UI
             _ctrlFacturas = new CtrlFacturas();
 
             ActualizarTotalesYLabels();
-            CargarClientes();
-            CargarPedidosFacturables();
+            CargarComboboxClientes();
+            CargarComboboxPedidos();
         }
 
-        private void CargarClientes()
+        private void CargarComboboxClientes()
         {
             comboCliente.DataSource = _ctrlFacturas.ObtenerClientes();
             comboCliente.DisplayMember = "NombreEmail";
             comboCliente.ValueMember = "Id";
+            comboCliente.SelectedIndex = 0;
         }
 
-        private void CargarPedidosFacturables()
+        private void CargarComboboxPedidos()
         {
+            var opciones = new List<PedidoFacturaOpcion>
+            {
+                new PedidoFacturaOpcion(null)
+            };
+
+            opciones.AddRange(
+                _ctrlFacturas.ObtenerPedidosFacturables()
+                    .Select(p => new PedidoFacturaOpcion(p)));
+
             comboPedido.DataSource = null;
-            comboPedido.DataSource = _ctrlFacturas.CargarComboboxPedidos();
+            comboPedido.DataSource = opciones;
             comboPedido.DisplayMember = "Descripcion";
         }
 
@@ -145,8 +155,8 @@ namespace UI
             txtDescuentoPorcentaje.Clear();
             LimpiarItem();
             ActualizarTotalesYLabels();
-            CargarClientes();
-            CargarPedidosFacturables();
+            CargarComboboxClientes();
+            CargarComboboxPedidos();
         }
 
         private void LimpiarItemsFactura()
@@ -272,13 +282,12 @@ namespace UI
             var opcion = comboPedido.SelectedItem as PedidoFacturaOpcion;
             _pedidoSeleccionado = opcion?.Pedido;
 
+            LimpiarItemsFactura();
+
             if (_pedidoSeleccionado == null || _pedidoSeleccionado.Id == 0)
             {
-                LimpiarItemsFactura();
                 return;
             }
-
-            LimpiarItemsFactura();
 
             // Selecciono el cliente del pedido en el combobox automáticamente
             SeleccionarClienteDelPedido(_pedidoSeleccionado);

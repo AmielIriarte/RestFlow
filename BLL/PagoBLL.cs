@@ -50,7 +50,7 @@ namespace BLL
             return string.Join(Environment.NewLine, lineas);
         }
 
-        public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta, int usuarioId)
+        public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta)
         {
             var (factura, pago) = ObtenerFacturaYPago(facturaId, pagoId);
             _pdfDocument.ExportarPdf(ruta, $"Recibo {factura.Numero}-{pago.Id}", ConstruirLineasRecibo(factura, pago), "Courier");

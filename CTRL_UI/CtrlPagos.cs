@@ -1,5 +1,6 @@
 using BE;
 using BLL;
+using iTextSharp.text.pdf.codec.wmf;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,55 +10,54 @@ namespace CTRL_UI
 {
     public class CtrlPagos
     {
-        private readonly FacturaBLL _facturaBLL;
-        private readonly ClienteBLL _clienteBLL;
-        private readonly MetodoPagoBLL _metodoPagoBLL;
-        private readonly PagoBLL _pagoBLL;
-        private readonly UsuarioBE _usuarioAdmin;
-        private List<ClienteBE> _clientesCache;
-        private List<FacturaBE> _facturasCache;
-        private List<FacturaBE> _facturasActivasCache;
-        private List<MetodoPagoBE> _metodosPagoCache;
+        private readonly FacturaBLL _facturaBLL = new FacturaBLL();
+        private readonly ClienteBLL _clienteBLL = new ClienteBLL();
+        private readonly MetodoPagoBLL _metodoPagoBLL = new MetodoPagoBLL();
+        private readonly PagoBLL _pagoBLL = new PagoBLL();
+        private readonly UsuarioBE _usuarioLogueado;
+        // Atributos temporales para optimizar la obtención de datos
+        private List<ClienteBE> _clientesTemp;
+        private List<FacturaBE> _facturasTemp;
+        private List<FacturaBE> _facturasActivasTemp;
+        private List<MetodoPagoBE> _metodosPagoTemp;
 
         public CtrlPagos()
-            : this(SesionUsuario.UsuarioActual)
         {
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
         }
 
-        public CtrlPagos(UsuarioBE usuarioAdmin)
-        {
-            _facturaBLL = new FacturaBLL();
-            _clienteBLL = new ClienteBLL();
-            _metodoPagoBLL = new MetodoPagoBLL();
-            _pagoBLL = new PagoBLL();
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
-        }
-
-        public FacturaBE ObtenerPorId(int facturaId)
+        public FacturaBE ObtenerFacturasPorId(int facturaId)
         {
             return _facturaBLL.ObtenerPorId(facturaId);
         }
 
         public void GenerarPdfRecibo(int facturaId, int pagoId, string ruta)
         {
-            _pagoBLL.GenerarPdfRecibo(facturaId, pagoId, ruta, _usuarioAdmin.Id);
+            _pagoBLL.GenerarPdfRecibo(facturaId, pagoId, ruta);
         }
 
-        public List<ClienteBE> ObtenerClientes()
-        {
-            if (_clientesCache == null)
-                _clientesCache = _clienteBLL.ObtenerTodos();
-
-            return _clientesCache;
-        }
-
-        public List<FacturaBE> ObtenerPendientesDePago()
+        public List<FacturaBE> ObtenerFacturasPendientesDePago()
         {
             return ObtenerFacturasActivas()
                 .Where(f => _facturaBLL.CalcularSaldoPendiente(f) > 0)
                 .ToList();
         }
 
+        public List<ClienteBE> CargarComboboxClientes()
+        {
+            if (_clientesTemp == null)
+                _clientesTemp = _clienteBLL.ObtenerTodos();
+
+            return _clientesTemp;
+        }
+
+        /// <summary>
+        /// Obtiene el historial de pagos realizados en un rango de fechas, opcionalmente filtrando por cliente.
+        /// </summary>
+        /// <param name="desde"></param>
+        /// <param name="hasta"></param>
+        /// <param name="clienteId"></param>
+        /// <returns></returns>
         public List<PagoHistorialDTO> ObtenerHistorialPagos(DateTime desde, DateTime hasta, int clienteId = 0)
         {
             var inicio = desde.Date;
@@ -78,19 +78,24 @@ namespace CTRL_UI
                     EstadoFactura = _facturaBLL.ObtenerEstadoPago(f),
                     RegistradoPor = p.UsuarioCobrador?.Nombre ?? f.UsuarioFacturador?.Nombre ?? string.Empty,
                     Comprobante = p.Comprobante?.Detalle ?? string.Empty
-                }))
-                .Where(p => clienteId <= 0 || p.ClienteId == clienteId)
-                .Where(p => p.FechaPago >= inicio && p.FechaPago <= fin)
-                .OrderByDescending(p => p.FechaPago)
-                .ToList();
+                })).Where(p => (clienteId <= 0 || p.ClienteId == clienteId) &&
+                (p.FechaPago >= inicio && p.FechaPago <= fin)).OrderByDescending(p => p.FechaPago).ToList();
         }
 
         public List<MetodoPagoBE> ObtenerMetodosPago()
         {
-            if (_metodosPagoCache == null)
-                _metodosPagoCache = _metodoPagoBLL.ObtenerTodos();
+            if (_metodosPagoTemp == null)
+                _metodosPagoTemp = _metodoPagoBLL.ObtenerTodos();
 
-            return _metodosPagoCache;
+            return _metodosPagoTemp;
+        }
+
+        public int ObtenerIdMetodoPago(MetodoPagoBE metodo)
+        {
+            if (metodo == null)
+                throw new InvalidOperationException("Seleccione un metodo de pago.");
+
+            return metodo.Id;
         }
 
         public decimal CalcularTotalPagado(FacturaBE factura)
@@ -103,17 +108,24 @@ namespace CTRL_UI
             return _facturaBLL.CalcularSaldoPendiente(factura);
         }
 
-        public string ObtenerEstadoPago(FacturaBE factura)
-        {
+        public string ObtenerEstadoPagoDeFactura(FacturaBE factura)
+        {   // Obtengo el estado de pago de la factura (Pendiente, Parcial, Pagada o Cancelada)
             return _facturaBLL.ObtenerEstadoPago(factura);
         }
 
         public PagoBE RegistrarPago(int facturaId, int metodoPagoId, decimal montoRecibido)
         {
-            var metodoPago = ObtenerMetodosPago().FirstOrDefault(m => m.Id == metodoPagoId)
-                ?? _metodoPagoBLL.ObtenerPorId(metodoPagoId);
-            var pago = _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioAdmin.Id);
-            InvalidarCachesCobro();
+            // Obtener el método de pago correspondiente al Id dado (si no se encuentra en la lista temporal, se obtiene de la base de datos)
+            var metodoPago = ObtenerMetodosPago().FirstOrDefault(m => m.Id == metodoPagoId);
+            if (metodoPago == null)
+            {
+                metodoPago = _metodoPagoBLL.ObtenerPorId(metodoPagoId);
+            }
+
+            // Registrar el pago y obtener el objeto PagoBE resultante
+            var pago = _facturaBLL.RegistrarPago(facturaId, metodoPago, montoRecibido, _usuarioLogueado.Id);
+            _facturasTemp = null;
+            _facturasActivasTemp = null;
             return pago;
         }
 
@@ -130,24 +142,18 @@ namespace CTRL_UI
 
         private List<FacturaBE> ObtenerFacturas()
         {
-            if (_facturasCache == null)
-                _facturasCache = _facturaBLL.ObtenerTodas();
+            if (_facturasTemp == null)
+                _facturasTemp = _facturaBLL.ObtenerTodas();
 
-            return _facturasCache;
+            return _facturasTemp;
         }
 
         private List<FacturaBE> ObtenerFacturasActivas()
         {
-            if (_facturasActivasCache == null)
-                _facturasActivasCache = _facturaBLL.ObtenerActivas();
+            if (_facturasActivasTemp == null)
+                _facturasActivasTemp = _facturaBLL.ObtenerActivas();
 
-            return _facturasActivasCache;
-        }
-
-        private void InvalidarCachesCobro()
-        {
-            _facturasCache = null;
-            _facturasActivasCache = null;
+            return _facturasActivasTemp;
         }
     }
 

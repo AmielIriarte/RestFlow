@@ -26,7 +26,7 @@ namespace BLL
             // Cargo todos los clientes, asegurando que su historial esté inicializado
             var clientes = _clienteMPP.ObtenerTodos();
             clientes.ForEach(AsegurarHistorial);
-            return clientes;
+            return clientes.ToList();
         }
 
         public void Crear(ClienteBE cliente)

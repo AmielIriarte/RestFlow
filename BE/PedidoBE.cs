@@ -25,7 +25,7 @@ namespace BE
         public bool StockDescontado { get; set; }
         public DateTime? FechaFinalizacion { get; set; }
         public DateTime? FechaEntrega { get; set; }
-        public List<DetallePedidoBE> Detalles { get; set; } = [];
+        public List<DetallePedidoBE> Detalles { get; set; } = new List<DetallePedidoBE>();
 
     }
 
@@ -37,10 +37,7 @@ namespace BE
         public int Cantidad { get; set; }
         public float PrecioTotal { get; set; }
         public int TiempoEstimadoTotal { get; set; }
-
-        [XmlIgnore]
         public string Descripcion { get; set; }
-
         public ItemMenuBE Item { get; set; }
     }
 }

@@ -9,31 +9,27 @@ namespace CTRL_UI
 {
     public class CtrlFacturas
     {
-        private readonly FacturaBLL _facturaBLL;
-        private readonly ClienteBLL _clienteBLL;
-        private readonly UsuarioBE _usuarioAdmin;
+        private readonly FacturaBLL _facturaBLL = new FacturaBLL();
+        private readonly ClienteBLL _clienteBLL = new ClienteBLL();
+        private readonly UsuarioBE _usuarioLogueado;
         // Defino variables temporales para no estar llamando al repositorio cada vez
         private List<ClienteBE> _clientesTemp;
         private List<PedidoBE> _pedidosFacturablesTemp;
         private List<FacturaBE> _facturasActivasTemp;
-        //private HashSet<int> _clientesFrecuentesTemp;
 
-        public CtrlFacturas() : this(SesionUsuario.UsuarioActual) { }
-
-        public CtrlFacturas(UsuarioBE usuarioAdmin)
+        public CtrlFacturas()
         {
-            _facturaBLL = new FacturaBLL();
-            _clienteBLL = new ClienteBLL();
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _pedidosFacturablesTemp = null;
+            _facturasActivasTemp = null;
         }
 
         public void GenerarFactura(FacturaBE factura)
         {
-            _facturaBLL.GenerarFactura(factura, _usuarioAdmin);
+            _facturaBLL.GenerarFactura(factura, _usuarioLogueado);
             // Libero las variables temporales para recargar los datos
             _pedidosFacturablesTemp = null;
             _facturasActivasTemp = null;
-            //_clientesFrecuentesTemp = null;
         }
 
         /// <summary>
@@ -80,24 +76,18 @@ namespace CTRL_UI
             return _clientesTemp;
         }
 
+        public List<PedidoBE> ObtenerPedidosFacturables()
+        {   // Obtengo todos los pedidos facturables y devuelvo la lista para cargar en el combobox
+            if (_pedidosFacturablesTemp == null)
+                _pedidosFacturablesTemp = _facturaBLL.ObtenerPedidosFacturables();
+
+            return _pedidosFacturablesTemp;
+        }
+
         private decimal CalcularDescuentoClienteFrecuente(ClienteBE cliente, decimal montoBase)
         {
             if (_facturasActivasTemp == null)
                 _facturasActivasTemp = _facturaBLL.ObtenerActivas();
-
-            //if (_clientesFrecuentesTemp == null)
-            //    _clientesFrecuentesTemp = _facturaBLL.ObtenerClientesFrecuentes(_facturasActivasTemp);
-
-            // Si no es cliente frecuente o el monto base es menor o igual a cero, no aplica descuento
-            //if (!_clientesFrecuentesTemp.Contains(cliente.Id) || (montoBase <= 0))
-            //{
-            //    return 0;
-            //}
-
-            //if (!_facturaBLL.EsClienteFrecuente(cliente, _facturasActivasTemp) || (montoBase <= 0))
-            //{
-            //    return 0;
-            //}
 
             return _facturaBLL.CalcularDescuentoClienteFrecuente(cliente, montoBase, _facturasActivasTemp);
         }
@@ -105,21 +95,6 @@ namespace CTRL_UI
         public bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
         {
             return ItemMenuBLL.EsDescuentoVigente(descuento, fecha);
-        }
-
-        public List<string> CargarComboboxPedidos()
-        {
-            // Obtengo todos los pedidos facturables y devuelvo la lista para cargar en el combobox
-            if (_pedidosFacturablesTemp == null)
-                _pedidosFacturablesTemp = _facturaBLL.ObtenerPedidosFacturables();
-
-            var opciones = new List<string>();
-            opciones.Add("Manual / sin pedido");
-            foreach (var pedido in _pedidosFacturablesTemp)
-            {
-                opciones.AddRange(pedido.Detalles.Select(p => p.Descripcion));
-            }
-            return opciones;
         }
 
         /// <summary>

@@ -12,4 +12,16 @@ namespace BE
 
         public InsumoBE() { }
     }
+
+    public class ConsumoInsumo
+    {
+        public ConsumoInsumo(InsumoBE insumo, int cantidad)
+        {
+            Insumo = insumo;
+            Cantidad = cantidad;
+        }
+
+        public InsumoBE Insumo { get; }
+        public int Cantidad { get; }
+    }
 }

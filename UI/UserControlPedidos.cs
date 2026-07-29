@@ -177,6 +177,7 @@ namespace UI
                     Id = 0,
                     Mesa = comboMesa.SelectedItem as MesaBE,
                     Cliente = comboCliente.SelectedItem as ClienteBE,
+                    Mozo = SesionUsuario.UsuarioActual,
                     Detalles = ClonarDetalles()
                 };
 

@@ -165,6 +165,11 @@ namespace BLL
                 .ToList();
         }
 
+        /// <summary>
+        /// Calcula el total pagado de una factura (suma los montos del pago)
+        /// </summary>
+        /// <param name="factura"></param>
+        /// <returns></returns>
         public decimal CalcularTotalPagado(FacturaBE factura)
         {
             if (factura?.Pagos == null)
@@ -244,6 +249,11 @@ namespace BLL
             return pago;
         }
 
+        /// <summary>
+        /// Retorna el estado de la factura según los pagos realizados y su total
+        /// </summary>
+        /// <param name="factura"></param>
+        /// <returns></returns>
         public string ObtenerEstadoPago(FacturaBE factura)
         {
             if (factura == null)

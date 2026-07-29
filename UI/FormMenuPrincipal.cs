@@ -99,17 +99,17 @@ namespace UI
             base.OnFormClosing(e);
         }
 
-        protected override void WndProc(ref Message m)
-        {
-            if (m.Msg == WmSysCommand)
-            {
-                var comando = m.WParam.ToInt32() & 0xFFF0;
-                if (comando == ScMinimize || comando == ScRestore)
-                    return;
-            }
+        //protected override void WndProc(ref Message m)
+        //{
+        //    if (m.Msg == WmSysCommand)
+        //    {
+        //        var comando = m.WParam.ToInt32() & 0xFFF0;
+        //        if (comando == ScMinimize || comando == ScRestore)
+        //            return;
+        //    }
 
-            base.WndProc(ref m);
-        }
+        //    base.WndProc(ref m);
+        //}
 
         private void BloquearPantallaCompleta()
         {
@@ -333,7 +333,7 @@ namespace UI
             {
                 Text = $"+ {texto}",
                 Tag = texto,
-                Width = AnchoMenu - 16,
+                Width = AnchoMenu - 17,
                 Height = AltoBotonSeccion,
                 Margin = new Padding(2, 1, 2, 1),
                 Padding = new Padding(10, 0, 4, 0),
@@ -663,11 +663,6 @@ namespace UI
             panelPantallaBlanca.BringToFront();
             panelPantallaBlanca.Refresh();
             Application.DoEvents();
-        }
-
-        public void MostrarInicio()
-        {
-            SeleccionarTab(tabInicio);
         }
 
         private void InitializeComponent()

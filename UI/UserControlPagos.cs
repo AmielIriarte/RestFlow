@@ -16,65 +16,22 @@ namespace UI
         public UserControlPagos()
         {
             InitializeComponent();
-            ConfigurarGrids();
-            ConfigurarFiltroHistorial();
-            if (EnModoDisenio)
-                return;
-
             _controlador = new CtrlPagos();
-            CargarMetodosPago();
-            CargarClientesHistorial();
-            CargarFacturas();
-            CargarHistorialPagos();
-        }
 
-        private void ConfigurarGrids()
-        {
-            gridFacturas.AutoGenerateColumns = false;
-            gridFacturas.Columns.Clear();
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNumero", HeaderText = "Numero", DataPropertyName = "Numero", Width = 120 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCliente", HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 180 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPedido", HeaderText = "Pedido", DataPropertyName = "Pedido", Width = 80 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 100 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPagado", HeaderText = "Pagado", DataPropertyName = "Pagado", Width = 100 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSaldo", HeaderText = "Saldo", DataPropertyName = "Saldo", Width = 100 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 95 });
-            gridFacturas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 130 });
-
-            gridHistorial.AutoGenerateColumns = false;
-            gridHistorial.Columns.Clear();
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pago", DataPropertyName = "PagoId", Width = 70 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Factura", DataPropertyName = "Factura", Width = 120 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 180 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Metodo", DataPropertyName = "Metodo", Width = 130 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Registrado por", DataPropertyName = "RegistradoPor", Width = 150 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Monto", DataPropertyName = "Monto", Width = 110, DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" } });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha pago", DataPropertyName = "FechaPago", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha factura", DataPropertyName = "FechaFactura", Width = 150, DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado factura", DataPropertyName = "EstadoFactura", Width = 120 });
-            gridHistorial.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Comprobante", DataPropertyName = "Comprobante", Width = 240 });
-        }
-
-        private void ConfigurarFiltroHistorial()
-        {
+            // Configuro los filtros de fecha para el historial de pagos
             dtpPagoHasta.Value = DateTime.Today;
             dtpPagoDesde.Value = DateTime.Today.AddDays(-29);
+
+            CargarMetodosPago();
+            CargarClientesHistorial();
+            CargarFacturasDisponibles();
+            CargarHistorialPagos();
         }
 
         private void CargarClientesHistorial()
         {
-            var opciones = new List<ClienteFiltroPagoOpcion>
-            {
-                new ClienteFiltroPagoOpcion(0, "Todos")
-            };
-
-            opciones.AddRange(_controlador.ObtenerClientes()
-                .OrderBy(c => c.Nombre)
-                .Select(c => new ClienteFiltroPagoOpcion(c.Id, c.Nombre)));
-
-            comboClientePago.DataSource = opciones;
-            comboClientePago.DisplayMember = "Nombre";
+            comboClientePago.DataSource = _controlador.CargarComboboxClientes();
+            comboClientePago.DisplayMember = "NombreEmail";
             comboClientePago.ValueMember = "Id";
             comboClientePago.SelectedIndex = 0;
         }
@@ -86,30 +43,30 @@ namespace UI
             comboMetodoPago.ValueMember = "Id";
         }
 
-        private void CargarFacturas()
+        private void CargarFacturasDisponibles()
         {
-            _facturas = _controlador.ObtenerPendientesDePago();
-            gridFacturas.DataSource = _facturas.Select(f => new
+            _facturas = _controlador.ObtenerFacturasPendientesDePago();
+            DGVFacturas.DataSource = _facturas.Select(f => new
             {
                 f.Id,
                 f.Numero,
                 Cliente = f.Cliente?.Nombre ?? "N/A",
-                Pedido = f.Pedido?.Id > 0 ? f.Pedido.Id.ToString() : "Manual",
+                PedidoId = f.Pedido?.Id > 0 ? f.Pedido.Id.ToString() : "Manual",
                 Total = f.Total.ToString("N2"),
                 Pagado = _controlador.CalcularTotalPagado(f).ToString("N2"),
                 Saldo = _controlador.CalcularSaldoPendiente(f).ToString("N2"),
-                Estado = _controlador.ObtenerEstadoPago(f),
+                Estado = _controlador.ObtenerEstadoPagoDeFactura(f),
                 Fecha = f.Fecha.ToString("dd/MM/yyyy HH:mm")
             }).ToList();
 
-            if (gridFacturas.Rows.Count == 0)
+            if (DGVFacturas.Rows.Count == 0)
             {
                 LimpiarCampos();
             }
         }
 
         private void CargarHistorialPagos()
-        {
+        {   // Obtengo los filtros
             var desde = dtpPagoDesde.Value.Date;
             var hasta = dtpPagoHasta.Value.Date;
 
@@ -119,26 +76,17 @@ namespace UI
                 desde = hasta;
                 hasta = auxiliar;
             }
-
-            gridHistorial.DataSource = _controlador.ObtenerHistorialPagos(
+            // Cargo el historial de pagos con los filtros
+            DGVHistorial.DataSource = _controlador.ObtenerHistorialPagos(
                 desde,
                 hasta,
-                ObtenerClienteHistorialSeleccionadoId());
-        }
+                (comboClientePago.SelectedItem as ClienteBE)?.Id ?? 0);
 
-        private int ObtenerClienteHistorialSeleccionadoId()
-        {
-            var cliente = comboClientePago.SelectedItem as ClienteFiltroPagoOpcion;
-            return cliente?.Id ?? 0;
-        }
-
-        private int ObtenerMetodoPagoSeleccionadoId()
-        {
-            var metodo = comboMetodoPago.SelectedItem as MetodoPagoBE;
-            if (metodo == null)
-                throw new InvalidOperationException("Seleccione un metodo de pago.");
-
-            return metodo.Id;
+            DGVHistorial.Columns["FechaPago"].HeaderText = "Fecha de Pago";
+            DGVHistorial.Columns["FechaFactura"].HeaderText = "Fecha de Factura";
+            DGVHistorial.Columns["EstadoFactura"].HeaderText = "Estado";
+            DGVHistorial.Columns["RegistradoPor"].HeaderText = "Registrado Por";
+            DGVHistorial.Columns["Comprobante"].HeaderText = "Comprobante";
         }
 
         private bool GuardarReciboPdf(PagoBE pago)
@@ -183,17 +131,20 @@ namespace UI
 
             try
             {
-                var metodoPagoId = ObtenerMetodoPagoSeleccionadoId();
+                var metodoPagoId = _controlador.ObtenerIdMetodoPago(comboMetodoPago.SelectedItem as MetodoPagoBE);
                 var pago = _controlador.RegistrarPago(_facturaSeleccionada.Id, metodoPagoId, monto);
-                var facturaActualizada = _controlador.ObtenerPorId(_facturaSeleccionada.Id);
+                var facturaActualizada = _controlador.ObtenerFacturasPorId(_facturaSeleccionada.Id);
                 var saldoActualizado = _controlador.CalcularSaldoPendiente(facturaActualizada);
 
+                // Genero el recibo PDF y armo el resumen del recibo
                 var pdfGenerado = GuardarReciboPdf(pago);
                 var recibo = _controlador.ConstruirResumenRecibo(facturaActualizada, pago, pdfGenerado);
+
                 MsgInfo("Pago Registrado", $"Pago procesado correctamente.\nFactura: {_facturaSeleccionada.Numero}\nMonto aplicado: ${pago.Monto:N2}\nSaldo pendiente: ${saldoActualizado:N2}");
 
+                // Limpio los campos y actualizo las vistas
                 LimpiarCampos();
-                CargarFacturas();
+                CargarFacturasDisponibles();
                 CargarHistorialPagos();
             }
             catch (Exception ex)
@@ -209,10 +160,10 @@ namespace UI
 
         private void GridFacturas_SelectionChanged(object sender, EventArgs e)
         {
-            if (gridFacturas.CurrentRow == null || gridFacturas.CurrentRow.IsNewRow)
+            if (DGVFacturas.CurrentRow == null || DGVFacturas.CurrentRow.IsNewRow)
                 return;
 
-            var idValue = gridFacturas.CurrentRow.Cells["colId"].Value;
+            var idValue = DGVFacturas.CurrentRow.Cells["Id"].Value;
             if (idValue == null)
                 return;
 
@@ -244,16 +195,19 @@ namespace UI
             CargarHistorialPagos();
         }
 
-        private class ClienteFiltroPagoOpcion
+        private void comboClientePago_SelectedIndexChanged(object sender, EventArgs e)
         {
-            public ClienteFiltroPagoOpcion(int id, string nombre)
-            {
-                Id = id;
-                Nombre = nombre;
-            }
+            CargarHistorialPagos();
+        }
 
-            public int Id { get; }
-            public string Nombre { get; }
+        private void dtpPagoDesde_ValueChanged(object sender, EventArgs e)
+        {
+            CargarHistorialPagos();
+        }
+
+        private void dtpPagoHasta_ValueChanged(object sender, EventArgs e)
+        {
+            CargarHistorialPagos();
         }
     }
 }

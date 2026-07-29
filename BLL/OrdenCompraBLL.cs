@@ -9,8 +9,6 @@ namespace BLL
 {
     public class OrdenCompraBLL
     {
-        private const int CantidadMaximaPorDetalle = 100;
-
         private readonly OrdenCompraMPP _ordenCompraMPP;
         private readonly UsuarioMPP _usuarioMPP;
         private readonly InsumoBLL _insumoBLL;
@@ -149,7 +147,7 @@ namespace BLL
         public void GenerarPdf(int ordenId, string ruta, int usuarioId)
         {
             var orden = ObtenerOrden(ordenId);
-            _pdfDocument.ExportarPdf(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdfUniforme(orden), "Courier");
+            _pdfDocument.ExportarPdf(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdf(orden), "Courier");
         }
 
         private OrdenCompraBE ObtenerOrden(int ordenId)
@@ -174,6 +172,8 @@ namespace BLL
 
         private static void Validar(OrdenCompraBE orden)
         {
+            int cantMaximaPorDetalle = 100;
+
             if (orden == null)
                 throw new InvalidOperationException("Orden inválida.");
             if (orden.Proveedor == null || orden.Proveedor.Id <= 0)
@@ -185,8 +185,8 @@ namespace BLL
             {
                 if (detalle.Insumo == null || detalle.Insumo.Id <= 0)
                     throw new InvalidOperationException("Detalle con insumo inválido.");
-                if (detalle.Cantidad <= 0 || detalle.Cantidad > CantidadMaximaPorDetalle)
-                    throw new InvalidOperationException($"La cantidad de cada insumo debe estar entre 1 y {CantidadMaximaPorDetalle}.");
+                if (detalle.Cantidad <= 0 || detalle.Cantidad > cantMaximaPorDetalle)
+                    throw new InvalidOperationException($"La cantidad de cada insumo debe estar entre 1 y {cantMaximaPorDetalle}.");
                 if (detalle.PrecioTotal <= 0)
                     throw new InvalidOperationException("El precio total debe ser mayor a 0.");
             }
@@ -209,7 +209,12 @@ namespace BLL
             return string.Join(Environment.NewLine, lineas);
         }
 
-        private List<string> ConstruirLineasPdfUniforme(OrdenCompraBE orden)
+        /// <summary>
+        /// Armo las lineas para el contenido del PDF de la orden de compra.
+        /// </summary>
+        /// <param name="orden"></param>
+        /// <returns></returns>
+        private List<string> ConstruirLineasPdf(OrdenCompraBE orden)
         {
             var total = (decimal)(orden.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
             var lineas = new List<string>
@@ -238,7 +243,7 @@ namespace BLL
             foreach (var detalle in orden.Detalles ?? new List<DetalleOrdenCompraBE>())
             {
                 lineas.Add(
-                    $"{_pdfDocument.AcortarLineaPdf(detalle.Insumo?.Nombre ?? "N/A", 26),-26} {detalle.Cantidad,10} {detalle.CantidadRecibida,10} {FormatearImporte(total: (decimal)detalle.PrecioTotal)}");
+                    $"{_pdfDocument.AcortarLineaPdf(detalle.Insumo?.Nombre ?? "N/A", 26),-26} {detalle.Cantidad,10} {detalle.CantidadRecibida,10} {_pdfDocument.FormatearValor((decimal)detalle.PrecioTotal)}");
             }
 
             lineas.Add(_pdfDocument.SeparadorLineasPdf());
