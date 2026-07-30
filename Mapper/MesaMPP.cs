@@ -21,10 +21,7 @@ namespace Mapper
         {
             _repo.Modificacion(mesa);
         }
-        public void Eliminar(int id)
-        {
-            _repo.Baja(id);
-        }
+
         public MesaBE ObtenerPorId(int id)
         {
             return _repo.ObtenerPorId(id);

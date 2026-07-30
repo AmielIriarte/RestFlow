@@ -23,12 +23,11 @@ namespace BLL
         }
 
         public List<MesaBE> ObtenerDisponibles(int capacidadMinima)
-        {
-            return _mesaMPP.ObtenerTodos()
-                .Where(m => m.Habilitada
-                    && string.Equals(m.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase)
-                    && m.Capacidad >= capacidadMinima)
-                .ToList();
+        {   // Devuelve todas las mesas habilitadas y libres con capacidad mayor o igual a la capacidad mínima dada
+            return _mesaMPP.ObtenerTodos().Where(
+                m => m.Habilitada && string.Equals(
+                    m.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase) 
+                && m.Capacidad >= capacidadMinima).ToList();
         }
 
         public MesaBE ObtenerPorId(int mesaId)
@@ -36,14 +35,18 @@ namespace BLL
             return _mesaMPP.ObtenerPorId(mesaId);
         }
 
+        /// <summary>
+        /// Crea una nueva mesa en el sistema. Asigna un número único de mesa y setea su estado como "Libre".
+        /// La mesa se crea sin mozo asignado.
+        /// </summary>
+        /// <param name="mesa"></param>
+        /// <param name="usuarioId"></param>
         public void CrearMesa(MesaBE mesa, int usuarioId)
         {
             ValidarMesa(mesa);
 
-            var ultimoNumero = _mesaMPP.ObtenerTodos()
-                .Select(m => m.NroMesa)
-                .DefaultIfEmpty(0)
-                .Max();
+            var ultimoNumero = _mesaMPP.ObtenerTodos().Select(
+                m => m.NroMesa).DefaultIfEmpty(0).Max();
             mesa.Id = 0;
             mesa.NroMesa = ultimoNumero + 1;
             mesa.Estado = MesaBE.EstadoLibre;
@@ -52,6 +55,12 @@ namespace BLL
             _mesaMPP.Crear(mesa);
         }
 
+        /// <summary>
+        /// Actualiza los datos de una mesa existente. Solo se pueden actualizar la capacidad, comentarios y habilitación
+        /// </summary>
+        /// <param name="mesa"></param>
+        /// <param name="usuarioId"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void ActualizarMesa(MesaBE mesa, int usuarioId)
         {
             ValidarMesa(mesa);
@@ -70,18 +79,32 @@ namespace BLL
             _mesaMPP.Actualizar(mesa);
         }
 
+        /// <summary>
+        /// Actualiza el estado operativo de una mesa. Solo se permiten los estados "Libre" y "Ocupada"
+        /// </summary>
+        /// <param name="mesaId"></param>
+        /// <param name="estado"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void ActualizarEstado(MesaBE mesaId, string estado)
         {
             var mesa = _mesaMPP.ObtenerPorId(mesaId.Id);
             if (mesa == null) return;
-            if (!EsEstadoOperativoValido(estado))
-                throw new InvalidOperationException("Estado operativo de mesa invÃ¡lido.");
+
+            // Si el estado es inválido, o si está deshabilitada y se quería cambiar a un estado que no sea "Libre", lanza excepción
+            if (!ValidarEstado(estado))
+            {
+                throw new InvalidOperationException("Estado operativo de mesa inválido.");
+            }
             if (!mesa.Habilitada && !string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("La mesa estÃ¡ deshabilitada.");
+            {
+                throw new InvalidOperationException("La mesa está deshabilitada.");
+            }
 
             mesa.Estado = estado;
             if (string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
+            {
                 mesa.Mozo = null;
+            }
             _mesaMPP.Actualizar(mesa);
 
         }
@@ -92,19 +115,31 @@ namespace BLL
             if (mesa == null)
                 throw new InvalidOperationException("Mesa no encontrada.");
             if (!mesa.Habilitada)
-                throw new InvalidOperationException("La mesa estÃ¡ deshabilitada.");
+                throw new InvalidOperationException("La mesa está deshabilitada.");
             if (!string.Equals(mesa.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("La mesa no estÃ¡ libre.");
+                throw new InvalidOperationException("La mesa no está libre.");
 
-            var mozoReferencia = UsuarioBLL.CrearReferencia(mozo) ?? CrearReferenciaUsuario(usuarioId);
-            if (mozoReferencia == null || mozoReferencia.Id <= 0)
-                throw new InvalidOperationException("Mozo invÃ¡lido.");
+            // Si el mozo no tiene Id, se intenta crear una referencia a partir del usuarioId dado
+            var mozoReferenciado = UsuarioBLL.CrearReferencia(mozo);
+            if (mozoReferenciado == null)
+            {
+                mozoReferenciado = UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
+            }
+            // Validar Id del mozo
+            if (mozoReferenciado == null || mozoReferenciado.Id <= 0)
+                throw new InvalidOperationException("Mozo inválido.");
 
-            mesa.Mozo = mozoReferencia;
+            // Asigno el mozo y cambio el estado de la mesa a "Ocupada"
+            mesa.Mozo = mozoReferenciado;
             mesa.Estado = MesaBE.EstadoOcupada;
             _mesaMPP.Actualizar(mesa);
         }
 
+        /// <summary>
+        /// Valida los datos de una mesa
+        /// </summary>
+        /// <param name="mesa"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         private static void ValidarMesa(MesaBE mesa)
         {
             if (mesa == null)
@@ -114,19 +149,14 @@ namespace BLL
                 throw new InvalidOperationException("Capacidad invalida.");
 
             mesa.Comentarios = (mesa.Comentarios ?? string.Empty).Trim();
-            if (mesa.Comentarios.Length > 500)
-                throw new InvalidOperationException("Los comentarios no pueden superar los 500 caracteres.");
+            if (mesa.Comentarios.Length > 250)
+                throw new InvalidOperationException("Los comentarios no pueden superar los 250 caracteres.");
         }
 
-        private static bool EsEstadoOperativoValido(string estado)
-        {
+        private static bool ValidarEstado(string estado)
+        {   // Valida que el estado de la mesa sea "Libre" u "Ocupada"
             return string.Equals(estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(estado, MesaBE.EstadoOcupada, StringComparison.OrdinalIgnoreCase);
-        }
-
-        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
-        {
-            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

@@ -8,10 +8,16 @@ using CTRL_UI;
 namespace UI
 {
     public partial class UserControlMesas : RestFlowUserControl
-    {
+    {   // Textos para mostrar
         private const string Todos = "Todos";
         private const string TextoHabilitada = "Habilitada";
         private const string TextoDeshabilitada = "Deshabilitada";
+
+        private readonly CtrlMesas _controlador;
+        private List<MesaBE> _mesas = new List<MesaBE>();
+        private MesaBE _mesaSeleccionada;
+        private bool _actualizandoGrid;
+        private bool _configurandoControles;
 
         public UserControlMesas()
         {
@@ -19,19 +25,12 @@ namespace UI
             _controlador = new CtrlMesas();
 
             ConfigurarControles();
-            ConfigurarGrid();
             CargarMesas();
-            ConfigurarActualizacionEstados();
         }
 
-        private readonly CtrlMesas _controlador;
-
-        private List<MesaBE> _mesas = new List<MesaBE>();
-        private MesaBE _mesaSeleccionada;
-        private bool _actualizandoGrid;
-        private bool _configurandoControles;
-        private Timer _timerEstados;
-
+        /// <summary>
+        /// Configura los controles del UserControl, incluyendo los ComboBox para habilitación y filtros
+        /// </summary>
         private void ConfigurarControles()
         {
             _configurandoControles = true;
@@ -42,11 +41,8 @@ namespace UI
                 comboHabilitacion.SelectedIndex = 0;
 
                 comboFiltroEstado.Items.Clear();
-                comboFiltroEstado.Items.AddRange(new object[]
-                {
-                    Todos,
-                    MesaBE.EstadoLibre,
-                    MesaBE.EstadoOcupada
+                comboFiltroEstado.Items.AddRange(new object[] {
+                    Todos, MesaBE.EstadoLibre, MesaBE.EstadoOcupada 
                 });
                 comboFiltroEstado.SelectedIndex = 0;
 
@@ -60,33 +56,28 @@ namespace UI
             }
         }
 
-        private void ConfigurarGrid()
-        {
-            comboHabilitacion.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboFiltroEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboFiltroHabilitacion.DropDownStyle = ComboBoxStyle.DropDownList;
-            gridMesas.AutoGenerateColumns = false;
-            gridMesas.Columns.Clear();
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", DataPropertyName = "Id", Visible = false });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNroMesa", HeaderText = "Nro Mesa", DataPropertyName = "NroMesa", Width = 90 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCapacidad", HeaderText = "Capacidad", DataPropertyName = "Capacidad", Width = 90 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado operativo", DataPropertyName = "Estado", Width = 150 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colHabilitacion", HeaderText = "Habilitación", DataPropertyName = "Habilitacion", Width = 130 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colMozo", HeaderText = "Mozo asignado", DataPropertyName = "Mozo", Width = 180 });
-            gridMesas.Columns.Add(new DataGridViewTextBoxColumn { Name = "colComentarios", HeaderText = "Comentarios", DataPropertyName = "Comentarios", Width = 320 });
-        }
-
         private void CargarMesas(bool conservarSeleccion = false)
         {
             if (_controlador == null)
                 return;
 
-            var mesaSeleccionadaId = conservarSeleccion ? _mesaSeleccionada?.Id : null;
+            // Guardar el Id de la mesa seleccionada antes de recargar
+            int? mesaSeleccionadaId;
+            if (conservarSeleccion)
+            {
+                mesaSeleccionadaId = _mesaSeleccionada?.Id;
+            } else
+            {
+                mesaSeleccionadaId = null;
+            }
+
+            //var mesaSeleccionadaId = conservarSeleccion ? _mesaSeleccionada?.Id : null;
             _mesaSeleccionada = null;
             _mesas = _controlador.ObtenerTodas();
             AplicarFiltros();
 
-            if (mesaSeleccionadaId.HasValue && !SeleccionarMesaEnGrid(mesaSeleccionadaId.Value))
+            // Si se conservó la selección, intentar seleccionar la misma mesa en el DGV
+            if (mesaSeleccionadaId.HasValue && !SeleccionarMesaEnDGV(mesaSeleccionadaId.Value))
                 LimpiarCampos();
         }
 
@@ -94,18 +85,15 @@ namespace UI
         {
             var estado = comboFiltroEstado.SelectedItem?.ToString() ?? Todos;
             var habilitacion = comboFiltroHabilitacion.SelectedItem?.ToString() ?? Todos;
-            var mesasFiltradas = _mesas
-                .Where(m => estado == Todos || string.Equals(m.Estado, estado, StringComparison.OrdinalIgnoreCase))
-                .Where(m => habilitacion == Todos
-                    || (habilitacion == TextoHabilitada && m.Habilitada)
-                    || (habilitacion == TextoDeshabilitada && !m.Habilitada))
-                .OrderBy(m => m.NroMesa)
-                .ToList();
+            var mesasFiltradas = _mesas.Where(
+                m => estado == Todos || string.Equals(m.Estado, estado, StringComparison.OrdinalIgnoreCase))
+                .Where(m => habilitacion == Todos || (habilitacion == TextoHabilitada && m.Habilitada) 
+                || (habilitacion == TextoDeshabilitada && !m.Habilitada)).OrderBy(m => m.NroMesa).ToList();
 
             _actualizandoGrid = true;
             try
             {
-                gridMesas.DataSource = mesasFiltradas.Select(m => new
+                DGVMesas.DataSource = mesasFiltradas.Select(m => new
                 {
                     m.Id,
                     m.NroMesa,
@@ -115,9 +103,10 @@ namespace UI
                     Mozo = m.Mozo?.Nombre ?? "-",
                     m.Comentarios
                 }).ToList();
-                gridMesas.ClearSelection();
-                gridMesas.CurrentCell = null;
-                ReaplicarOrden(gridMesas);
+                DGVMesas.Columns["Mozo"].HeaderText = "Mozo asignado";
+                DGVMesas.ClearSelection();
+                DGVMesas.CurrentCell = null;
+                ReaplicarOrden(DGVMesas);
             }
             finally
             {
@@ -125,16 +114,16 @@ namespace UI
             }
         }
 
-        private bool SeleccionarMesaEnGrid(int mesaId)
-        {
-            foreach (DataGridViewRow fila in gridMesas.Rows)
+        private bool SeleccionarMesaEnDGV(int mesaId)
+        {   // Intenta seleccionar la fila correspondiente a la mesa con el Id dado en el DGV
+            foreach (DataGridViewRow fila in DGVMesas.Rows)
             {
-                if (Convert.ToInt32(fila.Cells["colId"].Value) != mesaId)
+                if (Convert.ToInt32(fila.Cells["Id"].Value) != mesaId)
                     continue;
 
                 var celdaVisible = fila.Cells.Cast<DataGridViewCell>().FirstOrDefault(c => c.Visible);
                 if (celdaVisible != null)
-                    gridMesas.CurrentCell = celdaVisible;
+                    DGVMesas.CurrentCell = celdaVisible;
                 fila.Selected = true;
                 return true;
             }
@@ -147,11 +136,10 @@ namespace UI
             numCapacidad.Value = 2;
             comboHabilitacion.SelectedIndex = 0;
             txtComentarios.Clear();
+            DGVMesas.ClearSelection();
+            DGVMesas.CurrentCell = null;
             _mesaSeleccionada = null;
-            gridMesas.ClearSelection();
-            gridMesas.CurrentCell = null;
         }
-
 
         private void BtnRegistrar_Click(object sender, EventArgs e)
         {
@@ -179,6 +167,7 @@ namespace UI
                 MsgError("Error", ex.Message);
             }
         }
+
         private void BtnModificar_Click(object sender, EventArgs e)
         {
             if (_mesaSeleccionada == null)
@@ -186,7 +175,6 @@ namespace UI
                 MsgError("Selección", "Seleccione una mesa.");
                 return;
             }
-
             try
             {
                 _mesaSeleccionada.Capacidad = (int)numCapacidad.Value;
@@ -206,12 +194,13 @@ namespace UI
                 MsgError("Error", ex.Message);
             }
         }
+
         private void GridMesas_SelectionChanged(object sender, EventArgs e)
-        {
-            if (_actualizandoGrid || gridMesas.CurrentRow == null || gridMesas.CurrentRow.IsNewRow)
+        {   // Actualizo los campos del formulario con los datos de la mesa seleccionada en el DGV
+            if (_actualizandoGrid || DGVMesas.CurrentRow == null || DGVMesas.CurrentRow.IsNewRow)
                 return;
 
-            var id = Convert.ToInt32(gridMesas.CurrentRow.Cells["colId"].Value);
+            var id = Convert.ToInt32(DGVMesas.CurrentRow.Cells["Id"].Value);
             _mesaSeleccionada = _mesas.FirstOrDefault(m => m.Id == id);
             if (_mesaSeleccionada == null)
                 return;
@@ -226,7 +215,8 @@ namespace UI
             LimpiarCampos();
         }
 
-        private void Filtros_SelectedIndexChanged(object sender, EventArgs e)
+        // Funcón para manejar el evento de selección en los combobox
+        private void AplicarFiltro_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_configurandoControles)
                 return;
@@ -234,17 +224,14 @@ namespace UI
             LimpiarCampos();
             AplicarFiltros();
         }
-
-        private void ConfigurarActualizacionEstados()
+        private void comboFiltroEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _timerEstados = new Timer { Interval = 30000 };
-            _timerEstados.Tick += (sender, e) =>
-            {
-                if (Visible)
-                    CargarMesas(true);
-            };
-            _timerEstados.Start();
-            Disposed += (sender, e) => _timerEstados?.Dispose();
+            AplicarFiltro_SelectedIndexChanged(sender, e);
+        }
+
+        private void comboFiltroHabilitacion_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro_SelectedIndexChanged(sender, e);
         }
     }
 }

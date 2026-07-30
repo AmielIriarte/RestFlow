@@ -9,9 +9,6 @@ namespace UI
 {
     public partial class UserControlUsuarios : RestFlowUserControl
     {
-        protected override bool PreservarLayoutDelDesigner => true;
-        protected override bool HabilitarScrollAutomatico => true;
-
         private readonly CtrlUsuarios _controlador;
         private readonly UsuarioBE _usuarioAdmin;
         private List<UsuarioBE> _usuarios = new List<UsuarioBE>();
@@ -21,47 +18,19 @@ namespace UI
         public UserControlUsuarios()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _usuarioAdmin = SesionUsuario.UsuarioActual;
-            var puedeGestionarUsuarios = CtrlUsuarios.PuedeGestionarUsuarios(_usuarioAdmin);
-            _controlador = puedeGestionarUsuarios ? new CtrlUsuarios() : null;
+            _controlador = new CtrlUsuarios();
 
-            if (!puedeGestionarUsuarios)
-            {
-                MsgError("Acceso denegado", "El usuario no tiene permiso para gestionar usuarios.");
-                return;
-            }
-
-            ConfigurarLayoutEstatico();
-            ConfigurarCampoClave();
-            CargarUsuarios();
-        }
-
-        private void ConfigurarLayoutEstatico()
-        {
-            groupBoxDatos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Bottom;
-            groupBoxListado.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
-            dgvUsuarios.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
-
-            groupBoxListado.BringToFront();
-            dgvUsuarios.BringToFront();
-        }
-
-        private void ConfigurarCampoClave()
-        {
             ActualizarVisibilidadClave();
+            CargarUsuarios();
         }
 
         private void CargarUsuarios()
         {
-            if (_controlador == null)
-                return;
+            if (_controlador == null) return;
 
-            _usuarios = _controlador.ObtenerTodosUsuarios()
-                .OrderBy(u => u.Nombre)
-                .ToList();
+            _usuarios = _controlador.ObtenerTodosUsuarios().OrderBy(u => u.Nombre).ToList();
 
             dgvUsuarios.DataSource = _usuarios
                 .Select(u => new
@@ -71,8 +40,7 @@ namespace UI
                     u.Clave,
                     u.Telefono,
                     Estado = u.Activo ? "Activo" : "Inactivo"
-                })
-                .ToList();
+                }).ToList();
 
             ReaplicarOrden(dgvUsuarios);
             LimpiarCampos();
@@ -104,8 +72,7 @@ namespace UI
         {
             return _usuarioSeleccionado != null
                 && string.Equals(txtClave.Text, _claveOriginalSeleccionada, StringComparison.Ordinal)
-                ? null
-                : txtClave.Text;
+                ? null : txtClave.Text;
         }
 
         private bool ValidarCampos(bool requiereClave)
@@ -176,8 +143,7 @@ namespace UI
                     return;
                 }
 
-                if (!ValidarCampos(false))
-                    return;
+                if (!ValidarCampos(false)) return;
 
                 _controlador.ActualizarUsuario(
                     _usuarioSeleccionado.Id,
@@ -207,9 +173,7 @@ namespace UI
 
                 if (MessageBox.Show(
                     $"Desactivar el usuario '{_usuarioSeleccionado.Nombre}'?{Environment.NewLine}Esta es una baja logica.",
-                    "Confirmar",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question) != DialogResult.Yes)
+                    "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
 
                 _controlador.DesactivarUsuario(_usuarioSeleccionado.Id);

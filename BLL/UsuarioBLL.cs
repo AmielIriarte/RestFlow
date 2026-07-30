@@ -491,7 +491,6 @@ namespace BLL
             EliminarPermiso(usuario, permiso);
             _usuarioMPP.Actualizar(usuario);
         }
-
         
 
         /// <summary>
@@ -511,7 +510,6 @@ namespace BLL
                 SincronizarPermisosUsuario(usuario, rolesCatalogo, permisosCatalogo);
             }
         }
-
 
         /// <summary>
         /// Sincroniza los permisos de un usuario con el catálogo de roles y permisos simples,

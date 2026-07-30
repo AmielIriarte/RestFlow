@@ -11,26 +11,18 @@ namespace CTRL_UI
         private readonly UsuarioBE _usuarioAdmin;
 
         public CtrlUsuarios()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
-
-        public CtrlUsuarios(UsuarioBE usuarioAdmin)
         {
             _usuarioBLL = new UsuarioBLL();
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
-            ValidarAcceso();
+            _usuarioAdmin = SesionUsuario.UsuarioActual;
         }
 
         public List<UsuarioBE> ObtenerTodosUsuarios()
         {
-            ValidarAcceso();
             return _usuarioBLL.ObtenerTodos();
         }
 
         public void CrearUsuario(string nombre, string telefono, string clave, bool activo)
         {
-            ValidarAcceso();
             _usuarioBLL.CrearUsuario(new UsuarioBE
             {
                 Nombre = nombre,
@@ -43,7 +35,6 @@ namespace CTRL_UI
 
         public void ActualizarUsuario(int usuarioId, string nombre, string telefono, string nuevaClave, bool activo)
         {
-            ValidarAcceso();
             var usuario = _usuarioBLL.ObtenerPorId(usuarioId);
             if (usuario == null)
                 throw new InvalidOperationException("Usuario no encontrado.");
@@ -63,32 +54,17 @@ namespace CTRL_UI
 
         public void DesactivarUsuario(int usuarioId)
         {
-            ValidarAcceso();
             _usuarioBLL.DesactivarUsuario(usuarioId, _usuarioAdmin.Id);
         }
 
         public string ObtenerClaveDesencriptada(int usuarioId)
         {
-            ValidarAcceso();
             return _usuarioBLL.ObtenerClaveDesencriptada(usuarioId, _usuarioAdmin.Id);
         }
 
         public bool EsUsuarioAdministradorBase(UsuarioBE usuario)
         {
-            ValidarAcceso();
             return _usuarioBLL.EsUsuarioAdministradorBase(usuario);
-        }
-
-        public static bool PuedeGestionarUsuarios(UsuarioBE usuario)
-        {
-            return usuario != null
-                && UsuarioBLL.TienePermiso(usuario, PermisosSistemaBE.AbmUsuarios);
-        }
-
-        private void ValidarAcceso()
-        {
-            if (!PuedeGestionarUsuarios(_usuarioAdmin))
-                throw new InvalidOperationException("El usuario no tiene permiso para gestionar usuarios.");
         }
     }
 }
