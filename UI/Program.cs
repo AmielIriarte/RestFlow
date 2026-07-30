@@ -25,13 +25,16 @@ namespace UI
                 using (var login = new FormLogin())
                 {
                     if (login.ShowDialog() == DialogResult.OK && login.UsuarioLogueado != null)
+                    {
                         // Si es correcto el login, muestro la ventana principal
                         Application.Run(new FormMenuPrincipal(login.UsuarioLogueado));
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    $"Error al iniciar la aplicación: {ex.Message}", "Error Fatal", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

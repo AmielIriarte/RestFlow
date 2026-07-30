@@ -23,7 +23,7 @@ namespace CTRL_UI
             _clienteBLL = new ClienteBLL();
             _itemMenuBLL = new ItemMenuBLL();
             _reservaBLL = new ReservaBLL();
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
         }
 
         public void CrearPedido(PedidoBE pedido)

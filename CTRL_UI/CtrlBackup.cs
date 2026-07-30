@@ -12,7 +12,7 @@ namespace CTRL_UI
     public class CtrlBackup
     {
         private readonly BackupBLL _backupBLL;
-        private readonly UsuarioBE _usuarioLogueado = SesionUsuario.UsuarioActual;
+        private readonly UsuarioBE _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
 
         public CtrlBackup()
         {

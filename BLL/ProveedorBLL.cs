@@ -24,19 +24,19 @@ namespace BLL
             return _proveedorMPP.ObtenerPorId(proveedorId);
         }
 
-        public void Crear(ProveedorBE proveedor, int usuarioId)
+        public void Crear(ProveedorBE proveedor)
         {
             Validar(proveedor);
             _proveedorMPP.Crear(proveedor);
         }
 
-        public void Actualizar(ProveedorBE proveedor, int usuarioId)
+        public void Actualizar(ProveedorBE proveedor)
         {
             Validar(proveedor);
             _proveedorMPP.Actualizar(proveedor);
         }
 
-        public void Eliminar(int proveedorId, int usuarioId)
+        public void Eliminar(int proveedorId)
         {
             _proveedorMPP.Eliminar(proveedorId);
         }

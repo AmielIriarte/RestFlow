@@ -19,7 +19,7 @@ namespace CTRL_UI
         public CtrlPermisos()
         {
             _usuarioBLL = new UsuarioBLL();
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
         }
 
         public List<UsuarioBE> ObtenerTodosUsuarios()

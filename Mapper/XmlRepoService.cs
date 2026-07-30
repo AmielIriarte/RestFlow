@@ -233,13 +233,15 @@ namespace Mapper
             var propiedad = typeof(T).GetProperty("Id", BindingFlags.Instance | BindingFlags.Public);
 
             if (propiedad == null || !propiedad.CanRead || !propiedad.CanWrite || propiedad.PropertyType != typeof(int))
+            {
                 throw new InvalidOperationException($"El tipo {typeof(T).Name} debe tener una propiedad publica Id de tipo int.");
+            }
 
             return propiedad;
         }
 
         private static int ObtenerId(T objeto)
-        {
+        {   // Obtengo el valor de la propiedad Id del objeto genérico usando reflexión (si no lo encuentro, devuelvo 0)
             return (int)(PropiedadId.GetValue(objeto) ?? 0);
         }
 
@@ -247,7 +249,9 @@ namespace Mapper
         {
             var elementoId = elemento?.Element("Id");
             if (elementoId == null || string.IsNullOrWhiteSpace(elementoId.Value))
+            {
                 return 0;
+            }
 
             return int.TryParse(elementoId.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id)
                 ? id : 0;
@@ -268,14 +272,20 @@ namespace Mapper
         private static XElement SerializarObjeto(object objeto, string nombreElemento, ISet<object> rutaObjetos)
         {
             if (objeto == null)
+            {
                 return CrearElementoNulo(nombreElemento);
+            }
 
             var tipo = objeto.GetType();
             if (EsTipoSimple(tipo))
+            {
                 return new XElement(nombreElemento, ConvertirSimpleATexto(objeto));
+            }
 
             if (rutaObjetos.Contains(objeto))
+            {
                 return CrearElementoNulo(nombreElemento);
+            }
 
             rutaObjetos.Add(objeto);
 
@@ -301,29 +311,30 @@ namespace Mapper
         {
             var nombreElemento = ObtenerNombreElementoPropiedad(propiedad, valor);
 
-            if (valor == null)
-                return CrearElementoNulo(nombreElemento);
+            if (valor == null) return CrearElementoNulo(nombreElemento);
 
             if (EsColeccion(propiedad.PropertyType))
             {
                 var contenedor = new XElement(propiedad.Name);
                 foreach (var item in (IEnumerable)valor)
                 {
-                    if (item == null)
-                        continue;
+                    if (item == null) continue;
 
                     contenedor.Add(SerializarObjeto(
                         item,
                         ObtenerNombreElemento(item.GetType()),
                         rutaObjetos));
                 }
-
                 return contenedor;
             }
 
-            return EsTipoSimple(propiedad.PropertyType)
-                ? new XElement(nombreElemento, ConvertirSimpleATexto(valor))
-                : SerializarObjeto(valor, nombreElemento, rutaObjetos);
+            // Manejo de tipos simples y objetos complejos
+            if (EsTipoSimple(propiedad.PropertyType))
+            {
+                return new XElement(nombreElemento, ConvertirSimpleATexto(valor));
+            }
+
+            return SerializarObjeto(valor, nombreElemento, rutaObjetos);
         }
 
         /// <summary>
@@ -336,21 +347,26 @@ namespace Mapper
         private static object DeserializarObjeto(XElement elemento, Type tipoEsperado)
         {
             if (EsElementoNulo(elemento))
+            {
                 return ObtenerValorNulo(tipoEsperado);
+            }
 
             var tipoReal = ResolverTipoElemento(elemento.Name.LocalName, tipoEsperado) ?? tipoEsperado;
             if (EsTipoSimple(tipoReal))
+            {
                 return ConvertirTextoASimple(elemento.Value, tipoReal);
+            }
 
             if (tipoReal.IsAbstract || tipoReal.IsInterface)
+            {
                 throw new InvalidOperationException($"No se puede instanciar el tipo abstracto o interfaz {tipoReal.Name}.");
+            }
 
             var objeto = Activator.CreateInstance(tipoReal, true);
             foreach (var propiedad in ObtenerPropiedadesPersistibles(tipoReal))
             {
                 var elementoPropiedad = BuscarElementoPropiedad(elemento, propiedad);
-                if (elementoPropiedad == null)
-                    continue;
+                if (elementoPropiedad == null) continue;
 
                 var valor = DeserializarPropiedad(elementoPropiedad, propiedad.PropertyType);
                 propiedad.SetValue(objeto, valor);

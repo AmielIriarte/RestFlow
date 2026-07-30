@@ -67,7 +67,7 @@ namespace UI
         {
             RestFlowUserControl.ConfigurarFormulario(this);
             //_usuarioLogueado = usuario;
-            SesionUsuario.Iniciar(usuario);
+            CtrlSesionUsuario.Iniciar(usuario);
             _controlador = new CtrlMenuPrincipal();
             _config = _controlador.ObtenerConfiguracion();
 

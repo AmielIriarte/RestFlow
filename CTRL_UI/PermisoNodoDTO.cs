@@ -13,6 +13,7 @@ namespace CTRL_UI
         public List<PermisoNodoDTO> Hijos { get; set; } = new List<PermisoNodoDTO>();
 
         public bool EsRol => Tipo == "Rol";
+
         public bool EsPermiso => Tipo == "Permiso";
     }
 }

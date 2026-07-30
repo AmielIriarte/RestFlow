@@ -14,42 +14,28 @@ namespace UI
             InitializeComponent();
 
             _controlador = new CtrlProveedores();
-            ConfigurarGrid();
             CargarProveedores();
         }
 
         private readonly CtrlProveedores _controlador;
-
         private List<ProveedorBE> _proveedores = new List<ProveedorBE>();
         private ProveedorBE _proveedorSeleccionado;
-
-        private void ConfigurarGrid()
-        {
-            gridProveedores.AutoGenerateColumns = false;
-            gridProveedores.Columns.Clear();
-            gridProveedores.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridProveedores.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNombre", HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 180 });
-            gridProveedores.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTelefono", HeaderText = "Teléfono", DataPropertyName = "Telefono", Width = 130 });
-            gridProveedores.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEmail", HeaderText = "Email", DataPropertyName = "Email", Width = 220 });
-            gridProveedores.Columns.Add(new DataGridViewTextBoxColumn { Name = "colOrdenes", HeaderText = "Órdenes", DataPropertyName = "Ordenes", Width = 90 });
-        }
 
         private void CargarProveedores()
         {
             try
             {
                 _proveedores = _controlador.ObtenerTodos();
-                gridProveedores.DataSource = _proveedores.Select(p => new
-                {
-                    p.Id,
-                    p.Nombre,
-                    p.Telefono,
-                    p.Email,
-                    Ordenes = p.OrdenesCompra?.Count ?? 0
-                }).ToList();
+                DGVProveedores.DataSource = _proveedores.Select(
+                    p => new {
+                        p.Id, p.Nombre, p.Telefono, p.Email, 
+                        Ordenes = p.OrdenesCompra?.Count ?? 0
+                    }).ToList();
 
-                if (gridProveedores.Rows.Count == 0)
+                if (DGVProveedores.Rows.Count == 0)
+                {
                     LimpiarCampos();
+                }
             }
             catch (Exception ex)
             {
@@ -57,28 +43,21 @@ namespace UI
             }
         }
 
-        private void SeleccionarProveedor()
+        private void LimpiarCampos()
         {
-            if (gridProveedores.CurrentRow == null || gridProveedores.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(gridProveedores.CurrentRow.Cells["colId"].Value);
-            _proveedorSeleccionado = _proveedores.FirstOrDefault(p => p.Id == id);
-            if (_proveedorSeleccionado == null)
-                return;
-
-            txtNombre.Text = _proveedorSeleccionado.Nombre;
-            txtTelefono.Text = _proveedorSeleccionado.Telefono;
-            txtEmail.Text = _proveedorSeleccionado.Email;
+            txtNombre.Clear();
+            txtTelefono.Clear();
+            txtEmail.Clear();
+            _proveedorSeleccionado = null;
+            txtNombre.Focus();
         }
 
-        private void RegistrarProveedor()
+        private void BtnRegistrar_Click(object sender, EventArgs e)
         {
             try
             {
                 var proveedor = new ProveedorBE
                 {
-                    Id = _proveedores.Any() ? _proveedores.Max(p => p.Id) + 1 : 1,
                     Nombre = txtNombre.Text.Trim(),
                     Telefono = txtTelefono.Text.Trim(),
                     Email = txtEmail.Text.Trim()
@@ -95,7 +74,7 @@ namespace UI
             }
         }
 
-        private void ModificarProveedor()
+        private void BtnModificar_Click(object sender, EventArgs e)
         {
             if (_proveedorSeleccionado == null)
             {
@@ -120,7 +99,7 @@ namespace UI
             }
         }
 
-        private void EliminarProveedor()
+        private void BtnEliminar_Click(object sender, EventArgs e)
         {
             if (_proveedorSeleccionado == null)
             {
@@ -150,30 +129,6 @@ namespace UI
             }
         }
 
-        private void LimpiarCampos()
-        {
-            txtNombre.Clear();
-            txtTelefono.Clear();
-            txtEmail.Clear();
-            _proveedorSeleccionado = null;
-            txtNombre.Focus();
-        }
-
-        private void BtnRegistrar_Click(object sender, EventArgs e)
-        {
-            RegistrarProveedor();
-        }
-
-        private void BtnModificar_Click(object sender, EventArgs e)
-        {
-            ModificarProveedor();
-        }
-
-        private void BtnEliminar_Click(object sender, EventArgs e)
-        {
-            EliminarProveedor();
-        }
-
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
@@ -181,7 +136,17 @@ namespace UI
 
         private void GridProveedores_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarProveedor();
+            if (DGVProveedores.CurrentRow == null || DGVProveedores.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(DGVProveedores.CurrentRow.Cells["Id"].Value);
+            _proveedorSeleccionado = _proveedores.FirstOrDefault(p => p.Id == id);
+            if (_proveedorSeleccionado == null)
+                return;
+
+            txtNombre.Text = _proveedorSeleccionado.Nombre;
+            txtTelefono.Text = _proveedorSeleccionado.Telefono;
+            txtEmail.Text = _proveedorSeleccionado.Email;
         }
     }
 }

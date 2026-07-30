@@ -12,7 +12,7 @@ namespace CTRL_UI
 
         public CtrlMenuPrincipal()
         {
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
             _bitacoraBLL = new BitacoraBLL();
         }
 

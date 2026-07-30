@@ -13,7 +13,7 @@ namespace CTRL_UI
         public CtrlUsuarios()
         {
             _usuarioBLL = new UsuarioBLL();
-            _usuarioAdmin = SesionUsuario.UsuarioActual;
+            _usuarioAdmin = CtrlSesionUsuario.UsuarioActual;
         }
 
         public List<UsuarioBE> ObtenerTodosUsuarios()

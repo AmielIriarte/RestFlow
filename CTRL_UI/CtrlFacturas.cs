@@ -19,7 +19,7 @@ namespace CTRL_UI
 
         public CtrlFacturas()
         {
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
             _pedidosFacturablesTemp = null;
             _facturasActivasTemp = null;
         }

@@ -52,8 +52,7 @@ namespace UI
         private void CargarOrdenes()
         {
             _ordenes = _controlador.ObtenerTodos();
-            DGVOrdenes.DataSource = _ordenes.Select(o => new
-            {
+            DGVOrdenes.DataSource = _ordenes.Select(o => new {
                 o.Id,
                 Proveedor = o.Proveedor?.Nombre ?? "N/A",
                 Estado = _controlador.ObtenerDescripcionEstado(o),
@@ -62,241 +61,17 @@ namespace UI
             }).ToList();
 
             if (DGVOrdenes.Rows.Count == 0)
+            {
                 LimpiarDetalleOrden();
+            }
         }
 
         private void SeleccionarInsumo()
         {
             if (comboInsumo.SelectedItem is InsumoBE insumo)
+            {
                 txtPrecioUnitario.Text = insumo.PrecioUnitario.ToString("N2");
-        }
-
-        private void AgregarDetalle()
-        {
-            if (comboInsumo.SelectedItem is not InsumoBE insumo)
-            {
-                MsgError("Validacion", "Seleccione un insumo.");
-                return;
             }
-
-            if (!TryParseMonto(txtPrecioUnitario.Text, out var precio) || precio <= 0)
-            {
-                MsgError("Validacion", "Precio invalido.");
-                return;
-            }
-
-            var cantidad = (int)numCantidad.Value;
-            _detalles.Add(new DetalleOrdenCompraBE
-            {
-                Id = _detalles.Count + 1,
-                Cantidad = cantidad,
-                Insumo = insumo,
-                PrecioTotal = (float)(precio * cantidad)
-            });
-
-            RefrescarDetalleNuevo();
-        }
-
-        private void QuitarDetalle()
-        {
-            if (DGVDetalle.CurrentRow == null || DGVDetalle.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(DGVDetalle.CurrentRow.Cells["Id"].Value);
-            _detalles.RemoveAll(d => d.Id == id);
-            ReordenarDetalles();
-            RefrescarDetalleNuevo();
-        }
-
-        private void AgregarBajoStock()
-        {
-            var existentes = new HashSet<int>(_detalles.Where(d => d.Insumo != null).Select(d => d.Insumo.Id));
-            var agregados = 0;
-            foreach (var insumo in _controlador.ObtenerInsumosBajoStock().Where(i => !existentes.Contains(i.Id)))
-            {
-                if (insumo.PrecioUnitario <= 0)
-                    continue;
-
-                var cantidad = Math.Min(100, Math.Max(1, insumo.StockMinimo * 2 - insumo.StockActual));
-                _detalles.Add(new DetalleOrdenCompraBE
-                {
-                    Id = _detalles.Count + 1,
-                    Cantidad = cantidad,
-                    Insumo = insumo,
-                    PrecioTotal = insumo.PrecioUnitario * cantidad
-                });
-                agregados++;
-            }
-
-            RefrescarDetalleNuevo();
-            if (agregados == 0)
-                MsgInfo("Stock", "No hay nuevos insumos bajo stock para agregar.");
-        }
-
-        private void CrearOrden()
-        {
-            if (comboProveedor.SelectedItem is not ProveedorBE proveedor)
-            {
-                MsgError("Validacion", "Seleccione un proveedor.");
-                return;
-            }
-
-            try
-            {
-                var orden = new OrdenCompraBE
-                {
-                    Fecha = DateTime.Now,
-                    Proveedor = proveedor,
-                    Detalles = ClonarDetalles()
-                };
-
-                _controlador.Crear(orden);
-                MsgInfo("Exito", $"Órden de compra Nro {orden.Id} creada.");
-                LimpiarNuevaOrden();
-                CargarOrdenes();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private void RecibirOrden()
-        {
-            if (_ordenSeleccionada == null)
-            {
-                MsgError("Seleccion", "Seleccione una órden de compra.");
-                return;
-            }
-
-            try
-            {
-                if (!AplicarCantidadRecibidaSeleccionada(false)) return;
-
-                var cantidades = _detallesRecepcion.ToDictionary(d => d.Id, d => d.CantidadRecibida);
-
-                _controlador.Recibir(_ordenSeleccionada.Id, cantidades);
-                MsgInfo("Exito", "Recepcion registrada y stock actualizado.");
-                CargarCombos();
-                CargarOrdenes();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private void EnviarOrden()
-        {
-            if (_ordenSeleccionada == null)
-            {
-                MsgError("Seleccion", "Seleccione una órden de compra.");
-                return;
-            }
-
-            try
-            {
-                var resultado = _controlador.Enviar(_ordenSeleccionada.Id);
-                CargarOrdenes();
-                if (resultado.Enviada)
-                    MsgInfo("Orden enviada", resultado.Mensaje);
-                else
-                    MsgAlerta("Orden emitida", $"La orden quedo como enviada, pero el correo no pudo entregarse.\n{resultado.Mensaje}");
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private void GenerarPdfOrden()
-        {
-            if (_ordenSeleccionada == null)
-            {
-                MsgError("Seleccion", "Seleccione una órden de compra.");
-                return;
-            }
-
-            using (var dialog = new SaveFileDialog())
-            {
-                dialog.Title = "Guardar órden de compra PDF";
-                dialog.Filter = "PDF (*.pdf)|*.pdf";
-                dialog.FileName = $"OC-{_ordenSeleccionada.Id:000000}.pdf";
-                if (dialog.ShowDialog() != DialogResult.OK)
-                    return;
-
-                try
-                {
-                    _controlador.GenerarPdf(_ordenSeleccionada.Id, dialog.FileName);
-                    MsgInfo("PDF", "Órden de compra generada correctamente.");
-                }
-                catch (Exception ex)
-                {
-                    MsgError("Error", ex.Message);
-                }
-            }
-        }
-
-        private void CancelarOrden()
-        {
-            if (_ordenSeleccionada == null)
-            {
-                MsgError("Seleccion", "Seleccione una órden de compra.");
-                return;
-            }
-
-            try
-            {
-                _controlador.Cancelar(_ordenSeleccionada.Id);
-                MsgInfo("Exito", "Órden de compra cancelada.");
-                CargarOrdenes();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private void SeleccionarOrden()
-        {
-            if (DGVOrdenes.CurrentRow == null || DGVOrdenes.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(DGVOrdenes.CurrentRow.Cells["Id"].Value);
-            _ordenSeleccionada = _ordenes.FirstOrDefault(o => o.Id == id);
-            btnEnviar.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoPendiente;
-            btnRecibir.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoEnviada;
-            btnCancelarOrden.Enabled = _ordenSeleccionada != null
-                && _ordenSeleccionada.Estado != OrdenCompraBE.EstadoRecibida
-                && (_ordenSeleccionada.Detalles?.All(d => d.CantidadRecibida == 0) ?? true);
-            btnGenerarPdf.Enabled = _ordenSeleccionada != null;
-            CargarDetalleOrden();
-        }
-
-        private void CargarDetalleOrden()
-        {
-            if (_ordenSeleccionada == null)
-            {
-                LimpiarDetalleOrden();
-                return;
-            }
-
-            lblOrdenSeleccionada.Text = $"Orden de compra seleccionada: {_ordenSeleccionada.Id} - {_controlador.ObtenerDescripcionEstado(_ordenSeleccionada)}";
-            _detallesRecepcion.Clear();
-            _detallesRecepcion.AddRange((_ordenSeleccionada.Detalles ?? new List<DetalleOrdenCompraBE>())
-                .Select(d => new DetalleRecepcionVista
-                {
-                    Id = d.Id,
-                    Insumo = d.Insumo?.Nombre ?? "N/A",
-                    Cantidad = d.Cantidad,
-                    CantidadRecibida = d.CantidadRecibida,
-                    CantidadRecibidaOriginal = d.CantidadRecibida,
-                    Subtotal = d.PrecioTotal.ToString("N2")
-                }));
-
-            _detalleRecepcionSeleccionado = null;
-            ActualizarGridDetalleOrden();
-            SeleccionarPrimerDetalleRecepcion();
         }
 
         private void ActualizarGridDetalleOrden()
@@ -306,16 +81,13 @@ namespace UI
             DGVDetalleOrden.DataSource = _detallesRecepcion.ToList();
             DGVDetalleOrden.Columns["CantidadPendiente"].HeaderText = "Cantidad Pendiente";
 
-            if (detalleSeleccionadoId <= 0)
-                return;
+            if (detalleSeleccionadoId <= 0) return;
 
             foreach (DataGridViewRow fila in DGVDetalleOrden.Rows)
             {
-                if (fila.IsNewRow)
-                    continue;
+                if (fila.IsNewRow) continue;
 
-                if (Convert.ToInt32(fila.Cells["Id"].Value) != detalleSeleccionadoId)
-                    continue;
+                if (Convert.ToInt32(fila.Cells["Id"].Value) != detalleSeleccionadoId) continue;
 
                 fila.Selected = true;
                 DGVDetalleOrden.CurrentCell = fila.Cells["CantidadRecibida"];
@@ -333,8 +105,7 @@ namespace UI
 
             foreach (DataGridViewRow fila in DGVDetalleOrden.Rows)
             {
-                if (fila.IsNewRow)
-                    continue;
+                if (fila.IsNewRow) continue;
 
                 fila.Selected = true;
                 DGVDetalleOrden.CurrentCell = fila.Cells["CantidadRecibida"];
@@ -384,7 +155,9 @@ namespace UI
             if (_detalleRecepcionSeleccionado == null)
             {
                 if (mostrarMensajes)
+                {
                     MsgAlerta("Recepcion", "Selecciona un detalle para informar la cantidad recibida.");
+                }
 
                 return false;
             }
@@ -455,7 +228,7 @@ namespace UI
             btnAplicarRecepcion.Enabled = false;
             DGVDetalleOrden.DataSource = new List<object>();
             btnEnviar.Enabled = false;
-            btnRecibir.Enabled = false;
+            btnConfirmarRecepcion.Enabled = false;
             btnCancelarOrden.Enabled = false;
             btnGenerarPdf.Enabled = false;
         }
@@ -490,42 +263,192 @@ namespace UI
 
         private void BtnAgregarDetalle_Click(object sender, EventArgs e)
         {
-            AgregarDetalle();
+            if (comboInsumo.SelectedItem is not InsumoBE insumo)
+            {
+                MsgError("Validacion", "Seleccione un insumo.");
+                return;
+            }
+
+            if (!TryParseMonto(txtPrecioUnitario.Text, out var precio) || precio <= 0)
+            {
+                MsgError("Validacion", "Precio invalido.");
+                return;
+            }
+
+            var cantidad = (int)numCantidad.Value;
+            _detalles.Add(new DetalleOrdenCompraBE
+            {
+                Id = _detalles.Count + 1,
+                Cantidad = cantidad,
+                Insumo = insumo,
+                PrecioTotal = (float)(precio * cantidad)
+            });
+
+            RefrescarDetalleNuevo();
         }
 
         private void BtnQuitarDetalle_Click(object sender, EventArgs e)
         {
-            QuitarDetalle();
+            if (DGVDetalle.CurrentRow == null || DGVDetalle.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(DGVDetalle.CurrentRow.Cells["Id"].Value);
+            _detalles.RemoveAll(d => d.Id == id);
+            ReordenarDetalles();
+            RefrescarDetalleNuevo();
         }
 
         private void BtnAgregarBajoStock_Click(object sender, EventArgs e)
         {
-            AgregarBajoStock();
+            // Obtengo los Ids de los insumos ya presentes en la lista de detalles
+            var existentes = new HashSet<int>(_detalles.Where(d => d.Insumo != null).Select(d => d.Insumo.Id));
+            var agregados = 0;
+
+            // Agregar insumos bajo stock que no estén ya en la lista de detalles
+            foreach (var insumo in _controlador.ObtenerInsumosBajoStock().Where(i => !existentes.Contains(i.Id)))
+            {
+                if (insumo.PrecioUnitario <= 0)
+                    continue;
+
+                // Calcular la cantidad a agregar
+                int cantidad = _controlador.CalcularCantidadInsumo(insumo);
+                _detalles.Add(new DetalleOrdenCompraBE
+                {
+                    Id = _detalles.Count + 1,
+                    Cantidad = cantidad,
+                    Insumo = insumo,
+                    PrecioTotal = insumo.PrecioUnitario * cantidad
+                });
+                agregados++;
+            }
+
+            RefrescarDetalleNuevo();
+            if (agregados == 0)
+                MsgInfo("Stock", "No hay nuevos insumos bajo stock para agregar.");
         }
 
         private void BtnCrearOrden_Click(object sender, EventArgs e)
         {
-            CrearOrden();
+            if (comboProveedor.SelectedItem is not ProveedorBE proveedor)
+            {
+                MsgError("Validacion", "Seleccione un proveedor.");
+                return;
+            }
+
+            try
+            {
+                var orden = new OrdenCompraBE
+                {
+                    Fecha = DateTime.Now,
+                    Proveedor = proveedor,
+                    Detalles = ClonarDetalles()
+                };
+
+                _controlador.Crear(orden);
+                MsgInfo("Exito", $"Órden de compra Nro {orden.Id} creada.");
+                LimpiarNuevaOrden();
+                CargarOrdenes();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
         }
 
         private void BtnEnviar_Click(object sender, EventArgs e)
         {
-            EnviarOrden();
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Seleccion", "Seleccione una órden de compra.");
+                return;
+            }
+
+            try
+            {
+                var resultado = _controlador.Enviar(_ordenSeleccionada.Id);
+                CargarOrdenes();
+                if (resultado.Enviada)
+                    MsgInfo("Orden enviada", resultado.Mensaje);
+                else
+                    MsgAlerta("Orden emitida", $"La orden quedo como enviada, pero el correo no pudo entregarse.\n{resultado.Mensaje}");
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
         }
 
-        private void BtnRecibir_Click(object sender, EventArgs e)
+        private void BtnConfirmarRecepcion_Click(object sender, EventArgs e)
         {
-            RecibirOrden();
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Seleccion", "Seleccione una órden de compra.");
+                return;
+            }
+
+            try
+            {
+                if (!AplicarCantidadRecibidaSeleccionada(false)) return;
+
+                var cantidades = _detallesRecepcion.ToDictionary(d => d.Id, d => d.CantidadRecibida);
+
+                _controlador.Recibir(_ordenSeleccionada.Id, cantidades);
+                MsgInfo("Exito", "Recepcion registrada y stock actualizado.");
+                CargarCombos();
+                CargarOrdenes();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
         }
 
         private void BtnGenerarPdf_Click(object sender, EventArgs e)
         {
-            GenerarPdfOrden();
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Seleccion", "Seleccione una órden de compra.");
+                return;
+            }
+
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Guardar órden de compra PDF";
+                dialog.Filter = "PDF (*.pdf)|*.pdf";
+                dialog.FileName = $"OC-{_ordenSeleccionada.Id:000000}.pdf";
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    _controlador.GenerarPdf(_ordenSeleccionada.Id, dialog.FileName);
+                    MsgInfo("PDF", "Órden de compra generada correctamente.");
+                }
+                catch (Exception ex)
+                {
+                    MsgError("Error", ex.Message);
+                }
+            }
         }
 
         private void BtnCancelarOrden_Click(object sender, EventArgs e)
         {
-            CancelarOrden();
+            if (_ordenSeleccionada == null)
+            {
+                MsgError("Seleccion", "Seleccione una órden de compra.");
+                return;
+            }
+
+            try
+            {
+                _controlador.Cancelar(_ordenSeleccionada.Id);
+                MsgInfo("Exito", "Órden de compra cancelada.");
+                CargarOrdenes();
+            }
+            catch (Exception ex)
+            {
+                MsgError("Error", ex.Message);
+            }
         }
 
         private void BtnLimpiar_Click(object sender, EventArgs e)
@@ -543,9 +466,48 @@ namespace UI
             SeleccionarInsumo();
         }
 
-        private void GridOrdenes_SelectionChanged(object sender, EventArgs e)
+        /// <summary>
+        /// Evento que se dispara cuando se selecciona una órden de compra en el grid de órdenes
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void DGVOrdenes_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarOrden();
+            if (DGVOrdenes.CurrentRow == null || DGVOrdenes.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(DGVOrdenes.CurrentRow.Cells["Id"].Value);
+            _ordenSeleccionada = _ordenes.FirstOrDefault(o => o.Id == id);
+            btnEnviar.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoPendiente;
+            btnConfirmarRecepcion.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoEnviada;
+            btnCancelarOrden.Enabled = _ordenSeleccionada != null
+                && _ordenSeleccionada.Estado != OrdenCompraBE.EstadoRecibida
+                && (_ordenSeleccionada.Detalles?.All(d => d.CantidadRecibida == 0) ?? true);
+            btnGenerarPdf.Enabled = _ordenSeleccionada != null;
+
+            // Cargar los detalles de la órden seleccionada en el grid de detalles
+            if (_ordenSeleccionada == null)
+            {
+                LimpiarDetalleOrden();
+                return;
+            }
+
+            lblOrdenSeleccionada.Text = $"Orden de compra seleccionada: {_ordenSeleccionada.Id} - {_controlador.ObtenerDescripcionEstado(_ordenSeleccionada)}";
+            _detallesRecepcion.Clear();
+            List<DetalleOrdenCompraBE> detallesOrden = _ordenSeleccionada.Detalles ?? new List<DetalleOrdenCompraBE>();
+            _detallesRecepcion.AddRange(detallesOrden.Select(
+                d => new DetalleRecepcionVista {
+                    Id = d.Id,
+                    Insumo = d.Insumo?.Nombre ?? "N/A",
+                    Cantidad = d.Cantidad,
+                    CantidadRecibida = d.CantidadRecibida,
+                    CantidadRecibidaOriginal = d.CantidadRecibida,
+                    Subtotal = d.PrecioTotal.ToString("N2")
+                }));
+
+            _detalleRecepcionSeleccionado = null;
+            ActualizarGridDetalleOrden();
+            SeleccionarPrimerDetalleRecepcion();
         }
 
         private void GridDetalleOrden_SelectionChanged(object sender, EventArgs e)
@@ -553,6 +515,9 @@ namespace UI
             SeleccionarDetalleRecepcion();
         }
 
+        /// <summary>
+        /// Clase interna para representar los detalles de órdenes de compra en la vista de recepción
+        /// </summary>
         private class DetalleRecepcionVista
         {
             public int Id { get; set; }
@@ -562,10 +527,7 @@ namespace UI
             public int CantidadRecibida { get; set; }
             public int CantidadPendiente
             {
-                get
-                {
-                    return Cantidad - CantidadRecibida;
-                }
+                get { return Cantidad - CantidadRecibida; }
             }
             public string Subtotal { get; set; }
         }

@@ -11,7 +11,7 @@ namespace CTRL_UI
         private readonly ReservaBLL _reservaBLL;
         private readonly UsuarioBE _usuarioAdmin;
 
-        public CtrlMesas() : this(SesionUsuario.UsuarioActual) { }
+        public CtrlMesas() : this(CtrlSesionUsuario.UsuarioActual) { }
 
         public CtrlMesas(UsuarioBE usuarioAdmin)
         {

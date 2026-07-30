@@ -40,7 +40,7 @@
             this.btnAgregarBajoStock = new MaterialSkin.Controls.MaterialButton();
             this.btnCrearOrden = new MaterialSkin.Controls.MaterialButton();
             this.btnEnviar = new MaterialSkin.Controls.MaterialButton();
-            this.btnRecibir = new MaterialSkin.Controls.MaterialButton();
+            this.btnConfirmarRecepcion = new MaterialSkin.Controls.MaterialButton();
             this.btnGenerarPdf = new MaterialSkin.Controls.MaterialButton();
             this.btnCancelarOrden = new MaterialSkin.Controls.MaterialButton();
             this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
@@ -78,7 +78,7 @@
             this.comboProveedor.FormattingEnabled = true;
             this.comboProveedor.IntegralHeight = false;
             this.comboProveedor.ItemHeight = 29;
-            this.comboProveedor.Location = new System.Drawing.Point(101, 29);
+            this.comboProveedor.Location = new System.Drawing.Point(103, 17);
             this.comboProveedor.MaxDropDownItems = 4;
             this.comboProveedor.MouseState = MaterialSkin.MouseState.OUT;
             this.comboProveedor.Name = "comboProveedor";
@@ -101,7 +101,7 @@
             this.comboInsumo.FormattingEnabled = true;
             this.comboInsumo.IntegralHeight = false;
             this.comboInsumo.ItemHeight = 29;
-            this.comboInsumo.Location = new System.Drawing.Point(443, 29);
+            this.comboInsumo.Location = new System.Drawing.Point(445, 17);
             this.comboInsumo.MaxDropDownItems = 4;
             this.comboInsumo.MouseState = MaterialSkin.MouseState.OUT;
             this.comboInsumo.Name = "comboInsumo";
@@ -113,7 +113,7 @@
             // 
             // numCantidad
             // 
-            this.numCantidad.Location = new System.Drawing.Point(750, 34);
+            this.numCantidad.Location = new System.Drawing.Point(752, 22);
             this.numCantidad.Minimum = new decimal(new int[] {
             1,
             0,
@@ -130,7 +130,7 @@
             // 
             // txtPrecioUnitario
             // 
-            this.txtPrecioUnitario.Location = new System.Drawing.Point(897, 33);
+            this.txtPrecioUnitario.Location = new System.Drawing.Point(899, 21);
             this.txtPrecioUnitario.Name = "txtPrecioUnitario";
             this.txtPrecioUnitario.Size = new System.Drawing.Size(110, 22);
             this.txtPrecioUnitario.TabIndex = 3;
@@ -138,29 +138,29 @@
             // DGVDetalle
             // 
             this.DGVDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGVDetalle.Location = new System.Drawing.Point(20, 127);
+            this.DGVDetalle.Location = new System.Drawing.Point(22, 127);
             this.DGVDetalle.Name = "DGVDetalle";
             this.DGVDetalle.ReadOnly = true;
             this.DGVDetalle.RowHeadersWidth = 51;
-            this.DGVDetalle.Size = new System.Drawing.Size(768, 180);
+            this.DGVDetalle.Size = new System.Drawing.Size(643, 180);
             this.DGVDetalle.TabIndex = 9;
             this.DGVDetalle.Tag = "";
             // 
             // DGVOrdenes
             // 
             this.DGVOrdenes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGVOrdenes.Location = new System.Drawing.Point(20, 386);
+            this.DGVOrdenes.Location = new System.Drawing.Point(22, 386);
             this.DGVOrdenes.Name = "DGVOrdenes";
             this.DGVOrdenes.ReadOnly = true;
             this.DGVOrdenes.RowHeadersWidth = 51;
-            this.DGVOrdenes.Size = new System.Drawing.Size(555, 300);
+            this.DGVOrdenes.Size = new System.Drawing.Size(477, 300);
             this.DGVOrdenes.TabIndex = 13;
-            this.DGVOrdenes.SelectionChanged += new System.EventHandler(this.GridOrdenes_SelectionChanged);
+            this.DGVOrdenes.SelectionChanged += new System.EventHandler(this.DGVOrdenes_SelectionChanged);
             // 
             // DGVDetalleOrden
             // 
             this.DGVDetalleOrden.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGVDetalleOrden.Location = new System.Drawing.Point(589, 386);
+            this.DGVDetalleOrden.Location = new System.Drawing.Point(516, 386);
             this.DGVDetalleOrden.Name = "DGVDetalleOrden";
             this.DGVDetalleOrden.ReadOnly = true;
             this.DGVDetalleOrden.RowHeadersWidth = 51;
@@ -176,7 +176,7 @@
             this.btnAgregarDetalle.Depth = 0;
             this.btnAgregarDetalle.HighEmphasis = true;
             this.btnAgregarDetalle.Icon = null;
-            this.btnAgregarDetalle.Location = new System.Drawing.Point(241, 83);
+            this.btnAgregarDetalle.Location = new System.Drawing.Point(22, 68);
             this.btnAgregarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarDetalle.Name = "btnAgregarDetalle";
@@ -197,7 +197,7 @@
             this.btnQuitarDetalle.Depth = 0;
             this.btnQuitarDetalle.HighEmphasis = true;
             this.btnQuitarDetalle.Icon = null;
-            this.btnQuitarDetalle.Location = new System.Drawing.Point(383, 83);
+            this.btnQuitarDetalle.Location = new System.Drawing.Point(164, 68);
             this.btnQuitarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnQuitarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnQuitarDetalle.Name = "btnQuitarDetalle";
@@ -218,7 +218,7 @@
             this.btnAgregarBajoStock.Depth = 0;
             this.btnAgregarBajoStock.HighEmphasis = true;
             this.btnAgregarBajoStock.Icon = null;
-            this.btnAgregarBajoStock.Location = new System.Drawing.Point(662, 83);
+            this.btnAgregarBajoStock.Location = new System.Drawing.Point(443, 68);
             this.btnAgregarBajoStock.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAgregarBajoStock.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAgregarBajoStock.Name = "btnAgregarBajoStock";
@@ -239,7 +239,7 @@
             this.btnCrearOrden.Depth = 0;
             this.btnCrearOrden.HighEmphasis = true;
             this.btnCrearOrden.Icon = null;
-            this.btnCrearOrden.Location = new System.Drawing.Point(17, 322);
+            this.btnCrearOrden.Location = new System.Drawing.Point(22, 322);
             this.btnCrearOrden.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCrearOrden.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCrearOrden.Name = "btnCrearOrden";
@@ -260,7 +260,7 @@
             this.btnEnviar.Depth = 0;
             this.btnEnviar.HighEmphasis = true;
             this.btnEnviar.Icon = null;
-            this.btnEnviar.Location = new System.Drawing.Point(154, 322);
+            this.btnEnviar.Location = new System.Drawing.Point(164, 322);
             this.btnEnviar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnEnviar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnEnviar.Name = "btnEnviar";
@@ -273,26 +273,26 @@
             this.btnEnviar.UseVisualStyleBackColor = true;
             this.btnEnviar.Click += new System.EventHandler(this.BtnEnviar_Click);
             // 
-            // btnRecibir
+            // btnConfirmarRecepcion
             // 
-            this.btnRecibir.AutoSize = false;
-            this.btnRecibir.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.btnRecibir.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
-            this.btnRecibir.Depth = 0;
-            this.btnRecibir.HighEmphasis = true;
-            this.btnRecibir.Icon = null;
-            this.btnRecibir.Location = new System.Drawing.Point(289, 322);
-            this.btnRecibir.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.btnRecibir.MouseState = MaterialSkin.MouseState.HOVER;
-            this.btnRecibir.Name = "btnRecibir";
-            this.btnRecibir.NoAccentTextColor = System.Drawing.Color.Empty;
-            this.btnRecibir.Size = new System.Drawing.Size(125, 35);
-            this.btnRecibir.TabIndex = 11;
-            this.btnRecibir.Text = "Recibir";
-            this.btnRecibir.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
-            this.btnRecibir.UseAccentColor = false;
-            this.btnRecibir.UseVisualStyleBackColor = true;
-            this.btnRecibir.Click += new System.EventHandler(this.BtnRecibir_Click);
+            this.btnConfirmarRecepcion.AutoSize = false;
+            this.btnConfirmarRecepcion.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnConfirmarRecepcion.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnConfirmarRecepcion.Depth = 0;
+            this.btnConfirmarRecepcion.HighEmphasis = true;
+            this.btnConfirmarRecepcion.Icon = null;
+            this.btnConfirmarRecepcion.Location = new System.Drawing.Point(810, 320);
+            this.btnConfirmarRecepcion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnConfirmarRecepcion.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnConfirmarRecepcion.Name = "btnConfirmarRecepcion";
+            this.btnConfirmarRecepcion.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnConfirmarRecepcion.Size = new System.Drawing.Size(125, 35);
+            this.btnConfirmarRecepcion.TabIndex = 11;
+            this.btnConfirmarRecepcion.Text = "Confirmar";
+            this.btnConfirmarRecepcion.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnConfirmarRecepcion.UseAccentColor = false;
+            this.btnConfirmarRecepcion.UseVisualStyleBackColor = true;
+            this.btnConfirmarRecepcion.Click += new System.EventHandler(this.BtnConfirmarRecepcion_Click);
             // 
             // btnGenerarPdf
             // 
@@ -302,7 +302,7 @@
             this.btnGenerarPdf.Depth = 0;
             this.btnGenerarPdf.HighEmphasis = true;
             this.btnGenerarPdf.Icon = null;
-            this.btnGenerarPdf.Location = new System.Drawing.Point(423, 322);
+            this.btnGenerarPdf.Location = new System.Drawing.Point(304, 322);
             this.btnGenerarPdf.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnGenerarPdf.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnGenerarPdf.Name = "btnGenerarPdf";
@@ -323,7 +323,7 @@
             this.btnCancelarOrden.Depth = 0;
             this.btnCancelarOrden.HighEmphasis = true;
             this.btnCancelarOrden.Icon = null;
-            this.btnCancelarOrden.Location = new System.Drawing.Point(557, 322);
+            this.btnCancelarOrden.Location = new System.Drawing.Point(443, 322);
             this.btnCancelarOrden.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnCancelarOrden.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnCancelarOrden.Name = "btnCancelarOrden";
@@ -344,7 +344,7 @@
             this.btnLimpiar.Depth = 0;
             this.btnLimpiar.HighEmphasis = true;
             this.btnLimpiar.Icon = null;
-            this.btnLimpiar.Location = new System.Drawing.Point(523, 83);
+            this.btnLimpiar.Location = new System.Drawing.Point(304, 68);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnLimpiar.Name = "btnLimpiar";
@@ -362,7 +362,7 @@
             this.lblProveedor.AutoSize = true;
             this.lblProveedor.Depth = 0;
             this.lblProveedor.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblProveedor.Location = new System.Drawing.Point(23, 37);
+            this.lblProveedor.Location = new System.Drawing.Point(25, 25);
             this.lblProveedor.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblProveedor.Name = "lblProveedor";
             this.lblProveedor.Size = new System.Drawing.Size(72, 19);
@@ -374,7 +374,7 @@
             this.lblInsumo.AutoSize = true;
             this.lblInsumo.Depth = 0;
             this.lblInsumo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblInsumo.Location = new System.Drawing.Point(383, 37);
+            this.lblInsumo.Location = new System.Drawing.Point(385, 25);
             this.lblInsumo.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblInsumo.Name = "lblInsumo";
             this.lblInsumo.Size = new System.Drawing.Size(54, 19);
@@ -386,7 +386,7 @@
             this.lblCantidad.AutoSize = true;
             this.lblCantidad.Depth = 0;
             this.lblCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblCantidad.Location = new System.Drawing.Point(679, 35);
+            this.lblCantidad.Location = new System.Drawing.Point(681, 23);
             this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidad.Name = "lblCantidad";
             this.lblCantidad.Size = new System.Drawing.Size(65, 19);
@@ -398,7 +398,7 @@
             this.lblPrecio.AutoSize = true;
             this.lblPrecio.Depth = 0;
             this.lblPrecio.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblPrecio.Location = new System.Drawing.Point(846, 36);
+            this.lblPrecio.Location = new System.Drawing.Point(848, 24);
             this.lblPrecio.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblPrecio.Name = "lblPrecio";
             this.lblPrecio.Size = new System.Drawing.Size(45, 19);
@@ -410,7 +410,7 @@
             this.lblTotal.AutoSize = true;
             this.lblTotal.Depth = 0;
             this.lblTotal.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblTotal.Location = new System.Drawing.Point(795, 244);
+            this.lblTotal.Location = new System.Drawing.Point(676, 290);
             this.lblTotal.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(86, 19);
@@ -422,7 +422,7 @@
             this.lblOrdenSeleccionada.AutoSize = true;
             this.lblOrdenSeleccionada.Depth = 0;
             this.lblOrdenSeleccionada.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(795, 162);
+            this.lblOrdenSeleccionada.Location = new System.Drawing.Point(676, 210);
             this.lblOrdenSeleccionada.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblOrdenSeleccionada.Name = "lblOrdenSeleccionada";
             this.lblOrdenSeleccionada.Size = new System.Drawing.Size(285, 19);
@@ -434,7 +434,7 @@
             this.lblDetalleRecepcion.AutoSize = true;
             this.lblDetalleRecepcion.Depth = 0;
             this.lblDetalleRecepcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblDetalleRecepcion.Location = new System.Drawing.Point(795, 185);
+            this.lblDetalleRecepcion.Location = new System.Drawing.Point(676, 234);
             this.lblDetalleRecepcion.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblDetalleRecepcion.Name = "lblDetalleRecepcion";
             this.lblDetalleRecepcion.Size = new System.Drawing.Size(213, 19);
@@ -446,7 +446,7 @@
             this.lblCantidadRecibidaRecepcion.AutoSize = true;
             this.lblCantidadRecibidaRecepcion.Depth = 0;
             this.lblCantidadRecibidaRecepcion.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.lblCantidadRecibidaRecepcion.Location = new System.Drawing.Point(795, 210);
+            this.lblCantidadRecibidaRecepcion.Location = new System.Drawing.Point(676, 260);
             this.lblCantidadRecibidaRecepcion.MouseState = MaterialSkin.MouseState.HOVER;
             this.lblCantidadRecibidaRecepcion.Name = "lblCantidadRecibidaRecepcion";
             this.lblCantidadRecibidaRecepcion.Size = new System.Drawing.Size(125, 19);
@@ -456,7 +456,7 @@
             // txtCantidadRecibidaRecepcion
             // 
             this.txtCantidadRecibidaRecepcion.Enabled = false;
-            this.txtCantidadRecibidaRecepcion.Location = new System.Drawing.Point(926, 208);
+            this.txtCantidadRecibidaRecepcion.Location = new System.Drawing.Point(807, 258);
             this.txtCantidadRecibidaRecepcion.Name = "txtCantidadRecibidaRecepcion";
             this.txtCantidadRecibidaRecepcion.Size = new System.Drawing.Size(90, 22);
             this.txtCantidadRecibidaRecepcion.TabIndex = 25;
@@ -470,14 +470,14 @@
             this.btnAplicarRecepcion.Enabled = false;
             this.btnAplicarRecepcion.HighEmphasis = true;
             this.btnAplicarRecepcion.Icon = null;
-            this.btnAplicarRecepcion.Location = new System.Drawing.Point(795, 272);
+            this.btnAplicarRecepcion.Location = new System.Drawing.Point(674, 320);
             this.btnAplicarRecepcion.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
             this.btnAplicarRecepcion.MouseState = MaterialSkin.MouseState.HOVER;
             this.btnAplicarRecepcion.Name = "btnAplicarRecepcion";
             this.btnAplicarRecepcion.NoAccentTextColor = System.Drawing.Color.Empty;
             this.btnAplicarRecepcion.Size = new System.Drawing.Size(125, 35);
             this.btnAplicarRecepcion.TabIndex = 26;
-            this.btnAplicarRecepcion.Text = "Aplicar";
+            this.btnAplicarRecepcion.Text = "Recibir";
             this.btnAplicarRecepcion.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
             this.btnAplicarRecepcion.UseAccentColor = false;
             this.btnAplicarRecepcion.UseVisualStyleBackColor = true;
@@ -500,7 +500,7 @@
             this.materialLabel2.AutoSize = true;
             this.materialLabel2.Depth = 0;
             this.materialLabel2.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel2.Location = new System.Drawing.Point(20, 108);
+            this.materialLabel2.Location = new System.Drawing.Point(22, 108);
             this.materialLabel2.MouseState = MaterialSkin.MouseState.HOVER;
             this.materialLabel2.Name = "materialLabel2";
             this.materialLabel2.Size = new System.Drawing.Size(62, 19);
@@ -512,7 +512,7 @@
             this.materialLabel3.AutoSize = true;
             this.materialLabel3.Depth = 0;
             this.materialLabel3.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel3.Location = new System.Drawing.Point(24, 366);
+            this.materialLabel3.Location = new System.Drawing.Point(26, 366);
             this.materialLabel3.MouseState = MaterialSkin.MouseState.HOVER;
             this.materialLabel3.Name = "materialLabel3";
             this.materialLabel3.Size = new System.Drawing.Size(138, 19);
@@ -524,7 +524,7 @@
             this.materialLabel4.AutoSize = true;
             this.materialLabel4.Depth = 0;
             this.materialLabel4.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.materialLabel4.Location = new System.Drawing.Point(590, 367);
+            this.materialLabel4.Location = new System.Drawing.Point(517, 367);
             this.materialLabel4.MouseState = MaterialSkin.MouseState.HOVER;
             this.materialLabel4.Name = "materialLabel4";
             this.materialLabel4.Size = new System.Drawing.Size(50, 19);
@@ -552,7 +552,7 @@
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnCancelarOrden);
             this.Controls.Add(this.btnGenerarPdf);
-            this.Controls.Add(this.btnRecibir);
+            this.Controls.Add(this.btnConfirmarRecepcion);
             this.Controls.Add(this.btnEnviar);
             this.Controls.Add(this.btnCrearOrden);
             this.Controls.Add(this.btnAgregarBajoStock);
@@ -566,7 +566,7 @@
             this.Controls.Add(this.comboInsumo);
             this.Controls.Add(this.comboProveedor);
             this.Name = "UserControlOrdenesCompra";
-            this.Size = new System.Drawing.Size(1168, 751);
+            this.Size = new System.Drawing.Size(1100, 751);
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DGVDetalle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DGVOrdenes)).EndInit();
@@ -590,7 +590,7 @@
         private MaterialSkin.Controls.MaterialButton btnAgregarBajoStock;
         private MaterialSkin.Controls.MaterialButton btnCrearOrden;
         private MaterialSkin.Controls.MaterialButton btnEnviar;
-        private MaterialSkin.Controls.MaterialButton btnRecibir;
+        private MaterialSkin.Controls.MaterialButton btnConfirmarRecepcion;
         private MaterialSkin.Controls.MaterialButton btnGenerarPdf;
         private MaterialSkin.Controls.MaterialButton btnCancelarOrden;
         private MaterialSkin.Controls.MaterialButton btnLimpiar;

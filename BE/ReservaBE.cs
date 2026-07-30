@@ -2,6 +2,9 @@ using System;
 
 namespace BE
 {
+    /// <summary>
+    /// Representa una reserva de mesa en el restaurante
+    /// </summary>
     public class ReservaBE
     {
         public const string EstadoPendiente = "Pendiente";
@@ -22,13 +25,5 @@ namespace BE
         public ClienteBE Cliente { get; set; }
         public MesaBE Mesa { get; set; }
         public UsuarioBE Recepcionista { get; set; }
-    }
-
-    public class DisponibilidadMesaBE
-    {
-        public MesaBE Mesa { get; set; }
-        public string Estado { get; set; }
-        public string Motivo { get; set; }
-        public bool Disponible { get; set; }
     }
 }

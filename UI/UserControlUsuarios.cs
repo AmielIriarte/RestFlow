@@ -19,7 +19,7 @@ namespace UI
         {
             InitializeComponent();
 
-            _usuarioAdmin = SesionUsuario.UsuarioActual;
+            _usuarioAdmin = CtrlSesionUsuario.UsuarioActual;
             _controlador = new CtrlUsuarios();
 
             ActualizarVisibilidadClave();

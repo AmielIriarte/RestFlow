@@ -14,4 +14,15 @@ namespace BE
         public string Comentarios { get; set; } = string.Empty;
         public bool Habilitada { get; set; } = true;
     }
+
+    /// <summary>
+    /// Representa la disponibilidad de una mesa en un horario específico
+    /// </summary>
+    public class DisponibilidadMesaBE
+    {
+        public MesaBE Mesa { get; set; }
+        public string Estado { get; set; }
+        public string Motivo { get; set; }
+        public bool Disponible { get; set; }
+    }
 }

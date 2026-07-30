@@ -15,7 +15,7 @@ namespace CTRL_UI
 
         public CtrlRecetas()
         {
-            _usuario = SesionUsuario.UsuarioActual;
+            _usuario = CtrlSesionUsuario.UsuarioActual;
             _recetaBLL = new RecetaBLL();
             _insumoBLL = new InsumoBLL();
             _itemMenuBLL = new ItemMenuBLL();

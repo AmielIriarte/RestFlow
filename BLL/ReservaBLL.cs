@@ -29,59 +29,75 @@ namespace BLL
         public List<ReservaBE> ObtenerTodas()
         {
             var reservas = _reservaMPP.ObtenerTodos();
+            // Aseguro que todas las reservas tengan una duración válida
             foreach (var reserva in reservas.Where(r => r.DuracionMinutos <= 0))
+            {
                 reserva.DuracionMinutos = DuracionReservaMinutos;
+            }
 
             return reservas;
         }
 
-        public List<DisponibilidadMesaBE> ConsultarDisponibilidad(DateTime fechaHora, int cantidadPersonas, int reservaExcluidaId = 0)
+        /// <summary>
+        /// Consulta la disponibilidad de mesas para una fecha y hora determinadas, teniendo en cuenta la 
+        /// cantidad de personas, excluyendo una reserva específica si se brinda su Id.
+        /// </summary>
+        /// <param name="fechaHora"></param>
+        /// <param name="cantidadPersonas"></param>
+        /// <param name="reservaExcluidaId"></param>
+        /// <returns></returns>
+        public List<DisponibilidadMesaBE> ConsultarDisponibilidad(
+            DateTime fechaHora, int cantidadPersonas, int reservaExcluidaId = 0)
         {
-            SincronizarEstadosActualesMesas();
-
             var finSolicitado = fechaHora.AddMinutes(DuracionReservaMinutos);
             var ahora = DateTime.Now;
-            var reservas = ObtenerTodas()
-                .Where(r => r.Id != reservaExcluidaId)
-                .Where(r => !string.Equals(r.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase))
-                .ToList();
+            var reservas = ObtenerTodas().Where(
+                r => r.Id != reservaExcluidaId).Where(
+                r => !string.Equals(r.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase)
+                ).ToList();
 
-            return _mesaBLL.ObtenerTodas()
-                .OrderBy(m => m.NroMesa)
-                .Select(mesa =>
-                {
-                    if (!mesa.Habilitada)
+            return _mesaBLL.ObtenerTodas().OrderBy(m => m.NroMesa).Select(
+                mesa => {
+                    if (!mesa.Habilitada) // Si la mesa no está habilitada, no se puede reservar
+                    {
                         return CrearDisponibilidad(mesa, false, "Deshabilitada", "Mesa fuera de servicio");
+                    }
 
+                    // Si la mesa no tiene capacidad suficiente para la cantidad de personas, no se puede reservar
                     if (mesa.Capacidad < cantidadPersonas)
                     {
                         return CrearDisponibilidad(mesa, false, "Sin capacidad", $"Capacidad: {mesa.Capacidad}");
                     }
 
-                    var reservaSuperpuesta = reservas.FirstOrDefault(r => r.Mesa?.Id == mesa.Id
-                        && SeSuperpone(fechaHora, finSolicitado, r.FechaHora, ObtenerFin(r)));
+                    // Verifico si hay alguna reserva que se superponga con la fecha y hora solicitadas
+                    var reservaSuperpuesta = reservas.FirstOrDefault(r => r.Mesa?.Id == mesa.Id 
+                    && (fechaHora < finSolicitado && r.FechaHora < ObtenerFin(r)));
                     if (reservaSuperpuesta != null)
                     {
-                        return CrearDisponibilidad(
-                            mesa,
-                            false,
-                            "Reservada",
+                        return CrearDisponibilidad(mesa, false, "Reservada",
                             $"Reserva {reservaSuperpuesta.Id}: {reservaSuperpuesta.FechaHora:dd/MM HH:mm}");
                     }
-
-                    var turnoInmediato = fechaHora <= ahora.AddMinutes(DuracionReservaMinutos)
-                        && finSolicitado > ahora;
+                    // Si la mesa está ocupada en el turno inmediato, no se puede reservar
+                    var turnoInmediato = fechaHora <= ahora.AddMinutes(DuracionReservaMinutos) && finSolicitado > ahora;
+                    // Si la mesa está ocupada actualmente, no se puede reservar
                     if (turnoInmediato && string.Equals(mesa.Estado, MesaBE.EstadoOcupada, StringComparison.OrdinalIgnoreCase))
+                    {
                         return CrearDisponibilidad(mesa, false, "Ocupada", "Mesa ocupada actualmente");
-
+                    }
+                    // Si no ocurrió ninguna de las condiciones anteriores, la mesa está disponible
                     return CrearDisponibilidad(mesa, true, "Disponible", "Sin conflictos");
-                })
-                .ToList();
+                }).ToList();
         }
 
+        /// <summary>
+        /// Registra una nueva reserva, validando la disponibilidad de la mesa y asignando el estado inicial
+        /// </summary>
+        /// <param name="reserva"></param>
+        /// <param name="usuarioId"></param>
         public void RegistrarReserva(ReservaBE reserva, int usuarioId)
         {
-            reserva.Recepcionista = UsuarioBLL.CrearReferencia(reserva.Recepcionista) ?? CrearReferenciaUsuario(usuarioId);
+            reserva.Recepcionista = UsuarioBLL.CrearReferencia(reserva.Recepcionista) 
+                ?? UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
             ValidarReserva(reserva);
             reserva.DuracionMinutos = DuracionReservaMinutos;
             reserva.Estado = ReservaBE.EstadoPendiente;
@@ -90,6 +106,12 @@ namespace BLL
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
         }
 
+        /// <summary>
+        /// Modifica una reserva, validando la disponibilidad de la mesa y actualizando el estado si es necesario
+        /// </summary>
+        /// <param name="reserva"></param>
+        /// <param name="usuarioId"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void ModificarReserva(ReservaBE reserva, int usuarioId)
         {
             var anterior = _reservaMPP.ObtenerPorId(reserva?.Id ?? 0);
@@ -106,9 +128,10 @@ namespace BLL
             reserva.DuracionMinutos = DuracionReservaMinutos;
             reserva.Recepcionista = UsuarioBLL.CrearReferencia(reserva.Recepcionista)
                 ?? UsuarioBLL.CrearReferencia(anterior.Recepcionista)
-                ?? CrearReferenciaUsuario(usuarioId);
+                ?? UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
             _reservaMPP.Actualizar(reserva);
 
+            // Sincronizo el historial del cliente actual y del cliente anterior si es diferente
             _clienteBLL.SincronizarHistorial(reserva.Cliente.Id);
             if (anterior.Cliente?.Id > 0 && anterior.Cliente.Id != reserva.Cliente.Id)
             {
@@ -122,18 +145,28 @@ namespace BLL
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
         }
 
-        public ResultadoEmailBE ConfirmarReserva(int reservaId, int usuarioId)
+        /// <summary>
+        /// Confirma una reserva, actualizando su estado y enviando un correo de confirmación al cliente
+        /// </summary>
+        /// <param name="reservaId"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        public ResultadoEmailBE ConfirmarReserva(int reservaId)
         {
             var reserva = _reservaMPP.ObtenerPorId(reservaId);
             if (reserva == null)
+            {
                 throw new InvalidOperationException("Reserva no encontrada.");
+            }
             if (string.Equals(reserva.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase))
+            {
                 throw new InvalidOperationException("No se puede confirmar una reserva cancelada.");
+            }
 
             reserva.Estado = ReservaBE.EstadoConfirmada;
             reserva.FechaConfirmacion = DateTime.Now;
-            var resultado = _emailService.Enviar(
-                reserva.Cliente?.Email,
+            // Envío el correo de confirmación al cliente
+            var resultado = _emailService.Enviar(reserva.Cliente?.Email,
                 $"Confirmación de reserva #{reserva.Id}",
                 ConstruirConfirmacion(reserva));
             reserva.CorreoConfirmacionEnviado = resultado.Enviado;
@@ -143,7 +176,7 @@ namespace BLL
             return resultado;
         }
 
-        public void CancelarReserva(int reservaId, int usuarioId)
+        public void CancelarReserva(int reservaId)
         {
             var reserva = _reservaMPP.ObtenerPorId(reservaId);
             if (reserva == null)
@@ -157,6 +190,11 @@ namespace BLL
             RecalcularEstadoActualMesa(reserva.Mesa?.Id ?? 0);
         }
 
+        /// <summary>
+        /// Valida los datos de la reserva y verifica la disponibilidad de la mesa para la fecha y hora solicitadas
+        /// </summary>
+        /// <param name="reserva"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         private void ValidarReserva(ReservaBE reserva)
         {
             if (reserva == null) throw new InvalidOperationException("Reserva inválida.");
@@ -168,17 +206,22 @@ namespace BLL
             var disponibilidad = ConsultarDisponibilidad(reserva.FechaHora, reserva.CantidadPersonas, reserva.Id)
                 .FirstOrDefault(d => d.Mesa?.Id == reserva.Mesa.Id);
             if (disponibilidad == null || !disponibilidad.Disponible)
+            {
                 throw new InvalidOperationException(disponibilidad?.Motivo ?? "La mesa no está disponible para ese horario.");
+            }
         }
 
+        /// <summary>
+        /// Recalcula el estado actual de la mesa según las reservas y pedidos relacionados,
+        /// y actualiza el estado de la mesa si es necesario
+        /// </summary>
+        /// <param name="mesaId"></param>
         private void RecalcularEstadoActualMesa(int mesaId)
         {
-            if (mesaId <= 0)
-                return;
+            if (mesaId <= 0) return;
 
             var mesa = _mesaBLL.ObtenerPorId(mesaId);
-            if (mesa == null)
-                return;
+            if (mesa == null) return;
 
             SincronizarEstadoActualMesa(mesa, ObtenerTodas());
         }
@@ -186,27 +229,42 @@ namespace BLL
         public void SincronizarEstadosActualesMesas()
         {
             var reservas = ObtenerTodas();
+            // Recalculo el estado actual de todas las mesas según las reservas y pedidos relacionados
             foreach (var mesa in _mesaBLL.ObtenerTodas())
+            {
                 SincronizarEstadoActualMesa(mesa, reservas);
+            }
         }
 
         private void SincronizarEstadoActualMesa(MesaBE mesa, IReadOnlyCollection<ReservaBE> reservas)
         {
             var ahora = DateTime.Now;
+            // Verifico si la mesa tiene alguna reserva actual (pendiente o confirmada) que se superponga con el momento actual
             var tieneReservaActual = mesa.Habilitada && reservas.Any(r => r.Mesa?.Id == mesa.Id
                 && !string.Equals(r.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase)
                 && r.FechaHora <= ahora
                 && ObtenerFin(r) > ahora);
 
+            // Verifico si la mesa está ocupada por un pedido (mozo asignado)
             var ocupadaPorPedido = mesa.Mozo?.Id > 0;
-            var nuevoEstado = ocupadaPorPedido || tieneReservaActual
-                ? MesaBE.EstadoOcupada
-                : MesaBE.EstadoLibre;
+            var nuevoEstado = ocupadaPorPedido || tieneReservaActual ? MesaBE.EstadoOcupada : MesaBE.EstadoLibre;
+            // Si el estado calculado es diferente al estado actual de la mesa, actualizo el estado en la base de datos
             if (!string.Equals(mesa.Estado, nuevoEstado, StringComparison.OrdinalIgnoreCase))
+            {
                 _mesaBLL.ActualizarEstado(mesa, nuevoEstado);
+            }
         }
 
-        private static DisponibilidadMesaBE CrearDisponibilidad(MesaBE mesa, bool disponible, string estado, string motivo)
+        /// <summary>
+        /// Crea un objeto de disponibilidad de mesa con los datos proporcionados
+        /// </summary>
+        /// <param name="mesa"></param>
+        /// <param name="disponible"></param>
+        /// <param name="estado"></param>
+        /// <param name="motivo"></param>
+        /// <returns></returns>
+        private static DisponibilidadMesaBE CrearDisponibilidad(
+            MesaBE mesa, bool disponible, string estado, string motivo)
         {
             return new DisponibilidadMesaBE
             {
@@ -238,10 +296,6 @@ namespace BLL
                 + $"Personas: {reserva.CantidadPersonas}\n"
                 + "Duración estimada: 2 horas.\n\n"
                 + "Gracias por elegirnos.";
-        }
-        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
-        {
-            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
         }
     }
 }

@@ -23,7 +23,7 @@ namespace CTRL_UI
 
         public CtrlPagos()
         {
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
         }
 
         public FacturaBE ObtenerFacturasPorId(int facturaId)

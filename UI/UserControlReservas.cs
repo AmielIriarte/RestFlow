@@ -1,8 +1,9 @@
+using BE;
+using CTRL_UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BE;
-using CTRL_UI;
+using System.Windows.Forms;
 
 namespace UI
 {
@@ -13,35 +14,22 @@ namespace UI
         private List<ReservaBE> _reservas = new List<ReservaBE>();
         private List<DisponibilidadMesaBE> _disponibilidad = new List<DisponibilidadMesaBE>();
         private ReservaBE _reservaSeleccionada;
-        private bool _actualizandoFormulario;
-        private string _ultimoFiltroSinDisponibilidad;
-
-        //public event EventHandler CerrarSolicitado;
 
         public UserControlReservas()
         {
-            _actualizandoFormulario = true;
-            try
-            {
-                InitializeComponent();
+            InitializeComponent();
 
-                _ctrlReservas = new CtrlReservas();
-                if (dtpFecha.Value <= DateTime.Now)
-                    dtpFecha.Value = DateTime.Now.AddHours(1);
-                CargarDatos();
-            }
-            finally
+            _ctrlReservas = new CtrlReservas();
+            if (dtpFecha.Value <= DateTime.Now)
             {
-                _actualizandoFormulario = false;
+                dtpFecha.Value = DateTime.Now.AddHours(1);
             }
+            CargarClientes();
+            CargarDatos();
         }
 
         private void CargarDatos()
         {
-            if (_ctrlReservas == null)
-                return;
-
-            CargarClientes();
             CargarReservas();
             CargarMesasDisponibles();
         }
@@ -50,70 +38,60 @@ namespace UI
         {
             var clientes = _ctrlReservas.ObtenerClientes();
             comboClientes.DataSource = clientes;
-            comboClientes.DisplayMember = "Nombre";
+            comboClientes.DisplayMember = "NombreEmail";
             comboClientes.ValueMember = "Id";
         }
 
-        private void CargarMesasDisponibles(bool notificarSinDisponibilidad = false)
+        private void CargarMesasDisponibles()
         {
             var cantidad = (int)numPersonas.Value;
             var reservaExcluidaId = _reservaSeleccionada?.Id ?? 0;
             _disponibilidad = _ctrlReservas.ObtenerDisponibilidad(dtpFecha.Value, cantidad, reservaExcluidaId);
-            var mesas = _disponibilidad
-                .Where(d => d.Disponible)
-                .Select(d => d.Mesa)
-                .ToList();
+            var mesas = _disponibilidad.Where(d => d.Disponible).Select(d => d.Mesa).ToList();
             comboMesas.DataSource = mesas;
             comboMesas.DisplayMember = "NroMesa";
             comboMesas.ValueMember = "Id";
+            comboMesas.Format -= ComboMesa_Format;
+            comboMesas.Format += ComboMesa_Format;
 
-            var disponibles = _disponibilidad.Count(d => d.Disponible);
-            var reservadas = _disponibilidad.Count(d => d.Estado == "Reservada");
-            var ocupadas = _disponibilidad.Count(d => d.Estado == "Ocupada");
-            var sinCapacidad = _disponibilidad.Count(d => d.Estado == "Sin capacidad");
-            var deshabilitadas = _disponibilidad.Count(d => d.Estado == "Deshabilitada");
-            lblDisponibilidad.Text = $"Disponibles: {disponibles} | Reservadas: {reservadas} | Ocupadas: {ocupadas} | Sin capacidad: {sinCapacidad} | Deshabilitadas: {deshabilitadas}";
+            lblDisponibilidad.Text = _ctrlReservas.ConstruirLabelDisponibilidad(_disponibilidad);
             ActualizarAccionesReserva();
-
-            if (mesas.Count > 0)
-            {
-                _ultimoFiltroSinDisponibilidad = null;
-                return;
-            }
-
-            if (notificarSinDisponibilidad)
-                NotificarSinDisponibilidad(cantidad);
         }
 
-        private void NotificarSinDisponibilidad(int cantidad)
+        /// <summary>
+        /// Evento para formatear la vista de las mesas en el combobox, mostrando el número de mesa y su estado.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void ComboMesa_Format(object sender, ListControlConvertEventArgs e)
         {
-            var filtro = $"{dtpFecha.Value:yyyyMMddHHmm}|{cantidad}";
-            if (string.Equals(_ultimoFiltroSinDisponibilidad, filtro, StringComparison.Ordinal))
-                return;
-
-            _ultimoFiltroSinDisponibilidad = filtro;
-            var todasSinCapacidad = _disponibilidad.Count > 0
-                && _disponibilidad.All(d => d.Estado == "Sin capacidad");
-            var mensaje = todasSinCapacidad
-                ? $"No hay mesas con capacidad para {cantidad} personas."
-                : $"No hay mesas disponibles para el {dtpFecha.Value:dd/MM/yyyy} a las {dtpFecha.Value:HH:mm}.";
-
-            MsgAlerta("Sin mesas disponibles", mensaje);
+            if (e.ListItem is MesaBE mesa)
+            {
+                if (mesa.Id == 0)
+                {
+                    e.Value = "Sin mesa";
+                }
+                else
+                {
+                    e.Value = $"Mesa {mesa.NroMesa}";
+                }
+            }
         }
+
 
         private void CargarReservas()
         {
             _reservas = _ctrlReservas.ObtenerReservas();
-            gridReservas.DataSource = _reservas.Select(r => new
-            {
-                r.Id,
-                r.FechaHora,
-                Cliente = r.Cliente?.Nombre,
-                Mesa = r.Mesa?.NroMesa,
-                r.CantidadPersonas,
-                r.Estado,
-                r.Observaciones,
-            }).ToList();
+            DGVReservas.DataSource = _reservas.Select(
+                r => new {
+                    r.Id,
+                    r.FechaHora,
+                    Cliente = r.Cliente?.Nombre,
+                    Mesa = r.Mesa?.NroMesa,
+                    r.CantidadPersonas,
+                    r.Estado,
+                    r.Observaciones,
+                }).ToList();
             ActualizarAccionesReserva();
         }
 
@@ -190,8 +168,7 @@ namespace UI
 
         private void BtnConfirmar_Click(object sender, EventArgs e)
         {
-            if (_ctrlReservas == null)
-                return;
+            if (_ctrlReservas == null) return;
 
             if (_reservaSeleccionada == null) return;
 
@@ -210,35 +187,26 @@ namespace UI
             }
         }
 
-        private void GridReservas_SelectionChanged(object sender, EventArgs e)
+        private void DGVReservas_SelectionChanged(object sender, EventArgs e)
         {
-            if (gridReservas.CurrentRow == null) return;
-            var id = (int)gridReservas.CurrentRow.Cells[0].Value;
+            if (DGVReservas.CurrentRow == null) return;
+            var id = (int)DGVReservas.CurrentRow.Cells[0].Value;
             _reservaSeleccionada = _reservas.FirstOrDefault(r => r.Id == id);
             if (_reservaSeleccionada == null) return;
 
-            _actualizandoFormulario = true;
-            try
-            {
-                dtpFecha.Value = _reservaSeleccionada.FechaHora;
-                numPersonas.Value = _reservaSeleccionada.CantidadPersonas;
-                txtObservaciones.Text = _reservaSeleccionada.Observaciones;
-                comboClientes.SelectedValue = _reservaSeleccionada.Cliente?.Id ?? 0;
-                CargarMesasDisponibles();
-                comboMesas.SelectedValue = _reservaSeleccionada.Mesa?.Id ?? 0;
-            }
-            finally
-            {
-                _actualizandoFormulario = false;
-            }
+            dtpFecha.Value = _reservaSeleccionada.FechaHora;
+            numPersonas.Value = _reservaSeleccionada.CantidadPersonas;
+            txtObservaciones.Text = _reservaSeleccionada.Observaciones;
+            comboClientes.SelectedValue = _reservaSeleccionada.Cliente?.Id ?? 0;
+            CargarMesasDisponibles();
+            comboMesas.SelectedValue = _reservaSeleccionada.Mesa?.Id ?? 0;
 
             ActualizarAccionesReserva();
         }
 
         private void FiltroDisponibilidad_Changed(object sender, EventArgs e)
         {
-            if (_ctrlReservas != null && !_actualizandoFormulario)
-                CargarMesasDisponibles(true);
+           CargarMesasDisponibles();
         }
 
         private void ActualizarAccionesReserva()

@@ -18,7 +18,7 @@ namespace CTRL_UI
             _ordenCompraBLL = new OrdenCompraBLL();
             _proveedorBLL = new ProveedorBLL();
             _insumoBLL = new InsumoBLL();
-            _usuarioLogueado = SesionUsuario.UsuarioActual;
+            _usuarioLogueado = CtrlSesionUsuario.UsuarioActual;
         }
 
         public List<OrdenCompraBE> ObtenerTodos()
@@ -48,6 +48,16 @@ namespace CTRL_UI
             return _insumoBLL.ObtenerTodos().Where(
                 i => i.StockActual <= i.StockMinimo).OrderBy(
                 i => i.StockActual).ToList();
+        }
+
+        /// <summary>
+        /// Calcula la cantidad de insumo a solicitar en la orden de compra, basada en el stock mínimo y actual del insumo
+        /// </summary>
+        /// <param name="insumo"></param>
+        /// <returns></returns>
+        public int CalcularCantidadInsumo(InsumoBE insumo)
+        {   // Calcula el doble del stock mínimo menos el stock actual, limitado entre 1 y 100
+            return Math.Min(100, Math.Max(1, insumo.StockMinimo * 2 - insumo.StockActual));
         }
 
         public void Crear(OrdenCompraBE orden)
