@@ -14,16 +14,11 @@ namespace CTRL_UI
         private readonly UsuarioBE _usuarioLogueado;
 
         public CtrlOrdenesCompra()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
-
-        public CtrlOrdenesCompra(UsuarioBE usuarioLogueado)
         {
             _ordenCompraBLL = new OrdenCompraBLL();
             _proveedorBLL = new ProveedorBLL();
             _insumoBLL = new InsumoBLL();
-            _usuarioLogueado = usuarioLogueado ?? throw new ArgumentNullException(nameof(usuarioLogueado));
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
         }
 
         public List<OrdenCompraBE> ObtenerTodos()
@@ -43,19 +38,16 @@ namespace CTRL_UI
 
         public List<InsumoBE> ObtenerInsumos()
         {
-            return _insumoBLL.ObtenerTodos()
-                .OrderBy(i => i.StockActual > i.StockMinimo)
-                .ThenBy(i => i.StockActual)
-                .ThenBy(i => i.Nombre)
-                .ToList();
+            return _insumoBLL.ObtenerTodos().OrderBy(
+                i => i.StockActual > i.StockMinimo).ThenBy(
+                i => i.StockActual).ThenBy(i => i.Nombre).ToList();
         }
 
         public List<InsumoBE> ObtenerInsumosBajoStock()
         {
-            return _insumoBLL.ObtenerTodos()
-                .Where(i => i.StockActual <= i.StockMinimo)
-                .OrderBy(i => i.StockActual)
-                .ToList();
+            return _insumoBLL.ObtenerTodos().Where(
+                i => i.StockActual <= i.StockMinimo).OrderBy(
+                i => i.StockActual).ToList();
         }
 
         public void Crear(OrdenCompraBE orden)
@@ -81,7 +73,7 @@ namespace CTRL_UI
 
         public void GenerarPdf(int ordenId, string ruta)
         {
-            _ordenCompraBLL.GenerarPdf(ordenId, ruta, _usuarioLogueado.Id);
+            _ordenCompraBLL.GenerarPdf(ordenId, ruta);
         }
     }
 }

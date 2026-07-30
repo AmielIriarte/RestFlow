@@ -13,10 +13,6 @@ namespace UI
         public UserControlOrdenesCompra()
         {
             InitializeComponent();
-            ConfigurarGrids();
-            AjustarLayoutResponsive(true);
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlOrdenesCompra();
             CargarCombos();
@@ -35,110 +31,6 @@ namespace UI
         private OrdenCompraBE _ordenSeleccionada;
         private DetalleRecepcionVista _detalleRecepcionSeleccionado;
 
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            AjustarLayoutResponsive();
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            AjustarLayoutResponsive();
-        }
-
-        private void AjustarLayoutResponsive(bool forzarEnDisenio = false)
-        {
-            if ((!forzarEnDisenio && EnModoDisenio) || gridDetalle == null || gridOrdenes == null || gridDetalleOrden == null)
-                return;
-
-            SuspendLayout();
-
-            var anchoDisponible = Math.Max(960, Width);
-            gridDetalle.Width = Math.Max(710, anchoDisponible - gridDetalle.Left - 20);
-            gridDetalle.Height = 180;
-
-            var filaAccionesY = gridDetalle.Bottom + 12;
-            btnCrearOrden.Top = filaAccionesY;
-            btnEnviar.Top = filaAccionesY;
-            btnRecibir.Top = filaAccionesY;
-            btnGenerarPdf.Top = filaAccionesY;
-            btnCancelarOrden.Top = filaAccionesY;
-            btnLimpiar.Top = filaAccionesY;
-
-            const int margen = 20;
-            const int separacion = 20;
-            var anchoMitad = Math.Max(420, (anchoDisponible - (margen * 2) - separacion) / 2);
-            gridOrdenes.Left = margen;
-            gridOrdenes.Width = anchoMitad;
-            gridDetalleOrden.Left = gridOrdenes.Right + separacion;
-            gridDetalleOrden.Width = anchoMitad;
-
-            var filaIndicadoresY = filaAccionesY + 44;
-            var bloqueRecepcionX = gridDetalleOrden.Left;
-
-            lblOrdenSeleccionada.MaximumSize = new System.Drawing.Size(Math.Max(240, anchoMitad - 12), 0);
-            lblOrdenSeleccionada.Left = bloqueRecepcionX;
-            lblOrdenSeleccionada.Top = filaIndicadoresY;
-
-            lblDetalleRecepcion.MaximumSize = new System.Drawing.Size(Math.Max(240, anchoMitad - 12), 0);
-            lblDetalleRecepcion.Left = bloqueRecepcionX;
-            lblDetalleRecepcion.Top = lblOrdenSeleccionada.Bottom + 4;
-
-            lblCantidadRecibidaRecepcion.Left = bloqueRecepcionX;
-            lblCantidadRecibidaRecepcion.Top = lblDetalleRecepcion.Bottom + 10;
-            txtCantidadRecibidaRecepcion.Left = lblCantidadRecibidaRecepcion.Right + 10;
-            txtCantidadRecibidaRecepcion.Top = lblCantidadRecibidaRecepcion.Top - 2;
-            btnAplicarRecepcion.Left = txtCantidadRecibidaRecepcion.Right + 12;
-            btnAplicarRecepcion.Top = txtCantidadRecibidaRecepcion.Top - 8;
-
-            lblTotal.Left = bloqueRecepcionX;
-            lblTotal.Top = Math.Max(btnAplicarRecepcion.Bottom, txtCantidadRecibidaRecepcion.Bottom) + 10;
-
-            var inicioGrillasInferiores = Math.Max(gridDetalle.Bottom + 66, lblTotal.Bottom) + 12;
-            gridOrdenes.Top = inicioGrillasInferiores;
-            gridDetalleOrden.Top = inicioGrillasInferiores;
-
-            var altoInferior = Math.Max(220, Height - gridOrdenes.Top - 36);
-            gridOrdenes.Height = altoInferior;
-            gridDetalleOrden.Height = altoInferior;
-
-            ResumeLayout(false);
-        }
-
-        private void ConfigurarGrids()
-        {
-            gridOrdenes.AutoGenerateColumns = false;
-            gridOrdenes.Columns.Clear();
-            gridOrdenes.Columns.Add(new DataGridViewTextBoxColumn { Name = "colOrdenId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridOrdenes.Columns.Add(new DataGridViewTextBoxColumn { Name = "colProveedor", HeaderText = "Proveedor", DataPropertyName = "Proveedor", Width = 180 });
-            gridOrdenes.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 110 });
-            gridOrdenes.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 100 });
-            gridOrdenes.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 140 });
-            gridOrdenes.MultiSelect = false;
-            gridOrdenes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-
-            gridDetalle.AutoGenerateColumns = false;
-            gridDetalle.Columns.Clear();
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDetalleId", HeaderText = "Id", DataPropertyName = "Id", Width = 45 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colInsumo", HeaderText = "Insumo", DataPropertyName = "Insumo", Width = 180 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCantidad", HeaderText = "Cantidad", DataPropertyName = "Cantidad", Width = 85 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio Unitario", DataPropertyName = "Precio", Width = 120 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSubtotal", HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 100 });
-
-            gridDetalleOrden.AutoGenerateColumns = false;
-            gridDetalleOrden.Columns.Clear();
-            gridDetalleOrden.ReadOnly = true;
-            gridDetalleOrden.MultiSelect = false;
-            gridDetalleOrden.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { Name = "colRecepcionId", DataPropertyName = "Id", Visible = false });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Insumo", DataPropertyName = "Insumo", Width = 180, ReadOnly = true });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Solicitado", DataPropertyName = "Cantidad", Width = 85, ReadOnly = true });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCantidadRecibida", HeaderText = "Recibido", DataPropertyName = "CantidadRecibida", Width = 85, ReadOnly = true });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Pendiente", DataPropertyName = "CantidadPendiente", Width = 85, ReadOnly = true });
-            gridDetalleOrden.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 100, ReadOnly = true });
-        }
-
         private void CargarCombos()
         {
             _proveedores = _controlador.ObtenerProveedores();
@@ -152,13 +44,15 @@ namespace UI
             comboInsumo.ValueMember = "Id";
 
             if (comboInsumo.Items.Count > 0)
+            {
                 SeleccionarInsumo();
+            }
         }
 
         private void CargarOrdenes()
         {
             _ordenes = _controlador.ObtenerTodos();
-            gridOrdenes.DataSource = _ordenes.Select(o => new
+            DGVOrdenes.DataSource = _ordenes.Select(o => new
             {
                 o.Id,
                 Proveedor = o.Proveedor?.Nombre ?? "N/A",
@@ -167,7 +61,7 @@ namespace UI
                 Fecha = o.Fecha.ToString("dd/MM/yyyy HH:mm")
             }).ToList();
 
-            if (gridOrdenes.Rows.Count == 0)
+            if (DGVOrdenes.Rows.Count == 0)
                 LimpiarDetalleOrden();
         }
 
@@ -205,10 +99,10 @@ namespace UI
 
         private void QuitarDetalle()
         {
-            if (gridDetalle.CurrentRow == null || gridDetalle.CurrentRow.IsNewRow)
+            if (DGVDetalle.CurrentRow == null || DGVDetalle.CurrentRow.IsNewRow)
                 return;
 
-            var id = Convert.ToInt32(gridDetalle.CurrentRow.Cells["colDetalleId"].Value);
+            var id = Convert.ToInt32(DGVDetalle.CurrentRow.Cells["Id"].Value);
             _detalles.RemoveAll(d => d.Id == id);
             ReordenarDetalles();
             RefrescarDetalleNuevo();
@@ -277,8 +171,7 @@ namespace UI
 
             try
             {
-                if (!AplicarCantidadRecibidaSeleccionada(false))
-                    return;
+                if (!AplicarCantidadRecibidaSeleccionada(false)) return;
 
                 var cantidades = _detallesRecepcion.ToDictionary(d => d.Id, d => d.CantidadRecibida);
 
@@ -366,10 +259,10 @@ namespace UI
 
         private void SeleccionarOrden()
         {
-            if (gridOrdenes.CurrentRow == null || gridOrdenes.CurrentRow.IsNewRow)
+            if (DGVOrdenes.CurrentRow == null || DGVOrdenes.CurrentRow.IsNewRow)
                 return;
 
-            var id = Convert.ToInt32(gridOrdenes.CurrentRow.Cells["colOrdenId"].Value);
+            var id = Convert.ToInt32(DGVOrdenes.CurrentRow.Cells["Id"].Value);
             _ordenSeleccionada = _ordenes.FirstOrDefault(o => o.Id == id);
             btnEnviar.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoPendiente;
             btnRecibir.Enabled = _ordenSeleccionada?.Estado == OrdenCompraBE.EstadoEnviada;
@@ -404,47 +297,47 @@ namespace UI
             _detalleRecepcionSeleccionado = null;
             ActualizarGridDetalleOrden();
             SeleccionarPrimerDetalleRecepcion();
-            AjustarLayoutResponsive();
         }
 
         private void ActualizarGridDetalleOrden()
         {
             var detalleSeleccionadoId = _detalleRecepcionSeleccionado?.Id ?? 0;
-            gridDetalleOrden.DataSource = null;
-            gridDetalleOrden.DataSource = _detallesRecepcion.ToList();
+            DGVDetalleOrden.DataSource = null;
+            DGVDetalleOrden.DataSource = _detallesRecepcion.ToList();
+            DGVDetalleOrden.Columns["CantidadPendiente"].HeaderText = "Cantidad Pendiente";
 
             if (detalleSeleccionadoId <= 0)
                 return;
 
-            foreach (DataGridViewRow fila in gridDetalleOrden.Rows)
+            foreach (DataGridViewRow fila in DGVDetalleOrden.Rows)
             {
                 if (fila.IsNewRow)
                     continue;
 
-                if (Convert.ToInt32(fila.Cells["colRecepcionId"].Value) != detalleSeleccionadoId)
+                if (Convert.ToInt32(fila.Cells["Id"].Value) != detalleSeleccionadoId)
                     continue;
 
                 fila.Selected = true;
-                gridDetalleOrden.CurrentCell = fila.Cells["colCantidadRecibida"];
+                DGVDetalleOrden.CurrentCell = fila.Cells["CantidadRecibida"];
                 break;
             }
         }
 
         private void SeleccionarPrimerDetalleRecepcion()
         {
-            if (gridDetalleOrden.Rows.Count == 0)
+            if (DGVDetalleOrden.Rows.Count == 0)
             {
                 ActualizarControlesRecepcion();
                 return;
             }
 
-            foreach (DataGridViewRow fila in gridDetalleOrden.Rows)
+            foreach (DataGridViewRow fila in DGVDetalleOrden.Rows)
             {
                 if (fila.IsNewRow)
                     continue;
 
                 fila.Selected = true;
-                gridDetalleOrden.CurrentCell = fila.Cells["colCantidadRecibida"];
+                DGVDetalleOrden.CurrentCell = fila.Cells["CantidadRecibida"];
                 break;
             }
 
@@ -453,14 +346,14 @@ namespace UI
 
         private void SeleccionarDetalleRecepcion()
         {
-            if (_ordenSeleccionada == null || gridDetalleOrden.CurrentRow == null || gridDetalleOrden.CurrentRow.IsNewRow)
+            if (_ordenSeleccionada == null || DGVDetalleOrden.CurrentRow == null || DGVDetalleOrden.CurrentRow.IsNewRow)
             {
                 _detalleRecepcionSeleccionado = null;
                 ActualizarControlesRecepcion();
                 return;
             }
 
-            var detalleId = Convert.ToInt32(gridDetalleOrden.CurrentRow.Cells["colRecepcionId"].Value);
+            var detalleId = Convert.ToInt32(DGVDetalleOrden.CurrentRow.Cells["Id"].Value);
             _detalleRecepcionSeleccionado = _detallesRecepcion.FirstOrDefault(d => d.Id == detalleId);
             ActualizarControlesRecepcion();
         }
@@ -525,7 +418,7 @@ namespace UI
 
         private void RefrescarDetalleNuevo()
         {
-            gridDetalle.DataSource = _detalles.Select(d =>
+            DGVDetalle.DataSource = _detalles.Select(d =>
             {
                 var precioUnitario = d.Cantidad == 0 ? 0 : d.PrecioTotal / d.Cantidad;
                 return new
@@ -560,12 +453,11 @@ namespace UI
             txtCantidadRecibidaRecepcion.Clear();
             txtCantidadRecibidaRecepcion.Enabled = false;
             btnAplicarRecepcion.Enabled = false;
-            gridDetalleOrden.DataSource = new List<object>();
+            DGVDetalleOrden.DataSource = new List<object>();
             btnEnviar.Enabled = false;
             btnRecibir.Enabled = false;
             btnCancelarOrden.Enabled = false;
             btnGenerarPdf.Enabled = false;
-            AjustarLayoutResponsive();
         }
 
         private void ReordenarDetalles()

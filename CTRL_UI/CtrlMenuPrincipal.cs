@@ -10,9 +10,9 @@ namespace CTRL_UI
         private readonly UsuarioBE _usuarioLogueado;
         private readonly BitacoraBLL _bitacoraBLL;
 
-        public CtrlMenuPrincipal(UsuarioBE usuarioLogueado)
+        public CtrlMenuPrincipal()
         {
-            _usuarioLogueado = usuarioLogueado ?? throw new ArgumentNullException(nameof(usuarioLogueado));
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
             _bitacoraBLL = new BitacoraBLL();
         }
 

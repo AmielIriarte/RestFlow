@@ -20,7 +20,7 @@ namespace CTRL_UI
         }
 
         public static void Iniciar(UsuarioBE usuario)
-        {
+        {   // Inicializa la sesión con el usuario proporcionado
             _usuarioActual = usuario ?? throw new ArgumentNullException(nameof(usuario));
         }
     }

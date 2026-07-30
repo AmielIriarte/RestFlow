@@ -105,7 +105,7 @@ namespace BLL
                 .Where(p => !EsEntregado(p.Estado) && p.Estado != PedidoBE.EstadoCancelado).ToList();
         }
 
-        public void ActualizarEstado(int pedidoId, string nuevoEstado, int usuarioId)
+        public void ActualizarEstado(int pedidoId, string nuevoEstado)
         {
             var pedido = _pedidoMPP.ObtenerPorId(pedidoId);
             if (pedido == null)
@@ -125,7 +125,7 @@ namespace BLL
             if (finalizaPedido && !pedido.StockDescontado)
             {
                 ValidarPedidoConRecetas(pedido);
-                DescontarStockPorPedido(pedido, usuarioId);
+                DescontarStockPorPedido(pedido);
                 pedido.StockDescontado = true;
                 pedido.FechaFinalizacion = DateTime.Now;
             }
@@ -142,34 +142,33 @@ namespace BLL
             if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase)
                 && pedido.Mesa?.Id > 0)
             {
-                this.LiberarMesaCancelada(pedido, usuarioId);
+                this.LiberarMesaCancelada(pedido);
             }
 
             // Sincronizo el historial del cliente
             _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
         }
 
-        public void CancelarPedido(int pedidoId, int usuarioId)
+        public void CancelarPedido(int pedidoId)
         {
-            ActualizarEstado(pedidoId, PedidoBE.EstadoCancelado, usuarioId);
+            ActualizarEstado(pedidoId, PedidoBE.EstadoCancelado);
         }
 
-        public void FinalizarPedido(int pedidoId, int usuarioId)
+        public void FinalizarPedido(int pedidoId)
         {
-            ActualizarEstado(pedidoId, PedidoBE.EstadoFinalizado, usuarioId);
+            ActualizarEstado(pedidoId, PedidoBE.EstadoFinalizado);
         }
 
-        public void EntregarPedido(int pedidoId, int usuarioId)
+        public void EntregarPedido(int pedidoId)
         {
-            ActualizarEstado(pedidoId, PedidoBE.EstadoEntregado, usuarioId);
+            ActualizarEstado(pedidoId, PedidoBE.EstadoEntregado);
         }
 
         /// <summary>
         /// Libera la mesa relacionada a un pedido cancelado si no hay otros pedidos activos para esa mesa
         /// </summary>
         /// <param name="pedido"></param>
-        /// <param name="usuarioId"></param>
-        private void LiberarMesaCancelada(PedidoBE pedido, int usuarioId)
+        private void LiberarMesaCancelada(PedidoBE pedido)
         {
             var tieneOtroPedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Id != pedido.Id
                 && p.Mesa?.Id == pedido.Mesa.Id
@@ -304,7 +303,7 @@ namespace BLL
             }
         }
 
-        private void DescontarStockPorPedido(PedidoBE pedido, int usuarioId)
+        private void DescontarStockPorPedido(PedidoBE pedido)
         {
             // Obtengo todos los insumos actuales
             var insumos = _insumoBLL.ObtenerTodos();
@@ -331,7 +330,7 @@ namespace BLL
             // Descuento el stock de los insumos
             foreach (var c in consumos)
             {
-                _insumoBLL.ReducirStock(c.Insumo.Id, c.Cantidad, usuarioId);
+                _insumoBLL.ReducirStock(c.Insumo.Id, c.Cantidad);
             }
         }
 

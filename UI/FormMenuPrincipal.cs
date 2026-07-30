@@ -14,6 +14,7 @@ namespace UI
         private readonly CtrlMenuPrincipal _controlador;
         private readonly MenuPrincipalConfig _config;
 
+        // Degino los paneles y diccionarios para el menú lateral y el contenido
         private readonly FlowLayoutPanel panelMenuLateral = new FlowLayoutPanel();
         private readonly Panel panelContenido = new Panel();
         private readonly Panel panelPantallaBlanca = new Panel();
@@ -21,13 +22,13 @@ namespace UI
         private readonly Dictionary<string, Button> _botonesSeccion = new Dictionary<string, Button>(StringComparer.Ordinal);
         private readonly Dictionary<string, FlowLayoutPanel> _submenusPorSeccion = new Dictionary<string, FlowLayoutPanel>(StringComparer.Ordinal);
         private readonly Dictionary<TabPage, string> _seccionPorTab = new Dictionary<TabPage, string>();
-
+        // Defino variables para el control actual, la tab seleccionada, la última vista de contenido, el estado de logout y la sección expandida
         private Control _vistaActual;
         private TabPage _tabSeleccionada;
         private TabPage _ultimaVistaContenido;
         private bool _logoutRegistrado;
         private string _seccionExpandida;
-
+        // Defino las TabPages para cada sección del menú
         private readonly TabPage tabInicio = new TabPage("Inicio");
         private readonly TabPage tabUsuarios = new TabPage("ABM Usuarios");
         private readonly TabPage tabReservas = new TabPage("Reservas");
@@ -50,27 +51,24 @@ namespace UI
         private readonly TabPage tabBackupRestore = new TabPage("Backup/Restore");
         private readonly TabPage tabLogout = new TabPage("Cerrar sesión");
         private readonly TabPage tabSalir = new TabPage("Salir");
-
+        // Defino los paneles y labels para la pantalla de bienvenida
         private readonly TableLayoutPanel panelInicio = new TableLayoutPanel();
         private readonly TableLayoutPanel panelBienvenida = new TableLayoutPanel();
         private readonly FlowLayoutPanel panelLineaBienvenida = new FlowLayoutPanel();
         private readonly MaterialLabel lblFijo = new MaterialLabel();
         private readonly MaterialLabel lblNombre = new MaterialLabel();
         private readonly MaterialLabel lblRoles = new MaterialLabel();
-
+        // Defino constantes para el alto de los botones y el ancho del menú
         private const int AltoBotonMenu = 34;
         private const int AltoBotonSeccion = 38;
         private const int AnchoMenu = 220;
-        private const int WmSysCommand = 0x0112;
-        private const int ScMinimize = 0xF020;
-        private const int ScRestore = 0xF120;
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
             RestFlowUserControl.ConfigurarFormulario(this);
             //_usuarioLogueado = usuario;
             SesionUsuario.Iniciar(usuario);
-            _controlador = new CtrlMenuPrincipal(usuario);
+            _controlador = new CtrlMenuPrincipal();
             _config = _controlador.ObtenerConfiguracion();
 
             InitializeComponentDinamico();
@@ -98,18 +96,6 @@ namespace UI
             RegistrarLogoutSeguro();
             base.OnFormClosing(e);
         }
-
-        //protected override void WndProc(ref Message m)
-        //{
-        //    if (m.Msg == WmSysCommand)
-        //    {
-        //        var comando = m.WParam.ToInt32() & 0xFFF0;
-        //        if (comando == ScMinimize || comando == ScRestore)
-        //            return;
-        //    }
-
-        //    base.WndProc(ref m);
-        //}
 
         private void BloquearPantallaCompleta()
         {
@@ -160,6 +146,9 @@ namespace UI
             PerformLayout();
         }
 
+        /// <summary>
+        /// Construye los labels de bienvenida con el nombre del usuario y los roles asignados, y los organiza en un panel centrado
+        /// </summary>
         private void ConstruirLabelBienvenida()
         {
             lblFijo.Text = _config.TextoFijoBienvenida;

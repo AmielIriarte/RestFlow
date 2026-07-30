@@ -118,7 +118,7 @@ namespace BLL
                 if (detalle.Insumo == null)
                     throw new InvalidOperationException("La orden contiene un insumo inválido.");
 
-                _insumoBLL.AgregarStock(detalle.Insumo.Id, recepcion.Item2, usuarioId);
+                _insumoBLL.AgregarStock(detalle.Insumo.Id, recepcion.Item2);
                 detalle.CantidadRecibida += recepcion.Item2;
             }
 
@@ -144,7 +144,7 @@ namespace BLL
             _ordenCompraMPP.Actualizar(orden);
         }
 
-        public void GenerarPdf(int ordenId, string ruta, int usuarioId)
+        public void GenerarPdf(int ordenId, string ruta)
         {
             var orden = ObtenerOrden(ordenId);
             _pdfDocument.ExportarPdf(ruta, $"Reposicion {orden.Id}", ConstruirLineasPdf(orden), "Courier");

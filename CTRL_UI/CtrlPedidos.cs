@@ -94,22 +94,22 @@ namespace CTRL_UI
 
         public void CambiarEstado(int pedidoId, string nuevoEstado)
         {
-            _pedidoBLL.ActualizarEstado(pedidoId, nuevoEstado, _usuarioLogueado.Id);
+            _pedidoBLL.ActualizarEstado(pedidoId, nuevoEstado);
         }
 
         public void Cancelar(int pedidoId)
         {
-            _pedidoBLL.CancelarPedido(pedidoId, _usuarioLogueado.Id);
+            _pedidoBLL.CancelarPedido(pedidoId);
         }
 
         public void Finalizar(int pedidoId)
         {
-            _pedidoBLL.FinalizarPedido(pedidoId, _usuarioLogueado.Id);
+            _pedidoBLL.FinalizarPedido(pedidoId);
         }
 
         public void Entregar(int pedidoId)
         {
-            _pedidoBLL.EntregarPedido(pedidoId, _usuarioLogueado.Id);
+            _pedidoBLL.EntregarPedido(pedidoId);
         }
     }
 }

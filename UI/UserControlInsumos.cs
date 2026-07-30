@@ -12,36 +12,25 @@ namespace UI
         public UserControlInsumos()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlStock();
-            ConfigurarGrid();
             CargarInsumos();
         }
 
         private readonly CtrlStock _controlador;
-
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
-
-        private void ConfigurarGrid()
-        {
-            gridInsumos.AutoGenerateColumns = false;
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad de Medida", DataPropertyName = "UnidadMedida", Width = 100 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio Unitario", DataPropertyName = "PrecioUnitario", Width = 100 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
-            gridInsumos.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Mínimo", DataPropertyName = "StockMinimo", Width = 100 });
-        }
 
         private void CargarInsumos()
         {
             try
             {
                 _insumos = _controlador.ObtenerTodos();
-                gridInsumos.DataSource = _insumos;
+                DGVInsumos.DataSource = _insumos;
+                DGVInsumos.Columns["UnidadMedida"].HeaderText = "Unidad de Medida";
+                DGVInsumos.Columns["PrecioUnitario"].HeaderText = "Precio Unitario";
+                DGVInsumos.Columns["StockActual"].HeaderText = "Stock Actual";
+                DGVInsumos.Columns["StockMinimo"].HeaderText = "Stock Mínimo";
             }
             catch (Exception ex)
             {
@@ -59,40 +48,8 @@ namespace UI
             _insumoSeleccionado = null;
         }
 
-        private void SeleccionarInsumo()
+        private void BtnRegistrar_Click(object sender, EventArgs e)
         {
-            if (gridInsumos.CurrentRow == null) return;
-            var id = (int)gridInsumos.CurrentRow.Cells[0].Value;
-            _insumoSeleccionado = _insumos.FirstOrDefault(i => i.Id == id);
-            if (_insumoSeleccionado == null) return;
-
-            txtNombre.Text = _insumoSeleccionado.Nombre;
-            txtUnidadMedida.Text = _insumoSeleccionado.UnidadMedida;
-            numPrecio.Value = (decimal)_insumoSeleccionado.PrecioUnitario;
-            numStockActual.Value = _insumoSeleccionado.StockActual;
-            numStockMinimo.Value = _insumoSeleccionado.StockMinimo;
-        }
-
-        private void RegistrarInsumo()
-        {
-            if (string.IsNullOrWhiteSpace(txtNombre.Text))
-            {
-                MsgError("Validación", "Nombre del insumo requerido.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtUnidadMedida.Text))
-            {
-                MsgError("Validación", "Unidad de medida requerida.");
-                return;
-            }
-
-            if (numPrecio.Value <= 0)
-            {
-                MsgError("Validación", "Precio debe ser mayor a 0.");
-                return;
-            }
-
             try
             {
                 var insumo = new InsumoBE
@@ -116,25 +73,14 @@ namespace UI
             }
         }
 
-        private void ModificarInsumo()
+        private void BtnModificar_Click(object sender, EventArgs e)
         {
-            if (_insumoSeleccionado == null)
-            {
-                MsgError("Selección", "Seleccione un insumo para modificar.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtNombre.Text))
-            {
-                MsgError("Validación", "Nombre del insumo requerido.");
-                return;
-            }
-
             try
             {
                 _insumoSeleccionado.Nombre = txtNombre.Text;
                 _insumoSeleccionado.UnidadMedida = txtUnidadMedida.Text;
                 _insumoSeleccionado.PrecioUnitario = (float)numPrecio.Value;
+                _insumoSeleccionado.StockActual = (int)numStockActual.Value;
                 _insumoSeleccionado.StockMinimo = (int)numStockMinimo.Value;
 
                 _controlador.ActualizarInsumo(_insumoSeleccionado);
@@ -148,7 +94,7 @@ namespace UI
             }
         }
 
-        private void EliminarInsumo()
+        private void BtnEliminar_Click(object sender, EventArgs e)
         {
             if (_insumoSeleccionado == null)
             {
@@ -176,29 +122,30 @@ namespace UI
             }
         }
 
-        private void BtnRegistrar_Click(object sender, EventArgs e)
-        {
-            RegistrarInsumo();
-        }
-
-        private void BtnModificar_Click(object sender, EventArgs e)
-        {
-            ModificarInsumo();
-        }
-
-        private void BtnEliminar_Click(object sender, EventArgs e)
-        {
-            EliminarInsumo();
-        }
-
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarCampos();
         }
 
+        /// <summary>
+        /// Selecciona un insumo de la lista y llena los campos del formulario con sus datos
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void GridInsumos_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarInsumo();
+            if (DGVInsumos.CurrentRow == null) return;
+
+            var id = (int)DGVInsumos.CurrentRow.Cells[0].Value;
+
+            _insumoSeleccionado = _insumos.FirstOrDefault(i => i.Id == id);
+            if (_insumoSeleccionado == null) return;
+
+            txtNombre.Text = _insumoSeleccionado.Nombre;
+            txtUnidadMedida.Text = _insumoSeleccionado.UnidadMedida;
+            numPrecio.Value = (decimal)_insumoSeleccionado.PrecioUnitario;
+            numStockActual.Value = _insumoSeleccionado.StockActual;
+            numStockMinimo.Value = _insumoSeleccionado.StockMinimo;
         }
     }
 }
