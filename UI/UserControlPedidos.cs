@@ -23,66 +23,43 @@ namespace UI
         public UserControlPedidos()
         {
             InitializeComponent();
-            ConfigurarVista();
-            if (EnModoDisenio)
-                return;
+            btnCompletar.Text = "Entregar pedido";
 
             _controlador = new CtrlPedidos();
             CargarCombos();
             CargarPedidos();
-            RefrescarDetalle();
-        }
-
-        private void ConfigurarVista()
-        {
-            btnCompletar.Text = "Entregar pedido";
-            ConfigurarGrids();
-        }
-
-        private void ConfigurarGrids()
-        {
-            gridPedidos.AutoGenerateColumns = false;
-            gridPedidos.Columns.Clear();
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPedidoId", HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colMesa", HeaderText = "Mesa", DataPropertyName = "Mesa", Width = 90 });
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCliente", HeaderText = "Cliente", DataPropertyName = "Cliente", Width = 160 });
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEstado", HeaderText = "Estado", DataPropertyName = "Estado", Width = 120 });
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTotal", HeaderText = "Total", DataPropertyName = "Total", Width = 90 });
-            gridPedidos.Columns.Add(new DataGridViewTextBoxColumn { Name = "colFecha", HeaderText = "Fecha", DataPropertyName = "Fecha", Width = 140 });
-
-            gridDetalle.AutoGenerateColumns = false;
-            gridDetalle.Columns.Clear();
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDetalleId", HeaderText = "Id", DataPropertyName = "Id", Width = 45 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colItem", HeaderText = "Item", DataPropertyName = "Item", Width = 180 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCantidad", HeaderText = "Cant.", DataPropertyName = "Cantidad", Width = 60 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio", DataPropertyName = "Precio", Width = 80 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSubtotal", HeaderText = "Subtotal", DataPropertyName = "Subtotal", Width = 90 });
-            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTiempo", HeaderText = "Min.", DataPropertyName = "Tiempo", Width = 60 });
+            RecargarDetalle();
         }
 
         private void CargarCombos()
         {
-            _mesas = _controlador.ObtenerMesas();
+            _mesas = _controlador.ObtenerMesasDisponibles();
+            // Si no hay mesas, agregamos una opción por defecto para evitar errores en el combo
             if (!_mesas.Any())
+            {
                 _mesas.Add(new MesaBE { Id = 0, NroMesa = 0, Estado = "Sin mesa", Capacidad = 0 });
+            }
 
             comboMesa.DataSource = _mesas;
             comboMesa.DisplayMember = "NroMesa";
             comboMesa.ValueMember = "Id";
+            // Configuramos el evento "Format" para mostrar el estado de la mesa en el combo
             comboMesa.Format -= ComboMesa_Format;
             comboMesa.Format += ComboMesa_Format;
 
             _clientes = _controlador.ObtenerClientes();
             if (!_clientes.Any())
+            {
                 _clientes.Add(new ClienteBE { Id = 0, Nombre = "Consumidor Final", Telefono = "-", Email = string.Empty, FechaNacimiento = DateTime.Now });
+            }
 
             comboCliente.DataSource = _clientes;
-            comboCliente.DisplayMember = "Nombre";
+            comboCliente.DisplayMember = "NombreEmail";
             comboCliente.ValueMember = "Id";
 
             _itemsMenu = _controlador.ObtenerItemsMenu();
             if (!_itemsMenu.Any())
-                _itemsMenu.Add(new ItemMenuBE { Id = 0, Nombre = "Sin items cargados", Precio = 0, TiempoPreparacion = 10, Tipo = "N/A" });
+                _itemsMenu.Add(new ItemMenuBE { Id = 0, Nombre = "Sin items cargados", Precio = 0, TiempoPreparacion = 10, Categoria = "N/A" });
 
             comboItem.DataSource = _itemsMenu;
             comboItem.DisplayMember = "Nombre";
@@ -90,27 +67,114 @@ namespace UI
             SeleccionarItemMenu();
         }
 
+        /// <summary>
+        /// Evento para formatear la vista de las mesas en el combobox, mostrando el número de mesa y su estado.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void ComboMesa_Format(object sender, ListControlConvertEventArgs e)
         {
             if (e.ListItem is MesaBE mesa)
-                e.Value = mesa.Id == 0 ? "Sin mesa" : $"Mesa {mesa.NroMesa} ({mesa.Estado})";
+            {
+                if (mesa.Id == 0)
+                {
+                    e.Value = "Sin mesa";
+                }
+                else
+                {
+                    e.Value = $"Mesa {mesa.NroMesa}";
+                }
+            }
         }
 
+        /// <summary>
+        /// Carga los pedidos activos en DGVPedidos
+        /// </summary>
         private void CargarPedidos()
         {
             _pedidos = _controlador.ObtenerActivos();
-            gridPedidos.DataSource = _pedidos.Select(p => new
+            DGVPedidos.DataSource = _pedidos.Select(p => new
             {
                 p.Id,
                 Mesa = p.Mesa == null || p.Mesa.Id == 0 ? "N/A" : $"Mesa {p.Mesa.NroMesa}",
                 Cliente = p.Cliente?.Nombre ?? "N/A",
                 p.Estado,
-                Total = CalcularTotalLocal(p).ToString("N2"),
+                Total = _controlador.CalcularTotal(p).ToString("N2"),
                 Fecha = p.FechaHora.ToString("dd/MM/yyyy HH:mm")
             }).ToList();
         }
 
-        private void AgregarItem()
+        /// <summary>
+        /// Recarga el gridDetalle con los detalles del pedido que esté en curso y actualiza el total
+        /// </summary>
+        private void RecargarDetalle()
+        {
+            DGVDetalle.DataSource = _detalles.Select(d => new
+            {
+                d.Id,
+                Item = d.Item?.Nombre ?? "N/A",
+                d.Cantidad,
+                Precio = d.Item?.Precio.ToString("N2") ?? "0.00",
+                Subtotal = d.PrecioTotal.ToString("N2"),
+                Tiempo = d.TiempoEstimadoTotal
+            }).ToList();
+
+            lblTotal.Text = $"Total: ${_detalles.Sum(d => d.PrecioTotal):N2}";
+        }
+
+        private void LimpiarNuevoPedido()
+        {
+            _detalles.Clear();
+            SeleccionarItemMenu();
+            numCantidad.Value = 1;
+            RecargarDetalle();
+        }
+
+        private void SeleccionarItemMenu()
+        {
+            if (comboItem.SelectedItem is not ItemMenuBE item)
+            {
+                txtPrecio.Clear();
+                numTiempo.Value = 10;
+                return;
+            }
+
+            txtPrecio.Text = item.Precio.ToString("N2");
+            var tiempo = item.TiempoPreparacion <= 0 ? 10 : item.TiempoPreparacion;
+            numTiempo.Value = Math.Max(numTiempo.Minimum, Math.Min(numTiempo.Maximum, tiempo));
+        }
+
+        /// <summary>
+        /// Clona los detalles del pedido actual para crear un nuevo pedido sin referencias a los objetos originales
+        /// </summary>
+        /// <returns></returns>
+        private List<DetallePedidoBE> ClonarDetalles()
+        {
+            return _detalles.Select(d => new DetallePedidoBE
+            {
+                Id = d.Id,
+                Cantidad = d.Cantidad,
+                PrecioTotal = d.PrecioTotal,
+                TiempoEstimadoTotal = d.TiempoEstimadoTotal,
+                Item = new ItemMenuBE
+                {
+                    Id = d.Item.Id,
+                    Nombre = d.Item.Nombre,
+                    Descripcion = d.Item.Descripcion,
+                    Categoria = d.Item.Categoria,
+                    Precio = d.Item.Precio,
+                    TiempoPreparacion = d.Item.TiempoPreparacion,
+                    Descuento = _controlador.ClonarDescuento(d.Item.Descuento)
+                }
+            }).ToList();
+        }
+
+        /// <summary>
+        /// Agrega un item al detalle del pedido actual, validando que se haya seleccionado un item y que el precio sea válido
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void BtnAgregarItem_Click(object sender, EventArgs e)
         {
             if (comboItem.SelectedItem is not ItemMenuBE itemSeleccionado || itemSeleccionado.Id == 0)
             {
@@ -118,7 +182,7 @@ namespace UI
                 return;
             }
 
-            if (!TryParseMonto(txtPrecio.Text, out var precio) || precio <= 0)
+            if (!_controlador.TryParseMonto(txtPrecio.Text, out var precio) || precio <= 0)
             {
                 MsgError("Validacion", "Precio invalido.");
                 return;
@@ -131,10 +195,10 @@ namespace UI
                 Id = itemSeleccionado.Id,
                 Nombre = itemSeleccionado.Nombre,
                 Descripcion = itemSeleccionado.Descripcion,
-                Tipo = itemSeleccionado.Tipo,
+                Categoria = itemSeleccionado.Categoria,
                 Precio = (float)precio,
                 TiempoPreparacion = tiempo,
-                Descuento = ClonarDescuento(itemSeleccionado.Descuento)
+                Descuento = _controlador.ClonarDescuento(itemSeleccionado.Descuento)
             };
 
             _detalles.Add(new DetallePedidoBE
@@ -148,21 +212,27 @@ namespace UI
 
             SeleccionarItemMenu();
             numCantidad.Value = 1;
-            RefrescarDetalle();
+            RecargarDetalle();
         }
 
-        private void QuitarItem()
+        private void BtnQuitarItem_Click(object sender, EventArgs e)
         {
-            if (gridDetalle.CurrentRow == null)
-                return;
+            if (DGVDetalle.CurrentRow == null) return;
 
-            var id = Convert.ToInt32(gridDetalle.CurrentRow.Cells["colDetalleId"].Value);
+            // Obtengo el Id del detalle seleccionado y lo elimino de la lista de detalles
+            var id = Convert.ToInt32(DGVDetalle.CurrentRow.Cells["Id"].Value);
             _detalles.RemoveAll(d => d.Id == id);
-            ReordenarDetalles();
-            RefrescarDetalle();
+
+            // Reordeno los Ids de los detalles para que sean consecutivos
+            for (var i = 0; i < _detalles.Count; i++)
+            {
+                _detalles[i].Id = i + 1;
+            }
+
+            RecargarDetalle();
         }
 
-        private void CrearPedido()
+        private void BtnCrearPedido_Click(object sender, EventArgs e)
         {
             if (!_detalles.Any())
             {
@@ -193,27 +263,7 @@ namespace UI
             }
         }
 
-        private void CambiarEstado(string estado)
-        {
-            if (_pedidoSeleccionado == null)
-            {
-                MsgError("Seleccion", "Seleccione un pedido.");
-                return;
-            }
-
-            try
-            {
-                _controlador.CambiarEstado(_pedidoSeleccionado.Id, estado);
-                MsgInfo("Exito", $"Pedido actualizado a {estado}.");
-                CargarPedidos();
-            }
-            catch (Exception ex)
-            {
-                MsgError("Error", ex.Message);
-            }
-        }
-
-        private void CompletarPedido()
+        private void BtnCompletar_Click(object sender, EventArgs e)
         {
             if (_pedidoSeleccionado == null)
             {
@@ -234,7 +284,7 @@ namespace UI
             }
         }
 
-        private void CancelarPedido()
+        private void BtnCancelar_Click(object sender, EventArgs e)
         {
             if (_pedidoSeleccionado == null)
             {
@@ -255,135 +305,6 @@ namespace UI
             }
         }
 
-        private void SeleccionarPedido()
-        {
-            if (gridPedidos.CurrentRow == null || gridPedidos.CurrentRow.IsNewRow)
-                return;
-
-            var id = Convert.ToInt32(gridPedidos.CurrentRow.Cells["colPedidoId"].Value);
-            _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
-            lblPedidoSeleccionado.Text = _pedidoSeleccionado == null
-                ? "Pedido seleccionado: ninguno"
-                : $"Pedido seleccionado: Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
-            btnCompletar.Enabled = _pedidoSeleccionado != null && PedidoBLL.EsFinalizado(_pedidoSeleccionado.Estado);
-            btnCancelar.Enabled = _pedidoSeleccionado != null;
-        }
-
-        private void RefrescarDetalle()
-        {
-            gridDetalle.DataSource = _detalles.Select(d => new
-            {
-                d.Id,
-                Item = d.Item?.Nombre ?? "N/A",
-                d.Cantidad,
-                Precio = d.Item?.Precio.ToString("N2") ?? "0.00",
-                Subtotal = d.PrecioTotal.ToString("N2"),
-                Tiempo = d.TiempoEstimadoTotal
-            }).ToList();
-
-            lblTotal.Text = $"Total: ${_detalles.Sum(d => d.PrecioTotal):N2}";
-        }
-
-        private void LimpiarNuevoPedido()
-        {
-            _detalles.Clear();
-            SeleccionarItemMenu();
-            numCantidad.Value = 1;
-            RefrescarDetalle();
-        }
-
-        private void ReordenarDetalles()
-        {
-            for (var i = 0; i < _detalles.Count; i++)
-                _detalles[i].Id = i + 1;
-        }
-
-        private List<DetallePedidoBE> ClonarDetalles()
-        {
-            return _detalles.Select(d => new DetallePedidoBE
-            {
-                Id = d.Id,
-                Cantidad = d.Cantidad,
-                PrecioTotal = d.PrecioTotal,
-                TiempoEstimadoTotal = d.TiempoEstimadoTotal,
-                Item = new ItemMenuBE
-                {
-                    Id = d.Item.Id,
-                    Nombre = d.Item.Nombre,
-                    Descripcion = d.Item.Descripcion,
-                    Tipo = d.Item.Tipo,
-                    Precio = d.Item.Precio,
-                    TiempoPreparacion = d.Item.TiempoPreparacion,
-                    Descuento = ClonarDescuento(d.Item.Descuento)
-                }
-            }).ToList();
-        }
-
-        private static DescuentoBE ClonarDescuento(DescuentoBE descuento)
-        {
-            if (descuento == null)
-                return null;
-
-            return new DescuentoBE
-            {
-                Id = descuento.Id,
-                Condicion = descuento.Condicion,
-                Valor = descuento.Valor,
-                FechaDesde = descuento.FechaDesde,
-                FechaHasta = descuento.FechaHasta
-            };
-        }
-
-        private decimal CalcularTotalLocal(PedidoBE pedido)
-        {
-            return (decimal)(pedido.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
-        }
-
-        private bool TryParseMonto(string texto, out decimal monto)
-        {
-            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
-                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
-        }
-
-        private void SeleccionarItemMenu()
-        {
-            if (comboItem.SelectedItem is not ItemMenuBE item)
-            {
-                txtPrecio.Clear();
-                numTiempo.Value = 10;
-                return;
-            }
-
-            txtPrecio.Text = item.Precio.ToString("N2");
-            var tiempo = item.TiempoPreparacion <= 0 ? 10 : item.TiempoPreparacion;
-            numTiempo.Value = Math.Max(numTiempo.Minimum, Math.Min(numTiempo.Maximum, tiempo));
-        }
-
-        private void BtnAgregarItem_Click(object sender, EventArgs e)
-        {
-            AgregarItem();
-        }
-
-        private void BtnQuitarItem_Click(object sender, EventArgs e)
-        {
-            QuitarItem();
-        }
-
-        private void BtnCrearPedido_Click(object sender, EventArgs e)
-        {
-            CrearPedido();
-        }
-
-        private void BtnCompletar_Click(object sender, EventArgs e)
-        {
-            CompletarPedido();
-        }
-
-        private void BtnCancelar_Click(object sender, EventArgs e)
-        {
-            CancelarPedido();
-        }
-
         private void BtnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarNuevoPedido();
@@ -391,7 +312,20 @@ namespace UI
 
         private void GridPedidos_SelectionChanged(object sender, EventArgs e)
         {
-            SeleccionarPedido();
+            if (DGVPedidos.CurrentRow == null || DGVPedidos.CurrentRow.IsNewRow)
+                return;
+
+            var id = Convert.ToInt32(DGVPedidos.CurrentRow.Cells["Id"].Value);
+            _pedidoSeleccionado = _pedidos.FirstOrDefault(p => p.Id == id);
+            if (_pedidoSeleccionado == null)
+            {
+                lblPedidoSeleccionado.Text = "Pedido seleccionado: ninguno";
+            } else
+            {
+                lblPedidoSeleccionado.Text = $"Pedido seleccionado: Nro {_pedidoSeleccionado.Id} - {_pedidoSeleccionado.Estado}";
+            }
+            btnCompletar.Enabled = _pedidoSeleccionado != null && PedidoBLL.EsFinalizado(_pedidoSeleccionado.Estado);
+            btnCancelar.Enabled = _pedidoSeleccionado != null;
         }
 
         private void ComboItem_SelectedIndexChanged(object sender, EventArgs e)

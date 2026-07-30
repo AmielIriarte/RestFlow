@@ -1,7 +1,9 @@
-using System;
-using System.Collections.Generic;
 using BE;
 using BLL;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace CTRL_UI
 {
@@ -12,36 +14,21 @@ namespace CTRL_UI
         private readonly ClienteBLL _clienteBLL;
         private readonly ItemMenuBLL _itemMenuBLL;
         private readonly ReservaBLL _reservaBLL;
-        private readonly UsuarioBE _usuarioAdmin;
+        private readonly UsuarioBE _usuarioLogueado;
 
         public CtrlPedidos()
-            : this(SesionUsuario.UsuarioActual)
-        {
-        }
-
-        public CtrlPedidos(UsuarioBE usuarioAdmin)
         {
             _pedidoBLL = new PedidoBLL();
             _mesaBLL = new MesaBLL();
             _clienteBLL = new ClienteBLL();
             _itemMenuBLL = new ItemMenuBLL();
             _reservaBLL = new ReservaBLL();
-            _usuarioAdmin = usuarioAdmin ?? throw new ArgumentNullException(nameof(usuarioAdmin));
+            _usuarioLogueado = SesionUsuario.UsuarioActual;
         }
 
         public void CrearPedido(PedidoBE pedido)
         {
-            _pedidoBLL.CrearPedido(pedido, _usuarioAdmin.Id);
-        }
-
-        public PedidoBE ObtenerPorId(int pedidoId)
-        {
-            return _pedidoBLL.ObtenerPorId(pedidoId);
-        }
-
-        public List<PedidoBE> ObtenerTodos()
-        {
-            return _pedidoBLL.ObtenerTodos();
+            _pedidoBLL.CrearPedido(pedido, _usuarioLogueado.Id);
         }
 
         public List<PedidoBE> ObtenerActivos()
@@ -49,10 +36,10 @@ namespace CTRL_UI
             return _pedidoBLL.ObtenerActivos();
         }
 
-        public List<MesaBE> ObtenerMesas()
-        {
+        public List<MesaBE> ObtenerMesasDisponibles()
+        {   // Sincroniza los estados de las mesas antes de obtenerlas
             _reservaBLL.SincronizarEstadosActualesMesas();
-            return _mesaBLL.ObtenerDisponibles(1);
+            return _mesaBLL.ObtenerDisponibles();
         }
 
         public List<ClienteBE> ObtenerClientes()
@@ -65,34 +52,55 @@ namespace CTRL_UI
             return _itemMenuBLL.ObtenerTodos();
         }
 
-        public void CambiarEstado(int pedidoId, string nuevoEstado)
+        /// <summary>
+        /// Clona un objeto DescuentoBE para evitar referencias al objeto original
+        /// </summary>
+        /// <param name="descuento"></param>
+        /// <returns></returns>
+        public DescuentoBE ClonarDescuento(DescuentoBE descuento)
         {
-            _pedidoBLL.ActualizarEstado(pedidoId, nuevoEstado, _usuarioAdmin.Id);
+            if (descuento == null)
+                return null;
+
+            return new DescuentoBE
+            {
+                Id = descuento.Id,
+                Condicion = descuento.Condicion,
+                Valor = descuento.Valor,
+                FechaDesde = descuento.FechaDesde,
+                FechaHasta = descuento.FechaHasta
+            };
         }
 
-        public decimal CalcularTotal(int pedidoId)
+        public decimal CalcularTotal(PedidoBE pedido)
         {
-            return _pedidoBLL.CalcularTotal(pedidoId);
+            return (decimal)(pedido.Detalles?.Sum(d => d.PrecioTotal) ?? 0);
+        }
+
+        public bool TryParseMonto(string texto, out decimal monto)
+        {
+            return decimal.TryParse(texto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto)
+                || decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out monto);
+        }
+
+        public void CambiarEstado(int pedidoId, string nuevoEstado)
+        {
+            _pedidoBLL.ActualizarEstado(pedidoId, nuevoEstado, _usuarioLogueado.Id);
         }
 
         public void Cancelar(int pedidoId)
         {
-            _pedidoBLL.CancelarPedido(pedidoId, _usuarioAdmin.Id);
-        }
-
-        public void Completar(int pedidoId)
-        {
-            _pedidoBLL.CompletarPedido(pedidoId, _usuarioAdmin.Id);
+            _pedidoBLL.CancelarPedido(pedidoId, _usuarioLogueado.Id);
         }
 
         public void Finalizar(int pedidoId)
         {
-            _pedidoBLL.FinalizarPedido(pedidoId, _usuarioAdmin.Id);
+            _pedidoBLL.FinalizarPedido(pedidoId, _usuarioLogueado.Id);
         }
 
         public void Entregar(int pedidoId)
         {
-            _pedidoBLL.EntregarPedido(pedidoId, _usuarioAdmin.Id);
+            _pedidoBLL.EntregarPedido(pedidoId, _usuarioLogueado.Id);
         }
     }
 }

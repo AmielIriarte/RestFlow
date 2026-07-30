@@ -579,7 +579,7 @@ namespace CTRL_UI
                 .GroupBy(producto =>
                 {
                     var item = items.FirstOrDefault(i => CoincideNombre(i.Nombre, producto.Etiqueta));
-                    return string.IsNullOrWhiteSpace(item?.Tipo) ? "Sin categoría" : item.Tipo;
+                    return string.IsNullOrWhiteSpace(item?.Categoria) ? "Sin categoría" : item.Categoria;
                 })
                 .Select(grupo => new DashboardPuntoDTO
                 {
@@ -589,11 +589,6 @@ namespace CTRL_UI
                 });
 
             return OrdenarPuntos(puntos, filtro.Orden).ToList();
-        }
-
-        public List<DashboardPuntoDTO> ObtenerClientesPorHorario(DateTime desde, DateTime hasta)
-        {
-            return ObtenerClientesPorHorario(CrearFiltro(desde, hasta));
         }
 
         public List<DashboardPuntoDTO> ObtenerClientesPorHorario(ReporteFiltroDTO filtro)

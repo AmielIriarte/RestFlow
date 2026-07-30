@@ -94,9 +94,13 @@ namespace BLL
         {
             var anterior = _reservaMPP.ObtenerPorId(reserva?.Id ?? 0);
             if (anterior == null)
+            {
                 throw new InvalidOperationException("Reserva no encontrada.");
+            }
             if (string.Equals(anterior.Estado, ReservaBE.EstadoCancelada, StringComparison.OrdinalIgnoreCase))
+            {
                 throw new InvalidOperationException("No se puede modificar una reserva cancelada.");
+            }
 
             ValidarReserva(reserva);
             reserva.DuracionMinutos = DuracionReservaMinutos;
@@ -107,10 +111,14 @@ namespace BLL
 
             _clienteBLL.SincronizarHistorial(reserva.Cliente.Id);
             if (anterior.Cliente?.Id > 0 && anterior.Cliente.Id != reserva.Cliente.Id)
+            {
                 _clienteBLL.SincronizarHistorial(anterior.Cliente.Id);
+            }
 
             if (anterior.Mesa?.Id > 0)
+            {
                 RecalcularEstadoActualMesa(anterior.Mesa.Id);
+            }
             RecalcularEstadoActualMesa(reserva.Mesa.Id);
         }
 

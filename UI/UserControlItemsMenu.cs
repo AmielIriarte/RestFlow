@@ -46,7 +46,7 @@ namespace UI
                 {
                     i.Id,
                     i.Nombre,
-                    i.Tipo,
+                    i.Categoria,
                     Precio = i.Precio.ToString("N2"),
                     i.TiempoPreparacion,
                     Promocion = _controlador.EsDescuentoVigente(i.Descuento, DateTime.Now) ? $"{i.Descuento.Valor:N0}%" : "Sin promocion",
@@ -133,7 +133,7 @@ namespace UI
             {
                 Nombre = txtNombre.Text.Trim(),
                 Descripcion = txtDescripcion.Text.Trim(),
-                Tipo = txtTipo.Text.Trim(),
+                Categoria = txtTipo.Text.Trim(),
                 Precio = (float)numPrecio.Value,
                 TiempoPreparacion = (int)numTiempo.Value,
                 Descuento = new DescuentoBE
@@ -156,7 +156,7 @@ namespace UI
                 return;
 
             txtNombre.Text = _itemSeleccionado.Nombre;
-            txtTipo.Text = _itemSeleccionado.Tipo;
+            txtTipo.Text = _itemSeleccionado.Categoria;
             txtDescripcion.Text = _itemSeleccionado.Descripcion;
             numPrecio.Value = (decimal)_itemSeleccionado.Precio;
             numTiempo.Value = _itemSeleccionado.TiempoPreparacion;

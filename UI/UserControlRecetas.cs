@@ -89,7 +89,7 @@ namespace UI
         {
             _itemsMenu = _controlador.ObtenerItemsMenu();
             if (!_itemsMenu.Any())
-                _itemsMenu.Add(new ItemMenuBE { Id = 0, Nombre = "Sin items cargados", Tipo = "N/A" });
+                _itemsMenu.Add(new ItemMenuBE { Id = 0, Nombre = "Sin items cargados", Categoria = "N/A" });
 
             comboItemMenu.DataSource = null;
             comboItemMenu.DataSource = _itemsMenu;

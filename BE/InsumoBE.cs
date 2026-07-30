@@ -2,6 +2,8 @@ namespace BE
 {
     public class InsumoBE
     {
+        public InsumoBE() { }
+
         public int Id { get; set; }
         public string Nombre { get; set; }
         public string UnidadMedida { get; set; }
@@ -10,9 +12,11 @@ namespace BE
         public int StockMinimo { get; set; }
         public string Estado { get; set; }
 
-        public InsumoBE() { }
     }
 
+    /// <summary>
+    /// Clase que representa el consumo de un insumo en una receta, incluyendo la cantidad usada
+    /// </summary>
     public class ConsumoInsumo
     {
         public ConsumoInsumo(InsumoBE insumo, int cantidad)

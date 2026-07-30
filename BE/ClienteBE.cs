@@ -3,6 +3,9 @@ using System.Xml.Serialization;
 
 namespace BE
 {
+    /// <summary>
+    /// Clase que representa a los clientes del restaurante
+    /// </summary>
     public class ClienteBE : PersonaBE
     {
         public ClienteBE() { }
@@ -11,6 +14,7 @@ namespace BE
         public DateTime FechaNacimiento { get; set; }
         public HistorialClienteBE Historial { get; set; } = new HistorialClienteBE();
 
+        // Clase con la información de las preferencias, particularidades e interacciones que tuvo cada cliente en el restaurante
         public class HistorialClienteBE
         {
             public HistorialClienteBE() { }
@@ -27,12 +31,13 @@ namespace BE
             public DateTime? UltimaVisita { get; set; }
         }
 
+        // Atributo de solo lectura (usado para visualizarse en combobox)
         [XmlIgnore]
         public string NombreEmail
         { 
             get
             {
-                return $"{Nombre} | ({Email})";
+                return $"{Nombre} | {Email}";
             } 
         } 
     }

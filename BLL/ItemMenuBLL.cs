@@ -17,9 +17,7 @@ namespace BLL
 
         public static bool EsDescuentoVigente(DescuentoBE descuento, DateTime fecha)
         {
-            return descuento != null
-                && descuento.Condicion
-                && descuento.Valor > 0
+            return descuento != null && descuento.Condicion && descuento.Valor > 0
                 && (!descuento.FechaDesde.HasValue || descuento.FechaDesde.Value.Date <= fecha.Date)
                 && (!descuento.FechaHasta.HasValue || descuento.FechaHasta.Value.Date >= fecha.Date);
         }
@@ -27,11 +25,6 @@ namespace BLL
         public List<ItemMenuBE> ObtenerTodos()
         {
             return _itemMenuMPP.ObtenerTodos();
-        }
-
-        public ItemMenuBE ObtenerPorId(int itemId)
-        {
-            return _itemMenuMPP.ObtenerPorId(itemId);
         }
 
         public void CrearItem(ItemMenuBE item, int usuarioId)
@@ -67,8 +60,8 @@ namespace BLL
             if (string.IsNullOrWhiteSpace(item.Nombre))
                 throw new InvalidOperationException("El nombre del item es requerido.");
 
-            if (string.IsNullOrWhiteSpace(item.Tipo))
-                throw new InvalidOperationException("El tipo/categoria del item es requerido.");
+            if (string.IsNullOrWhiteSpace(item.Categoria))
+                throw new InvalidOperationException("La categoria del item es requerido.");
 
             if (item.Precio <= 0)
                 throw new InvalidOperationException("El precio debe ser mayor a 0.");

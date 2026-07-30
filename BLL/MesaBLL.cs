@@ -22,12 +22,12 @@ namespace BLL
             return _mesaMPP.ObtenerTodos();
         }
 
-        public List<MesaBE> ObtenerDisponibles(int capacidadMinima)
+        public List<MesaBE> ObtenerDisponibles()
         {   // Devuelve todas las mesas habilitadas y libres con capacidad mayor o igual a la capacidad mínima dada
             return _mesaMPP.ObtenerTodos().Where(
                 m => m.Habilitada && string.Equals(
                     m.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase) 
-                && m.Capacidad >= capacidadMinima).ToList();
+                && m.Capacidad >= 1).ToList();
         }
 
         public MesaBE ObtenerPorId(int mesaId)

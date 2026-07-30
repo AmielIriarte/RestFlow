@@ -1,8 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using BE;
 using Mapper;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using static iTextSharp.text.pdf.AcroFields;
 
 namespace BLL
 {
@@ -39,8 +41,16 @@ namespace BLL
 
         public void CrearPedido(PedidoBE pedido, int usuarioId)
         {
-            pedido.Mozo = UsuarioBLL.CrearReferencia(pedido.Mozo) ?? CrearReferenciaUsuario(usuarioId);
-            ValidarPedido(pedido);
+            var mozo = UsuarioBLL.CrearReferencia(pedido.Mozo);
+            // Si el pedido no tiene mozo asignado, se asigna el usuario que está creando el pedido como mozo
+            if (mozo != null)
+            {
+                pedido.Mozo = UsuarioBLL.CrearReferencia(pedido.Mozo);
+            } else
+            {
+                pedido.Mozo = UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
+            }
+            ValidarPedidoConRecetas(pedido);
             PrepararDetalles(pedido);
             ValidarMesaDisponible(pedido);
 
@@ -49,7 +59,9 @@ namespace BLL
             _pedidoMPP.Crear(pedido);
 
             if (pedido.Mesa?.Id > 0)
+            {
                 _mesaBLL.AsignarMozo(pedido.Mesa.Id, pedido.Mozo, usuarioId);
+            }
 
             _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
         }
@@ -60,21 +72,25 @@ namespace BLL
                 return;
 
             var mesa = _mesaBLL.ObtenerPorId(pedido.Mesa.Id);
+            // Validar que la mesa esté habilitada y libre
             if (mesa == null || !mesa.Habilitada)
+            {
                 throw new InvalidOperationException("La mesa seleccionada no está habilitada.");
+            }
+            // Validar que la mesa esté libre
             if (!string.Equals(mesa.Estado, MesaBE.EstadoLibre, StringComparison.OrdinalIgnoreCase))
+            {
                 throw new InvalidOperationException("La mesa seleccionada no está libre.");
+            }
 
+            // Validar que la mesa no tenga un pedido activo
             var tienePedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Mesa?.Id == mesa.Id
                 && !EsEntregado(p.Estado)
                 && !string.Equals(p.Estado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase));
             if (tienePedidoActivo)
+            {
                 throw new InvalidOperationException("La mesa ya tiene un pedido activo.");
-        }
-
-        public PedidoBE ObtenerPorId(int pedidoId)
-        {
-            return _pedidoMPP.ObtenerPorId(pedidoId);
+            }
         }
 
         public List<PedidoBE> ObtenerTodos()
@@ -85,9 +101,7 @@ namespace BLL
         public List<PedidoBE> ObtenerActivos()
         {
             return _pedidoMPP.ObtenerTodos()
-                .Where(p => !EsEntregado(p.Estado)
-                    && p.Estado != PedidoBE.EstadoCancelado)
-                .ToList();
+                .Where(p => !EsEntregado(p.Estado) && p.Estado != PedidoBE.EstadoCancelado).ToList();
         }
 
         public void ActualizarEstado(int pedidoId, string nuevoEstado, int usuarioId)
@@ -96,50 +110,47 @@ namespace BLL
             if (pedido == null)
                 throw new InvalidOperationException("Pedido no encontrado.");
 
+            // Normalizo los estados
             if (nuevoEstado == PedidoBE.EstadoListo)
                 nuevoEstado = PedidoBE.EstadoFinalizado;
             if (nuevoEstado == PedidoBE.EstadoCompletado)
                 nuevoEstado = PedidoBE.EstadoEntregado;
 
+            // Valido la transición de estado
             ValidarTransicion(pedido.Estado, nuevoEstado);
 
+            // Si el pedido pasa a un estado finalizado o entregado, se descuenta el stock de los insumos automáticamente
             var finalizaPedido = EsFinalizado(nuevoEstado) || EsEntregado(nuevoEstado);
             if (finalizaPedido && !pedido.StockDescontado)
             {
+                ValidarPedidoConRecetas(pedido);
                 DescontarStockPorPedido(pedido, usuarioId);
                 pedido.StockDescontado = true;
                 pedido.FechaFinalizacion = DateTime.Now;
             }
 
+            // Si el pedido pasa a un estado entregado, se registra la fecha de entrega
             if (EsEntregado(nuevoEstado))
                 pedido.FechaEntrega = DateTime.Now;
 
+            // Actualizo el estado del pedido
             pedido.Estado = nuevoEstado;
             _pedidoMPP.Actualizar(pedido);
 
+            // Si el pedido se cancela y tiene una mesa asignada, se libera la mesa si no hay otros pedidos activos para esa mesa
             if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase)
                 && pedido.Mesa?.Id > 0)
-                LiberarMesaCancelada(pedido, usuarioId);
+            {
+                this.LiberarMesaCancelada(pedido, usuarioId);
+            }
 
+            // Sincronizo el historial del cliente
             _clienteBLL.SincronizarHistorial(pedido.Cliente?.Id ?? 0);
-        }
-
-        public decimal CalcularTotal(int pedidoId)
-        {
-            var pedido = _pedidoMPP.ObtenerPorId(pedidoId);
-            if (pedido == null) return 0;
-
-            return (decimal)pedido.Detalles.Sum(i => i.PrecioTotal);
         }
 
         public void CancelarPedido(int pedidoId, int usuarioId)
         {
             ActualizarEstado(pedidoId, PedidoBE.EstadoCancelado, usuarioId);
-        }
-
-        public void CompletarPedido(int pedidoId, int usuarioId)
-        {
-            EntregarPedido(pedidoId, usuarioId);
         }
 
         public void FinalizarPedido(int pedidoId, int usuarioId)
@@ -152,6 +163,11 @@ namespace BLL
             ActualizarEstado(pedidoId, PedidoBE.EstadoEntregado, usuarioId);
         }
 
+        /// <summary>
+        /// Libera la mesa relacionada a un pedido cancelado si no hay otros pedidos activos para esa mesa
+        /// </summary>
+        /// <param name="pedido"></param>
+        /// <param name="usuarioId"></param>
         private void LiberarMesaCancelada(PedidoBE pedido, int usuarioId)
         {
             var tieneOtroPedidoActivo = _pedidoMPP.ObtenerTodos().Any(p => p.Id != pedido.Id
@@ -165,76 +181,157 @@ namespace BLL
         private static void ValidarPedido(PedidoBE pedido)
         {
             if (pedido == null)
+            {
                 throw new InvalidOperationException("Pedido invalido.");
+            }
 
             if (pedido.Detalles == null || pedido.Detalles.Count == 0)
+            {
                 throw new InvalidOperationException("El pedido debe tener al menos un item.");
+            }
 
             if (pedido.Mesa?.Id > 0 && (pedido.Mozo == null || pedido.Mozo.Id <= 0))
+            {
                 throw new InvalidOperationException("El pedido con mesa debe tener un mozo asignado.");
+            }
         }
 
+        /// <summary>
+        /// Valida si la transición de estado de un pedido es válida
+        /// </summary>
+        /// <param name="estadoActual"></param>
+        /// <param name="nuevoEstado"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         private static void ValidarTransicion(string estadoActual, string nuevoEstado)
         {
             if (string.Equals(estadoActual, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
+            {
                 throw new InvalidOperationException("No se puede modificar un pedido cancelado.");
-            if (EsEntregado(estadoActual))
-                throw new InvalidOperationException("El pedido ya fue entregado.");
+            }
 
+            if (EsEntregado(estadoActual))
+            {
+                throw new InvalidOperationException("El pedido ya fue entregado.");
+            }
+
+            // Si el nuevo estado es "Cancelado", se permite la transición desde cualquier estado
             if (string.Equals(nuevoEstado, PedidoBE.EstadoCancelado, StringComparison.OrdinalIgnoreCase))
+            {
                 return;
+            }
+
+            // Si el nuevo estado es "En Preparación", solo se permite la transición desde "Pendiente"
             if (string.Equals(nuevoEstado, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(estadoActual, PedidoBE.EstadoPendiente, StringComparison.OrdinalIgnoreCase))
+            {
                 return;
+            }
+
+            // Si el nuevo estado es "Finalizado", solo se permite la transición desde "En Preparación"
             if (EsFinalizado(nuevoEstado)
                 && string.Equals(estadoActual, PedidoBE.EstadoEnPreparacion, StringComparison.OrdinalIgnoreCase))
+            {
                 return;
-            if (EsEntregado(nuevoEstado) && EsFinalizado(estadoActual))
-                return;
+            }
 
+            // Si el nuevo estado es "Entregado", solo se permite la transición desde "Finalizado"
+            if (EsEntregado(nuevoEstado) && EsFinalizado(estadoActual))
+            {
+                return;
+            }
+
+            // Si no complió ninguna de las condiciones anteriores, lanzo excepción
             throw new InvalidOperationException($"Transición de estado inválida: {estadoActual} -> {nuevoEstado}.");
         }
 
         private static void PrepararDetalles(PedidoBE pedido)
-        {
+        {   // Recorro los detalles del pedido, calculando el precio total y el tiempo estimado total de cada uno
             for (var i = 0; i < pedido.Detalles.Count; i++)
             {
                 var detalle = pedido.Detalles[i];
                 if (detalle.Item == null || string.IsNullOrWhiteSpace(detalle.Item.Nombre))
+                {
                     throw new InvalidOperationException("Cada detalle debe tener un item.");
+                }
 
                 if (detalle.Cantidad <= 0)
+                {
                     throw new InvalidOperationException("La cantidad debe ser mayor a 0.");
+                }
 
-                detalle.Id = detalle.Id == 0 ? i + 1 : detalle.Id;
+                // Asigno Id al detalle
+                if (detalle.Id == 0)
+                {
+                    detalle.Id = i + 1;
+                } else
+                {
+                    detalle.Id = detalle.Id;
+                }
                 detalle.PrecioTotal = detalle.Item.Precio * detalle.Cantidad;
                 detalle.TiempoEstimadoTotal = detalle.Item.TiempoPreparacion * detalle.Cantidad;
             }
         }
 
+        /// <summary>
+        /// Valida que cada item del pedido tenga una receta cargada, ya que va a ser necesario para descontar el stock de insumos
+        /// </summary>
+        /// <param name="pedido"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        private void ValidarPedidoConRecetas(PedidoBE pedido)
+        {
+            // Recorro los detalles del pedido
+            foreach (var detalle in pedido.Detalles ?? new List<DetallePedidoBE>())
+            {
+                if (detalle.Item == null)
+                {
+                    throw new InvalidOperationException("Cada detalle debe tener un item.");
+                }
+
+                // Valido que cada item del pedido tenga una receta cargada
+                ItemMenuBE item = detalle.Item;
+                if (item == null)
+                {
+                    throw new InvalidOperationException("Item invalido.");
+                }
+
+                var receta = _recetaBLL.ObtenerPorItem(item);
+                if (receta?.Detalles == null || receta.Detalles.Count == 0)
+                {
+                    throw new InvalidOperationException(
+                        $"El item '{item.Nombre}' debe tener una receta cargada.");
+                }
+            }
+        }
+
         private void DescontarStockPorPedido(PedidoBE pedido, int usuarioId)
         {
+            // Obtengo todos los insumos actuales
             var insumos = _insumoBLL.ObtenerTodos();
             if (insumos.Count == 0 || pedido.Detalles == null)
                 return;
 
+            // Calculo los consumos de insumos por receta
             var consumos = CalcularConsumosPorReceta(pedido, insumos, out var detallesSinReceta);
-            consumos.AddRange(CalcularConsumosEstimados(detallesSinReceta, insumos));
 
-            consumos = consumos
-                .GroupBy(c => c.Insumo.Id)
-                .Select(g => new ConsumoInsumo(g.First().Insumo, g.Sum(c => c.Cantidad)))
-                .Where(c => c.Cantidad > 0)
-                .ToList();
+            // Agrupo los consumos por insumo y sumo las cantidades
+            consumos = consumos.GroupBy(c => c.Insumo.Id).Select(
+                g => new ConsumoInsumo(g.First().Insumo, g.Sum(c => c.Cantidad))).Where(
+                c => c.Cantidad > 0).ToList();
 
-            foreach (var consumo in consumos)
+            // Valido que haya stock suficiente para todos los consumos
+            foreach (var c in consumos)
             {
-                if (consumo.Insumo.StockActual < consumo.Cantidad)
-                    throw new InvalidOperationException($"Stock insuficiente de {consumo.Insumo.Nombre}. Disponible: {consumo.Insumo.StockActual} {consumo.Insumo.UnidadMedida}.");
+                if (c.Insumo.StockActual < c.Cantidad)
+                {
+                    throw new InvalidOperationException(
+                        $"Stock insuficiente de {c.Insumo.Nombre}. Disponible: {c.Insumo.StockActual} {c.Insumo.UnidadMedida}.");
+                }
             }
-
-            foreach (var consumo in consumos)
-                _insumoBLL.ReducirStock(consumo.Insumo.Id, consumo.Cantidad, usuarioId);
+            // Descuento el stock de los insumos
+            foreach (var c in consumos)
+            {
+                _insumoBLL.ReducirStock(c.Insumo.Id, c.Cantidad, usuarioId);
+            }
         }
 
         private List<ConsumoInsumo> CalcularConsumosPorReceta(PedidoBE pedido, List<InsumoBE> insumos, out List<DetallePedidoBE> detallesSinReceta)
@@ -242,21 +339,27 @@ namespace BLL
             var consumos = new List<ConsumoInsumo>();
             detallesSinReceta = new List<DetallePedidoBE>();
 
-            foreach (var detalle in pedido.Detalles ?? new List<DetallePedidoBE>())
+            // Recorro los detalles del pedido y busco la receta correspondiente a cada item
+            List<DetallePedidoBE> detalles = pedido.Detalles ?? new List<DetallePedidoBE>();
+            foreach (DetallePedidoBE d in detalles)
             {
-                var receta = _recetaBLL.ObtenerPorItem(detalle.Item);
+                var receta = _recetaBLL.ObtenerPorItem(d.Item);
+                // Si no hay receta o no tiene detalles, agrego el detalle a la lista de detalles sin receta
                 if (receta?.Detalles == null || receta.Detalles.Count == 0)
                 {
-                    detallesSinReceta.Add(detalle);
+                    detallesSinReceta.Add(d);
                     continue;
                 }
-
-                var cantidadPedido = Math.Max(1, detalle.Cantidad);
+                // Si hay receta, calculo el consumo de insumos según la receta y la cantidad del detalle
+                var cantidadPedido = Math.Max(1, d.Cantidad);
                 foreach (var detalleReceta in receta.Detalles)
                 {
                     var insumo = BuscarInsumoActual(insumos, detalleReceta.Insumo);
+                    // Si el insumo no existe en la lista de insumos actuales, no se descuenta stock
                     if (insumo != null)
+                    {
                         consumos.Add(new ConsumoInsumo(insumo, detalleReceta.Cantidad * cantidadPedido));
+                    }
                 }
             }
 
@@ -265,64 +368,12 @@ namespace BLL
 
         private static InsumoBE BuscarInsumoActual(List<InsumoBE> insumos, InsumoBE insumoReceta)
         {
-            if (insumoReceta == null)
-                return null;
+            if (insumoReceta == null) return null;
 
-            return insumos.FirstOrDefault(i => i.Id == insumoReceta.Id)
-                ?? insumos.FirstOrDefault(i => string.Equals(i.Nombre, insumoReceta.Nombre, StringComparison.OrdinalIgnoreCase));
-        }
-
-        private static List<ConsumoInsumo> CalcularConsumosEstimados(IEnumerable<DetallePedidoBE> detalles, List<InsumoBE> insumos)
-        {
-            var consumos = new List<ConsumoInsumo>();
-
-            foreach (var detalle in detalles ?? new List<DetallePedidoBE>())
-            {
-                var item = detalle.Item?.Nombre ?? string.Empty;
-                var cantidad = Math.Max(1, detalle.Cantidad);
-
-                if (Contiene(item, "pizza"))
-                {
-                    AgregarConsumo(consumos, insumos, "Harina", cantidad);
-                    AgregarConsumo(consumos, insumos, "Tomate", cantidad);
-                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
-                    continue;
-                }
-
-                if (Contiene(item, "milanesa") || Contiene(item, "carne") || Contiene(item, "menu"))
-                    AgregarConsumo(consumos, insumos, "Carne", cantidad);
-
-                if (Contiene(item, "tomate") || Contiene(item, "ensalada"))
-                    AgregarConsumo(consumos, insumos, "Tomate", cantidad);
-
-                if (Contiene(item, "queso"))
-                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
-
-                if (Contiene(item, "pasta") || Contiene(item, "raviol") || Contiene(item, "tallar"))
-                {
-                    AgregarConsumo(consumos, insumos, "Harina", cantidad);
-                    AgregarConsumo(consumos, insumos, "Queso", cantidad);
-                }
-            }
-
-            return consumos;
-        }
-
-        private static void AgregarConsumo(List<ConsumoInsumo> consumos, List<InsumoBE> insumos, string nombreInsumo, int cantidad)
-        {
-            var insumo = insumos.FirstOrDefault(i => Contiene(i.Nombre, nombreInsumo));
-            if (insumo != null)
-                consumos.Add(new ConsumoInsumo(insumo, cantidad));
-        }
-
-        private static bool Contiene(string texto, string valor)
-        {
-            return (texto ?? string.Empty).IndexOf(valor, StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
-        private UsuarioBE CrearReferenciaUsuario(int usuarioId)
-        {
-            return UsuarioBLL.CrearReferencia(_usuarioMPP.ObtenerPorId(usuarioId));
+            var insumoActual = insumos.FirstOrDefault(i => i.Id == insumoReceta.Id);
+            // Si no se encuentra por Id, busco por nombre (ignorando mayúsculas y minúsculas)
+            if (insumoActual != null) return insumoActual;
+            return insumos.FirstOrDefault(i => string.Equals(i.Nombre, insumoReceta.Nombre, StringComparison.OrdinalIgnoreCase));
         }
     }
 }
