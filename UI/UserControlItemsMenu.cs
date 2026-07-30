@@ -16,25 +16,9 @@ namespace UI
         public UserControlItemsMenu()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlItemsMenu();
-            ConfigurarGrid();
             CargarItems();
-        }
-
-        private void ConfigurarGrid()
-        {
-            gridItems.AutoGenerateColumns = false;
-            gridItems.Columns.Clear();
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "Id", DataPropertyName = "Id", Width = 60 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNombre", HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 220 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTipo", HeaderText = "Tipo", DataPropertyName = "Tipo", Width = 130 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPrecio", HeaderText = "Precio", DataPropertyName = "Precio", Width = 100 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTiempo", HeaderText = "Min.", DataPropertyName = "TiempoPreparacion", Width = 80 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colPromocion", HeaderText = "Promocion", DataPropertyName = "Promocion", Width = 120 });
-            gridItems.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDescripcion", HeaderText = "Descripcion", DataPropertyName = "Descripcion", Width = 420 });
         }
 
         private void CargarItems()
@@ -42,14 +26,15 @@ namespace UI
             try
             {
                 _items = _controlador.ObtenerTodos();
-                gridItems.DataSource = _items.Select(i => new
+
+                DGVItems.DataSource = _items.Select(i => new
                 {
                     i.Id,
                     i.Nombre,
                     i.Categoria,
                     Precio = i.Precio.ToString("N2"),
                     i.TiempoPreparacion,
-                    Promocion = _controlador.EsDescuentoVigente(i.Descuento, DateTime.Now) ? $"{i.Descuento.Valor:N0}%" : "Sin promocion",
+                    Promocion = (i.Descuento != null) ? $"{i.Descuento.Valor:N0}%" : "Sin promocion",
                     i.Descripcion
                 }).ToList();
             }
@@ -59,7 +44,36 @@ namespace UI
             }
         }
 
-        private void RegistrarItem()
+        private ItemMenuBE CrearItemDesdeCampos()
+        {
+            return new ItemMenuBE
+            {
+                Nombre = txtNombre.Text.Trim(),
+                Descripcion = txtDescripcion.Text.Trim(),
+                Categoria = txtTipo.Text.Trim(),
+                Precio = (float)numPrecio.Value,
+                TiempoPreparacion = (int)numTiempo.Value,
+                Descuento = new DescuentoBE
+                {
+                    Id = _itemSeleccionado?.Descuento?.Id ?? 0,
+                    //Condicion = chkDescuentoActivo.Checked,
+                    Valor = (float)numDescuento.Value
+                }
+            };
+        }
+
+        private void LimpiarCampos()
+        {
+            txtNombre.Clear();
+            txtTipo.Clear();
+            txtDescripcion.Clear();
+            numPrecio.Value = 0;
+            numTiempo.Value = 10;
+            numDescuento.Value = 0;
+            _itemSeleccionado = null;
+        }
+
+        private void BtnRegistrar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -74,7 +88,7 @@ namespace UI
             }
         }
 
-        private void ModificarItem()
+        private void BtnModificar_Click(object sender, EventArgs e)
         {
             if (_itemSeleccionado == null)
             {
@@ -97,7 +111,7 @@ namespace UI
             }
         }
 
-        private void EliminarItem()
+        private void BtnEliminar_Click(object sender, EventArgs e)
         {
             if (_itemSeleccionado == null)
             {
@@ -127,30 +141,17 @@ namespace UI
             }
         }
 
-        private ItemMenuBE CrearItemDesdeCampos()
+        private void BtnLimpiar_Click(object sender, EventArgs e)
         {
-            return new ItemMenuBE
-            {
-                Nombre = txtNombre.Text.Trim(),
-                Descripcion = txtDescripcion.Text.Trim(),
-                Categoria = txtTipo.Text.Trim(),
-                Precio = (float)numPrecio.Value,
-                TiempoPreparacion = (int)numTiempo.Value,
-                Descuento = new DescuentoBE
-                {
-                    Id = _itemSeleccionado?.Descuento?.Id ?? 0,
-                    Condicion = chkDescuentoActivo.Checked,
-                    Valor = (float)numDescuento.Value
-                }
-            };
+            LimpiarCampos();
         }
 
-        private void SeleccionarItem()
+        private void GridItems_SelectionChanged(object sender, EventArgs e)
         {
-            if (gridItems.CurrentRow == null || gridItems.CurrentRow.IsNewRow)
+            if (DGVItems.CurrentRow == null || DGVItems.CurrentRow.IsNewRow)
                 return;
 
-            var id = Convert.ToInt32(gridItems.CurrentRow.Cells["colId"].Value);
+            var id = Convert.ToInt32(DGVItems.CurrentRow.Cells["Id"].Value);
             _itemSeleccionado = _items.FirstOrDefault(i => i.Id == id);
             if (_itemSeleccionado == null)
                 return;
@@ -160,45 +161,7 @@ namespace UI
             txtDescripcion.Text = _itemSeleccionado.Descripcion;
             numPrecio.Value = (decimal)_itemSeleccionado.Precio;
             numTiempo.Value = _itemSeleccionado.TiempoPreparacion;
-            chkDescuentoActivo.Checked = _itemSeleccionado.Descuento?.Condicion == true;
             numDescuento.Value = (decimal)(_itemSeleccionado.Descuento?.Valor ?? 0);
-        }
-
-        private void LimpiarCampos()
-        {
-            txtNombre.Clear();
-            txtTipo.Clear();
-            txtDescripcion.Clear();
-            numPrecio.Value = 0;
-            numTiempo.Value = 10;
-            chkDescuentoActivo.Checked = false;
-            numDescuento.Value = 0;
-            _itemSeleccionado = null;
-        }
-
-        private void BtnRegistrar_Click(object sender, EventArgs e)
-        {
-            RegistrarItem();
-        }
-
-        private void BtnModificar_Click(object sender, EventArgs e)
-        {
-            ModificarItem();
-        }
-
-        private void BtnEliminar_Click(object sender, EventArgs e)
-        {
-            EliminarItem();
-        }
-
-        private void BtnLimpiar_Click(object sender, EventArgs e)
-        {
-            LimpiarCampos();
-        }
-
-        private void GridItems_SelectionChanged(object sender, EventArgs e)
-        {
-            SeleccionarItem();
         }
     }
 }

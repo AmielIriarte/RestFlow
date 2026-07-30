@@ -255,7 +255,9 @@ namespace UI
 
                 var mensaje = $"Factura generada: {factura.Numero}\nTotal: ${factura.Total:N2}\nDisponible para cobrar en Pagos.";
                 if (pdfGenerado)
+                {
                     mensaje += "\nPDF generado correctamente.";
+                }
 
                 MsgInfo("Exito", mensaje);
                 LimpiarFormulario();
@@ -300,7 +302,9 @@ namespace UI
                 _subtotal += subtotalItem;
 
                 if (_ctrlFacturas.EsDescuentoVigente(detalle.Item?.Descuento, DateTime.Now))
+                {
                     _descuentoPromociones += subtotalItem * (decimal)detalle.Item.Descuento.Valor / 100m;
+                }
 
                 string _nombre = detalle.Item?.Nombre ?? "N/A";
                 string _precioUnitario = precioUnitario.ToString("N2", CultureInfo.InvariantCulture);

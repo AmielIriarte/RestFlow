@@ -58,6 +58,7 @@ namespace BLL
             pedido.Estado = PedidoBE.EstadoPendiente;
             _pedidoMPP.Crear(pedido);
 
+            // Si el pedido tiene una mesa asignada, se asigna el mozo a la mesa
             if (pedido.Mesa?.Id > 0)
             {
                 _mesaBLL.AsignarMozo(pedido.Mesa.Id, pedido.Mozo, usuarioId);

@@ -371,7 +371,9 @@ namespace BLL
             {
                 var descuento = detalle.Item?.Descuento;
                 if (!ItemMenuBLL.EsDescuentoVigente(descuento, DateTime.Now))
+                {
                     return 0;
+                }
 
                 return (decimal)detalle.PrecioTotal * (decimal)descuento.Valor / 100m;
             });

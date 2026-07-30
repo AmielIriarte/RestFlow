@@ -36,6 +36,15 @@ namespace CTRL_UI
             return _pedidoBLL.ObtenerActivos();
         }
 
+        public List<PedidoBE> ObtenerPedidosEnCocina()
+        {
+            return _pedidoBLL.ObtenerActivos().Where(p => p.Estado == PedidoBE.EstadoPendiente
+                    || p.Estado == PedidoBE.EstadoEnPreparacion
+                    || PedidoBLL.EsFinalizado(p.Estado))
+                .OrderBy(p => p.FechaHora)
+                .ToList();
+        }
+
         public List<MesaBE> ObtenerMesasDisponibles()
         {   // Sincroniza los estados de las mesas antes de obtenerlas
             _reservaBLL.SincronizarEstadosActualesMesas();
