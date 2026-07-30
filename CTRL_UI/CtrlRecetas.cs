@@ -1,7 +1,8 @@
-using System;
-using System.Collections.Generic;
 using BE;
 using BLL;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CTRL_UI
 {
@@ -13,16 +14,27 @@ namespace CTRL_UI
         private readonly UsuarioBE _usuario;
 
         public CtrlRecetas()
-            : this(SesionUsuario.UsuarioActual)
         {
-        }
-
-        public CtrlRecetas(UsuarioBE usuario)
-        {
-            _usuario = usuario ?? throw new ArgumentNullException(nameof(usuario));
+            _usuario = SesionUsuario.UsuarioActual;
             _recetaBLL = new RecetaBLL();
             _insumoBLL = new InsumoBLL();
             _itemMenuBLL = new ItemMenuBLL();
+        }
+
+        /// <summary>
+        /// Construye un resumen de la receta, mostrando la cantidad, unidad de medida y nombre de cada insumo
+        /// </summary>
+        /// <param name="receta"></param>
+        /// <returns></returns>
+        public string ConstruirResumen(RecetaBE receta)
+        {
+            if (receta?.Detalles == null || receta.Detalles.Count == 0)
+            {
+                return "Sin insumos";
+            }
+
+            return string.Join(", ", receta.Detalles.Select(d =>
+                $"{d.Cantidad} {d.Insumo?.UnidadMedida} {d.Insumo?.Nombre}".Trim()));
         }
 
         public List<RecetaBE> ObtenerRecetas()

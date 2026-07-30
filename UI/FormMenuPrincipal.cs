@@ -530,6 +530,11 @@ namespace UI
                 AbrirControlEnTab(tabBackupRestore, () => new UserControlBackup());
         }
 
+        /// <summary>
+        /// Crea una instancia de UserControlReportes y muestra la vista inicial especificada (Dashboard o Detalle)
+        /// </summary>
+        /// <param name="vista"></param>
+        /// <returns></returns>
         private UserControlReportes CrearVistaReportes(UserControlReportes.VistaInicialReportes vista)
         {
             var reportes = new UserControlReportes();

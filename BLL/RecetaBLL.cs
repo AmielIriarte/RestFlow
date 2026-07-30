@@ -20,28 +20,29 @@ namespace BLL
             return _recetaMPP.ObtenerTodos();
         }
 
-        public RecetaBE ObtenerPorItem(string nombreItem)
-        {
-            if (string.IsNullOrWhiteSpace(nombreItem))
-                return null;
-
-            var recetas = _recetaMPP.ObtenerTodos();
-            return recetas.FirstOrDefault(r => CoincideItem(r.NombreItem, nombreItem));
-        }
-
         public RecetaBE ObtenerPorItem(ItemMenuBE item)
         {
             if (item == null)
                 return null;
 
             var recetas = _recetaMPP.ObtenerTodos();
+            // Primero intenta encontrar una receta que coincida por Id del item, si no encuentra, busca por nombre del item
             return recetas.FirstOrDefault(r => r.ItemMenu?.Id > 0 && r.ItemMenu.Id == item.Id)
                 ?? recetas.FirstOrDefault(r => CoincideItem(r.NombreItem, item.Nombre));
         }
 
-        public RecetaBE ObtenerPorId(int recetaId)
+        private static bool CoincideItem(string recetaItem, string pedidoItem)
         {
-            return _recetaMPP.ObtenerPorId(recetaId);
+            if (string.IsNullOrWhiteSpace(recetaItem) || string.IsNullOrWhiteSpace(pedidoItem))
+                return false;
+
+            // Si los nombres son iguales (ignorando mayúsculas/minúsculas), se considera una coincidencia
+            if (string.Equals(recetaItem, pedidoItem, StringComparison.OrdinalIgnoreCase))
+                return true;
+            
+            // Si el nombre del item de la receta está contenido en el nombre del item del pedido
+            // (ignorando mayúsculas/minúsculas), se considera una coincidencia
+            return pedidoItem.IndexOf(recetaItem, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public void CrearReceta(RecetaBE receta, int usuarioId)
@@ -71,17 +72,6 @@ namespace BLL
             _recetaMPP.Eliminar(recetaId);
         }
 
-        public void GuardarReceta(RecetaBE receta)
-        {
-            ValidarReceta(receta);
-            NormalizarDetalle(receta);
-
-            if (receta.Id == 0)
-                _recetaMPP.Crear(receta);
-            else
-                _recetaMPP.Actualizar(receta);
-        }
-
         private static void ValidarReceta(RecetaBE receta)
         {
             if (receta == null)
@@ -102,40 +92,30 @@ namespace BLL
 
         private void ValidarNombreDuplicado(RecetaBE receta)
         {
-            var existente = _recetaMPP.ObtenerTodos()
-                .FirstOrDefault(r =>
-                    r.Id != receta.Id
-                    && ((receta.ItemMenu?.Id > 0 && r.ItemMenu?.Id == receta.ItemMenu.Id)
-                        || string.Equals(r.NombreItem, receta.NombreItem, StringComparison.OrdinalIgnoreCase)));
+            var duplicada = _recetaMPP.ObtenerTodos().FirstOrDefault(
+                r => r.Id != receta.Id && ((receta.ItemMenu?.Id > 0 && r.ItemMenu?.Id == receta.ItemMenu.Id)
+                || string.Equals(r.NombreItem, receta.NombreItem, StringComparison.OrdinalIgnoreCase)));
 
-            if (existente != null)
+            if (duplicada != null)
                 throw new InvalidOperationException("Ya existe una receta para ese item.");
         }
 
+        /// <summary>
+        /// Normaliza los detalles de la receta, agrupando por insumo y sumando las cantidades
+        /// </summary>
+        /// <param name="receta"></param>
         private static void NormalizarDetalle(RecetaBE receta)
         {
-            var detalles = receta.Detalles
-                .GroupBy(d => d.Insumo.Id)
-                .Select((grupo, index) => new DetalleRecetaBE
+            var detalles = receta.Detalles.GroupBy(
+                d => d.Insumo.Id).Select(
+                (grupo, index) => new DetalleRecetaBE 
                 {
                     Id = index + 1,
                     Insumo = grupo.First().Insumo,
                     Cantidad = grupo.Sum(d => d.Cantidad)
-                })
-                .ToList();
+                }).ToList();
 
             receta.Detalles = detalles;
-        }
-
-        private static bool CoincideItem(string recetaItem, string pedidoItem)
-        {
-            if (string.IsNullOrWhiteSpace(recetaItem) || string.IsNullOrWhiteSpace(pedidoItem))
-                return false;
-
-            if (string.Equals(recetaItem, pedidoItem, StringComparison.OrdinalIgnoreCase))
-                return true;
-
-            return pedidoItem.IndexOf(recetaItem, StringComparison.OrdinalIgnoreCase) >= 0;
         }
     }
 }
