@@ -45,7 +45,6 @@ namespace UI
         private readonly TabPage tabProveedores = new TabPage("ABM Proveedores");
         private readonly TabPage tabOrdenesCompra = new TabPage("Reposición");
         private readonly TabPage tabDashboard = new TabPage("Dashboard");
-        private readonly TabPage tabDetalleReportes = new TabPage("Detalle");
         private readonly TabPage tabBitacora = new TabPage("Bitácora");
         private readonly TabPage tabPermisos = new TabPage("Gestión Roles/Permisos");
         private readonly TabPage tabBackupRestore = new TabPage("Backup/Restore");
@@ -65,7 +64,7 @@ namespace UI
 
         public FormMenuPrincipal(UsuarioBE usuario)
         {
-            RestFlowUserControl.ConfigurarFormulario(this);
+            RestFlowUserControl.ConfigurarForm(this);
             //_usuarioLogueado = usuario;
             CtrlSesionUsuario.Iniciar(usuario);
             _controlador = new CtrlMenuPrincipal();
@@ -76,6 +75,10 @@ namespace UI
             SeleccionarTab(tabInicio);
         }
 
+        /// <summary>
+        /// Aplica los estilos del formulario y bloquea la ventana en pantalla completa al mostrar el formulario
+        /// </summary>
+        /// <param name="e"></param>
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
@@ -83,20 +86,19 @@ namespace UI
             BloquearPantallaCompleta();
         }
 
-        protected override void OnResize(EventArgs e)
-        {
-            base.OnResize(e);
-
-            if (WindowState != FormWindowState.Maximized)
-                BloquearPantallaCompleta();
-        }
-
+        /// <summary>
+        /// Registra el logout al cerrar el formulario, asegurando que se registre la acción en la bitácora
+        /// </summary>
+        /// <param name="e"></param>
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             RegistrarLogoutSeguro();
             base.OnFormClosing(e);
         }
 
+        /// <summary>
+        /// Bloquea la ventana en pantalla completa, deshabilitando la opción de minimizar, maximizar y cambiar el tamaño
+        /// </summary>
         private void BloquearPantallaCompleta()
         {
             WindowState = FormWindowState.Maximized;
@@ -105,6 +107,9 @@ namespace UI
             Sizable = false;
         }
 
+        /// <summary>
+        /// Inicializa los componentes del formulario dinámico, configurando el panel lateral, de contenido y la bienvenida
+        /// </summary>
         private void InitializeComponentDinamico()
         {
             SuspendLayout();
@@ -158,6 +163,7 @@ namespace UI
             lblNombre.Tag = "WelcomeName";
             lblRoles.Tag = "WelcomeText";
 
+            // Configuro el panelInicio en donde va a estar el panelBienvenida
             panelInicio.Dock = DockStyle.Fill;
             panelInicio.BackColor = RestFlowTheme.FormBackColor;
             panelInicio.Margin = Padding.Empty;
@@ -168,7 +174,7 @@ namespace UI
             panelInicio.RowStyles.Clear();
             panelInicio.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             panelInicio.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
+            // Configuro el panelBienvenida en donde van a estar los labels de bienvenida centrados
             panelBienvenida.AutoSize = true;
             panelBienvenida.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panelBienvenida.Anchor = AnchorStyles.None;
@@ -182,7 +188,7 @@ namespace UI
             panelBienvenida.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             panelBienvenida.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             panelBienvenida.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-
+            // Configuro el panelLineaBienvenida en donde van a estar los labels lblFijo y lblNombre horizontalmente
             panelLineaBienvenida.AutoSize = true;
             panelLineaBienvenida.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panelLineaBienvenida.Anchor = AnchorStyles.None;
@@ -191,7 +197,7 @@ namespace UI
             panelLineaBienvenida.Margin = Padding.Empty;
             panelLineaBienvenida.Padding = Padding.Empty;
             panelLineaBienvenida.WrapContents = false;
-
+            // Configuro los labels y los agrego al panelLineaBienvenida y al panelBienvenida
             lblFijo.AutoSize = true;
             lblFijo.Font = RestFlowTheme.TextFontBienvenida;
             lblFijo.ForeColor = RestFlowTheme.MutedTextColor;
@@ -221,6 +227,10 @@ namespace UI
             panelInicio.Controls.Add(panelBienvenida, 0, 0);
         }
 
+        /// <summary>
+        /// Acá se construye el menú lateral de forma dinámica según la configuración de permisos 
+        /// del usuario, agregando secciones y botones correspondientes
+        /// </summary>
         private void ConstruirMenuLateral()
         {
             panelMenuLateral.SuspendLayout();
@@ -269,8 +279,7 @@ namespace UI
 
             AgregarSeccionMenu(
                 "Reporte",
-                (_config.MostrarDashboard, tabDashboard),
-                (_config.MostrarDetalleReportes, tabDetalleReportes));
+                (_config.MostrarReportes, tabDashboard));
 
             AgregarSeccionMenu(
                 "Sistema",
@@ -285,11 +294,16 @@ namespace UI
             panelMenuLateral.ResumeLayout(true);
         }
 
+        /// <summary>
+        /// Agrega una sección al menú lateral con un título y una lista de items (botones) 
+        /// que pueden ser visibles o no según la configuración de permisos del usuario.
+        /// </summary>
+        /// <param name="titulo"></param>
+        /// <param name="items"></param>
         private void AgregarSeccionMenu(string titulo, params (bool Visible, TabPage Tab)[] items)
         {
             var visibles = items.Where(item => item.Visible).ToList();
-            if (visibles.Count == 0)
-                return;
+            if (visibles.Count == 0) return;
 
             var botonSeccion = CrearBotonSeccion(titulo);
             var panelSubmenu = CrearPanelSubmenu();
@@ -309,12 +323,20 @@ namespace UI
             panelMenuLateral.Controls.Add(panelSubmenu);
         }
 
+        /// <summary>
+        /// Agrega un botón al menú lateral para una tab específica, y lo relaciona al diccionario de botones del menú
+        /// </summary>
+        /// <param name="tab"></param>
+        /// <param name="esSubitem"></param>
         private void AgregarBotonMenu(TabPage tab, bool esSubitem = false)
         {
             var boton = CrearBotonMenu(tab, esSubitem);
             _botonesMenu[tab] = boton;
             panelMenuLateral.Controls.Add(boton);
         }
+
+        /// Acá se crean distintos controles con un estilo y configuración específicas.
+        /// Se retornan para agregarse al menú principal
 
         private Button CrearBotonSeccion(string texto)
         {
@@ -397,20 +419,25 @@ namespace UI
             return boton;
         }
 
+
         private void BotonMenu_Click(object sender, EventArgs e)
-        {
+        {   // Cuando se hace click en un botón del menú, se selecciona la tab correspondiente
             if (sender is Button boton && boton.Tag is TabPage tab)
+            {
                 SeleccionarTab(tab);
+            }
         }
 
         private void BotonSeccion_Click(object sender, EventArgs e)
-        {
+        {   // Cuando se hace click en un botón de sección, se alterna la expansión de la sección correspondiente
             if (sender is Button botonSeccion && botonSeccion.Tag is string nombreSeccion)
+            {
                 AlternarSeccion(nombreSeccion);
+            }
         }
 
         private void AlternarSeccion(string nombreSeccion)
-        {
+        {   // Alterna la expansión de la sección del menú lateral, mostrando u ocultando los submenús correspondientes
             if (string.Equals(_seccionExpandida, nombreSeccion, StringComparison.Ordinal))
                 _seccionExpandida = null;
             else
@@ -420,13 +447,13 @@ namespace UI
         }
 
         private void ExpandirSeccionDeTab(TabPage tab)
-        {
+        {   // Expande la sección del menú lateral correspondiente a la tab seleccionada
             if (tab != null && _seccionPorTab.TryGetValue(tab, out var seccion))
                 _seccionExpandida = seccion;
         }
 
         private void ActualizarEstadoSecciones()
-        {
+        {   // Actualiza el estado de visibilidad de los submenús y el estilo de los botones de sección según la sección expandida y la tab seleccionada
             foreach (var item in _submenusPorSeccion)
             {
                 var expandida = string.Equals(item.Key, _seccionExpandida, StringComparison.Ordinal);
@@ -449,7 +476,7 @@ namespace UI
         }
 
         private void SeleccionarTab(TabPage tabSeleccionada)
-        {
+        {   // Selecciona la tab correspondiente al botón del menú lateral, actualizando el contenido y el estado de los botones
             if (tabSeleccionada == null)
                 return;
 
@@ -483,14 +510,13 @@ namespace UI
             ActualizarEstadoSecciones();
             ActualizarEstadoMenu();
 
+            // Muestra el contenido correspondiente a la tab seleccionada, creando el control si es necesario
             if (tabSeleccionada == tabInicio)
             {
                 Text = "RestFlow - Inicio";
                 MostrarControl(panelInicio);
-                return;
             }
-
-            if (tabSeleccionada == tabUsuarios)
+            else if (tabSeleccionada == tabUsuarios)
                 AbrirControlEnTab(tabUsuarios, () => new UserControlUsuarios());
             else if (tabSeleccionada == tabReservas)
                 AbrirControlEnTab(tabReservas, () => new UserControlReservas());
@@ -519,9 +545,7 @@ namespace UI
             else if (tabSeleccionada == tabOrdenesCompra)
                 AbrirControlEnTab(tabOrdenesCompra, () => new UserControlOrdenesCompra());
             else if (tabSeleccionada == tabDashboard)
-                AbrirControlEnTab(tabDashboard, () => CrearVistaReportes(UserControlReportes.VistaInicialReportes.Dashboard));
-            else if (tabSeleccionada == tabDetalleReportes)
-                AbrirControlEnTab(tabDetalleReportes, () => CrearVistaReportes(UserControlReportes.VistaInicialReportes.Detalle));
+                AbrirControlEnTab(tabDashboard, () => new UserControlReportes());
             else if (tabSeleccionada == tabBitacora)
                 AbrirControlEnTab(tabBitacora, () => new UserControlBitacora());
             else if (tabSeleccionada == tabPermisos)
@@ -531,17 +555,9 @@ namespace UI
         }
 
         /// <summary>
-        /// Crea una instancia de UserControlReportes y muestra la vista inicial especificada (Dashboard o Detalle)
+        /// Marca la acción de seleccionar una tab específica temporalmente, actualizando el estado de las secciones y el menú
         /// </summary>
-        /// <param name="vista"></param>
-        /// <returns></returns>
-        private UserControlReportes CrearVistaReportes(UserControlReportes.VistaInicialReportes vista)
-        {
-            var reportes = new UserControlReportes();
-            reportes.MostrarVista(vista);
-            return reportes;
-        }
-
+        /// <param name="tabAccion"></param>
         private void MarcarAccionTemporal(TabPage tabAccion)
         {
             _tabSeleccionada = tabAccion;
@@ -549,6 +565,10 @@ namespace UI
             ActualizarEstadoMenu();
         }
 
+        /// <summary>
+        /// Restaura la selección de contenido a la última vista de contenido válida (o al inicio si no hay ninguna)
+        /// actualizando el estado de las secciones y el menú
+        /// </summary>
         private void RestaurarSeleccionContenido()
         {
             _tabSeleccionada = _ultimaVistaContenido ?? tabInicio;
@@ -561,6 +581,9 @@ namespace UI
             ActualizarEstadoMenu();
         }
 
+        /// <summary>
+        /// Cierra la sesión del usuario actual, registrando el logout y mostrando el formulario de login nuevamente
+        /// </summary>
         private void CerrarSesion()
         {
             RegistrarLogoutSeguro();
@@ -582,8 +605,7 @@ namespace UI
 
         private void RegistrarLogoutSeguro()
         {
-            if (_logoutRegistrado)
-                return;
+            if (_logoutRegistrado) return;
 
             _logoutRegistrado = true;
 
@@ -598,7 +620,7 @@ namespace UI
         }
 
         private void ActualizarEstadoMenu()
-        {
+        {   // Actualiza el estilo de los botones del menú lateral según la tab seleccionada
             foreach (var item in _botonesMenu)
             {
                 var seleccionado = item.Key == _tabSeleccionada;
@@ -609,7 +631,7 @@ namespace UI
         }
 
         private void AbrirControlEnTab(TabPage tab, Func<UserControl> crearControl)
-        {
+        {   // Crea y muestra el control correspondiente a la tab seleccionada, agregándolo al panel de contenido
             var control = crearControl();
             control.Dock = DockStyle.Fill;
             control.Margin = Padding.Empty;
@@ -619,9 +641,8 @@ namespace UI
         }
 
         private void MostrarControl(Control control)
-        {
-            if (control == null || _vistaActual == control)
-                return;
+        {   // Muestra el control en el panel de contenido, eliminando el control anterior si es necesario y actualizando la vista actual
+            if (control == null || _vistaActual == control) return;
 
             MostrarPantallaBlanca();
             panelContenido.SuspendLayout();
@@ -649,9 +670,11 @@ namespace UI
         }
 
         private void MostrarPantallaBlanca()
-        {
+        {   // Muestra un panel blanco temporal mientras se carga el nuevo control, para evitar parpadeos o contenido residual
             if (!panelContenido.IsHandleCreated)
+            {
                 return;
+            }
 
             panelPantallaBlanca.Visible = true;
             panelPantallaBlanca.BringToFront();
@@ -659,6 +682,9 @@ namespace UI
             Application.DoEvents();
         }
 
+        /// <summary>
+        /// Método que se genera de forma automática en los WinForms (lo ignoro ya que se genera el menú de forma dinámica)
+        /// </summary>
         private void InitializeComponent()
         {
             SuspendLayout();

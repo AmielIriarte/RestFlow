@@ -3,25 +3,94 @@
   <ItemMenuBE>
     <Id>1</Id>
     <Nombre>Pizza muzzarella</Nombre>
-    <Descripcion>Pizza clásica con salsa de tomate y muzzarella.</Descripcion>
-    <Tipo>Principal</Tipo>
+    <Descripcion>Pizza clasica con salsa de tomate y muzzarella.</Descripcion>
+    <Categoria>Pizzas</Categoria>
     <Precio>9200</Precio>
     <TiempoPreparacion>18</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
   </ItemMenuBE>
   <ItemMenuBE>
     <Id>2</Id>
-    <Nombre>Milanesa con papas</Nombre>
-    <Descripcion>Milanesa tradicional con guarnición.</Descripcion>
-    <Tipo>Principal</Tipo>
-    <Precio>6800</Precio>
-    <TiempoPreparacion>25</TiempoPreparacion>
+    <Nombre>Pizza pepperoni</Nombre>
+    <Descripcion>Pizza de masa fina con pepperoni y muzzarella.</Descripcion>
+    <Categoria>Pizzas</Categoria>
+    <Precio>10800</Precio>
+    <TiempoPreparacion>20</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
   </ItemMenuBE>
   <ItemMenuBE>
     <Id>3</Id>
+    <Nombre>Milanesa con papas</Nombre>
+    <Descripcion>Milanesa tradicional con papas doradas.</Descripcion>
+    <Categoria>Principales</Categoria>
+    <Precio>7800</Precio>
+    <TiempoPreparacion>25</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>4</Id>
+    <Nombre>Ravioles de ricota</Nombre>
+    <Descripcion>Pasta fresca con salsa suave y ricota.</Descripcion>
+    <Categoria>Pastas</Categoria>
+    <Precio>7200</Precio>
+    <TiempoPreparacion>22</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>5</Id>
+    <Nombre>Ensalada Caesar</Nombre>
+    <Descripcion>Ensalada con pollo, hojas frescas y aderezo.</Descripcion>
+    <Categoria>Ensaladas</Categoria>
+    <Precio>5900</Precio>
+    <TiempoPreparacion>12</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>6</Id>
+    <Nombre>Limonada natural</Nombre>
+    <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+    <Categoria>Bebidas</Categoria>
+    <Precio>2200</Precio>
+    <TiempoPreparacion>5</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>7</Id>
+    <Nombre>Brownie con helado</Nombre>
+    <Descripcion>Brownie tibio con helado de vainilla.</Descripcion>
+    <Categoria>Postres</Categoria>
+    <Precio>4300</Precio>
+    <TiempoPreparacion>8</TiempoPreparacion>
+    <Descuento>
+      <Id>7</Id>
+      <Condicion>true</Condicion>
+      <Valor>5</Valor>
+      <FechaDesde>2026-07-15T00:00:00-03:00</FechaDesde>
+      <FechaHasta>2026-07-31T00:00:00-03:00</FechaHasta>
+    </Descuento>
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>8</Id>
     <Nombre>Menu ejecutivo</Nombre>
-    <Descripcion>Plato ejecutivo del día.</Descripcion>
-    <Tipo>Principal</Tipo>
+    <Descripcion>Plato del dia con guarnicion y bebida.</Descripcion>
+    <Categoria>Combos</Categoria>
     <Precio>8500</Precio>
     <TiempoPreparacion>20</TiempoPreparacion>
+    <Descuento>
+      <Id>8</Id>
+      <Condicion>true</Condicion>
+      <Valor>10</Valor>
+      <FechaDesde>2026-07-01T00:00:00-03:00</FechaDesde>
+      <FechaHasta>2026-08-31T00:00:00-03:00</FechaHasta>
+    </Descuento>
+  </ItemMenuBE>
+  <ItemMenuBE>
+    <Id>9</Id>
+    <Nombre>Hamburguesa completa</Nombre>
+    <Descripcion>Hamburguesa casera con cheddar y tomate.</Descripcion>
+    <Categoria>Sandwiches</Categoria>
+    <Precio>6900</Precio>
+    <TiempoPreparacion>17</TiempoPreparacion>
+    <Descuento xsi:nil="true" />
   </ItemMenuBE>
 </ItemMenuBEs>

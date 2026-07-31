@@ -20,51 +20,35 @@ namespace UI
         private static readonly ConditionalWeakTable<DataGridView, EstadoOrdenGrilla> OrdenesGrilla =
             new ConditionalWeakTable<DataGridView, EstadoOrdenGrilla>();
 
-        protected virtual bool AjustarLabelsEnRuntime => true;
-        protected virtual bool PreservarLayoutDelDesigner => false;
-        protected virtual bool HabilitarScrollAutomatico => false;
-
-        protected bool EnModoDisenio
-        {
-            get
-            {
-                return DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
-            }
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            BackColor = RestFlowTheme.FormBackColor;
-            AutoScroll = HabilitarScrollAutomatico;
-            AplicarEstilos(Controls);
-
-            if (AjustarLabelsEnRuntime)
-                AjustarLabelsParaLectura(Controls);
-        }
-
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-
-            if (IsHandleCreated && !EnModoDisenio && AjustarLabelsEnRuntime)
-                AjustarLabelsParaLectura(Controls);
-        }
-
-        public static void ConfigurarFormulario(MaterialForm form)
-        {
+        public static void ConfigurarForm(MaterialForm form)
+        {   // Configuro el formulario con MaterialSkin
             var skinManager = MaterialSkinManager.Instance;
             skinManager.AddFormToManage(form);
             skinManager.Theme = RestFlowTheme.Tema;
             skinManager.ColorScheme = RestFlowTheme.ColorScheme;
             form.ShowIcon = false;
+
+            AplicarEstilosFormulario(form);
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+
+            // Aplico estilos a los controles del UserControl cada vez que se carga
+            AplicarEstilos(this.Controls);
+        }
+
+        protected override Point ScrollToControl(Control activeControl)
+        {
+            // Mantengo la posición para evitar el autoscroll al tocar un control
+            return DisplayRectangle.Location;
         }
 
         public static void AplicarEstilosFormulario(MaterialForm form)
         {
             form.BackColor = RestFlowTheme.FormBackColor;
             AplicarEstilos(form.Controls);
-            AjustarLabelsParaLectura(form.Controls);
         }
 
         public static void MsgError(string titulo, string msj)
@@ -82,11 +66,15 @@ namespace UI
             MessageBox.Show(msj, titulo, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        /// <summary>
+        /// Aplica estilos a los controles de un formulario, según el tipo de control y sus tags
+        /// </summary>
+        /// <param name="controles"></param>
         private static void AplicarEstilos(Control.ControlCollection controles)
         {
             foreach (Control control in controles)
             {
-                control.Font = ObtenerFuente(control);
+                control.Font = ConfigurarFuente(control);
 
                 switch (control)
                 {
@@ -94,25 +82,18 @@ namespace UI
                         ConfigurarGrilla(dgv);
                         break;
                     case MaterialButton button:
-                        ConfigurarBoton(button);
+                        // Configuro el tipo y densidad de los botones
+                        button.Density = RestFlowTheme.ButtonDensity;
                         break;
                     case MaterialComboBox combo:
+                        // Configuro el tamaño de los combos
                         combo.UseTallSize = false;
-                        break;
-                    case ComboBox combo:
-                        //ConfigurarComboNativo(combo);
-                        break;
-                    case MaterialLabel label:
-                        ConfigurarLabel(label);
                         break;
                     case TextBoxBase textBox:
                         ConfigurarTextBox(textBox);
                         break;
-                    case MaterialCheckbox check:
-                        check.Ripple = true;
-                        break;
                     case TreeView treeView:
-                        ConfigurarTreeView(treeView);
+                        treeView.ForeColor = RestFlowTheme.ColorTexto;
                         break;
                     case NumericUpDown numeric:
                         ConfigurarNumeric(numeric);
@@ -133,57 +114,46 @@ namespace UI
             return nombre.IndexOf("Titulo", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        private static Font ObtenerFuente(Control control)
+        /// <summary>
+        /// Configura la fuente de un control según su tag o nombre, usando las fuentes definidas en el sistema
+        /// </summary>
+        /// <param name="control"></param>
+        /// <returns></returns>
+        private static Font ConfigurarFuente(Control control)
         {
             if (TieneTag(control, "WelcomeName"))
+            {
                 return RestFlowTheme.NameFontBienvenida;
+            }
 
             if (TieneTag(control, "WelcomeText"))
+            {
                 return RestFlowTheme.TextFontBienvenida;
+            }
 
-            return EsTituloPrincipal(control)
-                ? RestFlowTheme.FontTitulo
-                : RestFlowTheme.FontControl;
+            if (EsTituloPrincipal(control))
+            {
+                return RestFlowTheme.FontTitulo;
+            }
+
+            return RestFlowTheme.FontControl;
         }
 
         private static bool TieneTag(Control control, string valor)
-        {
+        {   // Evalúa si el control tiene un tag con el valor especificado, ignorando mayúsculas y minúsculas
             return string.Equals(control.Tag as string, valor, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static void ConfigurarBoton(MaterialButton button)
-        {
-            button.Font = RestFlowTheme.FontControl;
-            button.Density = RestFlowTheme.ButtonDensity;
-        }
-
+        // Configuro los controles para que tengan el mismo estilo
         private static void ConfigurarTextBox(TextBoxBase textBox)
         {
-            textBox.Font = RestFlowTheme.FontControl;
             textBox.BorderStyle = BorderStyle.FixedSingle;
             textBox.BackColor = RestFlowTheme.BackColorInput;
             textBox.ForeColor = RestFlowTheme.ColorTexto;
         }
 
-        private static void ConfigurarLabel(MaterialLabel label)
-        {
-            label.Font = ObtenerFuente(label);
-
-            if (TieneTag(label, "WelcomeName"))
-                label.ForeColor = RestFlowTheme.TextColorRemarcado;
-            else if (TieneTag(label, "WelcomeText"))
-                label.ForeColor = RestFlowTheme.MutedTextColor;
-        }
-
-        private static void ConfigurarTreeView(TreeView treeView)
-        {
-            treeView.Font = RestFlowTheme.FontControl;
-            treeView.ForeColor = RestFlowTheme.ColorTexto;
-        }
-
         private static void ConfigurarNumeric(NumericUpDown numeric)
         {
-            numeric.Font = RestFlowTheme.FontControl;
             numeric.BorderStyle = BorderStyle.FixedSingle;
             numeric.BackColor = RestFlowTheme.BackColorInput;
             numeric.ForeColor = RestFlowTheme.ColorTexto;
@@ -191,7 +161,6 @@ namespace UI
 
         private static void ConfigurarDateTime(DateTimePicker datePicker)
         {
-            datePicker.Font = RestFlowTheme.FontControl;
             datePicker.BackColor = RestFlowTheme.BackColorInput;
             datePicker.ForeColor = RestFlowTheme.ColorTexto;
             datePicker.CalendarForeColor = RestFlowTheme.ColorTexto;
@@ -218,7 +187,7 @@ namespace UI
             // No permitir redimensionar filas, pero sí columnas
             dgv.AllowUserToResizeRows = false;
             dgv.AllowUserToResizeColumns = true;
-
+            // Configuro el estilo de los encabezados
             dgv.EnableHeadersVisualStyles = false;
             dgv.BorderStyle = BorderStyle.None;
             dgv.BackgroundColor = Color.LightGray;
@@ -231,6 +200,7 @@ namespace UI
             dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dgv.ColumnHeadersHeight = 30;
+            // Configuro el estilo de las filas
             dgv.Font = RestFlowTheme.FontControl;
             dgv.DefaultCellStyle.Font = RestFlowTheme.FontControl;
             dgv.RowsDefaultCellStyle.Font = RestFlowTheme.FontControl;
@@ -239,9 +209,8 @@ namespace UI
             dgv.DefaultCellStyle.SelectionBackColor = RestFlowTheme.GridSelectionBackColor;
             dgv.DefaultCellStyle.SelectionForeColor = RestFlowTheme.ColorTexto;
             dgv.GridColor = Color.LightGray;
-            dgv.EditMode = string.Equals(dgv.Tag?.ToString(), "Editable", StringComparison.OrdinalIgnoreCase)
-                ? DataGridViewEditMode.EditOnEnter
-                : DataGridViewEditMode.EditProgrammatically;
+            // Configuro el modo de edición para que no se pueda editar directamente en la grilla
+            dgv.EditMode = DataGridViewEditMode.EditProgrammatically;
 
             // Configuro las columnas para que tengan un ancho mínimo
             foreach (DataGridViewColumn columna in dgv.Columns)
@@ -259,17 +228,19 @@ namespace UI
                 columna.HeaderCell.Style.Font = RestFlowTheme.FontDGVHeader;
                 columna.HeaderCell.Style.WrapMode = DataGridViewTriState.False;
             }
-
+            // Ajusto el ancho de las columnas al contenido
             AjustarColumnasAlContenido(dgv);
         }
 
         private static void AjustarColumnasAlContenido(DataGridView dgv)
         {
             if (dgv.Columns.Count == 0)
+            {
                 return;
-
+            }
+            // Ajusto el ancho de las columnas al contenido, pero no menor al ancho mínimo
             dgv.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-
+            // Reaplico el ancho mínimo y la capacidad de redimensionar
             foreach (DataGridViewColumn columna in dgv.Columns)
             {
                 columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
@@ -279,9 +250,11 @@ namespace UI
         }
 
         private static void Dgv_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
-        {
+        {   // Cuando se completa el binding de datos, reaplico la configuración de la grilla para mantener el orden de las columnas
             if (sender is DataGridView dgv)
+            {
                 ConfigurarGrilla(dgv);
+            }
         }
 
         /// <summary>
@@ -290,38 +263,55 @@ namespace UI
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private static void Dgv_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
+        {   // Evalúo que el sender sea un DGV y que el índice de columna sea válido
             if (sender is not DataGridView dgv || e.ColumnIndex < 0 || e.ColumnIndex >= dgv.Columns.Count)
+            {
                 return;
+            }
 
             // Si la columna no es ordenable, no hago nada
             var columna = dgv.Columns[e.ColumnIndex];
             if (columna.SortMode == DataGridViewColumnSortMode.NotSortable)
+            {
                 return;
+            }
 
             // Obtengo el estado de orden actual de la grilla y determino la dirección de ordenamiento
             var estado = OrdenesGrilla.GetOrCreateValue(dgv);
             var claveColumna = ObtenerClaveColumna(columna);
-            var direccion = estado.ClaveColumna == claveColumna
-                && estado.Direccion == ListSortDirection.Ascending
-                    ? ListSortDirection.Descending
-                    : ListSortDirection.Ascending;
+
+            // Si la columna es la misma que la última ordenada, alterno la dirección de ordenamiento
+            ListSortDirection direccion;
+            if (estado.ClaveColumna == claveColumna && 
+                estado.Direccion == ListSortDirection.Ascending)
+            {
+                direccion = ListSortDirection.Descending;
+            } else
+            {
+                direccion = ListSortDirection.Ascending;
+            }
 
             OrdenarGrilla(dgv, columna, direccion);
             estado.ClaveColumna = claveColumna;
             estado.Direccion = direccion;
         }
 
+        /// <summary>
+        /// Reaplica el orden de la grilla según el estado guardado en OrdenesGrilla, si existe
+        /// </summary>
+        /// <param name="dgv"></param>
         internal static void ReaplicarOrden(DataGridView dgv)
         {
             if (!OrdenesGrilla.TryGetValue(dgv, out var estado)
                 || string.IsNullOrWhiteSpace(estado.ClaveColumna))
                 return;
 
-            var columna = dgv.Columns.Cast<DataGridViewColumn>()
-                .FirstOrDefault(c => ObtenerClaveColumna(c) == estado.ClaveColumna);
+            var columna = dgv.Columns.Cast<DataGridViewColumn>().FirstOrDefault(
+                c => ObtenerClaveColumna(c) == estado.ClaveColumna);
             if (columna != null)
+            {
                 OrdenarGrilla(dgv, columna, estado.Direccion);
+            }
         }
 
         /// <summary>
@@ -332,40 +322,46 @@ namespace UI
         /// <param name="direccion"></param>
         private static void OrdenarGrilla(DataGridView dgv, DataGridViewColumn columna, ListSortDirection direccion)
         {
-            var anchos = dgv.Columns.Cast<DataGridViewColumn>()
-                .Select(c => c.Width)
-                .ToArray();
+            var anchos = dgv.Columns.Cast<DataGridViewColumn>().Select(c => c.Width).ToArray();
 
+            // Si la grilla no tiene DataSource, uso el método Sort de DataGridView
             if (dgv.DataSource == null)
             {
                 dgv.Sort(columna, direccion);
             }
             else
-            {
+            {   // Si la grilla tiene DataSource, ordeno la lista de objetos y la vuelvo a asignar al DataSource
                 var bindingSource = dgv.DataSource as BindingSource;
-                IEnumerable origen = bindingSource != null
-                    ? bindingSource.List
-                    : dgv.DataSource as IEnumerable;
-                if (origen == null)
-                    return;
+                IEnumerable origen;
+                if (bindingSource != null)
+                {
+                    origen = bindingSource.List;
+                } else
+                {
+                    origen = dgv.DataSource as IEnumerable;
+                }
+
+                if (origen == null) return;
 
                 var elementos = origen.Cast<object>().ToList();
                 if (elementos.Count > 0)
-                {
-                    var propiedad = TypeDescriptor.GetProperties(elementos[0])
-                        .Find(columna.DataPropertyName, true);
-                    if (propiedad == null)
-                        return;
+                {   // Obtengo la propiedad de la columna por su DataPropertyName
+                    var propiedad = TypeDescriptor.GetProperties(elementos[0]).Find(
+                        columna.DataPropertyName, true);
+                    if (propiedad == null) return;
 
+                    // Ordeno la lista de elementos por la propiedad y la dirección
                     elementos.Sort((izquierda, derecha) =>
                     {
                         var valorIzquierdo = propiedad.GetValue(izquierda);
                         var valorDerecho = propiedad.GetValue(derecha);
-                        return direccion == ListSortDirection.Ascending
-                            ? CompararValores(valorIzquierdo, valorDerecho)
-                            : CompararValores(valorDerecho, valorIzquierdo);
+                        if (direccion == ListSortDirection.Ascending)
+                            return CompararValores(valorIzquierdo, valorDerecho);
+                        else
+                            return CompararValores(valorDerecho, valorIzquierdo);
                     });
 
+                    // Creo una lista tipada del tipo de los elementos y la asigno al DataSource
                     var listaOrdenada = CrearListaTipada(elementos[0].GetType(), elementos);
                     if (bindingSource != null)
                         bindingSource.DataSource = listaOrdenada;
@@ -374,16 +370,24 @@ namespace UI
                 }
             }
 
+            // Reaplico el ancho de las columnas para que no se modifique al ordenar
             for (var indice = 0; indice < dgv.Columns.Count && indice < anchos.Length; indice++)
+            {
                 dgv.Columns[indice].Width = anchos[indice];
-
+            }
+            // Actualizo el indicador de orden en el encabezado de la columna
             foreach (DataGridViewColumn otraColumna in dgv.Columns)
+            {
                 otraColumna.HeaderCell.SortGlyphDirection = SortOrder.None;
 
+            }
+
+            // Busco la columna actual por su clave y le aplico el indicador de orden
             var claveColumna = ObtenerClaveColumna(columna);
             var columnaActual = dgv.Columns.Cast<DataGridViewColumn>().FirstOrDefault(
                 c => ObtenerClaveColumna(c) == claveColumna);
 
+            // Si la columna actual no es nula, aplico el indicador de orden
             if (columnaActual != null)
             {
                 if (direccion == ListSortDirection.Ascending)
@@ -397,29 +401,48 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// Obtiene una clave única para la columna, basada en su índice, nombre y DataPropertyName.
+        /// Esto para poder identificarla aunque se cambie el orden de las columnas en el DGV.
+        /// </summary>
+        /// <param name="columna"></param>
+        /// <returns></returns>
         private static string ObtenerClaveColumna(DataGridViewColumn columna)
         {
             return $"{columna.Index}|{columna.Name}|{columna.DataPropertyName}";
         }
 
+        /// <summary>
+        /// Crea una lista tipada del tipo especificado a partir de una colección de elementos, usando reflexión
+        /// </summary>
+        /// <param name="tipoElemento"></param>
+        /// <param name="elementos"></param>
+        /// <returns></returns>
         private static IList CrearListaTipada(Type tipoElemento, IEnumerable<object> elementos)
         {
             var lista = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(tipoElemento));
             foreach (var elemento in elementos)
+            {
                 lista.Add(elemento);
+            }
             return lista;
         }
 
+        /// <summary>
+        /// Compara dos valores de manera segura, manejando nulls y tipos incompatibles
+        /// </summary>
+        /// <param name="izquierda"></param>
+        /// <param name="derecha"></param>
+        /// <returns></returns>
         private static int CompararValores(object izquierda, object derecha)
         {
-            if (ReferenceEquals(izquierda, derecha))
-                return 0;
-            if (izquierda == null)
-                return -1;
-            if (derecha == null)
-                return 1;
+            if (ReferenceEquals(izquierda, derecha)) return 0;
+            if (izquierda == null) return -1;
+            if (derecha == null) return 1;
             if (izquierda is string textoIzquierda && derecha is string textoDerecha)
+            {
                 return string.Compare(textoIzquierda, textoDerecha, StringComparison.CurrentCultureIgnoreCase);
+            }
             if (izquierda is IComparable comparable)
             {
                 try
@@ -428,7 +451,7 @@ namespace UI
                 }
                 catch (ArgumentException)
                 {
-                    // Se comparan como texto cuando las implementaciones no son compatibles.
+                    // Cuando las implementaciones de comparación no son compatibles, se comparan como texto
                 }
             }
 
@@ -438,68 +461,10 @@ namespace UI
                 StringComparison.CurrentCultureIgnoreCase);
         }
 
-        public static void AjustarLabelsParaLectura(Control.ControlCollection controles)
-        {
-            foreach (Control control in controles)
-            {
-                if (control is MaterialLabel label)
-                    AjustarLabelParaLectura(label);
-
-                if (control.HasChildren)
-                    AjustarLabelsParaLectura(control.Controls);
-            }
-        }
-
-        private static void AjustarLabelParaLectura(MaterialLabel label)
-        {
-            if (label.Parent == null)
-                return;
-
-            if (TieneTag(label, "PreserveLayout"))
-                return;
-
-            var anchoDisponible = Math.Max(80, label.Parent.ClientSize.Width - label.Left - 12);
-            label.MaximumSize = new Size(anchoDisponible, 0);
-            ReducirLabelSiHayControlALaDerecha(label);
-            label.BringToFront();
-        }
-
-        private static void ReducirLabelSiHayControlALaDerecha(MaterialLabel label)
-        {
-            if (label.Parent == null || !label.AutoSize)
-                return;
-
-            var controlDerecha = label.Parent.Controls
-                .Cast<Control>()
-                .Where(c => c != label && c.Visible && EsControlVisualPrincipal(c))
-                .Where(c => c.Left > label.Left && c.Top < label.Bottom && c.Bottom > label.Top)
-                .OrderBy(c => c.Left)
-                .FirstOrDefault();
-
-            if (controlDerecha == null)
-                return;
-
-            var anchoSeguro = controlDerecha.Left - label.Left - 8;
-            if (anchoSeguro >= 60 && label.Right > controlDerecha.Left - 6)
-                label.MaximumSize = new Size(anchoSeguro, 0);
-        }
-
-        private static bool EsControlVisualPrincipal(Control control)
-        {
-            return control is TextBoxBase
-                || control is ComboBox
-                || control is MaterialComboBox
-                || control is NumericUpDown
-                || control is DateTimePicker
-                || control is Button
-                || control is MaterialButton
-                || control is DataGridView
-                || control is TabControl
-                || control is TreeView
-                || control is CheckedListBox
-                || control is ListBox;
-        }
-
+        /// <summary>
+        /// Clase que sirve para guardar el estado de ordenamiento de una grilla.
+        /// Incluye la clave de la columna y la dirección de ordenamiento.
+        /// </summary>
         private sealed class EstadoOrdenGrilla
         {
             public string ClaveColumna { get; set; }

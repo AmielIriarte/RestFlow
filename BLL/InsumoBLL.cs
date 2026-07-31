@@ -15,6 +15,11 @@ namespace BLL
             _insumoMPP = new InsumoMPP();
         }
 
+        /// <summary>
+        /// Crea un nuevo insumo después de validar sus atributos
+        /// </summary>
+        /// <param name="insumo"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void CrearInsumo(InsumoBE insumo)
         {
             if (string.IsNullOrWhiteSpace(insumo.Nombre))
@@ -95,6 +100,12 @@ namespace BLL
             _insumoMPP.Eliminar(insumoId);
         }
 
+        /// <summary>
+        /// Agrega stock a un insumo existente después de validar la cantidad
+        /// </summary>
+        /// <param name="insumoId"></param>
+        /// <param name="cantidad"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void AgregarStock(int insumoId, int cantidad)
         {
             if (cantidad <= 0)
@@ -112,6 +123,12 @@ namespace BLL
             _insumoMPP.Actualizar(insumo);
         }
 
+        /// <summary>
+        /// Reduce el stock de un insumo existente después de validar la cantidad y verificar que haya suficiente stock
+        /// </summary>
+        /// <param name="insumoId"></param>
+        /// <param name="cantidad"></param>
+        /// <exception cref="InvalidOperationException"></exception>
         public void ReducirStock(int insumoId, int cantidad)
         {
             if (cantidad <= 0)

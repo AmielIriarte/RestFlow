@@ -125,7 +125,7 @@ namespace BLL
                             TamanioTotal = tamanioTotal
                         });
                     }
-                    catch
+                    catch (Exception)
                     { // Continuo con el siguiente backup en caso de error
                         continue;
                     }
@@ -185,11 +185,9 @@ namespace BLL
         public void RestaurarDatosDePrueba(UsuarioBE usuario)
         {
             // Obtengo la ruta de la carpeta sample_data
-            var dirRaiz = DirectoryManager.ObtenerDirRaiz();
-            var dirSampleData = Path.Combine(dirRaiz, "sample_data");
+            var dirSampleData = DirectoryManager.ObtenerDirDatosEjemplo();
 
-            if (!Directory.Exists(dirSampleData))
-                throw new InvalidOperationException("No existe la carpeta sample_data.");
+            AsegurarDatosDePruebaDisponibles(dirSampleData);
 
             Directory.CreateDirectory(_repoDir);
 
@@ -197,7 +195,9 @@ namespace BLL
             try
             {
                 if (Directory.GetFiles(_repoDir, "*.xml").Length > 0)
+                {
                     CrearBackup(usuario, "Backup automatico antes de restaurar datos de prueba");
+                }
                     
             }
             catch (Exception)
@@ -218,6 +218,23 @@ namespace BLL
         }
 
         /// <summary>
+        /// Asegura que los datos de prueba estén disponibles en la carpeta sample_data
+        /// </summary>
+        /// <param name="dirSampleData"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        private static void AsegurarDatosDePruebaDisponibles(string dirSampleData)
+        {
+            try
+            {
+                new GeneradorDatosPruebaBLL().AsegurarDatosDisponibles(dirSampleData);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("No se pudo generar la carpeta sample_data con los datos de prueba.", ex);
+            }
+        }
+
+        /// <summary>
         /// Elimina un backup especifico del sistema.
         /// </summary>
         /// <param name="nombreBackup"></param>
@@ -229,7 +246,9 @@ namespace BLL
                 string rutaBackup = Path.Combine(_backupDir, nombreBackup);
 
                 if (!Directory.Exists(rutaBackup))
+                {
                     throw new Exception($"El backup '{nombreBackup}' no existe");
+                }
 
                 Directory.Delete(rutaBackup, true);
             }

@@ -19,16 +19,9 @@ namespace UI
         public UserControlBackup()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             CargarBackups();
         }
-
-        //protected override void OnLoad(EventArgs e)
-        //{
-        //    base.OnLoad(e);
-        //}
 
         private void CargarBackups()
         {

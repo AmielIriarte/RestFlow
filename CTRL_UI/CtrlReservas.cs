@@ -62,7 +62,9 @@ namespace CTRL_UI
         public List<ClienteBE> ObtenerClientes()
         {
             if (_clientesTemp == null)
+            {
                 _clientesTemp = _clienteBLL.ObtenerTodos();
+            }
 
             return _clientesTemp;
         }

@@ -13,7 +13,7 @@ namespace UI
         public FormLogin()
         {
             InitializeComponent();
-            RestFlowUserControl.ConfigurarFormulario(this);
+            RestFlowUserControl.ConfigurarForm(this);
             AcceptButton = btnIngresar;
             StartPosition = FormStartPosition.CenterScreen;
         }

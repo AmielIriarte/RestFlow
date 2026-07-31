@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ProveedorBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProveedorBE>
-    <Id>1</Id>
-    <Nombre>Proveedor Demo Secos</Nombre>
-    <Telefono>5555-1000</Telefono>
-    <Email>secos@restflow.local</Email>
+    <Email>compras@harinasysecos.local</Email>
     <OrdenesCompra />
+    <Id>1</Id>
+    <Nombre>Harinas y Secos SA</Nombre>
+    <Telefono>11-4550-1001</Telefono>
   </ProveedorBE>
   <ProveedorBE>
     <Id>2</Id>
-    <Nombre>Proveedor Demo Frescos</Nombre>
-    <Telefono>5555-2000</Telefono>
-    <Email>frescos@restflow.local</Email>
+    <Email>ventas@mercadofresco.local</Email>
     <OrdenesCompra />
+    <Nombre>Mercado Fresco</Nombre>
+    <Telefono>11-4550-1002</Telefono>
+  </ProveedorBE>
+  <ProveedorBE>
+    <Id>3</Id>
+    <Email>pedidos@lahacienda.local</Email>
+    <OrdenesCompra />
+    <Nombre>Carnes La Hacienda</Nombre>
+    <Telefono>11-4550-1003</Telefono>
+  </ProveedorBE>
+  <ProveedorBE>
+    <Id>4</Id>
+    <Email>comercial@lacteosypostres.local</Email>
+    <OrdenesCompra />
+    <Nombre>Lacteos y Postres SRL</Nombre>
+    <Telefono>11-4550-1004</Telefono>
   </ProveedorBE>
 </ProveedorBEs>

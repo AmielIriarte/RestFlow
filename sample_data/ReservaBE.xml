@@ -2,151 +2,426 @@
 <ReservaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ReservaBE>
     <Id>1</Id>
-    <FechaHora>2026-06-01T20:49:02.9282866-03:00</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
+    <FechaHora>2026-06-28T20:00:00-03:00</FechaHora>
+    <CantidadPersonas>2</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
     <Estado>Confirmada</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
+    <Observaciones>Cena de aniversario.</Observaciones>
+    <FechaConfirmacion>2026-06-27T18:10:00-03:00</FechaConfirmacion>
+    <CorreoConfirmacionEnviado>true</CorreoConfirmacionEnviado>
     <Cliente>
       <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
-    </Cliente>
-  </ReservaBE>
-  <ReservaBE>
-    <Id>2</Id>
-    <FechaHora>2026-06-01T20:49:02.9282866-03:00</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
-    <Estado>Cancelada</Estado>
-    <Observaciones>Observacion 2</Observaciones>
-    <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Email>martina.rios@restflow.local</Email>
+      <FechaNacimiento>1991-03-14T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Prefiere cenas tranquilas y postres.</Preferencias>
+        <Comentarios>Suele reservar cerca de la ventana.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 1</MesaFavorita>
+        <PlatoMasConsumido>Ensalada Caesar</PlatoMasConsumido>
+        <UltimaVisita>2026-07-15T21:05:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Martina Rios</Nombre>
+      <Telefono>11-4010-1201</Telefono>
     </Cliente>
     <Mesa>
       <Id>1</Id>
       <NroMesa>1</NroMesa>
       <Capacidad>2</Capacidad>
       <Estado>Libre</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Interior, ideal para parejas.</Comentarios>
+      <Habilitada>true</Habilitada>
     </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
+  </ReservaBE>
+  <ReservaBE>
+    <Id>2</Id>
+    <FechaHora>2026-06-30T21:00:00-03:00</FechaHora>
+    <CantidadPersonas>4</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Cancelada</Estado>
+    <Observaciones>Cancelada por el cliente.</Observaciones>
+    <FechaConfirmacion xsi:nil="true" />
+    <CorreoConfirmacionEnviado>false</CorreoConfirmacionEnviado>
+    <Cliente>
+      <Id>2</Id>
+      <Email>juan.perez@restflow.local</Email>
+      <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+        <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+        <FrecuenciaVisitas>2</FrecuenciaVisitas>
+        <ReservasRegistradas>2</ReservasRegistradas>
+        <ReservasCanceladas>1</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>2</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Juan Perez</Nombre>
+      <Telefono>11-4010-1202</Telefono>
+    </Cliente>
+    <Mesa>
+      <Id>3</Id>
+      <NroMesa>3</NroMesa>
+      <Capacidad>4</Capacidad>
+      <Estado>Libre</Estado>
+      <Mozo xsi:nil="true" />
+      <Comentarios>Salon central, buena circulacion.</Comentarios>
+      <Habilitada>true</Habilitada>
+    </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
   </ReservaBE>
   <ReservaBE>
     <Id>3</Id>
-    <FechaHora>2026-06-01T20:49:02</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
-    <Estado>Cancelada</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
+    <FechaHora>2026-07-03T13:00:00-03:00</FechaHora>
+    <CantidadPersonas>2</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Confirmada</Estado>
+    <Observaciones>Almuerzo breve.</Observaciones>
+    <FechaConfirmacion>2026-07-02T19:20:00-03:00</FechaConfirmacion>
+    <CorreoConfirmacionEnviado>true</CorreoConfirmacionEnviado>
     <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
-    </Cliente>
-  </ReservaBE>
-  <ReservaBE>
-    <Id>4</Id>
-    <FechaHora>2026-05-31T20:49:02</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
-    <Estado>Cancelada</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
-    <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Id>3</Id>
+      <Email>luciana.gomez@restflow.local</Email>
+      <FechaNacimiento>1994-01-22T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Pizzas y bebidas sin alcohol.</Preferencias>
+        <Comentarios>Suele venir con amigos.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 2</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-04T21:05:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Luciana Gomez</Nombre>
+      <Telefono>11-4010-1203</Telefono>
     </Cliente>
     <Mesa>
       <Id>2</Id>
       <NroMesa>2</NroMesa>
       <Capacidad>2</Capacidad>
       <Estado>Libre</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Junto a la ventana principal.</Comentarios>
+      <Habilitada>true</Habilitada>
     </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
+  </ReservaBE>
+  <ReservaBE>
+    <Id>4</Id>
+    <FechaHora>2026-07-06T20:30:00-03:00</FechaHora>
+    <CantidadPersonas>5</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Pendiente</Estado>
+    <Observaciones>Reunion familiar.</Observaciones>
+    <FechaConfirmacion xsi:nil="true" />
+    <CorreoConfirmacionEnviado>false</CorreoConfirmacionEnviado>
+    <Cliente>
+      <Id>4</Id>
+      <Email>nicolas.ferreyra@restflow.local</Email>
+      <FechaNacimiento>1989-11-30T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Milanesa y postres.</Preferencias>
+        <Comentarios>Prefiere mesas pequenas.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 1</MesaFavorita>
+        <PlatoMasConsumido>Brownie con helado</PlatoMasConsumido>
+        <UltimaVisita>2026-07-08T14:10:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Nicolas Ferreyra</Nombre>
+      <Telefono>11-4010-1204</Telefono>
+    </Cliente>
+    <Mesa>
+      <Id>5</Id>
+      <NroMesa>5</NroMesa>
+      <Capacidad>6</Capacidad>
+      <Estado>Libre</Estado>
+      <Mozo xsi:nil="true" />
+      <Comentarios>Mesa amplia para grupos.</Comentarios>
+      <Habilitada>true</Habilitada>
+    </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
   </ReservaBE>
   <ReservaBE>
     <Id>5</Id>
-    <FechaHora>2026-06-02T21:21:02</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
-    <Estado>Pendiente</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
+    <FechaHora>2026-07-09T21:15:00-03:00</FechaHora>
+    <CantidadPersonas>6</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Confirmada</Estado>
+    <Observaciones>Cumpleanos en patio.</Observaciones>
+    <FechaConfirmacion>2026-07-08T16:05:00-03:00</FechaConfirmacion>
+    <CorreoConfirmacionEnviado>true</CorreoConfirmacionEnviado>
     <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Id>5</Id>
+      <Email>camila.torres@restflow.local</Email>
+      <FechaNacimiento>1996-07-11T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Hamburguesas y cenas tardias.</Preferencias>
+        <Comentarios>Le gusta sentarse en patio o salon central.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-30T13:10:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Camila Torres</Nombre>
+      <Telefono>11-4010-1205</Telefono>
     </Cliente>
     <Mesa>
-      <Id>1</Id>
-      <NroMesa>1</NroMesa>
-      <Capacidad>2</Capacidad>
-      <Estado>Libre</Estado>
+      <Id>6</Id>
+      <NroMesa>6</NroMesa>
+      <Capacidad>6</Capacidad>
+      <Estado>Ocupada</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Patio cubierto.</Comentarios>
+      <Habilitada>true</Habilitada>
     </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
   </ReservaBE>
   <ReservaBE>
     <Id>6</Id>
-    <FechaHora>2026-06-02T22:21:02</FechaHora>
-    <CantidadPersonas>3</CantidadPersonas>
-    <Estado>Confirmada</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
+    <FechaHora>2026-07-13T19:45:00-03:00</FechaHora>
+    <CantidadPersonas>4</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Cancelada</Estado>
+    <Observaciones>Se reprograma para otra fecha.</Observaciones>
+    <FechaConfirmacion xsi:nil="true" />
+    <CorreoConfirmacionEnviado>false</CorreoConfirmacionEnviado>
     <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Id>6</Id>
+      <Email>tomas.aguirre@restflow.local</Email>
+      <FechaNacimiento>1992-12-03T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Pastas y ensaladas.</Preferencias>
+        <Comentarios>Consulta opciones livianas.</Comentarios>
+        <FrecuenciaVisitas>0</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>1</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>0</FacturasEmitidas>
+        <MesaFavorita>Mesa 4</MesaFavorita>
+        <PlatoMasConsumido>Ensalada Caesar</PlatoMasConsumido>
+        <UltimaVisita xsi:nil="true" />
+      </Historial>
+      <Nombre>Tomas Aguirre</Nombre>
+      <Telefono>11-4010-1206</Telefono>
     </Cliente>
     <Mesa>
-      <Id>1</Id>
-      <NroMesa>1</NroMesa>
-      <Capacidad>2</Capacidad>
-      <Estado>Libre</Estado>
+      <Id>4</Id>
+      <NroMesa>4</NroMesa>
+      <Capacidad>4</Capacidad>
+      <Estado>Ocupada</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Sector cercano a cocina.</Comentarios>
+      <Habilitada>true</Habilitada>
     </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
   </ReservaBE>
   <ReservaBE>
     <Id>7</Id>
-    <FechaHora>2026-06-02T23:21:02</FechaHora>
-    <CantidadPersonas>1</CantidadPersonas>
-    <Estado>Pendiente</Estado>
-    <Observaciones>Observacion actualizada</Observaciones>
+    <FechaHora>2026-07-17T20:00:00-03:00</FechaHora>
+    <CantidadPersonas>8</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Confirmada</Estado>
+    <Observaciones>Equipo de trabajo.</Observaciones>
+    <FechaConfirmacion>2026-07-16T14:15:00-03:00</FechaConfirmacion>
+    <CorreoConfirmacionEnviado>true</CorreoConfirmacionEnviado>
     <Cliente>
-      <Id>1</Id>
-      <Nombre>Ana</Nombre>
-      <Telefono>4444</Telefono>
-      <Email>aaaa</Email>
-      <FechaNacimiento>2026-06-01T20:47:21.3855315-03:00</FechaNacimiento>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Id>7</Id>
+      <Email>valentina.sosa@restflow.local</Email>
+      <FechaNacimiento>1985-05-19T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Tickets grupales y menu ejecutivo.</Preferencias>
+        <Comentarios>Organiza almuerzos de equipo.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 7</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-18T14:00:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Valentina Sosa</Nombre>
+      <Telefono>11-4010-1207</Telefono>
     </Cliente>
     <Mesa>
-      <Id>1</Id>
-      <NroMesa>1</NroMesa>
-      <Capacidad>2</Capacidad>
-      <Estado>Reservada</Estado>
+      <Id>7</Id>
+      <NroMesa>7</NroMesa>
+      <Capacidad>8</Capacidad>
+      <Estado>Libre</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Sector eventos y reuniones.</Comentarios>
+      <Habilitada>true</Habilitada>
     </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
+  </ReservaBE>
+  <ReservaBE>
+    <Id>11</Id>
+    <FechaHora>2026-07-29T20:15:00-03:00</FechaHora>
+    <CantidadPersonas>2</CantidadPersonas>
+    <DuracionMinutos>120</DuracionMinutos>
+    <Estado>Confirmada</Estado>
+    <Observaciones>Cena posterior a reunion.</Observaciones>
+    <FechaConfirmacion>2026-07-29T11:30:00-03:00</FechaConfirmacion>
+    <CorreoConfirmacionEnviado>true</CorreoConfirmacionEnviado>
+    <Cliente>
+      <Id>2</Id>
+      <Email>juan.perez@restflow.local</Email>
+      <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+        <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+        <FrecuenciaVisitas>2</FrecuenciaVisitas>
+        <ReservasRegistradas>2</ReservasRegistradas>
+        <ReservasCanceladas>1</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>2</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Juan Perez</Nombre>
+      <Telefono>11-4010-1202</Telefono>
+    </Cliente>
+    <Mesa>
+      <Id>8</Id>
+      <NroMesa>8</NroMesa>
+      <Capacidad>2</Capacidad>
+      <Estado>Libre</Estado>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <Comentarios>Barra lateral.</Comentarios>
+      <Habilitada>true</Habilitada>
+    </Mesa>
+    <Recepcionista>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>2</Id>
+      <Nombre>Sofia</Nombre>
+      <Telefono>222-222</Telefono>
+    </Recepcionista>
   </ReservaBE>
 </ReservaBEs>

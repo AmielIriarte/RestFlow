@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -18,100 +17,29 @@ namespace UI
             Detalle
         }
 
-        //protected override bool AjustarLabelsEnRuntime => false;
-        //protected override bool PreservarLayoutDelDesigner => true;
-
-        private VistaInicialReportes _vistaInicial = VistaInicialReportes.Dashboard;
-        private readonly CtrlReportes _controlador;
+        private CtrlReportes _controlador;
         private bool _dashboardConfigurado;
 
         public UserControlReportes()
         {
             InitializeComponent();
-            ConfigurarScrollDashboard();
+            _controlador = new CtrlReportes();
+
             ConfigurarDashboardUi();
             ConfigDGVs();
-            AplicarPresentacionKpis();
-            MostrarVista(_vistaInicial);
 
-            _controlador = new CtrlReportes();
             CargarClientesFiltro();
             CargarReportes();
         }
 
-        public void MostrarVista(VistaInicialReportes vista)
-        {
-            _vistaInicial = vista;
-            ConfigurarTabUnica(vista);
-            AplicarVistaInicial();
-        }
-
-        private void ConfigurarTabUnica(VistaInicialReportes vista)
-        {
-            if (tabsReportes == null)
-                return;
-
-            var tabObjetivo = vista == VistaInicialReportes.Detalle
-                ? tabDetalle
-                : tabDashboard;
-
-            tabsReportes.SuspendLayout();
-            tabsReportes.TabPages.Clear();
-            tabsReportes.TabPages.Add(tabObjetivo);
-            tabsReportes.ResumeLayout();
-        }
-
-        private void AplicarVistaInicial()
-        {
-            if (tabsReportes == null || tabsReportes.TabPages.Count == 0)
-                return;
-
-            var tabObjetivo = _vistaInicial == VistaInicialReportes.Detalle
-                ? tabDetalle
-                : tabDashboard;
-
-            tabsReportes.SelectedTab = tabsReportes.TabPages.IndexOf(tabObjetivo) >= 0
-                ? tabObjetivo
-                : tabsReportes.TabPages[0];
-        }
-
-        private void ConfigurarScrollDashboard()
-        {
-            panelDashboardHost.AutoScroll = true;
-
-            layoutDashboard.AutoSize = true;
-            layoutDashboard.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            layoutDashboard.Dock = DockStyle.Top;
-            layoutDashboard.ColumnStyles.Clear();
-            layoutDashboard.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            layoutDashboard.RowStyles.Clear();
-            layoutDashboard.RowStyles.Add(new RowStyle());
-            layoutDashboard.RowStyles.Add(new RowStyle());
-            layoutDashboard.RowStyles.Add(new RowStyle());
-
-            filaKpis1.AutoSize = true;
-            filaKpis1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            filaKpis1.WrapContents = false;
-
-            filaKpis2.AutoSize = true;
-            filaKpis2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            filaKpis2.WrapContents = false;
-
-            layoutGraficos.AutoSize = true;
-            layoutGraficos.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            layoutGraficos.Dock = DockStyle.Top;
-        }
-
         private void ConfigurarDashboardUi()
         {
-            if (_dashboardConfigurado)
-                return;
+            if (_dashboardConfigurado) return;
 
             _dashboardConfigurado = true;
 
             ConfigurarFiltroFechas();
             ConfigurarFiltrosAvanzados();
-            ConfigurarCharts();
         }
 
         private void ConfigurarFiltroFechas()
@@ -119,10 +47,6 @@ namespace UI
             comboRango.Items.Clear();
             comboRango.Items.AddRange(new object[] { "Hoy", "Ultimos 7 dias", "Ultimos 30 dias", "Personalizado" });
             comboRango.SelectedIndex = 2;
-            comboRango.SelectedIndexChanged -= ComboRango_SelectedIndexChanged;
-            comboRango.SelectedIndexChanged += ComboRango_SelectedIndexChanged;
-            btnAplicarFiltro.Click -= BtnAplicarFiltro_Click;
-            btnAplicarFiltro.Click += BtnAplicarFiltro_Click;
 
             AplicarRangoSeleccionado();
         }
@@ -148,163 +72,28 @@ namespace UI
             comboEstado.SelectedIndex = 0;
             comboMetodo.SelectedIndex = 0;
             comboLimite.SelectedIndex = 1;
-
-            comboOrden.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-            comboEstado.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-            comboMetodo.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-            comboLimite.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-            comboClienteFiltro.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-            comboOrden.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
-            comboEstado.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
-            comboMetodo.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
-            comboLimite.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
-            comboClienteFiltro.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
         }
 
         private void CargarClientesFiltro()
         {
-            comboClienteFiltro.SelectedIndexChanged -= FiltroAvanzado_SelectedIndexChanged;
-
             var opciones = new List<ClienteFiltroReporteOpcion>
             {
                 new ClienteFiltroReporteOpcion(0, "Todos")
             };
 
-            opciones.AddRange(_controlador.ObtenerClientesDisponibles()
-                .Select(c => new ClienteFiltroReporteOpcion(c.Id, c.Nombre)));
+            opciones.AddRange(_controlador.ObtenerClientesDisponibles().Select(
+                c => new ClienteFiltroReporteOpcion(c.Id, c.Nombre)));
 
             comboClienteFiltro.DataSource = opciones;
-            comboClienteFiltro.DisplayMember = "Nombre";
+            comboClienteFiltro.DisplayMember = "NombreEmail";
             comboClienteFiltro.ValueMember = "Id";
             comboClienteFiltro.SelectedIndex = 0;
-            comboClienteFiltro.SelectedIndexChanged += FiltroAvanzado_SelectedIndexChanged;
         }
 
         private static void ConfigurarComboFiltro(MaterialComboBox combo, string[] opciones)
         {
             combo.Items.Clear();
             combo.Items.AddRange(opciones);
-        }
-
-        private void ConfigurarCharts()
-        {
-            ConfigurarChart(chartVentas, "Ventas valorizadas", SeriesChartType.Column);
-            ConfigurarChart(chartClientes, "Clientes destacados", SeriesChartType.Doughnut);
-            ConfigurarChart(chartProductosMas, "Platos mas consumidos", SeriesChartType.Bar);
-            ConfigurarChart(chartProveedores, "Compras por proveedor", SeriesChartType.Column);
-            ConfigurarChart(chartCategorias, "Distribucion de ventas por categoria", SeriesChartType.Doughnut);
-            ConfigurarChart(chartClientesHorario, "Clientes por horario", SeriesChartType.Column);
-        }
-
-        private void ConfigurarChart(Chart chart, string titulo, SeriesChartType tipo)
-        {
-            chart.Dock = DockStyle.Fill;
-            chart.Margin = Padding.Empty;
-            chart.BackColor = Color.White;
-            chart.BorderlineColor = Color.FromArgb(230, 230, 230);
-            chart.BorderlineDashStyle = ChartDashStyle.Solid;
-            chart.Palette = ChartColorPalette.None;
-            chart.PaletteCustomColors = new[]
-            {
-                Color.FromArgb(66, 133, 244),
-                Color.FromArgb(244, 180, 0),
-                Color.FromArgb(244, 123, 32),
-                Color.FromArgb(0, 172, 193),
-                Color.FromArgb(158, 158, 158),
-                Color.FromArgb(67, 160, 71)
-            };
-
-            chart.ChartAreas.Clear();
-            var area = new ChartArea("MainArea");
-            area.BackColor = Color.White;
-            area.AxisX.Interval = 1;
-            area.AxisX.LabelStyle.Angle = tipo == SeriesChartType.Column ? -25 : 0;
-            area.AxisX.LabelStyle.ForeColor = RestFlowTheme.MutedTextColor;
-            area.AxisY.LabelStyle.ForeColor = RestFlowTheme.MutedTextColor;
-            area.AxisX.LineColor = Color.FromArgb(220, 224, 230);
-            area.AxisY.LineColor = Color.FromArgb(220, 224, 230);
-            area.AxisX.MajorGrid.LineColor = Color.FromArgb(235, 235, 235);
-            area.AxisY.MajorGrid.LineColor = Color.FromArgb(235, 235, 235);
-            area.AxisX.MajorTickMark.Enabled = false;
-            area.AxisY.MajorTickMark.Enabled = false;
-
-            if (EsGraficoDeTarta(tipo))
-            {
-                area.AxisX.Enabled = AxisEnabled.False;
-                area.AxisY.Enabled = AxisEnabled.False;
-            }
-
-            chart.ChartAreas.Add(area);
-
-            chart.Legends.Clear();
-            var legend = new Legend("MainLegend")
-            {
-                Docking = Docking.Bottom,
-                Alignment = StringAlignment.Center,
-                BackColor = Color.White,
-                ForeColor = RestFlowTheme.MutedTextColor,
-                Enabled = EsGraficoDeTarta(tipo)
-            };
-            chart.Legends.Add(legend);
-            chart.Titles.Clear();
-            chart.Titles.Add(new Title
-            {
-                Text = titulo,
-                Docking = Docking.Top,
-                Alignment = ContentAlignment.TopLeft,
-                Font = new Font("Roboto", 12F, FontStyle.Bold, GraphicsUnit.Pixel),
-                ForeColor = RestFlowTheme.ColorTexto
-            });
-        }
-
-        private static bool EsGraficoDeTarta(SeriesChartType tipo)
-        {
-            return tipo == SeriesChartType.Pie || tipo == SeriesChartType.Doughnut;
-        }
-
-        private void AplicarPresentacionKpis()
-        {
-            ConfigValorKpi(lblFacturado);
-            ConfigValorKpi(lblCobrado);
-            ConfigValorKpi(lblPendiente);
-            ConfigValorKpi(lblFacturas);
-            ConfigValorKpi(lblPedidos);
-            ConfigValorKpi(lblStock);
-            ConfigValorKpi(lblCompras);
-
-            ConfigDetalleKpi(lblFacturadoDetalle);
-            ConfigDetalleKpi(lblCobradoDetalle);
-            ConfigDetalleKpi(lblPendienteDetalle);
-            ConfigDetalleKpi(lblFacturasDetalle);
-            ConfigDetalleKpi(lblPedidosDetalle);
-            ConfigDetalleKpi(lblStockDetalle);
-            ConfigDetalleKpi(lblComprasDetalle);
-        }
-
-        private static void ConfigValorKpi(MaterialLabel label)
-        {
-            label.AutoSize = false;
-            label.Depth = 0;
-            label.MouseState = MaterialSkin.MouseState.HOVER;
-            label.BackColor = Color.White;
-            label.ForeColor = RestFlowTheme.ColorTexto;
-            label.TextAlign = ContentAlignment.MiddleLeft;
-            label.Font = new Font("Roboto", 20F, FontStyle.Bold, GraphicsUnit.Pixel);
-            label.Margin = Padding.Empty;
-            label.Tag = "PreserveLayout";
-            label.Visible = true;
-        }
-
-        private static void ConfigDetalleKpi(Label label)
-        {
-            label.AutoSize = false;
-            label.BackColor = Color.White;
-            label.ForeColor = RestFlowTheme.MutedTextColor;
-            label.TextAlign = ContentAlignment.MiddleLeft;
-            label.Font = new Font("Roboto", 9F, FontStyle.Regular, GraphicsUnit.Pixel);
-            label.Margin = Padding.Empty;
-            label.AutoEllipsis = true;
-            label.Visible = true;
         }
 
         private void ConfigDGVs()
@@ -319,7 +108,6 @@ namespace UI
             ConfigurarGridHorarios();
             ConfigurarGridRentabilidad();
             ConfigurarGridReservasPeriodo();
-            AplicarEstiloGridsReportes();
         }
 
         private void CargarReportes()
@@ -331,23 +119,14 @@ namespace UI
             {
                 var filtro = ObtenerFiltroSeleccionado();
 
-                if (VistaActualEsDetalle())
-                    CargarDetalle(filtro);
-                else
-                    CargarDashboardCompleto(filtro);
-
-                AplicarPresentacionKpis();
+                CargarResumen(filtro);
+                CargarDashboard(filtro);
+                CargarDetalle(filtro);
             }
             catch (Exception ex)
             {
                 MsgError("Error al cargar reportes", ex.Message);
             }
-        }
-
-        private void CargarDashboardCompleto(ReporteFiltroDTO filtro)
-        {
-            CargarResumen(filtro);
-            CargarDashboard(filtro);
         }
 
         private void CargarDetalle(ReporteFiltroDTO filtro)
@@ -385,31 +164,28 @@ namespace UI
 
         private void CargarDashboard(ReporteFiltroDTO filtro)
         {
-            CargarSerie(chartVentas, "Ventas", SeriesChartType.Column, _controlador.ObtenerVentasPorFecha(filtro), p => p.Valor);
-            CargarSerie(chartClientes, "Clientes", SeriesChartType.Doughnut, _controlador.ObtenerClientesTop(filtro), p => p.Valor);
-            CargarSerie(chartProductosMas, "Cantidad", SeriesChartType.Bar, _controlador.ObtenerProductosMasVendidos(filtro), p => p.Cantidad);
-            CargarSerie(chartProveedores, "Compras", SeriesChartType.Column, _controlador.ObtenerProveedoresTop(filtro), p => p.Valor);
-            CargarSerie(chartCategorias, "Ventas", SeriesChartType.Doughnut, _controlador.ObtenerVentasPorCategoria(filtro), p => p.Valor);
-            CargarSerie(chartClientesHorario, "Clientes", SeriesChartType.Column, _controlador.ObtenerClientesPorHorario(filtro), p => p.Cantidad);
+            CargarSerie(chartVentas, "Ventas", _controlador.ObtenerVentasPorFecha(filtro), p => p.Valor);
+            CargarSerie(chartClientes, "Clientes", _controlador.ObtenerClientesTop(filtro), p => p.Valor);
+            CargarSerie(chartProductosMas, "Cantidad", _controlador.ObtenerProductosMasVendidos(filtro), p => p.Cantidad);
+            CargarSerie(chartProveedores, "Compras", _controlador.ObtenerProveedoresTop(filtro), p => p.Valor);
+            CargarSerie(chartCategorias, "Ventas", _controlador.ObtenerVentasPorCategoria(filtro), p => p.Valor);
+            CargarSerie(chartClientesHorario, "Clientes", _controlador.ObtenerClientesPorHorario(filtro), p => p.Cantidad);
         }
 
-        private void CargarSerie(Chart chart, string nombreSerie, SeriesChartType tipo, List<DashboardPuntoDTO> puntos, Func<DashboardPuntoDTO, decimal> obtenerValor)
+        private void CargarSerie(Chart chart, string nombreSerie, List<DashboardPuntoDTO> puntos, Func<DashboardPuntoDTO, decimal> obtenerValor)
         {
-            chart.Series.Clear();
-            var serie = chart.Series.Add(nombreSerie);
-            serie.ChartType = tipo;
-            serie.IsValueShownAsLabel = EsGraficoDeTarta(tipo);
-            serie.ChartArea = "MainArea";
-            serie.Font = new Font("Roboto", 10F, FontStyle.Regular, GraphicsUnit.Pixel);
 
-            if (EsGraficoDeTarta(tipo))
-            {
-                serie["PieLabelStyle"] = "Outside";
-                serie.LegendText = "#VALX";
+            if (chart == null || obtenerValor == null)
+                return;
 
-                if (tipo == SeriesChartType.Doughnut)
-                    serie["DoughnutRadius"] = "58";
-            }
+            var serie = chart.Series.IndexOf(nombreSerie) >= 0
+                ? chart.Series[nombreSerie]
+                : chart.Series.Cast<Series>().FirstOrDefault();
+
+            if (serie == null)
+                return;
+
+            serie.Points.Clear();
 
             if (puntos == null || puntos.Count == 0)
             {
@@ -550,26 +326,6 @@ namespace UI
             gridReservasPeriodo.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Prom. personas", DataPropertyName = "Columna7", Width = 120 });
         }
 
-        private void AplicarEstiloGridsReportes()
-        {
-            foreach (var grid in ObtenerGridsReportes())
-                RestFlowUserControl.ConfigurarGrilla(grid);
-        }
-
-        private IEnumerable<DataGridView> ObtenerGridsReportes()
-        {
-            yield return gridFacturacion;
-            yield return gridPagosMetodo;
-            yield return gridProductos;
-            yield return gridClientesDetalle;
-            yield return gridRentabilidad;
-            yield return gridPedidos;
-            yield return gridHorarios;
-            yield return gridStock;
-            yield return gridCompras;
-            yield return gridReservasPeriodo;
-        }
-
         private static void PrepararGrid(DataGridView grid)
         {
             grid.AutoGenerateColumns = false;
@@ -603,14 +359,6 @@ namespace UI
                 Orden = orden,
                 Limite = limites[indiceLimite]
             };
-        }
-
-        private bool VistaActualEsDetalle()
-        {
-            if (tabsReportes?.SelectedTab != null)
-                return tabsReportes.SelectedTab == tabDetalle;
-
-            return _vistaInicial == VistaInicialReportes.Detalle;
         }
 
         private void AplicarRangoSeleccionado()
@@ -649,13 +397,8 @@ namespace UI
             CargarReportes();
         }
 
-        private void BtnAplicarFiltro_Click(object sender, EventArgs e)
-        {
-            CargarReportes();
-        }
-
         private void BtnExportar_Click(object sender, EventArgs e)
-        {
+        {   // Exportar el reporte filtrado a un archivo CSV
             using (var dialog = new SaveFileDialog())
             {
                 dialog.Filter = "Archivo CSV (*.csv)|*.csv";
@@ -683,6 +426,5 @@ namespace UI
             public int Id { get; }
             public string Nombre { get; }
         }
-
     }
 }

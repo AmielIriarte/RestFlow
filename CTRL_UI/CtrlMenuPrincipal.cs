@@ -54,9 +54,7 @@ namespace CTRL_UI
                 MostrarRecetas = TienePermiso(PermisosSistemaBE.Recetas),
                 MostrarProveedores = TienePermiso(PermisosSistemaBE.AbmProveedores),
                 MostrarOrdenesCompra = TienePermiso(PermisosSistemaBE.Reposicion),
-                MostrarDashboard = TienePermiso(PermisosSistemaBE.Dashboard),
-                MostrarDetalleReportes = TienePermiso(PermisosSistemaBE.Detalle),
-                MostrarReportes = TienePermiso(PermisosSistemaBE.Dashboard) || TienePermiso(PermisosSistemaBE.Detalle),
+                MostrarReportes = TienePermiso(PermisosSistemaBE.Dashboard),
                 MostrarBitacora = TienePermiso(PermisosSistemaBE.Bitacora),
                 MostrarPermisos = TienePermiso(PermisosSistemaBE.GestionRolesPermisos),
                 MostrarBackups = TienePermiso(PermisosSistemaBE.BackupRestore)
@@ -100,8 +98,6 @@ namespace CTRL_UI
         public bool MostrarRecetas { get; set; }
         public bool MostrarProveedores { get; set; }
         public bool MostrarOrdenesCompra { get; set; }
-        public bool MostrarDashboard { get; set; }
-        public bool MostrarDetalleReportes { get; set; }
         public bool MostrarReportes { get; set; }
         public bool MostrarBitacora { get; set; }
         public bool MostrarPermisos { get; set; }

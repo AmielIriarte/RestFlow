@@ -12,11 +12,8 @@ namespace UI
         public UserControlStock()
         {
             InitializeComponent();
-            if (EnModoDisenio)
-                return;
 
             _controlador = new CtrlStock();
-            ConfigurarGrid();
             CargarInsumos();
         }
 
@@ -25,33 +22,25 @@ namespace UI
         private List<InsumoBE> _insumos = new List<InsumoBE>();
         private InsumoBE _insumoSeleccionado;
 
-        private void ConfigurarGrid()
-        {
-            gridStock.AutoGenerateColumns = false;
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Id", DataPropertyName = "Id", Width = 50 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Nombre", DataPropertyName = "Nombre", Width = 150 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Actual", DataPropertyName = "StockActual", Width = 100 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Stock Minimo", DataPropertyName = "StockMinimo", Width = 100 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Unidad", DataPropertyName = "UnidadMedida", Width = 80 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Precio", DataPropertyName = "PrecioUnitario", Width = 80 });
-            gridStock.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Estado", DataPropertyName = "Estado", Width = 100 });
-        }
-
         private void CargarInsumos()
         {
             try
             {
                 _insumos = _controlador.ObtenerTodos();
-                gridStock.DataSource = _insumos.Select(i => new
+                DGVStock.DataSource = _insumos.Select(i => new
                 {
                     i.Id,
                     i.Nombre,
                     i.StockActual,
                     i.StockMinimo,
-                    UnidadMedida = i.UnidadMedida,
+                    i.UnidadMedida,
                     PrecioUnitario = i.PrecioUnitario.ToString("N2"),
                     Estado = i.StockActual <= i.StockMinimo ? "BAJO" : "OK"
                 }).ToList();
+                DGVStock.Columns["StockActual"].HeaderText = "Stock Actual";
+                DGVStock.Columns["StockMinimo"].HeaderText = "Stock Minimo";
+                DGVStock.Columns["UnidadMedida"].HeaderText = "Unidad";
+                DGVStock.Columns["PrecioUnitario"].HeaderText = "Precio Unitario";
             }
             catch (Exception ex)
             {
@@ -59,32 +48,7 @@ namespace UI
             }
         }
 
-        private void VerificaAlertas()
-        {
-            var alertas = _insumos.Where(i => i.StockActual <= i.StockMinimo).ToList();
-            if (alertas.Any())
-            {
-                var mensaje = $"{alertas.Count} insumo(s) con stock bajo:\n\n" +
-                              string.Join("\n", alertas.Select(a => $"- {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
-                MsgAlerta("Stock Bajo", mensaje);
-                return;
-            }
-
-            MsgInfo("Stock OK", "No hay insumos por debajo del stock mínimo.");
-        }
-
-        private void SeleccionarInsumo()
-        {
-            if (gridStock.CurrentRow == null) return;
-            var id = (int)gridStock.CurrentRow.Cells[0].Value;
-            _insumoSeleccionado = _insumos.FirstOrDefault(i => i.Id == id);
-            if (_insumoSeleccionado == null) return;
-
-            lblInsumoInfo.Text = $"{_insumoSeleccionado.Nombre} - Stock: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.UnidadMedida}";
-            numCantidad.Value = 1;
-        }
-
-        private void IngresarStock()
+        private void BtnIngresar_Click(object sender, EventArgs e)
         {
             if (_insumoSeleccionado == null)
             {
@@ -110,7 +74,7 @@ namespace UI
             }
         }
 
-        private void DescontarStock()
+        private void BtnDescontar_Click(object sender, EventArgs e)
         {
             if (_insumoSeleccionado == null)
             {
@@ -121,12 +85,6 @@ namespace UI
             if (!int.TryParse(numCantidad.Text, out int cantidad) || cantidad <= 0)
             {
                 MsgError("Validacion", "Cantidad invalida.");
-                return;
-            }
-
-            if (_insumoSeleccionado.StockActual < cantidad)
-            {
-                MsgError("Stock Insuficiente", $"Stock disponible: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.UnidadMedida}");
                 return;
             }
 
@@ -142,24 +100,29 @@ namespace UI
             }
         }
 
-        private void BtnIngresar_Click(object sender, EventArgs e)
-        {
-            IngresarStock();
-        }
-
-        private void BtnDescontar_Click(object sender, EventArgs e)
-        {
-            DescontarStock();
-        }
-
         private void BtnChequearStock_Click(object sender, EventArgs e)
         {
-            VerificaAlertas();
+            var alertas = _insumos.Where(i => i.StockActual <= i.StockMinimo).ToList();
+            if (alertas.Any())
+            {
+                var mensaje = $"{alertas.Count} insumo(s) con stock bajo:\n\n" +
+                              string.Join("\n", alertas.Select(a => $"- {a.Nombre}: {a.StockActual} {a.UnidadMedida}"));
+                MsgAlerta("Stock Bajo", mensaje);
+                return;
+            }
+
+            MsgInfo("Stock OK", "No hay insumos por debajo del stock mínimo.");
         }
 
-        private void GridStock_SelectionChanged(object sender, EventArgs e)
-        {
-            SeleccionarInsumo();
+        private void DGVStock_SelectionChanged(object sender, EventArgs e)
+        {   // Actualizo el insumo seleccionado y la información mostrada
+            if (DGVStock.CurrentRow == null) return;
+            var id = (int)DGVStock.CurrentRow.Cells[0].Value;
+            _insumoSeleccionado = _insumos.FirstOrDefault(i => i.Id == id);
+            if (_insumoSeleccionado == null) return;
+
+            lblInsumoInfo.Text = $"{_insumoSeleccionado.Nombre} - Stock: {_insumoSeleccionado.StockActual} {_insumoSeleccionado.UnidadMedida}";
+            numCantidad.Value = 1;
         }
     }
 }

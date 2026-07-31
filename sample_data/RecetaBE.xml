@@ -2,6 +2,15 @@
 <RecetaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <RecetaBE>
     <Id>1</Id>
+    <ItemMenu>
+      <Id>1</Id>
+      <Nombre>Pizza muzzarella</Nombre>
+      <Descripcion>Pizza clasica con salsa de tomate y muzzarella.</Descripcion>
+      <Categoria>Pizzas</Categoria>
+      <Precio>9200</Precio>
+      <TiempoPreparacion>18</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
     <NombreItem>Pizza muzzarella</NombreItem>
     <Detalles>
       <DetalleRecetaBE>
@@ -9,21 +18,21 @@
         <Insumo>
           <Id>1</Id>
           <Nombre>Harina 0000</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>950</PrecioUnitario>
-          <StockActual>6</StockActual>
-          <StockMinimo>10</StockMinimo>
-          <Estado>Bajo stock</Estado>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>120</PrecioUnitario>
+          <StockActual>30</StockActual>
+          <StockMinimo>12</StockMinimo>
+          <Estado>Disponible</Estado>
         </Insumo>
-        <Cantidad>1</Cantidad>
+        <Cantidad>2</Cantidad>
       </DetalleRecetaBE>
       <DetalleRecetaBE>
         <Id>2</Id>
         <Insumo>
           <Id>2</Id>
-          <Nombre>Tomate perita</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>1200</PrecioUnitario>
+          <Nombre>Salsa de tomate</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>180</PrecioUnitario>
           <StockActual>18</StockActual>
           <StockMinimo>8</StockMinimo>
           <Estado>Disponible</Estado>
@@ -35,29 +44,77 @@
         <Insumo>
           <Id>3</Id>
           <Nombre>Queso muzzarella</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>3400</PrecioUnitario>
-          <StockActual>5</StockActual>
-          <StockMinimo>6</StockMinimo>
-          <Estado>Bajo stock</Estado>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>450</PrecioUnitario>
+          <StockActual>10</StockActual>
+          <StockMinimo>10</StockMinimo>
+          <Estado>En limite</Estado>
         </Insumo>
-        <Cantidad>1</Cantidad>
+        <Cantidad>2</Cantidad>
       </DetalleRecetaBE>
     </Detalles>
   </RecetaBE>
   <RecetaBE>
     <Id>2</Id>
-    <NombreItem>Milanesa con papas</NombreItem>
+    <ItemMenu>
+      <Id>2</Id>
+      <Nombre>Pizza pepperoni</Nombre>
+      <Descripcion>Pizza de masa fina con pepperoni y muzzarella.</Descripcion>
+      <Categoria>Pizzas</Categoria>
+      <Precio>10800</Precio>
+      <TiempoPreparacion>20</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Pizza pepperoni</NombreItem>
     <Detalles>
       <DetalleRecetaBE>
         <Id>1</Id>
         <Insumo>
-          <Id>4</Id>
-          <Nombre>Carne vacuna</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>6200</PrecioUnitario>
-          <StockActual>14</StockActual>
+          <Id>1</Id>
+          <Nombre>Harina 0000</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>120</PrecioUnitario>
+          <StockActual>30</StockActual>
+          <StockMinimo>12</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>2</Id>
+          <Nombre>Salsa de tomate</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>180</PrecioUnitario>
+          <StockActual>18</StockActual>
           <StockMinimo>8</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>3</Id>
+          <Nombre>Queso muzzarella</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>450</PrecioUnitario>
+          <StockActual>10</StockActual>
+          <StockMinimo>10</StockMinimo>
+          <Estado>En limite</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>4</Id>
+        <Insumo>
+          <Id>4</Id>
+          <Nombre>Pepperoni</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>520</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>4</StockMinimo>
           <Estado>Disponible</Estado>
         </Insumo>
         <Cantidad>1</Cantidad>
@@ -66,17 +123,222 @@
   </RecetaBE>
   <RecetaBE>
     <Id>3</Id>
-    <NombreItem>Menu ejecutivo</NombreItem>
+    <ItemMenu>
+      <Id>3</Id>
+      <Nombre>Milanesa con papas</Nombre>
+      <Descripcion>Milanesa tradicional con papas doradas.</Descripcion>
+      <Categoria>Principales</Categoria>
+      <Precio>7800</Precio>
+      <TiempoPreparacion>25</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Milanesa con papas</NombreItem>
     <Detalles>
       <DetalleRecetaBE>
         <Id>1</Id>
         <Insumo>
-          <Id>4</Id>
+          <Id>5</Id>
           <Nombre>Carne vacuna</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>6200</PrecioUnitario>
-          <StockActual>14</StockActual>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>900</PrecioUnitario>
+          <StockActual>7</StockActual>
           <StockMinimo>8</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>6</Id>
+          <Nombre>Papa prefrita</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>250</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>6</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>4</Id>
+    <ItemMenu>
+      <Id>4</Id>
+      <Nombre>Ravioles de ricota</Nombre>
+      <Descripcion>Pasta fresca con salsa suave y ricota.</Descripcion>
+      <Categoria>Pastas</Categoria>
+      <Precio>7200</Precio>
+      <TiempoPreparacion>22</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Ravioles de ricota</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>7</Id>
+          <Nombre>Pasta fresca</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>380</PrecioUnitario>
+          <StockActual>12</StockActual>
+          <StockMinimo>5</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>18</Id>
+          <Nombre>Ricota</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>240</PrecioUnitario>
+          <StockActual>7</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>8</Id>
+          <Nombre>Crema de leche</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>160</PrecioUnitario>
+          <StockActual>9</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>5</Id>
+    <ItemMenu>
+      <Id>5</Id>
+      <Nombre>Ensalada Caesar</Nombre>
+      <Descripcion>Ensalada con pollo, hojas frescas y aderezo.</Descripcion>
+      <Categoria>Ensaladas</Categoria>
+      <Precio>5900</Precio>
+      <TiempoPreparacion>12</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Ensalada Caesar</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>9</Id>
+          <Nombre>Lechuga mantecosa</Nombre>
+          <UnidadMedida>unidad</UnidadMedida>
+          <PrecioUnitario>110</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>10</Id>
+          <Nombre>Pollo grillado</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>650</PrecioUnitario>
+          <StockActual>8</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>17</Id>
+          <Nombre>Tomate fresco</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>130</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>6</Id>
+    <ItemMenu>
+      <Id>6</Id>
+      <Nombre>Limonada natural</Nombre>
+      <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+      <Categoria>Bebidas</Categoria>
+      <Precio>2200</Precio>
+      <TiempoPreparacion>5</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Limonada natural</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>11</Id>
+          <Nombre>Limon</Nombre>
+          <UnidadMedida>unidad</UnidadMedida>
+          <PrecioUnitario>80</PrecioUnitario>
+          <StockActual>18</StockActual>
+          <StockMinimo>10</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>4</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>12</Id>
+          <Nombre>Azucar</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>70</PrecioUnitario>
+          <StockActual>15</StockActual>
+          <StockMinimo>5</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>7</Id>
+    <ItemMenu>
+      <Id>7</Id>
+      <Nombre>Brownie con helado</Nombre>
+      <Descripcion>Brownie tibio con helado de vainilla.</Descripcion>
+      <Categoria>Postres</Categoria>
+      <Precio>4300</Precio>
+      <TiempoPreparacion>8</TiempoPreparacion>
+      <Descuento>
+        <Id>7</Id>
+        <Condicion>true</Condicion>
+        <Valor>5</Valor>
+        <FechaDesde>2026-07-15T00:00:00-03:00</FechaDesde>
+        <FechaHasta>2026-07-31T00:00:00-03:00</FechaHasta>
+      </Descuento>
+    </ItemMenu>
+    <NombreItem>Brownie con helado</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>14</Id>
+          <Nombre>Chocolate semi amargo</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>300</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>2</StockMinimo>
           <Estado>Disponible</Estado>
         </Insumo>
         <Cantidad>1</Cantidad>
@@ -84,12 +346,165 @@
       <DetalleRecetaBE>
         <Id>2</Id>
         <Insumo>
-          <Id>2</Id>
-          <Nombre>Tomate perita</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>1200</PrecioUnitario>
-          <StockActual>18</StockActual>
+          <Id>1</Id>
+          <Nombre>Harina 0000</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>120</PrecioUnitario>
+          <StockActual>30</StockActual>
+          <StockMinimo>12</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>13</Id>
+          <Nombre>Helado de vainilla</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>420</PrecioUnitario>
+          <StockActual>2</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>8</Id>
+    <ItemMenu>
+      <Id>8</Id>
+      <Nombre>Menu ejecutivo</Nombre>
+      <Descripcion>Plato del dia con guarnicion y bebida.</Descripcion>
+      <Categoria>Combos</Categoria>
+      <Precio>8500</Precio>
+      <TiempoPreparacion>20</TiempoPreparacion>
+      <Descuento>
+        <Id>8</Id>
+        <Condicion>true</Condicion>
+        <Valor>10</Valor>
+        <FechaDesde>2026-07-01T00:00:00-03:00</FechaDesde>
+        <FechaHasta>2026-08-31T00:00:00-03:00</FechaHasta>
+      </Descuento>
+    </ItemMenu>
+    <NombreItem>Menu ejecutivo</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>5</Id>
+          <Nombre>Carne vacuna</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>900</PrecioUnitario>
+          <StockActual>7</StockActual>
           <StockMinimo>8</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>6</Id>
+          <Nombre>Papa prefrita</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>250</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>6</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>9</Id>
+          <Nombre>Lechuga mantecosa</Nombre>
+          <UnidadMedida>unidad</UnidadMedida>
+          <PrecioUnitario>110</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>4</Id>
+        <Insumo>
+          <Id>17</Id>
+          <Nombre>Tomate fresco</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>130</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+    </Detalles>
+  </RecetaBE>
+  <RecetaBE>
+    <Id>9</Id>
+    <ItemMenu>
+      <Id>9</Id>
+      <Nombre>Hamburguesa completa</Nombre>
+      <Descripcion>Hamburguesa casera con cheddar y tomate.</Descripcion>
+      <Categoria>Sandwiches</Categoria>
+      <Precio>6900</Precio>
+      <TiempoPreparacion>17</TiempoPreparacion>
+      <Descuento xsi:nil="true" />
+    </ItemMenu>
+    <NombreItem>Hamburguesa completa</NombreItem>
+    <Detalles>
+      <DetalleRecetaBE>
+        <Id>1</Id>
+        <Insumo>
+          <Id>5</Id>
+          <Nombre>Carne vacuna</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>900</PrecioUnitario>
+          <StockActual>7</StockActual>
+          <StockMinimo>8</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>2</Id>
+        <Insumo>
+          <Id>15</Id>
+          <Nombre>Pan brioche</Nombre>
+          <UnidadMedida>unidad</UnidadMedida>
+          <PrecioUnitario>140</PrecioUnitario>
+          <StockActual>24</StockActual>
+          <StockMinimo>12</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>2</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>3</Id>
+        <Insumo>
+          <Id>16</Id>
+          <Nombre>Queso cheddar</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>260</PrecioUnitario>
+          <StockActual>3</StockActual>
+          <StockMinimo>2</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+        <Cantidad>1</Cantidad>
+      </DetalleRecetaBE>
+      <DetalleRecetaBE>
+        <Id>4</Id>
+        <Insumo>
+          <Id>17</Id>
+          <Nombre>Tomate fresco</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>130</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>4</StockMinimo>
           <Estado>Disponible</Estado>
         </Insumo>
         <Cantidad>1</Cantidad>

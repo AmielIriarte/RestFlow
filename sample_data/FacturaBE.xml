@@ -2,26 +2,854 @@
 <FacturaBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <FacturaBE>
     <Id>1</Id>
-    <Numero>F-DEMO-0001</Numero>
-    <Fecha>2026-06-21T20:23:07.0651448-03:00</Fecha>
+    <Numero>F-000001</Numero>
+    <Fecha>2026-07-02T13:25:00-03:00</Fecha>
+    <Cliente>
+      <Id>2</Id>
+      <Email>juan.perez@restflow.local</Email>
+      <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+        <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+        <FrecuenciaVisitas>2</FrecuenciaVisitas>
+        <ReservasRegistradas>2</ReservasRegistradas>
+        <ReservasCanceladas>1</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>2</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Juan Perez</Nombre>
+      <Telefono>11-4010-1202</Telefono>
+    </Cliente>
+    <Pedido>
+      <Id>1</Id>
+      <FechaHora>2026-07-02T12:35:00-03:00</FechaHora>
+      <Estado>Completado</Estado>
+      <Mesa>
+        <Id>3</Id>
+        <NroMesa>3</NroMesa>
+        <Capacidad>4</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo xsi:nil="true" />
+        <Comentarios>Salon central, buena circulacion.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>2</Id>
+        <Email>juan.perez@restflow.local</Email>
+        <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+          <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+          <FrecuenciaVisitas>2</FrecuenciaVisitas>
+          <ReservasRegistradas>2</ReservasRegistradas>
+          <ReservasCanceladas>1</ReservasCanceladas>
+          <PedidosRealizados>2</PedidosRealizados>
+          <FacturasEmitidas>2</FacturasEmitidas>
+          <MesaFavorita>Mesa 3</MesaFavorita>
+          <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+          <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Juan Perez</Nombre>
+        <Telefono>11-4010-1202</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-02T13:00:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-02T13:15:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>2</Cantidad>
+          <PrecioTotal>17000</PrecioTotal>
+          <TiempoEstimadoTotal>40</TiempoEstimadoTotal>
+          <Descripcion>Menu del mediodia</Descripcion>
+          <Item>
+            <Id>8</Id>
+            <Nombre>Menu ejecutivo</Nombre>
+            <Descripcion>Plato del dia con guarnicion y bebida.</Descripcion>
+            <Categoria>Combos</Categoria>
+            <Precio>8500</Precio>
+            <TiempoPreparacion>20</TiempoPreparacion>
+            <Descuento>
+              <Id>8</Id>
+              <Condicion>true</Condicion>
+              <Valor>10</Valor>
+              <FechaDesde>2026-07-01T00:00:00-03:00</FechaDesde>
+              <FechaHasta>2026-08-31T00:00:00-03:00</FechaHasta>
+            </Descuento>
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>2</Cantidad>
+          <PrecioTotal>4400</PrecioTotal>
+          <TiempoEstimadoTotal>10</TiempoEstimadoTotal>
+          <Descripcion>Sin hielo</Descripcion>
+          <Item>
+            <Id>6</Id>
+            <Nombre>Limonada natural</Nombre>
+            <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+            <Categoria>Bebidas</Categoria>
+            <Precio>2200</Precio>
+            <TiempoPreparacion>5</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>21400</Subtotal>
+    <DescuentoAplicado>1400</DescuentoAplicado>
+    <Total>20000</Total>
+    <Estado>Pagada</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Menu ejecutivo</Descripcion>
+        <Cantidad>2</Cantidad>
+        <PrecioUnitario>8500</PrecioUnitario>
+        <Subtotal>17000</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Limonada natural</Descripcion>
+        <Cantidad>2</Cantidad>
+        <PrecioUnitario>2200</PrecioUnitario>
+        <Subtotal>4400</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>20000</Monto>
+        <MontoRecibido>20000</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-02T13:30:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Efectivo>
+          <Id>1</Id>
+          <Nombre>Efectivo</Nombre>
+          <Descripcion>Pago en efectivo</Descripcion>
+        </Efectivo>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-07-02T13:30:00-03:00</FechaEmision>
+          <Monto>20000</Monto>
+          <Detalle>Pago de factura F-000001</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>2</Id>
+    <Numero>F-000002</Numero>
+    <Fecha>2026-07-04T21:05:00-03:00</Fecha>
     <Cliente>
       <Id>3</Id>
-      <Nombre>Cliente Demo Corporativo</Nombre>
-      <Telefono>1122-3344</Telefono>
-      <Email>corporativo@restflow.local</Email>
-      <FechaNacimiento>1988-04-12T00:00:00</FechaNacimiento>
+      <Email>luciana.gomez@restflow.local</Email>
+      <FechaNacimiento>1994-01-22T00:00:00-03:00</FechaNacimiento>
       <Historial>
-        <Preferencias>Demo</Preferencias>
-        <Comentarios>Cliente generado para pruebas.</Comentarios>
-        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+        <Preferencias>Pizzas y bebidas sin alcohol.</Preferencias>
+        <Comentarios>Suele venir con amigos.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 2</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-04T21:05:00-03:00</UltimaVisita>
       </Historial>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Nombre>Luciana Gomez</Nombre>
+      <Telefono>11-4010-1203</Telefono>
     </Cliente>
-    <Subtotal>25500</Subtotal>
-    <DescuentoAplicado>1500</DescuentoAplicado>
-    <Total>24000</Total>
+    <Pedido>
+      <Id>2</Id>
+      <FechaHora>2026-07-04T20:10:00-03:00</FechaHora>
+      <Estado>Entregado</Estado>
+      <Mesa>
+        <Id>5</Id>
+        <NroMesa>5</NroMesa>
+        <Capacidad>6</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo xsi:nil="true" />
+        <Comentarios>Mesa amplia para grupos.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>3</Id>
+        <Email>luciana.gomez@restflow.local</Email>
+        <FechaNacimiento>1994-01-22T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Pizzas y bebidas sin alcohol.</Preferencias>
+          <Comentarios>Suele venir con amigos.</Comentarios>
+          <FrecuenciaVisitas>1</FrecuenciaVisitas>
+          <ReservasRegistradas>1</ReservasRegistradas>
+          <ReservasCanceladas>0</ReservasCanceladas>
+          <PedidosRealizados>1</PedidosRealizados>
+          <FacturasEmitidas>1</FacturasEmitidas>
+          <MesaFavorita>Mesa 2</MesaFavorita>
+          <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+          <UltimaVisita>2026-07-04T21:05:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Luciana Gomez</Nombre>
+        <Telefono>11-4010-1203</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-04T20:35:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-04T20:50:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>9200</PrecioTotal>
+          <TiempoEstimadoTotal>18</TiempoEstimadoTotal>
+          <Descripcion>Clasica</Descripcion>
+          <Item>
+            <Id>1</Id>
+            <Nombre>Pizza muzzarella</Nombre>
+            <Descripcion>Pizza clasica con salsa de tomate y muzzarella.</Descripcion>
+            <Categoria>Pizzas</Categoria>
+            <Precio>9200</Precio>
+            <TiempoPreparacion>18</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>10800</PrecioTotal>
+          <TiempoEstimadoTotal>20</TiempoEstimadoTotal>
+          <Descripcion>Compartida</Descripcion>
+          <Item>
+            <Id>2</Id>
+            <Nombre>Pizza pepperoni</Nombre>
+            <Descripcion>Pizza de masa fina con pepperoni y muzzarella.</Descripcion>
+            <Categoria>Pizzas</Categoria>
+            <Precio>10800</Precio>
+            <TiempoPreparacion>20</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>3</Id>
+          <Cantidad>2</Cantidad>
+          <PrecioTotal>4400</PrecioTotal>
+          <TiempoEstimadoTotal>10</TiempoEstimadoTotal>
+          <Descripcion>Jarra</Descripcion>
+          <Item>
+            <Id>6</Id>
+            <Nombre>Limonada natural</Nombre>
+            <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+            <Categoria>Bebidas</Categoria>
+            <Precio>2200</Precio>
+            <TiempoPreparacion>5</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>24400</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>24400</Total>
+    <Estado>Pagada</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Pizza muzzarella</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>9200</PrecioUnitario>
+        <Subtotal>9200</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Pizza pepperoni</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>10800</PrecioUnitario>
+        <Subtotal>10800</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>3</Id>
+        <Descripcion>Limonada natural</Descripcion>
+        <Cantidad>2</Cantidad>
+        <PrecioUnitario>2200</PrecioUnitario>
+        <Subtotal>4400</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>24400</Monto>
+        <MontoRecibido>24400</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-04T21:07:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Tarjeta>
+          <Id>2</Id>
+          <Nombre>Tarjeta</Nombre>
+          <Descripcion>Pago con tarjeta</Descripcion>
+        </Tarjeta>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-07-04T21:07:00-03:00</FechaEmision>
+          <Monto>24400</Monto>
+          <Detalle>Pago de factura F-000002</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>3</Id>
+    <Numero>F-000003</Numero>
+    <Fecha>2026-07-08T14:10:00-03:00</Fecha>
+    <Cliente>
+      <Id>4</Id>
+      <Email>nicolas.ferreyra@restflow.local</Email>
+      <FechaNacimiento>1989-11-30T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Milanesa y postres.</Preferencias>
+        <Comentarios>Prefiere mesas pequenas.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 1</MesaFavorita>
+        <PlatoMasConsumido>Brownie con helado</PlatoMasConsumido>
+        <UltimaVisita>2026-07-08T14:10:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Nicolas Ferreyra</Nombre>
+      <Telefono>11-4010-1204</Telefono>
+    </Cliente>
+    <Pedido>
+      <Id>3</Id>
+      <FechaHora>2026-07-08T13:20:00-03:00</FechaHora>
+      <Estado>Completado</Estado>
+      <Mesa>
+        <Id>1</Id>
+        <NroMesa>1</NroMesa>
+        <Capacidad>2</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>3</Id>
+          <Nombre>Laura</Nombre>
+          <Telefono>333-333</Telefono>
+        </Mozo>
+        <Comentarios>Interior, ideal para parejas.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>4</Id>
+        <Email>nicolas.ferreyra@restflow.local</Email>
+        <FechaNacimiento>1989-11-30T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Milanesa y postres.</Preferencias>
+          <Comentarios>Prefiere mesas pequenas.</Comentarios>
+          <FrecuenciaVisitas>1</FrecuenciaVisitas>
+          <ReservasRegistradas>1</ReservasRegistradas>
+          <ReservasCanceladas>0</ReservasCanceladas>
+          <PedidosRealizados>1</PedidosRealizados>
+          <FacturasEmitidas>1</FacturasEmitidas>
+          <MesaFavorita>Mesa 1</MesaFavorita>
+          <PlatoMasConsumido>Brownie con helado</PlatoMasConsumido>
+          <UltimaVisita>2026-07-08T14:10:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Nicolas Ferreyra</Nombre>
+        <Telefono>11-4010-1204</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-08T13:45:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-08T14:00:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>7800</PrecioTotal>
+          <TiempoEstimadoTotal>25</TiempoEstimadoTotal>
+          <Descripcion>Con papas crocantes</Descripcion>
+          <Item>
+            <Id>3</Id>
+            <Nombre>Milanesa con papas</Nombre>
+            <Descripcion>Milanesa tradicional con papas doradas.</Descripcion>
+            <Categoria>Principales</Categoria>
+            <Precio>7800</Precio>
+            <TiempoPreparacion>25</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>4300</PrecioTotal>
+          <TiempoEstimadoTotal>8</TiempoEstimadoTotal>
+          <Descripcion>Postre</Descripcion>
+          <Item>
+            <Id>7</Id>
+            <Nombre>Brownie con helado</Nombre>
+            <Descripcion>Brownie tibio con helado de vainilla.</Descripcion>
+            <Categoria>Postres</Categoria>
+            <Precio>4300</Precio>
+            <TiempoPreparacion>8</TiempoPreparacion>
+            <Descuento>
+              <Id>7</Id>
+              <Condicion>true</Condicion>
+              <Valor>5</Valor>
+              <FechaDesde>2026-07-15T00:00:00-03:00</FechaDesde>
+              <FechaHasta>2026-07-31T00:00:00-03:00</FechaHasta>
+            </Descuento>
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>12100</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>12100</Total>
+    <Estado>Parcial</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Milanesa con papas</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>7800</PrecioUnitario>
+        <Subtotal>7800</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Brownie con helado</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>4300</PrecioUnitario>
+        <Subtotal>4300</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>6000</Monto>
+        <MontoRecibido>6000</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-08T14:20:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Transferencia>
+          <Id>3</Id>
+          <Nombre>Transferencia</Nombre>
+          <Descripcion>Pago por transferencia</Descripcion>
+        </Transferencia>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-07-08T14:20:00-03:00</FechaEmision>
+          <Monto>6000</Monto>
+          <Detalle>Pago de factura F-000003</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>4</Id>
+    <Numero>F-000004</Numero>
+    <Fecha>2026-07-15T21:05:00-03:00</Fecha>
+    <Cliente>
+      <Id>1</Id>
+      <Email>martina.rios@restflow.local</Email>
+      <FechaNacimiento>1991-03-14T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Prefiere cenas tranquilas y postres.</Preferencias>
+        <Comentarios>Suele reservar cerca de la ventana.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 1</MesaFavorita>
+        <PlatoMasConsumido>Ensalada Caesar</PlatoMasConsumido>
+        <UltimaVisita>2026-07-15T21:05:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Martina Rios</Nombre>
+      <Telefono>11-4010-1201</Telefono>
+    </Cliente>
+    <Pedido>
+      <Id>6</Id>
+      <FechaHora>2026-07-15T20:30:00-03:00</FechaHora>
+      <Estado>Entregado</Estado>
+      <Mesa>
+        <Id>2</Id>
+        <NroMesa>2</NroMesa>
+        <Capacidad>2</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>3</Id>
+          <Nombre>Laura</Nombre>
+          <Telefono>333-333</Telefono>
+        </Mozo>
+        <Comentarios>Junto a la ventana principal.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>1</Id>
+        <Email>martina.rios@restflow.local</Email>
+        <FechaNacimiento>1991-03-14T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Prefiere cenas tranquilas y postres.</Preferencias>
+          <Comentarios>Suele reservar cerca de la ventana.</Comentarios>
+          <FrecuenciaVisitas>1</FrecuenciaVisitas>
+          <ReservasRegistradas>1</ReservasRegistradas>
+          <ReservasCanceladas>0</ReservasCanceladas>
+          <PedidosRealizados>1</PedidosRealizados>
+          <FacturasEmitidas>1</FacturasEmitidas>
+          <MesaFavorita>Mesa 1</MesaFavorita>
+          <PlatoMasConsumido>Ensalada Caesar</PlatoMasConsumido>
+          <UltimaVisita>2026-07-15T21:05:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Martina Rios</Nombre>
+        <Telefono>11-4010-1201</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-15T20:55:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-15T21:10:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>5900</PrecioTotal>
+          <TiempoEstimadoTotal>12</TiempoEstimadoTotal>
+          <Descripcion>Sin croutons</Descripcion>
+          <Item>
+            <Id>5</Id>
+            <Nombre>Ensalada Caesar</Nombre>
+            <Descripcion>Ensalada con pollo, hojas frescas y aderezo.</Descripcion>
+            <Categoria>Ensaladas</Categoria>
+            <Precio>5900</Precio>
+            <TiempoPreparacion>12</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>9200</PrecioTotal>
+          <TiempoEstimadoTotal>18</TiempoEstimadoTotal>
+          <Descripcion>Extra queso</Descripcion>
+          <Item>
+            <Id>1</Id>
+            <Nombre>Pizza muzzarella</Nombre>
+            <Descripcion>Pizza clasica con salsa de tomate y muzzarella.</Descripcion>
+            <Categoria>Pizzas</Categoria>
+            <Precio>9200</Precio>
+            <TiempoPreparacion>18</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>15100</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>15100</Total>
+    <Estado>Pagada</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Ensalada Caesar</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>5900</PrecioUnitario>
+        <Subtotal>5900</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Pizza muzzarella</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>9200</PrecioUnitario>
+        <Subtotal>9200</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>5000</Monto>
+        <MontoRecibido>5000</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-15T21:10:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Efectivo>
+          <Id>1</Id>
+          <Nombre>Efectivo</Nombre>
+          <Descripcion>Pago en efectivo</Descripcion>
+        </Efectivo>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-07-15T21:10:00-03:00</FechaEmision>
+          <Monto>5000</Monto>
+          <Detalle>Pago de factura F-000004</Detalle>
+        </Comprobante>
+      </PagoBE>
+      <PagoBE>
+        <Id>2</Id>
+        <Monto>10100</Monto>
+        <MontoRecibido>10100</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-15T21:12:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Tarjeta>
+          <Id>2</Id>
+          <Nombre>Tarjeta</Nombre>
+          <Descripcion>Pago con tarjeta</Descripcion>
+        </Tarjeta>
+        <Comprobante>
+          <Id>2</Id>
+          <FechaEmision>2026-07-15T21:12:00-03:00</FechaEmision>
+          <Monto>10100</Monto>
+          <Detalle>Pago de factura F-000004</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>5</Id>
+    <Numero>F-000005</Numero>
+    <Fecha>2026-07-18T14:00:00-03:00</Fecha>
+    <Cliente>
+      <Id>7</Id>
+      <Email>valentina.sosa@restflow.local</Email>
+      <FechaNacimiento>1985-05-19T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Tickets grupales y menu ejecutivo.</Preferencias>
+        <Comentarios>Organiza almuerzos de equipo.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>1</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 7</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-18T14:00:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Valentina Sosa</Nombre>
+      <Telefono>11-4010-1207</Telefono>
+    </Cliente>
+    <Pedido>
+      <Id>7</Id>
+      <FechaHora>2026-07-18T13:05:00-03:00</FechaHora>
+      <Estado>Completado</Estado>
+      <Mesa>
+        <Id>7</Id>
+        <NroMesa>7</NroMesa>
+        <Capacidad>8</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>3</Id>
+          <Nombre>Laura</Nombre>
+          <Telefono>333-333</Telefono>
+        </Mozo>
+        <Comentarios>Sector eventos y reuniones.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>7</Id>
+        <Email>valentina.sosa@restflow.local</Email>
+        <FechaNacimiento>1985-05-19T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Tickets grupales y menu ejecutivo.</Preferencias>
+          <Comentarios>Organiza almuerzos de equipo.</Comentarios>
+          <FrecuenciaVisitas>1</FrecuenciaVisitas>
+          <ReservasRegistradas>1</ReservasRegistradas>
+          <ReservasCanceladas>0</ReservasCanceladas>
+          <PedidosRealizados>1</PedidosRealizados>
+          <FacturasEmitidas>1</FacturasEmitidas>
+          <MesaFavorita>Mesa 7</MesaFavorita>
+          <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+          <UltimaVisita>2026-07-18T14:00:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Valentina Sosa</Nombre>
+        <Telefono>11-4010-1207</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-18T13:30:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-18T13:45:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>3</Cantidad>
+          <PrecioTotal>25500</PrecioTotal>
+          <TiempoEstimadoTotal>60</TiempoEstimadoTotal>
+          <Descripcion>Almuerzo de equipo</Descripcion>
+          <Item>
+            <Id>8</Id>
+            <Nombre>Menu ejecutivo</Nombre>
+            <Descripcion>Plato del dia con guarnicion y bebida.</Descripcion>
+            <Categoria>Combos</Categoria>
+            <Precio>8500</Precio>
+            <TiempoPreparacion>20</TiempoPreparacion>
+            <Descuento>
+              <Id>8</Id>
+              <Condicion>true</Condicion>
+              <Valor>10</Valor>
+              <FechaDesde>2026-07-01T00:00:00-03:00</FechaDesde>
+              <FechaHasta>2026-08-31T00:00:00-03:00</FechaHasta>
+            </Descuento>
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>3</Cantidad>
+          <PrecioTotal>6600</PrecioTotal>
+          <TiempoEstimadoTotal>15</TiempoEstimadoTotal>
+          <Descripcion>Jarra para compartir</Descripcion>
+          <Item>
+            <Id>6</Id>
+            <Nombre>Limonada natural</Nombre>
+            <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+            <Categoria>Bebidas</Categoria>
+            <Precio>2200</Precio>
+            <TiempoPreparacion>5</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>32100</Subtotal>
+    <DescuentoAplicado>2100</DescuentoAplicado>
+    <Total>30000</Total>
     <Estado>Pagada</Estado>
     <Detalles>
       <DetalleFacturaBE>
@@ -31,116 +859,365 @@
         <PrecioUnitario>8500</PrecioUnitario>
         <Subtotal>25500</Subtotal>
       </DetalleFacturaBE>
-    </Detalles>
-    <Pagos>
-      <PagoBE>
-        <Id>1</Id>
-        <Monto>24000</Monto>
-        <Fecha>2026-06-21T20:23:07.0589118-03:00</Fecha>
-        <Efectivo>
-          <Id>1</Id>
-          <Nombre>Efectivo</Nombre>
-          <Descripcion>Pago en efectivo</Descripcion>
-          <Pagos />
-        </Efectivo>
-        <Comprobante>
-          <Id>1</Id>
-          <FechaEmision>2026-06-21T20:23:07.0589118-03:00</FechaEmision>
-          <Monto>24000</Monto>
-          <Detalle>Pago demo</Detalle>
-        </Comprobante>
-      </PagoBE>
-    </Pagos>
-  </FacturaBE>
-  <FacturaBE>
-    <Id>2</Id>
-    <Numero>F-DEMO-0002</Numero>
-    <Fecha>2026-06-21T20:23:07.1222755-03:00</Fecha>
-    <Cliente>
-      <Id>4</Id>
-      <Nombre>Cliente Demo Mesa</Nombre>
-      <Telefono>2233-4455</Telefono>
-      <Email>mesa@restflow.local</Email>
-      <FechaNacimiento>1992-08-23T00:00:00</FechaNacimiento>
-      <Historial>
-        <Preferencias>Demo</Preferencias>
-        <Comentarios>Cliente generado para pruebas.</Comentarios>
-        <FrecuenciaVisitas>3</FrecuenciaVisitas>
-      </Historial>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
-    </Cliente>
-    <Subtotal>31200</Subtotal>
-    <DescuentoAplicado>0</DescuentoAplicado>
-    <Total>31200</Total>
-    <Estado>Parcial</Estado>
-    <Detalles>
-      <DetalleFacturaBE>
-        <Id>1</Id>
-        <Descripcion>Milanesa con papas</Descripcion>
-        <Cantidad>3</Cantidad>
-        <PrecioUnitario>6800</PrecioUnitario>
-        <Subtotal>20400</Subtotal>
-      </DetalleFacturaBE>
       <DetalleFacturaBE>
         <Id>2</Id>
-        <Descripcion>Bebida</Descripcion>
-        <Cantidad>6</Cantidad>
-        <PrecioUnitario>1800</PrecioUnitario>
-        <Subtotal>10800</Subtotal>
+        <Descripcion>Limonada natural</Descripcion>
+        <Cantidad>3</Cantidad>
+        <PrecioUnitario>2200</PrecioUnitario>
+        <Subtotal>6600</Subtotal>
       </DetalleFacturaBE>
     </Detalles>
     <Pagos>
       <PagoBE>
         <Id>1</Id>
-        <Monto>12000</Monto>
-        <Fecha>2026-06-22T20:23:07.0907529-03:00</Fecha>
+        <Monto>30000</Monto>
+        <MontoRecibido>30000</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-18T14:05:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
         <Transferencia>
           <Id>3</Id>
           <Nombre>Transferencia</Nombre>
           <Descripcion>Pago por transferencia</Descripcion>
-          <Pagos />
         </Transferencia>
         <Comprobante>
           <Id>1</Id>
-          <FechaEmision>2026-06-22T20:23:07.0907529-03:00</FechaEmision>
-          <Monto>12000</Monto>
-          <Detalle>Pago demo</Detalle>
+          <FechaEmision>2026-07-18T14:05:00-03:00</FechaEmision>
+          <Monto>30000</Monto>
+          <Detalle>Pago de factura F-000005</Detalle>
         </Comprobante>
       </PagoBE>
     </Pagos>
   </FacturaBE>
   <FacturaBE>
-    <Id>3</Id>
-    <Numero>F-DEMO-0003</Numero>
-    <Fecha>2026-06-22T20:23:07.1380393-03:00</Fecha>
+    <Id>6</Id>
+    <Numero>F-000006</Numero>
+    <Fecha>2026-07-28T13:30:00-03:00</Fecha>
+    <Cliente>
+      <Id>2</Id>
+      <Email>juan.perez@restflow.local</Email>
+      <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+      <Historial>
+        <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+        <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+        <FrecuenciaVisitas>2</FrecuenciaVisitas>
+        <ReservasRegistradas>2</ReservasRegistradas>
+        <ReservasCanceladas>1</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>2</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+      </Historial>
+      <Nombre>Juan Perez</Nombre>
+      <Telefono>11-4010-1202</Telefono>
+    </Cliente>
+    <Pedido>
+      <Id>11</Id>
+      <FechaHora>2026-07-28T12:45:00-03:00</FechaHora>
+      <Estado>Entregado</Estado>
+      <Mesa>
+        <Id>1</Id>
+        <NroMesa>1</NroMesa>
+        <Capacidad>2</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>3</Id>
+          <Nombre>Laura</Nombre>
+          <Telefono>333-333</Telefono>
+        </Mozo>
+        <Comentarios>Interior, ideal para parejas.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>2</Id>
+        <Email>juan.perez@restflow.local</Email>
+        <FechaNacimiento>1987-08-09T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Menu ejecutivo y almuerzos rapidos.</Preferencias>
+          <Comentarios>Cliente frecuente del mediodia.</Comentarios>
+          <FrecuenciaVisitas>2</FrecuenciaVisitas>
+          <ReservasRegistradas>2</ReservasRegistradas>
+          <ReservasCanceladas>1</ReservasCanceladas>
+          <PedidosRealizados>2</PedidosRealizados>
+          <FacturasEmitidas>2</FacturasEmitidas>
+          <MesaFavorita>Mesa 3</MesaFavorita>
+          <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+          <UltimaVisita>2026-07-28T13:30:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Juan Perez</Nombre>
+        <Telefono>11-4010-1202</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-28T13:10:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-28T13:25:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>7800</PrecioTotal>
+          <TiempoEstimadoTotal>25</TiempoEstimadoTotal>
+          <Descripcion>Almuerzo rapido</Descripcion>
+          <Item>
+            <Id>3</Id>
+            <Nombre>Milanesa con papas</Nombre>
+            <Descripcion>Milanesa tradicional con papas doradas.</Descripcion>
+            <Categoria>Principales</Categoria>
+            <Precio>7800</Precio>
+            <TiempoPreparacion>25</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>2200</PrecioTotal>
+          <TiempoEstimadoTotal>5</TiempoEstimadoTotal>
+          <Descripcion>Vaso</Descripcion>
+          <Item>
+            <Id>6</Id>
+            <Nombre>Limonada natural</Nombre>
+            <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+            <Categoria>Bebidas</Categoria>
+            <Precio>2200</Precio>
+            <TiempoPreparacion>5</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>10000</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>10000</Total>
+    <Estado>Pagada</Estado>
+    <Detalles>
+      <DetalleFacturaBE>
+        <Id>1</Id>
+        <Descripcion>Milanesa con papas</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>7800</PrecioUnitario>
+        <Subtotal>7800</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Limonada natural</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>2200</PrecioUnitario>
+        <Subtotal>2200</Subtotal>
+      </DetalleFacturaBE>
+    </Detalles>
+    <Pagos>
+      <PagoBE>
+        <Id>1</Id>
+        <Monto>10000</Monto>
+        <MontoRecibido>10000</MontoRecibido>
+        <Cambio>0</Cambio>
+        <Fecha>2026-07-28T13:35:00-03:00</Fecha>
+        <UsuarioCobrador>
+          <Clave></Clave>
+          <ClaveEncriptada>false</ClaveEncriptada>
+          <Activo>true</Activo>
+          <Permisos />
+          <Id>5</Id>
+          <Nombre>Carla</Nombre>
+          <Telefono>555-555</Telefono>
+        </UsuarioCobrador>
+        <Transferencia>
+          <Id>3</Id>
+          <Nombre>Transferencia</Nombre>
+          <Descripcion>Pago por transferencia</Descripcion>
+        </Transferencia>
+        <Comprobante>
+          <Id>1</Id>
+          <FechaEmision>2026-07-28T13:35:00-03:00</FechaEmision>
+          <Monto>10000</Monto>
+          <Detalle>Pago de factura F-000006</Detalle>
+        </Comprobante>
+      </PagoBE>
+    </Pagos>
+  </FacturaBE>
+  <FacturaBE>
+    <Id>12</Id>
+    <Numero>F-000012</Numero>
+    <Fecha>2026-07-30T13:10:00-03:00</Fecha>
     <Cliente>
       <Id>5</Id>
-      <Nombre>Cliente Demo Delivery</Nombre>
-      <Telefono>3344-5566</Telefono>
-      <Email>delivery@restflow.local</Email>
-      <FechaNacimiento>1996-11-05T00:00:00</FechaNacimiento>
+      <Email>camila.torres@restflow.local</Email>
+      <FechaNacimiento>1996-07-11T00:00:00-03:00</FechaNacimiento>
       <Historial>
-        <Preferencias>Demo</Preferencias>
-        <Comentarios>Cliente generado para pruebas.</Comentarios>
-        <FrecuenciaVisitas>3</FrecuenciaVisitas>
+        <Preferencias>Hamburguesas y cenas tardias.</Preferencias>
+        <Comentarios>Le gusta sentarse en patio o salon central.</Comentarios>
+        <FrecuenciaVisitas>1</FrecuenciaVisitas>
+        <ReservasRegistradas>1</ReservasRegistradas>
+        <ReservasCanceladas>0</ReservasCanceladas>
+        <PedidosRealizados>2</PedidosRealizados>
+        <FacturasEmitidas>1</FacturasEmitidas>
+        <MesaFavorita>Mesa 3</MesaFavorita>
+        <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+        <UltimaVisita>2026-07-30T13:10:00-03:00</UltimaVisita>
       </Historial>
-      <Reservas />
-      <Pedidos />
-      <Facturas />
+      <Nombre>Camila Torres</Nombre>
+      <Telefono>11-4010-1205</Telefono>
     </Cliente>
-    <Subtotal>18400</Subtotal>
-    <DescuentoAplicado>900</DescuentoAplicado>
-    <Total>17500</Total>
+    <Pedido>
+      <Id>17</Id>
+      <FechaHora>2026-07-30T12:20:00-03:00</FechaHora>
+      <Estado>Entregado</Estado>
+      <Mesa>
+        <Id>3</Id>
+        <NroMesa>3</NroMesa>
+        <Capacidad>4</Capacidad>
+        <Estado>Libre</Estado>
+        <Mozo xsi:nil="true" />
+        <Comentarios>Salon central, buena circulacion.</Comentarios>
+        <Habilitada>true</Habilitada>
+      </Mesa>
+      <Cliente>
+        <Id>5</Id>
+        <Email>camila.torres@restflow.local</Email>
+        <FechaNacimiento>1996-07-11T00:00:00-03:00</FechaNacimiento>
+        <Historial>
+          <Preferencias>Hamburguesas y cenas tardias.</Preferencias>
+          <Comentarios>Le gusta sentarse en patio o salon central.</Comentarios>
+          <FrecuenciaVisitas>1</FrecuenciaVisitas>
+          <ReservasRegistradas>1</ReservasRegistradas>
+          <ReservasCanceladas>0</ReservasCanceladas>
+          <PedidosRealizados>2</PedidosRealizados>
+          <FacturasEmitidas>1</FacturasEmitidas>
+          <MesaFavorita>Mesa 3</MesaFavorita>
+          <PlatoMasConsumido>Limonada natural</PlatoMasConsumido>
+          <UltimaVisita>2026-07-30T13:10:00-03:00</UltimaVisita>
+        </Historial>
+        <Nombre>Camila Torres</Nombre>
+        <Telefono>11-4010-1205</Telefono>
+      </Cliente>
+      <Mozo>
+        <Clave></Clave>
+        <ClaveEncriptada>false</ClaveEncriptada>
+        <Activo>true</Activo>
+        <Permisos />
+        <Id>3</Id>
+        <Nombre>Laura</Nombre>
+        <Telefono>333-333</Telefono>
+      </Mozo>
+      <StockDescontado>true</StockDescontado>
+      <FechaFinalizacion>2026-07-30T12:45:00-03:00</FechaFinalizacion>
+      <FechaEntrega>2026-07-30T13:00:00-03:00</FechaEntrega>
+      <Detalles>
+        <DetallePedidoBE>
+          <Id>1</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>7800</PrecioTotal>
+          <TiempoEstimadoTotal>25</TiempoEstimadoTotal>
+          <Descripcion>Con papas</Descripcion>
+          <Item>
+            <Id>3</Id>
+            <Nombre>Milanesa con papas</Nombre>
+            <Descripcion>Milanesa tradicional con papas doradas.</Descripcion>
+            <Categoria>Principales</Categoria>
+            <Precio>7800</Precio>
+            <TiempoPreparacion>25</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>2</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>5900</PrecioTotal>
+          <TiempoEstimadoTotal>12</TiempoEstimadoTotal>
+          <Descripcion>Sin pollo</Descripcion>
+          <Item>
+            <Id>5</Id>
+            <Nombre>Ensalada Caesar</Nombre>
+            <Descripcion>Ensalada con pollo, hojas frescas y aderezo.</Descripcion>
+            <Categoria>Ensaladas</Categoria>
+            <Precio>5900</Precio>
+            <TiempoPreparacion>12</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+        <DetallePedidoBE>
+          <Id>3</Id>
+          <Cantidad>1</Cantidad>
+          <PrecioTotal>2200</PrecioTotal>
+          <TiempoEstimadoTotal>5</TiempoEstimadoTotal>
+          <Descripcion>Limon extra</Descripcion>
+          <Item>
+            <Id>6</Id>
+            <Nombre>Limonada natural</Nombre>
+            <Descripcion>Bebida fresca preparada con limon natural.</Descripcion>
+            <Categoria>Bebidas</Categoria>
+            <Precio>2200</Precio>
+            <TiempoPreparacion>5</TiempoPreparacion>
+            <Descuento xsi:nil="true" />
+          </Item>
+        </DetallePedidoBE>
+      </Detalles>
+    </Pedido>
+    <UsuarioFacturador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>5</Id>
+      <Nombre>Carla</Nombre>
+      <Telefono>555-555</Telefono>
+    </UsuarioFacturador>
+    <Subtotal>15900</Subtotal>
+    <DescuentoAplicado>0</DescuentoAplicado>
+    <Total>15900</Total>
     <Estado>Pendiente</Estado>
     <Detalles>
       <DetalleFacturaBE>
         <Id>1</Id>
-        <Descripcion>Pizza muzzarella</Descripcion>
-        <Cantidad>2</Cantidad>
-        <PrecioUnitario>9200</PrecioUnitario>
-        <Subtotal>18400</Subtotal>
+        <Descripcion>Milanesa con papas</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>7800</PrecioUnitario>
+        <Subtotal>7800</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>2</Id>
+        <Descripcion>Ensalada Caesar</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>5900</PrecioUnitario>
+        <Subtotal>5900</Subtotal>
+      </DetalleFacturaBE>
+      <DetalleFacturaBE>
+        <Id>3</Id>
+        <Descripcion>Limonada natural</Descripcion>
+        <Cantidad>1</Cantidad>
+        <PrecioUnitario>2200</PrecioUnitario>
+        <Subtotal>2200</Subtotal>
       </DetalleFacturaBE>
     </Detalles>
     <Pagos />

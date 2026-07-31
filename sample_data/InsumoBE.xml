@@ -3,17 +3,17 @@
   <InsumoBE>
     <Id>1</Id>
     <Nombre>Harina 0000</Nombre>
-    <UnidadMedida>kg</UnidadMedida>
-    <PrecioUnitario>950</PrecioUnitario>
-    <StockActual>6</StockActual>
-    <StockMinimo>10</StockMinimo>
-    <Estado>Bajo stock</Estado>
+    <UnidadMedida>pack</UnidadMedida>
+    <PrecioUnitario>120</PrecioUnitario>
+    <StockActual>30</StockActual>
+    <StockMinimo>12</StockMinimo>
+    <Estado>Disponible</Estado>
   </InsumoBE>
   <InsumoBE>
     <Id>2</Id>
-    <Nombre>Tomate perita</Nombre>
-    <UnidadMedida>kg</UnidadMedida>
-    <PrecioUnitario>1200</PrecioUnitario>
+    <Nombre>Salsa de tomate</Nombre>
+    <UnidadMedida>pack</UnidadMedida>
+    <PrecioUnitario>180</PrecioUnitario>
     <StockActual>18</StockActual>
     <StockMinimo>8</StockMinimo>
     <Estado>Disponible</Estado>
@@ -21,19 +21,145 @@
   <InsumoBE>
     <Id>3</Id>
     <Nombre>Queso muzzarella</Nombre>
-    <UnidadMedida>kg</UnidadMedida>
-    <PrecioUnitario>3400</PrecioUnitario>
-    <StockActual>5</StockActual>
-    <StockMinimo>6</StockMinimo>
-    <Estado>Bajo stock</Estado>
+    <UnidadMedida>pack</UnidadMedida>
+    <PrecioUnitario>450</PrecioUnitario>
+    <StockActual>10</StockActual>
+    <StockMinimo>10</StockMinimo>
+    <Estado>En limite</Estado>
   </InsumoBE>
   <InsumoBE>
     <Id>4</Id>
+    <Nombre>Pepperoni</Nombre>
+    <UnidadMedida>pack</UnidadMedida>
+    <PrecioUnitario>520</PrecioUnitario>
+    <StockActual>6</StockActual>
+    <StockMinimo>4</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>5</Id>
     <Nombre>Carne vacuna</Nombre>
-    <UnidadMedida>kg</UnidadMedida>
-    <PrecioUnitario>6200</PrecioUnitario>
-    <StockActual>14</StockActual>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>900</PrecioUnitario>
+    <StockActual>7</StockActual>
     <StockMinimo>8</StockMinimo>
+    <Estado>Bajo</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>6</Id>
+    <Nombre>Papa prefrita</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>250</PrecioUnitario>
+    <StockActual>5</StockActual>
+    <StockMinimo>6</StockMinimo>
+    <Estado>Bajo</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>7</Id>
+    <Nombre>Pasta fresca</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>380</PrecioUnitario>
+    <StockActual>12</StockActual>
+    <StockMinimo>5</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>8</Id>
+    <Nombre>Crema de leche</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>160</PrecioUnitario>
+    <StockActual>9</StockActual>
+    <StockMinimo>4</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>9</Id>
+    <Nombre>Lechuga mantecosa</Nombre>
+    <UnidadMedida>unidad</UnidadMedida>
+    <PrecioUnitario>110</PrecioUnitario>
+    <StockActual>5</StockActual>
+    <StockMinimo>4</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>10</Id>
+    <Nombre>Pollo grillado</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>650</PrecioUnitario>
+    <StockActual>8</StockActual>
+    <StockMinimo>3</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>11</Id>
+    <Nombre>Limon</Nombre>
+    <UnidadMedida>unidad</UnidadMedida>
+    <PrecioUnitario>80</PrecioUnitario>
+    <StockActual>18</StockActual>
+    <StockMinimo>10</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>12</Id>
+    <Nombre>Azucar</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>70</PrecioUnitario>
+    <StockActual>15</StockActual>
+    <StockMinimo>5</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>13</Id>
+    <Nombre>Helado de vainilla</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>420</PrecioUnitario>
+    <StockActual>2</StockActual>
+    <StockMinimo>3</StockMinimo>
+    <Estado>Bajo</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>14</Id>
+    <Nombre>Chocolate semi amargo</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>300</PrecioUnitario>
+    <StockActual>6</StockActual>
+    <StockMinimo>2</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>15</Id>
+    <Nombre>Pan brioche</Nombre>
+    <UnidadMedida>unidad</UnidadMedida>
+    <PrecioUnitario>140</PrecioUnitario>
+    <StockActual>24</StockActual>
+    <StockMinimo>12</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>16</Id>
+    <Nombre>Queso cheddar</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>260</PrecioUnitario>
+    <StockActual>3</StockActual>
+    <StockMinimo>2</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>17</Id>
+    <Nombre>Tomate fresco</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>130</PrecioUnitario>
+    <StockActual>6</StockActual>
+    <StockMinimo>4</StockMinimo>
+    <Estado>Disponible</Estado>
+  </InsumoBE>
+  <InsumoBE>
+    <Id>18</Id>
+    <Nombre>Ricota</Nombre>
+    <UnidadMedida>porcion</UnidadMedida>
+    <PrecioUnitario>240</PrecioUnitario>
+    <StockActual>7</StockActual>
+    <StockMinimo>3</StockMinimo>
     <Estado>Disponible</Estado>
   </InsumoBE>
 </InsumoBEs>

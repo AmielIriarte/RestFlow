@@ -73,15 +73,12 @@ namespace BLL
                 return;
 
             AsegurarHistorial(cliente);
-            var reservas = _reservaMPP.ObtenerTodos()
-                .Where(r => r.Cliente?.Id == clienteId)
-                .ToList();
-            var pedidos = _pedidoMPP.ObtenerTodos()
-                .Where(p => p.Cliente?.Id == clienteId)
-                .ToList();
-            var facturas = _facturaMPP.ObtenerTodos()
-                .Where(f => f.Cliente?.Id == clienteId && f.Estado != FacturaBE.EstadoCancelada)
-                .ToList();
+            var reservas = _reservaMPP.ObtenerTodos().Where(
+                r => r.Cliente?.Id == clienteId).ToList();
+            var pedidos = _pedidoMPP.ObtenerTodos().Where(
+                p => p.Cliente?.Id == clienteId).ToList();
+            var facturas = _facturaMPP.ObtenerTodos().Where(
+                f => f.Cliente?.Id == clienteId && f.Estado != FacturaBE.EstadoCancelada).ToList();
 
             cliente.Historial.ReservasRegistradas = reservas.Count;
             cliente.Historial.ReservasCanceladas = reservas.Count(r =>

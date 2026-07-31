@@ -6,6 +6,9 @@ using Services;
 
 namespace BLL
 {
+    /// <summary>
+    /// Exportador de datos a formato CSV
+    /// </summary>
     public class CsvExportadorService : ICsvExportadorService
     {
         public void Guardar(string ruta, IEnumerable<string[]> filas)
@@ -13,22 +16,32 @@ namespace BLL
             var contenido = new StringBuilder();
 
             foreach (var fila in filas)
-                contenido.AppendLine(string.Join(";", fila.Select(Escapar)));
-
+            {   // Escapo cada valor de la fila y los uno con punto y coma
+                contenido.AppendLine(string.Join(";", fila.Select(EscaparValor)));
+            }
+            // Escribo el contenido en el archivo usando UTF-8
             File.WriteAllText(ruta, contenido.ToString(), Encoding.UTF8);
         }
 
-        private static string Escapar(string valor)
+        /// <summary>
+        /// Escapa un valor para que sea compatible con el formato CSV, reemplazando saltos de línea y comillas según sea necesario
+        /// </summary>
+        /// <param name="valor"></param>
+        /// <returns></returns>
+        private static string EscaparValor(string valor)
         {
             if (string.IsNullOrEmpty(valor))
+            {
                 return string.Empty;
+            }
 
             var limpio = valor.Replace("\r", " ").Replace("\n", " ");
             var requiereComillas = limpio.Contains(";") || limpio.Contains("\"");
-
-            return requiereComillas
-                ? $"\"{limpio.Replace("\"", "\"\"")}\""
-                : limpio;
+            if (requiereComillas)
+            {
+                return $"\"{limpio.Replace("\"", "\"\"")}\"";
+            }
+            return limpio;
         }
     }
 }

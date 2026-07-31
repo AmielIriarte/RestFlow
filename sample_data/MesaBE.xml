@@ -5,31 +5,119 @@
     <NroMesa>1</NroMesa>
     <Capacidad>2</Capacidad>
     <Estado>Libre</Estado>
-    <Comentarios>Salón principal</Comentarios>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Interior, ideal para parejas.</Comentarios>
     <Habilitada>true</Habilitada>
   </MesaBE>
   <MesaBE>
     <Id>2</Id>
     <NroMesa>2</NroMesa>
     <Capacidad>2</Capacidad>
-    <Estado>Ocupada</Estado>
-    <Comentarios>Sector junto a la ventana</Comentarios>
+    <Estado>Libre</Estado>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Junto a la ventana principal.</Comentarios>
     <Habilitada>true</Habilitada>
   </MesaBE>
   <MesaBE>
     <Id>3</Id>
-    <NroMesa>4</NroMesa>
+    <NroMesa>3</NroMesa>
     <Capacidad>4</Capacidad>
     <Estado>Libre</Estado>
-    <Comentarios>Terraza</Comentarios>
+    <Mozo xsi:nil="true" />
+    <Comentarios>Salon central, buena circulacion.</Comentarios>
     <Habilitada>true</Habilitada>
   </MesaBE>
   <MesaBE>
     <Id>4</Id>
-    <NroMesa>6</NroMesa>
+    <NroMesa>4</NroMesa>
+    <Capacidad>4</Capacidad>
+    <Estado>Ocupada</Estado>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Sector cercano a cocina.</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>5</Id>
+    <NroMesa>5</NroMesa>
     <Capacidad>6</Capacidad>
     <Estado>Libre</Estado>
-    <Comentarios>Sector para grupos</Comentarios>
+    <Mozo xsi:nil="true" />
+    <Comentarios>Mesa amplia para grupos.</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>6</Id>
+    <NroMesa>6</NroMesa>
+    <Capacidad>6</Capacidad>
+    <Estado>Ocupada</Estado>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Patio cubierto.</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>7</Id>
+    <NroMesa>7</NroMesa>
+    <Capacidad>8</Capacidad>
+    <Estado>Libre</Estado>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Sector eventos y reuniones.</Comentarios>
+    <Habilitada>true</Habilitada>
+  </MesaBE>
+  <MesaBE>
+    <Id>8</Id>
+    <NroMesa>8</NroMesa>
+    <Capacidad>2</Capacidad>
+    <Estado>Libre</Estado>
+    <Mozo>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>3</Id>
+      <Nombre>Laura</Nombre>
+      <Telefono>333-333</Telefono>
+    </Mozo>
+    <Comentarios>Barra lateral.</Comentarios>
     <Habilitada>true</Habilitada>
   </MesaBE>
 </MesaBEs>

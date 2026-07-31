@@ -18,23 +18,26 @@ namespace CTRL_UI
         private readonly RecetaBLL _recetaBLL;
         private readonly ItemMenuBLL _itemMenuBLL;
         private readonly CsvExportadorService _csvExportadorService;
-        private List<FacturaBE> _facturasActivasCache;
-        private List<PedidoBE> _pedidosCache;
-        private List<ClienteBE> _clientesCache;
-        private List<InsumoBE> _insumosCache;
-        private List<OrdenCompraBE> _ordenesCache;
-        private List<ReservaBE> _reservasCache;
-        private List<RecetaBE> _recetasCache;
-        private List<ItemMenuBE> _itemsCache;
+
+        // Atributos que contendrán la información filtrada para evitar recalcularla en cada filtro de cada reporte
+        private List<FacturaBE> _facturasActivasTemp = null;
+        private List<PedidoBE> _pedidosTemp = null;
+        private List<ClienteBE> _clientesTemp = null;
+        private List<InsumoBE> _insumosTemp = null;
+        private List<OrdenCompraBE> _ordenesTemp = null;
+        private List<ReservaBE> _reservasTemp = null;
+        private List<RecetaBE> _recetasTemp = null;
+        private List<ItemMenuBE> _itemsTemp = null;
+        private List<FacturaBE> _facturasFiltradasTemp = null;
+        private List<PedidoBE> _pedidosFiltradosTemp = null;
+        private List<OrdenCompraBE> _ordenesFiltradasTemp = null;
+        private List<ReservaBE> _reservasFiltradasTemp = null;
+        private List<DashboardPuntoDTO> _productosVendidosTemp = null;
         private string _ultimaClaveFiltro = string.Empty;
-        private List<FacturaBE> _facturasFiltradasCache;
-        private List<PedidoBE> _pedidosFiltradosCache;
-        private List<OrdenCompraBE> _ordenesFiltradasCache;
-        private List<ReservaBE> _reservasFiltradasCache;
-        private List<DashboardPuntoDTO> _productosVendidosCache;
 
         public CtrlReportes()
         {
+            // Instancio los BLL necesarios para obtener los datos de los reportes
             _facturaBLL = new FacturaBLL();
             _pedidoBLL = new PedidoBLL();
             _clienteBLL = new ClienteBLL();
@@ -44,41 +47,12 @@ namespace CTRL_UI
             _recetaBLL = new RecetaBLL();
             _itemMenuBLL = new ItemMenuBLL();
             _csvExportadorService = new CsvExportadorService();
+
         }
 
         public List<ClienteBE> ObtenerClientesDisponibles()
         {
-            return ObtenerClientesBase()
-                .OrderBy(c => c.Nombre)
-                .ToList();
-        }
-
-        public void InvalidarCache()
-        {
-            _facturasActivasCache = null;
-            _pedidosCache = null;
-            _clientesCache = null;
-            _insumosCache = null;
-            _ordenesCache = null;
-            _reservasCache = null;
-            _recetasCache = null;
-            _itemsCache = null;
-            _ultimaClaveFiltro = string.Empty;
-            _facturasFiltradasCache = null;
-            _pedidosFiltradosCache = null;
-            _ordenesFiltradasCache = null;
-            _reservasFiltradasCache = null;
-            _productosVendidosCache = null;
-        }
-
-        public ReporteResumenDTO ObtenerResumen()
-        {
-            return ObtenerResumen(DateTime.MinValue, DateTime.MaxValue);
-        }
-
-        public ReporteResumenDTO ObtenerResumen(DateTime desde, DateTime hasta)
-        {
-            return ObtenerResumen(CrearFiltro(desde, hasta));
+            return ObtenerClientesBase().OrderBy(c => c.Nombre).ToList();
         }
 
         public ReporteResumenDTO ObtenerResumen(ReporteFiltroDTO filtro)
@@ -105,16 +79,6 @@ namespace CTRL_UI
             };
         }
 
-        public List<ReporteFilaDTO> ObtenerFacturacion()
-        {
-            return ObtenerFacturacion(DateTime.MinValue, DateTime.MaxValue);
-        }
-
-        public List<ReporteFilaDTO> ObtenerFacturacion(DateTime desde, DateTime hasta)
-        {
-            return ObtenerFacturacion(CrearFiltro(desde, hasta));
-        }
-
         public List<ReporteFilaDTO> ObtenerFacturacion(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
@@ -137,16 +101,6 @@ namespace CTRL_UI
                 .ToList();
         }
 
-        public List<ReporteFilaDTO> ObtenerPedidosPorEstado()
-        {
-            return ObtenerPedidosPorEstado(DateTime.MinValue, DateTime.MaxValue);
-        }
-
-        public List<ReporteFilaDTO> ObtenerPedidosPorEstado(DateTime desde, DateTime hasta)
-        {
-            return ObtenerPedidosPorEstado(CrearFiltro(desde, hasta));
-        }
-
         public List<ReporteFilaDTO> ObtenerPedidosPorEstado(ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
@@ -164,22 +118,6 @@ namespace CTRL_UI
                 .ToList();
 
             return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna4));
-        }
-
-        public List<ReporteFilaDTO> ObtenerStockBajo()
-        {
-            return ObtenerInsumosBase()
-                .Where(i => i.StockActual <= i.StockMinimo)
-                .OrderBy(i => i.StockActual)
-                .Select(i => new ReporteFilaDTO
-                {
-                    Columna1 = i.Nombre,
-                    Columna2 = i.StockActual.ToString(),
-                    Columna3 = i.StockMinimo.ToString(),
-                    Columna4 = i.UnidadMedida,
-                    Columna5 = i.Estado
-                })
-                .ToList();
         }
 
         public List<ReporteFilaDTO> ObtenerStockDetalle(ReporteFiltroDTO filtro)
@@ -200,16 +138,6 @@ namespace CTRL_UI
                 .ToList();
 
             return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna7));
-        }
-
-        public List<ReporteFilaDTO> ObtenerCompras()
-        {
-            return ObtenerCompras(DateTime.MinValue, DateTime.MaxValue);
-        }
-
-        public List<ReporteFilaDTO> ObtenerCompras(DateTime desde, DateTime hasta)
-        {
-            return ObtenerCompras(CrearFiltro(desde, hasta));
         }
 
         public List<ReporteFilaDTO> ObtenerCompras(ReporteFiltroDTO filtro)
@@ -434,6 +362,12 @@ namespace CTRL_UI
             return OrdenarFilas(filas, filtro.Orden, r => ParseDecimal(r.Columna2));
         }
 
+        /// <summary>
+        /// Exporta los datos del reporte a un archivo CSV en la ruta especificada, 
+        /// usando el filtro que se haya elegido para obtener los datos.
+        /// </summary>
+        /// <param name="ruta"></param>
+        /// <param name="filtro"></param>
         public void ExportarCsv(string ruta, ReporteFiltroDTO filtro)
         {
             filtro = NormalizarFiltro(filtro);
@@ -624,10 +558,10 @@ namespace CTRL_UI
         {
             AsegurarDatosFiltrados(filtro);
 
-            if (_productosVendidosCache != null)
-                return _productosVendidosCache;
+            if (_productosVendidosTemp != null)
+                return _productosVendidosTemp;
 
-            _productosVendidosCache = _facturasFiltradasCache
+            _productosVendidosTemp = _facturasFiltradasTemp
                 .SelectMany(ObtenerDetallesVendidos)
                 .Where(d => !string.IsNullOrWhiteSpace(d.Etiqueta))
                 .GroupBy(d => d.Etiqueta)
@@ -639,7 +573,7 @@ namespace CTRL_UI
                 })
                 .ToList();
 
-            return _productosVendidosCache;
+            return _productosVendidosTemp;
         }
 
         private static IEnumerable<DashboardPuntoDTO> ObtenerDetallesVendidos(FacturaBE factura)
@@ -720,7 +654,7 @@ namespace CTRL_UI
         private List<FacturaBE> ObtenerFacturasFiltradas(ReporteFiltroDTO filtro)
         {
             AsegurarDatosFiltrados(filtro);
-            return _facturasFiltradasCache;
+            return _facturasFiltradasTemp;
         }
 
         private static bool CoincideCliente(FacturaBE factura, int clienteId)
@@ -888,7 +822,7 @@ namespace CTRL_UI
         private List<PedidoBE> ObtenerPedidosEnRango(ReporteFiltroDTO filtro)
         {
             AsegurarDatosFiltrados(filtro);
-            return _pedidosFiltradosCache;
+            return _pedidosFiltradosTemp;
         }
 
         private List<OrdenCompraBE> ObtenerOrdenesEnRango(DateTime desde, DateTime hasta)
@@ -901,13 +835,13 @@ namespace CTRL_UI
         private List<OrdenCompraBE> ObtenerOrdenesEnRango(ReporteFiltroDTO filtro)
         {
             AsegurarDatosFiltrados(filtro);
-            return _ordenesFiltradasCache;
+            return _ordenesFiltradasTemp;
         }
 
         private List<ReservaBE> ObtenerReservasEnRango(ReporteFiltroDTO filtro)
         {
             AsegurarDatosFiltrados(filtro);
-            return _reservasFiltradasCache;
+            return _reservasFiltradasTemp;
         }
 
         private string ObtenerDescripcionCliente(int clienteId)
@@ -921,66 +855,66 @@ namespace CTRL_UI
 
         private List<FacturaBE> ObtenerFacturasActivasBase()
         {
-            if (_facturasActivasCache == null)
-                _facturasActivasCache = _facturaBLL.ObtenerActivas();
+            if (_facturasActivasTemp == null)
+                _facturasActivasTemp = _facturaBLL.ObtenerActivas();
 
-            return _facturasActivasCache;
+            return _facturasActivasTemp;
         }
 
         private List<PedidoBE> ObtenerPedidosBase()
         {
-            if (_pedidosCache == null)
-                _pedidosCache = _pedidoBLL.ObtenerTodos();
+            if (_pedidosTemp == null)
+                _pedidosTemp = _pedidoBLL.ObtenerTodos();
 
-            return _pedidosCache;
+            return _pedidosTemp;
         }
 
         private List<ClienteBE> ObtenerClientesBase()
         {
-            if (_clientesCache == null)
-                _clientesCache = _clienteBLL.ObtenerTodos();
+            if (_clientesTemp == null)
+                _clientesTemp = _clienteBLL.ObtenerTodos();
 
-            return _clientesCache;
+            return _clientesTemp;
         }
 
         private List<InsumoBE> ObtenerInsumosBase()
         {
-            if (_insumosCache == null)
-                _insumosCache = _insumoBLL.ObtenerTodos();
+            if (_insumosTemp == null)
+                _insumosTemp = _insumoBLL.ObtenerTodos();
 
-            return _insumosCache;
+            return _insumosTemp;
         }
 
         private List<OrdenCompraBE> ObtenerOrdenesBase()
         {
-            if (_ordenesCache == null)
-                _ordenesCache = _ordenCompraBLL.ObtenerTodos();
+            if (_ordenesTemp == null)
+                _ordenesTemp = _ordenCompraBLL.ObtenerTodos();
 
-            return _ordenesCache;
+            return _ordenesTemp;
         }
 
         private List<ReservaBE> ObtenerReservasBase()
         {
-            if (_reservasCache == null)
-                _reservasCache = _reservaBLL.ObtenerTodas();
+            if (_reservasTemp == null)
+                _reservasTemp = _reservaBLL.ObtenerTodas();
 
-            return _reservasCache;
+            return _reservasTemp;
         }
 
         private List<RecetaBE> ObtenerRecetasBase()
         {
-            if (_recetasCache == null)
-                _recetasCache = _recetaBLL.ObtenerTodas();
+            if (_recetasTemp == null)
+                _recetasTemp = _recetaBLL.ObtenerTodas();
 
-            return _recetasCache;
+            return _recetasTemp;
         }
 
         private List<ItemMenuBE> ObtenerItemsBase()
         {
-            if (_itemsCache == null)
-                _itemsCache = _itemMenuBLL.ObtenerTodos();
+            if (_itemsTemp == null)
+                _itemsTemp = _itemMenuBLL.ObtenerTodos();
 
-            return _itemsCache;
+            return _itemsTemp;
         }
 
         private void AsegurarDatosFiltrados(ReporteFiltroDTO filtro)
@@ -992,31 +926,33 @@ namespace CTRL_UI
                 return;
 
             _ultimaClaveFiltro = claveFiltro;
-            _productosVendidosCache = null;
+            _productosVendidosTemp = null;
 
-            _facturasFiltradasCache = ObtenerFacturasActivasBase()
-                .Where(f => EstaEnRango(f.Fecha, filtro.Desde, filtro.Hasta))
-                .Where(f => CoincideCliente(f, filtro.ClienteId))
-                .Where(f => CoincideEstado(f, filtro.EstadoFactura))
-                .Where(f => string.Equals(filtro.MetodoPago, "Todos", StringComparison.OrdinalIgnoreCase)
-                    || (f.Pagos?.Any(p => CoincideMetodo(p, filtro.MetodoPago)) ?? false))
-                .ToList();
+            // Filtrar las facturas, pedidos, ordenes y reservas según el filtro proporcionado
+            _facturasFiltradasTemp = ObtenerFacturasActivasBase().Where(
+                f => EstaEnRango(f.Fecha, filtro.Desde, filtro.Hasta)).Where(
+                f => CoincideCliente(f, filtro.ClienteId)).Where(
+                f => CoincideEstado(f, filtro.EstadoFactura)).Where(
+                f => string.Equals(filtro.MetodoPago, "Todos", StringComparison.OrdinalIgnoreCase) || 
+                (f.Pagos?.Any(p => CoincideMetodo(p, filtro.MetodoPago)) ?? false)).ToList();
 
-            _pedidosFiltradosCache = ObtenerPedidosBase()
-                .Where(p => EstaEnRango(p.FechaHora, filtro.Desde, filtro.Hasta))
-                .Where(p => filtro.ClienteId <= 0 || p.Cliente?.Id == filtro.ClienteId)
-                .ToList();
+            _pedidosFiltradosTemp = ObtenerPedidosBase().Where(
+                p => EstaEnRango(p.FechaHora, filtro.Desde, filtro.Hasta)).Where(
+                p => filtro.ClienteId <= 0 || p.Cliente?.Id == filtro.ClienteId).ToList();
 
-            _ordenesFiltradasCache = ObtenerOrdenesBase()
-                .Where(o => EstaEnRango(o.Fecha, filtro.Desde, filtro.Hasta))
-                .ToList();
+            _ordenesFiltradasTemp = ObtenerOrdenesBase().Where(
+                o => EstaEnRango(o.Fecha, filtro.Desde, filtro.Hasta)).ToList();
 
-            _reservasFiltradasCache = ObtenerReservasBase()
-                .Where(r => EstaEnRango(r.FechaHora, filtro.Desde, filtro.Hasta))
-                .Where(r => filtro.ClienteId <= 0 || r.Cliente?.Id == filtro.ClienteId)
-                .ToList();
+            _reservasFiltradasTemp = ObtenerReservasBase().Where(
+                r => EstaEnRango(r.FechaHora, filtro.Desde, filtro.Hasta)).Where(
+                r => filtro.ClienteId <= 0 || r.Cliente?.Id == filtro.ClienteId).ToList();
         }
 
+        /// <summary>
+        /// Crea una clave única para el filtro de reporte, basada en sus propiedades relevantes.
+        /// </summary>
+        /// <param name="filtro"></param>
+        /// <returns></returns>
         private static string CrearClaveFiltro(ReporteFiltroDTO filtro)
         {
             return string.Join("|",
@@ -1035,6 +971,9 @@ namespace CTRL_UI
             return fecha >= desdeNormalizado && fecha <= hastaNormalizado;
         }
 
+        /// <summary>
+        /// Clase que representa un producto en el informe de rentabilidad
+        /// </summary>
         private class RentabilidadProductoDTO
         {
             public string Producto { get; set; }
@@ -1046,62 +985,5 @@ namespace CTRL_UI
             public decimal Margen { get; set; }
             public decimal PorcentajeMargen { get; set; }
         }
-    }
-
-    public class ReporteResumenDTO
-    {
-        public decimal TotalFacturado { get; set; }
-        public decimal TotalCobrado { get; set; }
-        public decimal TotalPendiente { get; set; }
-        public int CantidadFacturas { get; set; }
-        public int FacturasPagadas { get; set; }
-        public int FacturasPendientes { get; set; }
-        public int PedidosActivos { get; set; }
-        public int PedidosCompletados { get; set; }
-        public int StockBajo { get; set; }
-        public int OrdenesPendientes { get; set; }
-        public int OrdenesRecibidas { get; set; }
-    }
-
-    public class ReporteFilaDTO
-    {
-        public string Columna1 { get; set; }
-        public string Columna2 { get; set; }
-        public string Columna3 { get; set; }
-        public string Columna4 { get; set; }
-        public string Columna5 { get; set; }
-        public string Columna6 { get; set; }
-        public string Columna7 { get; set; }
-        public string Columna8 { get; set; }
-        public string Columna9 { get; set; }
-        public string Columna10 { get; set; }
-    }
-
-    public class DashboardPuntoDTO
-    {
-        public string Etiqueta { get; set; }
-        public decimal Valor { get; set; }
-        public int Cantidad { get; set; }
-        public DateTime Fecha { get; set; }
-        public int Orden { get; set; }
-    }
-
-    public class ReporteFiltroDTO
-    {
-        public DateTime Desde { get; set; }
-        public DateTime Hasta { get; set; }
-        public int ClienteId { get; set; }
-        public string EstadoFactura { get; set; }
-        public string MetodoPago { get; set; }
-        public ReporteOrden Orden { get; set; }
-        public int Limite { get; set; } = 10;
-    }
-
-    public enum ReporteOrden
-    {
-        MayorAMenor,
-        MenorAMayor,
-        AlfabeticoAZ,
-        AlfabeticoZA
     }
 }

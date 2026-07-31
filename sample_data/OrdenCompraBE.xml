@@ -2,73 +2,139 @@
 <OrdenCompraBEs xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <OrdenCompraBE>
     <Id>1</Id>
-    <Fecha>2026-06-22T20:23:07.0115322-03:00</Fecha>
-    <Estado>0</Estado>
+    <Fecha>2026-07-03T09:15:00-03:00</Fecha>
+    <Estado>1</Estado>
+    <FechaEnvio>2026-07-03T10:00:00-03:00</FechaEnvio>
+    <FechaRecepcion>2026-07-04T08:30:00-03:00</FechaRecepcion>
     <Administrador>
-      <Id>1</Id>
-      <Nombre>admin</Nombre>
-      <Telefono>000-000</Telefono>
-      <Clave>admin</Clave>
+      <Clave></Clave>
       <ClaveEncriptada>false</ClaveEncriptada>
       <Activo>true</Activo>
       <Permisos />
+      <Id>1</Id>
+      <Nombre>admin</Nombre>
+      <Telefono>000-000</Telefono>
     </Administrador>
     <Proveedor>
       <Id>1</Id>
-      <Nombre>Proveedor Demo Secos</Nombre>
-      <Telefono>5555-1000</Telefono>
-      <Email>secos@restflow.local</Email>
+      <Email>compras@harinasysecos.local</Email>
       <OrdenesCompra />
+      <Nombre>Harinas y Secos SA</Nombre>
+      <Telefono>11-4550-1001</Telefono>
     </Proveedor>
     <Detalles>
       <DetalleOrdenCompraBE>
         <Id>1</Id>
         <Cantidad>20</Cantidad>
-        <PrecioTotal>19000</PrecioTotal>
+        <CantidadRecibida>20</CantidadRecibida>
+        <PrecioTotal>2400</PrecioTotal>
         <Insumo>
           <Id>1</Id>
           <Nombre>Harina 0000</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>950</PrecioUnitario>
-          <StockActual>6</StockActual>
-          <StockMinimo>10</StockMinimo>
-          <Estado>Bajo stock</Estado>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>120</PrecioUnitario>
+          <StockActual>30</StockActual>
+          <StockMinimo>12</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>2</Id>
+        <Cantidad>10</Cantidad>
+        <CantidadRecibida>10</CantidadRecibida>
+        <PrecioTotal>700</PrecioTotal>
+        <Insumo>
+          <Id>12</Id>
+          <Nombre>Azucar</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>70</PrecioUnitario>
+          <StockActual>15</StockActual>
+          <StockMinimo>5</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>3</Id>
+        <Cantidad>12</Cantidad>
+        <CantidadRecibida>12</CantidadRecibida>
+        <PrecioTotal>4560</PrecioTotal>
+        <Insumo>
+          <Id>7</Id>
+          <Nombre>Pasta fresca</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>380</PrecioUnitario>
+          <StockActual>12</StockActual>
+          <StockMinimo>5</StockMinimo>
+          <Estado>Disponible</Estado>
         </Insumo>
       </DetalleOrdenCompraBE>
     </Detalles>
   </OrdenCompraBE>
   <OrdenCompraBE>
     <Id>2</Id>
-    <Fecha>2026-06-21T20:23:07.0534967-03:00</Fecha>
+    <Fecha>2026-07-07T11:10:00-03:00</Fecha>
     <Estado>1</Estado>
+    <FechaEnvio>2026-07-07T11:30:00-03:00</FechaEnvio>
+    <FechaRecepcion>2026-07-08T09:00:00-03:00</FechaRecepcion>
     <Administrador>
-      <Id>1</Id>
-      <Nombre>admin</Nombre>
-      <Telefono>000-000</Telefono>
-      <Clave>admin</Clave>
+      <Clave></Clave>
       <ClaveEncriptada>false</ClaveEncriptada>
       <Activo>true</Activo>
       <Permisos />
+      <Id>1</Id>
+      <Nombre>admin</Nombre>
+      <Telefono>000-000</Telefono>
     </Administrador>
     <Proveedor>
       <Id>2</Id>
-      <Nombre>Proveedor Demo Frescos</Nombre>
-      <Telefono>5555-2000</Telefono>
-      <Email>frescos@restflow.local</Email>
+      <Email>ventas@mercadofresco.local</Email>
       <OrdenesCompra />
+      <Nombre>Mercado Fresco</Nombre>
+      <Telefono>11-4550-1002</Telefono>
     </Proveedor>
     <Detalles>
       <DetalleOrdenCompraBE>
         <Id>1</Id>
         <Cantidad>15</Cantidad>
-        <PrecioTotal>18000</PrecioTotal>
+        <CantidadRecibida>15</CantidadRecibida>
+        <PrecioTotal>2700</PrecioTotal>
         <Insumo>
           <Id>2</Id>
-          <Nombre>Tomate perita</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>1200</PrecioUnitario>
+          <Nombre>Salsa de tomate</Nombre>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>180</PrecioUnitario>
           <StockActual>18</StockActual>
           <StockMinimo>8</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>2</Id>
+        <Cantidad>12</Cantidad>
+        <CantidadRecibida>12</CantidadRecibida>
+        <PrecioTotal>1320</PrecioTotal>
+        <Insumo>
+          <Id>9</Id>
+          <Nombre>Lechuga mantecosa</Nombre>
+          <UnidadMedida>unidad</UnidadMedida>
+          <PrecioUnitario>110</PrecioUnitario>
+          <StockActual>5</StockActual>
+          <StockMinimo>4</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>3</Id>
+        <Cantidad>15</Cantidad>
+        <CantidadRecibida>15</CantidadRecibida>
+        <PrecioTotal>1950</PrecioTotal>
+        <Insumo>
+          <Id>17</Id>
+          <Nombre>Tomate fresco</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>130</PrecioUnitario>
+          <StockActual>6</StockActual>
+          <StockMinimo>4</StockMinimo>
           <Estado>Disponible</Estado>
         </Insumo>
       </DetalleOrdenCompraBE>
@@ -76,37 +142,180 @@
   </OrdenCompraBE>
   <OrdenCompraBE>
     <Id>3</Id>
-    <Fecha>2026-06-22T20:23:07.0534967-03:00</Fecha>
-    <Estado>0</Estado>
+    <Fecha>2026-07-11T16:20:00-03:00</Fecha>
+    <Estado>3</Estado>
+    <FechaEnvio>2026-07-11T17:00:00-03:00</FechaEnvio>
+    <FechaRecepcion xsi:nil="true" />
     <Administrador>
-      <Id>1</Id>
-      <Nombre>admin</Nombre>
-      <Telefono>000-000</Telefono>
-      <Clave>admin</Clave>
+      <Clave></Clave>
       <ClaveEncriptada>false</ClaveEncriptada>
       <Activo>true</Activo>
       <Permisos />
+      <Id>1</Id>
+      <Nombre>admin</Nombre>
+      <Telefono>000-000</Telefono>
     </Administrador>
     <Proveedor>
-      <Id>2</Id>
-      <Nombre>Proveedor Demo Frescos</Nombre>
-      <Telefono>5555-2000</Telefono>
-      <Email>frescos@restflow.local</Email>
+      <Id>3</Id>
+      <Email>pedidos@lahacienda.local</Email>
       <OrdenesCompra />
+      <Nombre>Carnes La Hacienda</Nombre>
+      <Telefono>11-4550-1003</Telefono>
     </Proveedor>
     <Detalles>
       <DetalleOrdenCompraBE>
         <Id>1</Id>
+        <Cantidad>10</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>9000</PrecioTotal>
+        <Insumo>
+          <Id>5</Id>
+          <Nombre>Carne vacuna</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>900</PrecioUnitario>
+          <StockActual>7</StockActual>
+          <StockMinimo>8</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>2</Id>
         <Cantidad>8</Cantidad>
-        <PrecioTotal>27200</PrecioTotal>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>5200</PrecioTotal>
+        <Insumo>
+          <Id>10</Id>
+          <Nombre>Pollo grillado</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>650</PrecioUnitario>
+          <StockActual>8</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+    </Detalles>
+  </OrdenCompraBE>
+  <OrdenCompraBE>
+    <Id>4</Id>
+    <Fecha>2026-07-16T10:05:00-03:00</Fecha>
+    <Estado>0</Estado>
+    <FechaEnvio xsi:nil="true" />
+    <FechaRecepcion xsi:nil="true" />
+    <Administrador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>1</Id>
+      <Nombre>admin</Nombre>
+      <Telefono>000-000</Telefono>
+    </Administrador>
+    <Proveedor>
+      <Id>4</Id>
+      <Email>comercial@lacteosypostres.local</Email>
+      <OrdenesCompra />
+      <Nombre>Lacteos y Postres SRL</Nombre>
+      <Telefono>11-4550-1004</Telefono>
+    </Proveedor>
+    <Detalles>
+      <DetalleOrdenCompraBE>
+        <Id>1</Id>
+        <Cantidad>10</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>4500</PrecioTotal>
         <Insumo>
           <Id>3</Id>
           <Nombre>Queso muzzarella</Nombre>
-          <UnidadMedida>kg</UnidadMedida>
-          <PrecioUnitario>3400</PrecioUnitario>
+          <UnidadMedida>pack</UnidadMedida>
+          <PrecioUnitario>450</PrecioUnitario>
+          <StockActual>10</StockActual>
+          <StockMinimo>10</StockMinimo>
+          <Estado>En limite</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>2</Id>
+        <Cantidad>8</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>1920</PrecioTotal>
+        <Insumo>
+          <Id>18</Id>
+          <Nombre>Ricota</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>240</PrecioUnitario>
+          <StockActual>7</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Disponible</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>3</Id>
+        <Cantidad>6</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>2520</PrecioTotal>
+        <Insumo>
+          <Id>13</Id>
+          <Nombre>Helado de vainilla</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>420</PrecioUnitario>
+          <StockActual>2</StockActual>
+          <StockMinimo>3</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+    </Detalles>
+  </OrdenCompraBE>
+  <OrdenCompraBE>
+    <Id>5</Id>
+    <Fecha>2026-07-18T15:40:00-03:00</Fecha>
+    <Estado>2</Estado>
+    <FechaEnvio xsi:nil="true" />
+    <FechaRecepcion xsi:nil="true" />
+    <Administrador>
+      <Clave></Clave>
+      <ClaveEncriptada>false</ClaveEncriptada>
+      <Activo>true</Activo>
+      <Permisos />
+      <Id>1</Id>
+      <Nombre>admin</Nombre>
+      <Telefono>000-000</Telefono>
+    </Administrador>
+    <Proveedor>
+      <Id>3</Id>
+      <Email>pedidos@lahacienda.local</Email>
+      <OrdenesCompra />
+      <Nombre>Carnes La Hacienda</Nombre>
+      <Telefono>11-4550-1003</Telefono>
+    </Proveedor>
+    <Detalles>
+      <DetalleOrdenCompraBE>
+        <Id>1</Id>
+        <Cantidad>6</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>5400</PrecioTotal>
+        <Insumo>
+          <Id>5</Id>
+          <Nombre>Carne vacuna</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>900</PrecioUnitario>
+          <StockActual>7</StockActual>
+          <StockMinimo>8</StockMinimo>
+          <Estado>Bajo</Estado>
+        </Insumo>
+      </DetalleOrdenCompraBE>
+      <DetalleOrdenCompraBE>
+        <Id>2</Id>
+        <Cantidad>8</Cantidad>
+        <CantidadRecibida>0</CantidadRecibida>
+        <PrecioTotal>2000</PrecioTotal>
+        <Insumo>
+          <Id>6</Id>
+          <Nombre>Papa prefrita</Nombre>
+          <UnidadMedida>porcion</UnidadMedida>
+          <PrecioUnitario>250</PrecioUnitario>
           <StockActual>5</StockActual>
           <StockMinimo>6</StockMinimo>
-          <Estado>Bajo stock</Estado>
+          <Estado>Bajo</Estado>
         </Insumo>
       </DetalleOrdenCompraBE>
     </Detalles>
