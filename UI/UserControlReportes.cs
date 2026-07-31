@@ -82,7 +82,7 @@ namespace UI
             };
 
             opciones.AddRange(_controlador.ObtenerClientesDisponibles().Select(
-                c => new ClienteFiltroReporteOpcion(c.Id, c.Nombre)));
+                c => new ClienteFiltroReporteOpcion(c.Id, c.NombreEmail)));
 
             comboClienteFiltro.DataSource = opciones;
             comboClienteFiltro.DisplayMember = "NombreEmail";
@@ -420,11 +420,11 @@ namespace UI
             public ClienteFiltroReporteOpcion(int id, string nombre)
             {
                 Id = id;
-                Nombre = nombre;
+                NombreEmail = nombre;
             }
 
             public int Id { get; }
-            public string Nombre { get; }
+            public string NombreEmail { get; }
         }
     }
 }
