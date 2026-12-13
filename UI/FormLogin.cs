@@ -1,0 +1,54 @@
+using System;
+using System.Windows.Forms;
+using CTRL_UI;
+using BE;
+using MaterialSkin.Controls;
+
+namespace UI
+{
+    public partial class FormLogin : MaterialForm
+    {
+        private readonly CtrlLogin loginControl = new CtrlLogin();
+
+        public FormLogin()
+        {
+            InitializeComponent();
+            RestFlowUserControl.ConfigurarForm(this);
+            AcceptButton = btnIngresar;
+            StartPosition = FormStartPosition.CenterScreen;
+        }
+
+        public UsuarioBE UsuarioLogueado { get; private set; }
+
+        private void btnIngresar_Click(object sender, EventArgs e)
+        {
+            try
+            {   // Valido el login
+                UsuarioBE usuario = loginControl.ValidarLogin(textBoxUsuario.Text, textBoxClave.Text);
+
+                if (usuario != null)
+                {   // Cierro la ventana y seteo el usuario logueado
+                    UsuarioLogueado = usuario;
+                    DialogResult = DialogResult.OK;
+                    Close();
+                }
+                else
+                {
+                    RestFlowUserControl.MsgError("Error", "Usuario o clave incorrectos");
+                    textBoxClave.Clear();
+                    textBoxClave.Focus();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error de Login: " + ex.Message, "Error");
+            }
+        }
+
+        private void chkMostrarClave_CheckedChanged(object sender, EventArgs e)
+        {   // Cambio la visibilidad de la clave alternándola
+            textBoxClave.UseSystemPasswordChar = !chkMostrarClave.Checked;
+        }
+    }
+}

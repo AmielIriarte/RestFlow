@@ -1,0 +1,18 @@
+using System;
+
+namespace BE
+{
+    /// <summary>
+    /// Representa un evento auditable del sistema.
+    /// </summary>
+    public class BitacoraBE
+    {
+        public int Id { get; set; }
+        public DateTime FechaHora { get; set; }
+        public string Detalle { get; set; } = string.Empty;
+        public string UsuarioId { get; set; } = string.Empty;
+        public string Accion { get; set; } = string.Empty; // LOGIN, LOGOUT, BACKUP, RESTORE
+
+        public BitacoraBE() { }
+    }
+}

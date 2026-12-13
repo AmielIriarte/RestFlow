@@ -1,0 +1,355 @@
+﻿namespace UI
+{
+    partial class UserControlRecetas
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.lblNombreItem = new MaterialSkin.Controls.MaterialLabel();
+            this.comboItemMenu = new System.Windows.Forms.ComboBox();
+            this.lblInsumo = new MaterialSkin.Controls.MaterialLabel();
+            this.comboInsumo = new System.Windows.Forms.ComboBox();
+            this.lblCantidad = new MaterialSkin.Controls.MaterialLabel();
+            this.numCantidad = new System.Windows.Forms.NumericUpDown();
+            this.btnAgregarDetalle = new MaterialSkin.Controls.MaterialButton();
+            this.btnQuitarDetalle = new MaterialSkin.Controls.MaterialButton();
+            this.btnRegistrar = new MaterialSkin.Controls.MaterialButton();
+            this.btnModificar = new MaterialSkin.Controls.MaterialButton();
+            this.btnEliminar = new MaterialSkin.Controls.MaterialButton();
+            this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
+            this.DGVDetalle = new System.Windows.Forms.DataGridView();
+            this.DGVRecetas = new System.Windows.Forms.DataGridView();
+            this.lblDetalle = new MaterialSkin.Controls.MaterialLabel();
+            this.lblRecetas = new MaterialSkin.Controls.MaterialLabel();
+            ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVDetalle)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVRecetas)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // lblNombreItem
+            // 
+            this.lblNombreItem.AutoSize = true;
+            this.lblNombreItem.Depth = 0;
+            this.lblNombreItem.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblNombreItem.Location = new System.Drawing.Point(22, 21);
+            this.lblNombreItem.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblNombreItem.Name = "lblNombreItem";
+            this.lblNombreItem.Size = new System.Drawing.Size(84, 19);
+            this.lblNombreItem.TabIndex = 1;
+            this.lblNombreItem.Text = "Item / Plato";
+            // 
+            // comboItemMenu
+            // 
+            this.comboItemMenu.BackColor = System.Drawing.Color.White;
+            this.comboItemMenu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboItemMenu.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.comboItemMenu.FormattingEnabled = true;
+            this.comboItemMenu.Location = new System.Drawing.Point(22, 42);
+            this.comboItemMenu.Name = "comboItemMenu";
+            this.comboItemMenu.Size = new System.Drawing.Size(350, 25);
+            this.comboItemMenu.TabIndex = 2;
+            // 
+            // lblInsumo
+            // 
+            this.lblInsumo.AutoSize = true;
+            this.lblInsumo.Depth = 0;
+            this.lblInsumo.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblInsumo.Location = new System.Drawing.Point(380, 21);
+            this.lblInsumo.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblInsumo.Name = "lblInsumo";
+            this.lblInsumo.Size = new System.Drawing.Size(54, 19);
+            this.lblInsumo.TabIndex = 3;
+            this.lblInsumo.Text = "Insumo";
+            // 
+            // comboInsumo
+            // 
+            this.comboInsumo.BackColor = System.Drawing.Color.White;
+            this.comboInsumo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboInsumo.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.comboInsumo.FormattingEnabled = true;
+            this.comboInsumo.Location = new System.Drawing.Point(380, 42);
+            this.comboInsumo.Name = "comboInsumo";
+            this.comboInsumo.Size = new System.Drawing.Size(320, 25);
+            this.comboInsumo.TabIndex = 4;
+            // 
+            // lblCantidad
+            // 
+            this.lblCantidad.AutoSize = true;
+            this.lblCantidad.Depth = 0;
+            this.lblCantidad.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblCantidad.Location = new System.Drawing.Point(707, 23);
+            this.lblCantidad.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblCantidad.Name = "lblCantidad";
+            this.lblCantidad.Size = new System.Drawing.Size(65, 19);
+            this.lblCantidad.TabIndex = 5;
+            this.lblCantidad.Text = "Cantidad";
+            // 
+            // numCantidad
+            // 
+            this.numCantidad.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.numCantidad.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.numCantidad.Location = new System.Drawing.Point(709, 44);
+            this.numCantidad.Maximum = new decimal(new int[] {
+            999999,
+            0,
+            0,
+            0});
+            this.numCantidad.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numCantidad.Name = "numCantidad";
+            this.numCantidad.Size = new System.Drawing.Size(80, 23);
+            this.numCantidad.TabIndex = 6;
+            this.numCantidad.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // btnAgregarDetalle
+            // 
+            this.btnAgregarDetalle.AutoSize = false;
+            this.btnAgregarDetalle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnAgregarDetalle.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnAgregarDetalle.Depth = 0;
+            this.btnAgregarDetalle.HighEmphasis = true;
+            this.btnAgregarDetalle.Icon = null;
+            this.btnAgregarDetalle.Location = new System.Drawing.Point(801, 11);
+            this.btnAgregarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnAgregarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnAgregarDetalle.Name = "btnAgregarDetalle";
+            this.btnAgregarDetalle.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnAgregarDetalle.Size = new System.Drawing.Size(97, 35);
+            this.btnAgregarDetalle.TabIndex = 7;
+            this.btnAgregarDetalle.Text = "Agregar";
+            this.btnAgregarDetalle.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnAgregarDetalle.UseAccentColor = false;
+            this.btnAgregarDetalle.UseVisualStyleBackColor = true;
+            this.btnAgregarDetalle.Click += new System.EventHandler(this.BtnAgregarDetalle_Click);
+            // 
+            // btnQuitarDetalle
+            // 
+            this.btnQuitarDetalle.AutoSize = false;
+            this.btnQuitarDetalle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnQuitarDetalle.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnQuitarDetalle.Depth = 0;
+            this.btnQuitarDetalle.HighEmphasis = true;
+            this.btnQuitarDetalle.Icon = null;
+            this.btnQuitarDetalle.Location = new System.Drawing.Point(801, 55);
+            this.btnQuitarDetalle.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnQuitarDetalle.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnQuitarDetalle.Name = "btnQuitarDetalle";
+            this.btnQuitarDetalle.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnQuitarDetalle.Size = new System.Drawing.Size(97, 35);
+            this.btnQuitarDetalle.TabIndex = 8;
+            this.btnQuitarDetalle.Text = "Quitar";
+            this.btnQuitarDetalle.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnQuitarDetalle.UseAccentColor = false;
+            this.btnQuitarDetalle.UseVisualStyleBackColor = true;
+            this.btnQuitarDetalle.Click += new System.EventHandler(this.BtnQuitarDetalle_Click);
+            // 
+            // btnRegistrar
+            // 
+            this.btnRegistrar.AutoSize = false;
+            this.btnRegistrar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnRegistrar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnRegistrar.Depth = 0;
+            this.btnRegistrar.HighEmphasis = true;
+            this.btnRegistrar.Icon = null;
+            this.btnRegistrar.Location = new System.Drawing.Point(640, 297);
+            this.btnRegistrar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnRegistrar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnRegistrar.Name = "btnRegistrar";
+            this.btnRegistrar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnRegistrar.Size = new System.Drawing.Size(115, 35);
+            this.btnRegistrar.TabIndex = 11;
+            this.btnRegistrar.Text = "Registrar";
+            this.btnRegistrar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnRegistrar.UseAccentColor = false;
+            this.btnRegistrar.UseVisualStyleBackColor = true;
+            this.btnRegistrar.Click += new System.EventHandler(this.BtnRegistrar_Click);
+            // 
+            // btnModificar
+            // 
+            this.btnModificar.AutoSize = false;
+            this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnModificar.Depth = 0;
+            this.btnModificar.HighEmphasis = true;
+            this.btnModificar.Icon = null;
+            this.btnModificar.Location = new System.Drawing.Point(783, 297);
+            this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnModificar.Name = "btnModificar";
+            this.btnModificar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnModificar.Size = new System.Drawing.Size(115, 35);
+            this.btnModificar.TabIndex = 12;
+            this.btnModificar.Text = "Modificar";
+            this.btnModificar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnModificar.UseAccentColor = false;
+            this.btnModificar.UseVisualStyleBackColor = true;
+            this.btnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
+            // 
+            // btnEliminar
+            // 
+            this.btnEliminar.AutoSize = false;
+            this.btnEliminar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnEliminar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnEliminar.Depth = 0;
+            this.btnEliminar.HighEmphasis = true;
+            this.btnEliminar.Icon = null;
+            this.btnEliminar.Location = new System.Drawing.Point(927, 297);
+            this.btnEliminar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnEliminar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnEliminar.Name = "btnEliminar";
+            this.btnEliminar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnEliminar.Size = new System.Drawing.Size(115, 35);
+            this.btnEliminar.TabIndex = 13;
+            this.btnEliminar.Text = "Eliminar";
+            this.btnEliminar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnEliminar.UseAccentColor = false;
+            this.btnEliminar.UseVisualStyleBackColor = true;
+            this.btnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
+            // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.AutoSize = false;
+            this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnLimpiar.Depth = 0;
+            this.btnLimpiar.HighEmphasis = true;
+            this.btnLimpiar.Icon = null;
+            this.btnLimpiar.Location = new System.Drawing.Point(927, 55);
+            this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnLimpiar.Size = new System.Drawing.Size(115, 35);
+            this.btnLimpiar.TabIndex = 14;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnLimpiar.UseAccentColor = false;
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiar_Click);
+            // 
+            // DGVDetalle
+            // 
+            this.DGVDetalle.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVDetalle.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.DGVDetalle.Location = new System.Drawing.Point(20, 101);
+            this.DGVDetalle.Name = "DGVDetalle";
+            this.DGVDetalle.ReadOnly = true;
+            this.DGVDetalle.RowHeadersWidth = 51;
+            this.DGVDetalle.Size = new System.Drawing.Size(1022, 187);
+            this.DGVDetalle.TabIndex = 10;
+            // 
+            // DGVRecetas
+            // 
+            this.DGVRecetas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVRecetas.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.DGVRecetas.Location = new System.Drawing.Point(20, 346);
+            this.DGVRecetas.Name = "DGVRecetas";
+            this.DGVRecetas.ReadOnly = true;
+            this.DGVRecetas.RowHeadersWidth = 51;
+            this.DGVRecetas.Size = new System.Drawing.Size(1022, 233);
+            this.DGVRecetas.TabIndex = 16;
+            this.DGVRecetas.SelectionChanged += new System.EventHandler(this.GridRecetas_SelectionChanged);
+            // 
+            // lblDetalle
+            // 
+            this.lblDetalle.AutoSize = true;
+            this.lblDetalle.Depth = 0;
+            this.lblDetalle.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblDetalle.Location = new System.Drawing.Point(20, 80);
+            this.lblDetalle.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblDetalle.Name = "lblDetalle";
+            this.lblDetalle.Size = new System.Drawing.Size(118, 19);
+            this.lblDetalle.TabIndex = 9;
+            this.lblDetalle.Text = "Detalle de receta";
+            // 
+            // lblRecetas
+            // 
+            this.lblRecetas.AutoSize = true;
+            this.lblRecetas.Depth = 0;
+            this.lblRecetas.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblRecetas.Location = new System.Drawing.Point(20, 325);
+            this.lblRecetas.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblRecetas.Name = "lblRecetas";
+            this.lblRecetas.Size = new System.Drawing.Size(127, 19);
+            this.lblRecetas.TabIndex = 15;
+            this.lblRecetas.Text = "Recetas cargadas";
+            // 
+            // UserControlRecetas
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.lblRecetas);
+            this.Controls.Add(this.lblDetalle);
+            this.Controls.Add(this.DGVRecetas);
+            this.Controls.Add(this.DGVDetalle);
+            this.Controls.Add(this.btnLimpiar);
+            this.Controls.Add(this.btnEliminar);
+            this.Controls.Add(this.btnModificar);
+            this.Controls.Add(this.btnRegistrar);
+            this.Controls.Add(this.btnQuitarDetalle);
+            this.Controls.Add(this.btnAgregarDetalle);
+            this.Controls.Add(this.numCantidad);
+            this.Controls.Add(this.lblCantidad);
+            this.Controls.Add(this.comboInsumo);
+            this.Controls.Add(this.lblInsumo);
+            this.Controls.Add(this.comboItemMenu);
+            this.Controls.Add(this.lblNombreItem);
+            this.Name = "UserControlRecetas";
+            this.Size = new System.Drawing.Size(1071, 639);
+            ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVDetalle)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVRecetas)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+        private MaterialSkin.Controls.MaterialLabel lblNombreItem;
+        private System.Windows.Forms.ComboBox comboItemMenu;
+        private MaterialSkin.Controls.MaterialLabel lblInsumo;
+        private System.Windows.Forms.ComboBox comboInsumo;
+        private MaterialSkin.Controls.MaterialLabel lblCantidad;
+        private System.Windows.Forms.NumericUpDown numCantidad;
+        private MaterialSkin.Controls.MaterialButton btnAgregarDetalle;
+        private MaterialSkin.Controls.MaterialButton btnQuitarDetalle;
+        private MaterialSkin.Controls.MaterialButton btnRegistrar;
+        private MaterialSkin.Controls.MaterialButton btnModificar;
+        private MaterialSkin.Controls.MaterialButton btnEliminar;
+        private MaterialSkin.Controls.MaterialButton btnLimpiar;
+        private System.Windows.Forms.DataGridView DGVDetalle;
+        private System.Windows.Forms.DataGridView DGVRecetas;
+        private MaterialSkin.Controls.MaterialLabel lblDetalle;
+        private MaterialSkin.Controls.MaterialLabel lblRecetas;
+    }
+}

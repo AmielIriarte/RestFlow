@@ -1,0 +1,309 @@
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace UI
+{
+    partial class UserControlUsuarios
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Component Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.groupBoxListado = new System.Windows.Forms.GroupBox();
+            this.dgvUsuarios = new System.Windows.Forms.DataGridView();
+            this.groupBoxDatos = new System.Windows.Forms.GroupBox();
+            this.btnLimpiar = new MaterialSkin.Controls.MaterialButton();
+            this.btnDesactivar = new MaterialSkin.Controls.MaterialButton();
+            this.btnModificar = new MaterialSkin.Controls.MaterialButton();
+            this.btnAgregar = new MaterialSkin.Controls.MaterialButton();
+            this.chkMostrarClave = new MaterialSkin.Controls.MaterialCheckbox();
+            this.txtTelefono = new System.Windows.Forms.TextBox();
+            this.txtClave = new System.Windows.Forms.TextBox();
+            this.txtNombre = new System.Windows.Forms.TextBox();
+            this.lblTelefono = new MaterialSkin.Controls.MaterialLabel();
+            this.lblClave = new MaterialSkin.Controls.MaterialLabel();
+            this.lblNombre = new MaterialSkin.Controls.MaterialLabel();
+            this.groupBoxListado.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUsuarios)).BeginInit();
+            this.groupBoxDatos.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // groupBoxListado
+            // 
+            this.groupBoxListado.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxListado.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.groupBoxListado.Controls.Add(this.dgvUsuarios);
+            this.groupBoxListado.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBoxListado.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.groupBoxListado.Location = new System.Drawing.Point(454, 16);
+            this.groupBoxListado.Name = "groupBoxListado";
+            this.groupBoxListado.Size = new System.Drawing.Size(528, 500);
+            this.groupBoxListado.TabIndex = 0;
+            this.groupBoxListado.TabStop = false;
+            this.groupBoxListado.Text = "Usuarios existentes";
+            // 
+            // dgvUsuarios
+            // 
+            this.dgvUsuarios.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvUsuarios.Location = new System.Drawing.Point(10, 24);
+            this.dgvUsuarios.Name = "dgvUsuarios";
+            this.dgvUsuarios.RowHeadersWidth = 51;
+            this.dgvUsuarios.Size = new System.Drawing.Size(508, 461);
+            this.dgvUsuarios.TabIndex = 0;
+            this.dgvUsuarios.SelectionChanged += new System.EventHandler(this.dgvUsuarios_SelectionChanged);
+            // 
+            // groupBoxDatos
+            // 
+            this.groupBoxDatos.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.groupBoxDatos.Controls.Add(this.btnLimpiar);
+            this.groupBoxDatos.Controls.Add(this.btnDesactivar);
+            this.groupBoxDatos.Controls.Add(this.btnModificar);
+            this.groupBoxDatos.Controls.Add(this.btnAgregar);
+            this.groupBoxDatos.Controls.Add(this.chkMostrarClave);
+            this.groupBoxDatos.Controls.Add(this.txtTelefono);
+            this.groupBoxDatos.Controls.Add(this.txtClave);
+            this.groupBoxDatos.Controls.Add(this.txtNombre);
+            this.groupBoxDatos.Controls.Add(this.lblTelefono);
+            this.groupBoxDatos.Controls.Add(this.lblClave);
+            this.groupBoxDatos.Controls.Add(this.lblNombre);
+            this.groupBoxDatos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.groupBoxDatos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.groupBoxDatos.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.groupBoxDatos.Location = new System.Drawing.Point(19, 16);
+            this.groupBoxDatos.Name = "groupBoxDatos";
+            this.groupBoxDatos.Size = new System.Drawing.Size(416, 485);
+            this.groupBoxDatos.TabIndex = 1;
+            this.groupBoxDatos.TabStop = false;
+            this.groupBoxDatos.Text = "ABM de usuarios";
+            // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.AutoSize = false;
+            this.btnLimpiar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLimpiar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnLimpiar.Depth = 0;
+            this.btnLimpiar.HighEmphasis = true;
+            this.btnLimpiar.Icon = null;
+            this.btnLimpiar.Location = new System.Drawing.Point(218, 252);
+            this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnLimpiar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnLimpiar.Size = new System.Drawing.Size(160, 36);
+            this.btnLimpiar.TabIndex = 12;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnLimpiar.UseAccentColor = false;
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
+            // 
+            // btnDesactivar
+            // 
+            this.btnDesactivar.AutoSize = false;
+            this.btnDesactivar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnDesactivar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnDesactivar.Depth = 0;
+            this.btnDesactivar.HighEmphasis = true;
+            this.btnDesactivar.Icon = null;
+            this.btnDesactivar.Location = new System.Drawing.Point(39, 303);
+            this.btnDesactivar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnDesactivar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnDesactivar.Name = "btnDesactivar";
+            this.btnDesactivar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnDesactivar.Size = new System.Drawing.Size(160, 36);
+            this.btnDesactivar.TabIndex = 11;
+            this.btnDesactivar.Text = "Desactivar";
+            this.btnDesactivar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnDesactivar.UseAccentColor = false;
+            this.btnDesactivar.UseVisualStyleBackColor = true;
+            this.btnDesactivar.Click += new System.EventHandler(this.btnDesactivar_Click);
+            // 
+            // btnModificar
+            // 
+            this.btnModificar.AutoSize = false;
+            this.btnModificar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnModificar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnModificar.Depth = 0;
+            this.btnModificar.HighEmphasis = true;
+            this.btnModificar.Icon = null;
+            this.btnModificar.Location = new System.Drawing.Point(218, 303);
+            this.btnModificar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnModificar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnModificar.Name = "btnModificar";
+            this.btnModificar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnModificar.Size = new System.Drawing.Size(160, 36);
+            this.btnModificar.TabIndex = 10;
+            this.btnModificar.Text = "Modificar";
+            this.btnModificar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnModificar.UseAccentColor = false;
+            this.btnModificar.UseVisualStyleBackColor = true;
+            this.btnModificar.Click += new System.EventHandler(this.btnModificar_Click);
+            // 
+            // btnAgregar
+            // 
+            this.btnAgregar.AutoSize = false;
+            this.btnAgregar.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnAgregar.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
+            this.btnAgregar.Depth = 0;
+            this.btnAgregar.HighEmphasis = true;
+            this.btnAgregar.Icon = null;
+            this.btnAgregar.Location = new System.Drawing.Point(39, 254);
+            this.btnAgregar.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.btnAgregar.MouseState = MaterialSkin.MouseState.HOVER;
+            this.btnAgregar.Name = "btnAgregar";
+            this.btnAgregar.NoAccentTextColor = System.Drawing.Color.Empty;
+            this.btnAgregar.Size = new System.Drawing.Size(160, 36);
+            this.btnAgregar.TabIndex = 9;
+            this.btnAgregar.Text = "Agregar";
+            this.btnAgregar.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;
+            this.btnAgregar.UseAccentColor = false;
+            this.btnAgregar.UseVisualStyleBackColor = true;
+            this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
+            // 
+            // chkMostrarClave
+            // 
+            this.chkMostrarClave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkMostrarClave.AutoSize = true;
+            this.chkMostrarClave.Depth = 0;
+            this.chkMostrarClave.Location = new System.Drawing.Point(304, 123);
+            this.chkMostrarClave.Margin = new System.Windows.Forms.Padding(0);
+            this.chkMostrarClave.MouseLocation = new System.Drawing.Point(-1, -1);
+            this.chkMostrarClave.MouseState = MaterialSkin.MouseState.HOVER;
+            this.chkMostrarClave.Name = "chkMostrarClave";
+            this.chkMostrarClave.ReadOnly = false;
+            this.chkMostrarClave.Ripple = true;
+            this.chkMostrarClave.Size = new System.Drawing.Size(90, 37);
+            this.chkMostrarClave.TabIndex = 8;
+            this.chkMostrarClave.Text = "Mostrar";
+            this.chkMostrarClave.UseVisualStyleBackColor = true;
+            this.chkMostrarClave.CheckedChanged += new System.EventHandler(this.chkMostrarClave_CheckedChanged);
+            // 
+            // txtTelefono
+            // 
+            this.txtTelefono.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtTelefono.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTelefono.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtTelefono.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtTelefono.Location = new System.Drawing.Point(118, 178);
+            this.txtTelefono.Name = "txtTelefono";
+            this.txtTelefono.Size = new System.Drawing.Size(266, 23);
+            this.txtTelefono.TabIndex = 7;
+            // 
+            // txtClave
+            // 
+            this.txtClave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtClave.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtClave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtClave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtClave.Location = new System.Drawing.Point(118, 129);
+            this.txtClave.Name = "txtClave";
+            this.txtClave.Size = new System.Drawing.Size(160, 23);
+            this.txtClave.TabIndex = 6;
+            this.txtClave.UseSystemPasswordChar = true;
+            // 
+            // txtNombre
+            // 
+            this.txtNombre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.txtNombre.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtNombre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtNombre.Location = new System.Drawing.Point(118, 80);
+            this.txtNombre.Name = "txtNombre";
+            this.txtNombre.Size = new System.Drawing.Size(266, 23);
+            this.txtNombre.TabIndex = 5;
+            // 
+            // lblTelefono
+            // 
+            this.lblTelefono.AutoSize = true;
+            this.lblTelefono.Depth = 0;
+            this.lblTelefono.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblTelefono.Location = new System.Drawing.Point(18, 181);
+            this.lblTelefono.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblTelefono.Name = "lblTelefono";
+            this.lblTelefono.Size = new System.Drawing.Size(64, 19);
+            this.lblTelefono.TabIndex = 3;
+            this.lblTelefono.Text = "Telefono";
+            // 
+            // lblClave
+            // 
+            this.lblClave.AutoSize = true;
+            this.lblClave.Depth = 0;
+            this.lblClave.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblClave.Location = new System.Drawing.Point(18, 132);
+            this.lblClave.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblClave.Name = "lblClave";
+            this.lblClave.Size = new System.Drawing.Size(40, 19);
+            this.lblClave.TabIndex = 2;
+            this.lblClave.Text = "Clave";
+            // 
+            // lblNombre
+            // 
+            this.lblNombre.AutoSize = true;
+            this.lblNombre.Depth = 0;
+            this.lblNombre.Font = new System.Drawing.Font("Roboto", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.lblNombre.Location = new System.Drawing.Point(18, 83);
+            this.lblNombre.MouseState = MaterialSkin.MouseState.HOVER;
+            this.lblNombre.Name = "lblNombre";
+            this.lblNombre.Size = new System.Drawing.Size(57, 19);
+            this.lblNombre.TabIndex = 1;
+            this.lblNombre.Text = "Nombre";
+            // 
+            // UserControlUsuarios
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
+            this.Controls.Add(this.groupBoxDatos);
+            this.Controls.Add(this.groupBoxListado);
+            this.Name = "UserControlUsuarios";
+            this.Size = new System.Drawing.Size(999, 535);
+            this.groupBoxListado.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUsuarios)).EndInit();
+            this.groupBoxDatos.ResumeLayout(false);
+            this.groupBoxDatos.PerformLayout();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private GroupBox groupBoxListado;
+        private DataGridView dgvUsuarios;
+        private TextBox txtNombre;
+        private TextBox txtClave;
+        private TextBox txtTelefono;
+        private MaterialSkin.Controls.MaterialCheckbox chkMostrarClave;
+        private MaterialSkin.Controls.MaterialLabel lblNombre;
+        private MaterialSkin.Controls.MaterialLabel lblClave;
+        private MaterialSkin.Controls.MaterialLabel lblTelefono;
+        private MaterialSkin.Controls.MaterialButton btnAgregar;
+        private MaterialSkin.Controls.MaterialButton btnModificar;
+        private MaterialSkin.Controls.MaterialButton btnDesactivar;
+        private MaterialSkin.Controls.MaterialButton btnLimpiar;
+        private GroupBox groupBoxDatos;
+    }
+}
